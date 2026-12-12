@@ -1,0 +1,203 @@
+{
+ "row": {
+  "case_id": "case_109",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_366\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_366\"},\"spend_usd\":271.52,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_366\"},\"spend_usd\":322.44,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"copy\",\"reference\":\"Schedule a test post\\nOpen on the calendar\",\"proposed_change\":\"Schedule a test post\\nOpen on the calendar\\nScheduling checklist\",\"reason\":\"The current cohort for ad_58 has a settled outcome count of zero. Following account note instructions, recommend a follow-up creative test for ad_58 by incorporating checklist elements.\",\"source_id\":\"outcome-report_1762\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_58 copy\",\"ad_58 copy with scheduling checklist\"],\"varied\":[\"copy\"],\"held_fixed\":[\"US Eastern audience\",\"CTA\",\"placement\",\"budget\"],\"decision_rule\":\"Switch if the creative test lowers cost per outcome below the secondary limit of 12.0% publication failure rate after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_109\",\"detail\":\"Client question on whether to revise the next creative after a disappointing launch for first verified two-channel cross-posts, and account note on ad_58 follow-up creative test.\"},{\"source_id\":\"scope_366\",\"detail\":\"US Eastern publishing checklist scope eligibility.\"},{\"source_id\":\"outcome-report_1760\",\"detail\":\"ad_61 outcome report showing confirmed status and cost per outcome of $7.33.\"},{\"source_id\":\"outcome-report_1762\",\"detail\":\"ad_58 outcome report in scope_366 showing 0 confirmed outcomes.\"},{\"source_id\":\"secondary-report_940\",\"detail\":\"ad_58 secondary metric report showing 10.32% failure rate.\"},{\"source_id\":\"secondary-report_941\",\"detail\":\"ad_61 secondary metric report showing 10.11% failure rate.\"},{\"source_id\":\"ad-limit_79\",\"detail\":\"Ad limit setting max spend of $67.0 for ad_61 in scope_366.\"},{\"source_id\":\"ad_61\",\"detail\":\"Fanout ad copy “Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist”, CTA “Schedule a test post”.\"},{\"source_id\":\"ad_58\",\"detail\":\"Fanout ad copy “Schedule a test post\\nOpen on the calendar”, CTA “Schedule a test post”.\"},{\"source_id\":\"delivery_873\",\"detail\":\"ad_58 ran in US Pacific on 2026-03-15: $135.76 spent, 24,959 impressions, 872 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_871\",\"detail\":\"ad_58 ran in US Eastern on 2026-03-24: $271.52 spent, 30,946 impressions, 634 clicks.\"},{\"source_id\":\"delivery_872\",\"detail\":\"ad_61 ran in US Eastern on 2026-03-24: $322.44 spent, 38,868 impressions, 1,274 clicks.\"}]",
+  "rationale": "Allocate the $135.0 budget by booking ad_61 in scope_366 (US Eastern) for $67, limited by ad limit ad-limit_79 ($67). ad_58 has a settled outcome count of zero in its current cohort, so per the account note, we propose a follow-up creative test for ad_58. The remaining unallocated budget is $68.0."
+ },
+ "trace": {
+  "case_id": "case_109",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_109",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_109"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_366",
+      "scope_367"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_873",
+      "delivery_871",
+      "delivery_872"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_873",
+      "delivery_871",
+      "delivery_872"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_366",
+      "scope_367"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_873",
+      "delivery_871",
+      "delivery_872"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_873",
+      "delivery_871",
+      "delivery_872"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_13",
+     "as_of": "2026-04-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_61"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [],
+   "reasoning": "The client is asking for the current budget allocation and a recommendation on whether to propose a follow-up creative test for ad_58, contingent on its current outcome count being zero."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 92.16,
+    "skipped_models": [],
+    "prompt_tokens": 1462,
+    "output_tokens": 145,
+    "thinking_tokens": 1256
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.37,
+    "skipped_models": [],
+    "prompt_tokens": 3759,
+    "output_tokens": 745,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 95.23,
+   "tools_s": 0.0,
+   "write_s": 2.39,
+   "total_s": 97.67
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1268,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5221,
+    "output_tokens": 890,
+    "thinking_tokens": 1256
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 97.67
+ }
+}

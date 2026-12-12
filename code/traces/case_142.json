@@ -1,0 +1,129 @@
+{
+ "row": {
+  "case_id": "case_142",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1136\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1136\"},\"spend_usd\":1563.3,\"qualifying_outcomes\":330,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1136\"},\"spend_usd\":1563.3,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.81,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_142\",\"detail\":\"Budget $160.0, objective cost_per_outcome, success event retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10.0% as of 2026-05-09\"},{\"source_id\":\"delivery_2039\",\"detail\":\"Reference extract for review for ad_127 in scope_1135 (Northeast), showing spend $1476.6, outcomes unavailable, primary status unavailable, secondary status unavailable, not eligible and unfundable\"},{\"source_id\":\"scope_1136\",\"detail\":\"Northeast US facebook feed iOS en-US, eligible 1, max spend $160.0\"},{\"source_id\":\"outcome-report_4279\",\"detail\":\"Outcome report for ad_127 in scope_1136 showing cost per outcome of $4.74\"},{\"source_id\":\"secondary-report_2095\",\"detail\":\"Secondary report for ad_127 in scope_1136 showing featured bar substitution rate of 8.11% (45/555), meeting the limit\"},{\"source_id\":\"scope_1135\",\"detail\":\"Northeast US facebook feed iOS en-US, eligible 0, max spend unavailable, delivery_2039 extract shows unavailable outcomes and secondary metrics\"},{\"source_id\":\"ad_127\",\"detail\":\"Hershey’s ad copy “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at …”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2038\",\"detail\":\"ad_128 ran in Midwest on 2026-03-31: $1,841.25 spent, 138,082 impressions, 6,877 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2036\",\"detail\":\"ad_127 ran in Northeast on 2026-04-28: $1,563.30 spent, 117,615 impressions, 2,385 clicks.\"},{\"source_id\":\"delivery_2037\",\"detail\":\"ad_128 ran in Northeast on 2026-04-28: $1,563.30 spent, 128,756 impressions, 3,578 clicks.\"},{\"source_id\":\"outcome-report_4281\",\"detail\":\"ad_128 in Northeast: 270 retained_order_with_featured_creme_bar on $1,563.30 spend.\"},{\"source_id\":\"secondary-report_2096\",\"detail\":\"ad_128 in Northeast: featured_bar_substitution_rate 75 of 960 (7.81%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The past campaign report reference extract (delivery_2039) for ad_127 in the Northeast (scope_1135) has unavailable outcomes and metrics and is ineligible, so it does not provide a usable benchmark for this client. Spend the $160.0 budget entirely on ad_127 in scope_1136 in the Northeast, allocated at $160.0 up to its scope cap, ranked first because it has the lowest cost per outcome of $4.74 while meeting the 8.11% secondary featured bar substitution rate limit."
+ },
+ "trace": {
+  "case_id": "case_142",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_143",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for a budget allocation recommendation and wants to determine if a past campaign report (delivery_2039) provides a usable performance benchmark."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 55.53,
+    "skipped_models": [],
+    "prompt_tokens": 1522,
+    "output_tokens": 154,
+    "thinking_tokens": 930
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.94,
+    "skipped_models": [],
+    "prompt_tokens": 3994,
+    "output_tokens": 516,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 55.53,
+   "tools_s": 0.0,
+   "write_s": 1.95,
+   "total_s": 57.51
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1289,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5516,
+    "output_tokens": 670,
+    "thinking_tokens": 930
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 57.51
+ }
+}

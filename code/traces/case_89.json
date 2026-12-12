@@ -1,0 +1,316 @@
+{
+ "row": {
+  "case_id": "case_89",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_33\",\"element\":\"copy opening line\",\"reference\":\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\"proposed_change\":\"Check your iPhone model before choosing a Stack Leatherette color.\\nFind the Stack Leatherette case for your phone model and pick the colour that suits you.\",\"reason\":\"Test whether adding the iPhone model check line improves the cost per retained eligible stack case order in Mumbai.\",\"source_id\":\"ad_153\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_89\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (“Check your iPhone model before choosing a Stack Leatherette color.”)\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (ad_33) achieved a cost per outcome of $8.17 with a confirmed secondary eligible case return rate of 8.74% (54 out of 618), meeting the 10.0% limit. Arm B (ad_153) achieved a lower cost per outcome of $4.97, but its secondary return rate report is pending and settles on 2026-05-19.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control (ad_33)\",\"Treatment (ad_153)\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"Mumbai audience\",\"Instagram feed placement\",\"media asset\",\"offer\"],\"decision_rule\":\"Apply the proposed creative edit in Mumbai if the treatment's cost per outcome remains superior and its seven-day eligible case return rate is at or below 10.0% after the secondary report settles on 2026-05-19.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_89\",\"detail\":\"Campaign review for retained eligible case orders in Mumbai with a budget of $150.0 and secondary limit of 10.0%\"},{\"source_id\":\"scope_154\",\"detail\":\"Mumbai scope eligible for ad spend up to $150.0\"},{\"source_id\":\"ab-test_89\",\"detail\":\"Completed A/B comparison between ad_33 and ad_153 in Mumbai\"},{\"source_id\":\"outcome-report_1184\",\"detail\":\"Outcome report showing ad_33 cost per outcome of $8.17\"},{\"source_id\":\"secondary-report_654\",\"detail\":\"Secondary report showing ad_33 return rate of 8.74%\"},{\"source_id\":\"outcome-report_1186\",\"detail\":\"Outcome report showing ad_153 cost per outcome of $4.97\"},{\"source_id\":\"secondary-report_655\",\"detail\":\"Secondary report showing ad_153 return rate status as pending\"},{\"source_id\":\"ad_33\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"delivery_566\",\"detail\":\"ad_34 ran in Delhi NCR on 2026-05-04: $583.26 spent, 80,488 impressions, 4,881 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_565\",\"detail\":\"ad_153 ran in Mumbai on 2026-05-04: $686.16 spent, 81,346 impressions, 2,873 clicks.\"},{\"source_id\":\"delivery_564\",\"detail\":\"ad_33 ran in Mumbai on 2026-05-04: $686.16 spent, 81,346 impressions, 2,816 clicks.\"},{\"source_id\":\"ad_153\",\"detail\":\"ad_33 copy opening line at Find the Stack Leatherette case for your phone model and pick the colour that suits you. supports the creative recommendation.\"}]",
+  "rationale": "The team cannot apply the proposed creative edit in Mumbai before the next flight on 2026-05-18 because the secondary return rate report for the treatment ad (ad_153) is pending and does not settle until 2026-05-19. The baseline booking order allocates $150 to ad_33 in scope_154 (Mumbai), limited by the scope cap of $150, achieving a cost per outcome of $8.17 and a confirmed secondary return rate of 8.74% which meets the 10.0% limit."
+ },
+ "trace": {
+  "case_id": "case_89",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_89",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_89"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_154",
+      "scope_155"
+     ],
+     "as_of": "2026-05-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_564",
+      "delivery_565",
+      "delivery_566"
+     ],
+     "as_of": "2026-05-16"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_564",
+      "delivery_565",
+      "delivery_566"
+     ],
+     "as_of": "2026-05-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_154",
+      "scope_155"
+     ],
+     "as_of": "2026-05-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_564",
+      "delivery_565",
+      "delivery_566"
+     ],
+     "as_of": "2026-05-16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_564",
+      "delivery_565",
+      "delivery_566"
+     ],
+     "as_of": "2026-05-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_153"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_153"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_153"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 8791,
+    "output_tokens": 858,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_153"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_33"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 8778,
+    "output_tokens": 812,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_153"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_33"
+    }
+   ],
+   "reasoning": "The user wants to evaluate the results of an A/B test for retained orders in Mumbai to determine if a proposed creative edit should be applied."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 57.05,
+    "skipped_models": [],
+    "prompt_tokens": 1446,
+    "output_tokens": 193,
+    "thinking_tokens": 987
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.6,
+    "skipped_models": [],
+    "prompt_tokens": 6710,
+    "output_tokens": 953,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.85,
+    "skipped_models": [],
+    "prompt_tokens": 6780,
+    "output_tokens": 1077,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 57.06,
+   "tools_s": 5.19,
+   "write_s": 2.61,
+   "total_s": 67.78
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1248,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.86
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 5,
+    "prompt_tokens": 32505,
+    "output_tokens": 3893,
+    "thinking_tokens": 987
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 67.78
+ }
+}

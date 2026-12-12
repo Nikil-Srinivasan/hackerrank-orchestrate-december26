@@ -1,0 +1,311 @@
+{
+ "row": {
+  "case_id": "case_44",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1380\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1380\"},\"spend_usd\":775.1,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"net_value\",\"value\":3624.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1380\"},\"spend_usd\":775.1,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"value\":3224.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_44\",\"detail\":\"Maximize net value from retained eligible playset order with $125 budget.\"},{\"source_id\":\"scope_1380\",\"detail\":\"Eligible placement in the Northeast with $125 max spend.\"},{\"source_id\":\"outcome-report_4984\",\"detail\":\"Northeast outcome report for ad_50 yielding net value of $3624.9.\"},{\"source_id\":\"secondary-report_2385\",\"detail\":\"Secondary metric late_gift_delivery_rate for ad_50 is 4.29%, meeting the 8.0% limit.\"},{\"source_id\":\"outcome-report_4986\",\"detail\":\"Northeast outcome report for ad_51 yielding net value of $3224.9.\"},{\"source_id\":\"secondary-report_2386\",\"detail\":\"Secondary metric late_gift_delivery_rate for ad_51 is 4.84%, meeting the 8.0% limit.\"},{\"source_id\":\"ad_50\",\"detail\":\"Barnes & Noble ad copy “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and che…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_2374\",\"detail\":\"ad_50 ran in Northeast on 2026-12-02: $775.10 spent, 61,271 impressions, 1,947 clicks.\"},{\"source_id\":\"delivery_2375\",\"detail\":\"ad_51 ran in Northeast on 2026-12-02: $775.10 spent, 58,277 impressions, 1,984 clicks.\"}]",
+  "rationale": "Book ad_50 in the Northeast for the $125 block. It ranks first based on the highest net value per dollar ($4.68 versus $4.16 for ad_51) while fully respecting the service limit of 4.29% late gift delivery rate against the 8.0% maximum."
+ },
+ "trace": {
+  "case_id": "case_44",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_44",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_44"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1380"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2374",
+      "delivery_2375"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2374",
+      "delivery_2375"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1380"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2374",
+      "delivery_2375"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2374",
+      "delivery_2375"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_44",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_44"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1380"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2374",
+      "delivery_2375"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2374",
+      "delivery_2375"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1380"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2374",
+      "delivery_2375"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2374",
+      "delivery_2375"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {
+    "ad_50": 22.0,
+    "ad_51": 25.0
+   },
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which ad should receive an additional $125 budget to maximize the total contribution, using specific signed contribution values provided for each ad."
+  },
+  "overrides": {
+   "unit_values": {
+    "ad_50": 22.0,
+    "ad_51": 25.0
+   }
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 46.36,
+    "skipped_models": [],
+    "prompt_tokens": 1435,
+    "output_tokens": 151,
+    "thinking_tokens": 712
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.66,
+    "skipped_models": [],
+    "prompt_tokens": 3405,
+    "output_tokens": 340,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 72.22,
+   "tools_s": 0.0,
+   "write_s": 1.68,
+   "total_s": 73.97
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1288,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 4840,
+    "output_tokens": 491,
+    "thinking_tokens": 712
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 73.97
+ }
+}

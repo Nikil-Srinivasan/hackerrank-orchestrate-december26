@@ -1,0 +1,277 @@
+{
+ "row": {
+  "case_id": "case_85",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":9.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"opening caption copy\",\"reference\":\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\"proposed_change\":\"Change the opening line of the caption to “Check the PUMA app for products you can order during the drop.”\",\"reason\":\"Test whether adopting the treatment copy element improves cost per outcome while keeping the seven-day uninstall rate at or below 10.0%.\",\"source_id\":\"ab-test_85\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_85\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening caption copy line\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (ad_97) achieved a cost per outcome of $5.68 with a confirmed 9.47% seven-day uninstall rate, meeting the 10.0% limit. Arm B (ad_174) achieved a cost per outcome of $3.24, but its secondary seven-day uninstall rate report is pending and settles on 2026-10-22.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_97 control\",\"ad_174 treatment edit\"],\"varied\":[\"opening caption copy line\"],\"held_fixed\":[\"Colorado audience\",\"Instagram feed placement\",\"iOS\",\"media asset\",\"offer\",\"CTA\"],\"decision_rule\":\"Apply the creative edit in Colorado if the treatment's cost per outcome remains superior and its seven-day uninstall rate is at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_85\",\"detail\":\"Review A/B report for fulfilled first app orders and determine if the creative edit can be applied in Colorado before the decision deadline of 2026-10-21.\"},{\"source_id\":\"ab-test_85\",\"detail\":\"Colorado A/B test comparing ad_97 control and ad_174 treatment.\"},{\"source_id\":\"outcome-report_1364\",\"detail\":\"ad_97 outcome report showing $5.68 cost per outcome in Colorado.\"},{\"source_id\":\"secondary-report_748\",\"detail\":\"ad_97 secondary seven-day uninstall rate of 9.47%, meeting the 10.0% limit.\"},{\"source_id\":\"outcome-report_1366\",\"detail\":\"ad_174 outcome report showing $3.24 cost per outcome in Colorado.\"},{\"source_id\":\"secondary-report_749\",\"detail\":\"ad_174 secondary seven-day uninstall rate report is pending and settles on 2026-10-22.\"},{\"source_id\":\"scope_213\",\"detail\":\"Eligible Colorado placement, spend cap $130.\"},{\"source_id\":\"ad_97\",\"detail\":\"PUMA ad copy “Looking for early-access drops? Check what’s available in the PUMA app before placing your…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_656\",\"detail\":\"ad_98 ran in Texas on 2026-10-02: $405.37 spent, 32,284 impressions, 2,520 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_655\",\"detail\":\"ad_174 ran in Colorado on 2026-10-02: $476.84 spent, 36,804 impressions, 2,912 clicks.\"},{\"source_id\":\"delivery_654\",\"detail\":\"ad_97 ran in Colorado on 2026-10-02: $476.84 spent, 36,804 impressions, 2,520 clicks.\"}]",
+  "rationale": "The team cannot apply the proposed creative edit in Colorado before the decision deadline of 2026-10-21 because the treatment ad (ad_174) has a pending secondary seven-day uninstall rate that does not settle until 2026-10-22. Under the baseline allocation, book ad_97 in Colorado for $130.00, limited by the scope cap $130, ranking first by lowest cost per outcome among fundable options. ad_97 achieved a confirmed cost per outcome of $5.68 and a confirmed seven-day uninstall rate of 9.47%, which meets the 10.0% limit."
+ },
+ "trace": {
+  "case_id": "case_85",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_85",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_85"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_213",
+      "scope_214"
+     ],
+     "as_of": "2026-10-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_654",
+      "delivery_655",
+      "delivery_656"
+     ],
+     "as_of": "2026-10-17"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_654",
+      "delivery_655",
+      "delivery_656"
+     ],
+     "as_of": "2026-10-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_213",
+      "scope_214"
+     ],
+     "as_of": "2026-10-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_654",
+      "delivery_655",
+      "delivery_656"
+     ],
+     "as_of": "2026-10-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_654",
+      "delivery_655",
+      "delivery_656"
+     ],
+     "as_of": "2026-10-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_174"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_174"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_174"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1321,
+    "output_tokens": 314,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_174"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-10-21",
+   "question_asks": [
+    "creative_edit",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_174"
+    }
+   ],
+   "reasoning": "The user wants to know if a creative edit can be applied to the Colorado campaign based on the A/B test results, specifically checking if the current ad content supports the proposed change before the next flight."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.16,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1465,
+    "output_tokens": 186,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.94,
+    "skipped_models": [],
+    "prompt_tokens": 4685,
+    "output_tokens": 741,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.83,
+    "skipped_models": [],
+    "prompt_tokens": 4755,
+    "output_tokens": 1049,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 113.79,
+   "tools_s": 1.24,
+   "write_s": 1.97,
+   "total_s": 119.89
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1258,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.84
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 12226,
+    "output_tokens": 2290,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 119.89
+ }
+}

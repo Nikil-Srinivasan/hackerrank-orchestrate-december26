@@ -1,0 +1,197 @@
+{
+ "row": {
+  "case_id": "case_148",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_721\"},\"spend_usd\":496.85,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"spend_usd\":496.85,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_148\",\"detail\":\"Campaign budget is $120.0, objective is cost_per_outcome for unique confirmed ai factory guide download, secondary limit is failed_guide_delivery_rate <= 8.0%.\"},{\"source_id\":\"scope_722\",\"detail\":\"West Coast scope_722 is eligible with max spend $95.0.\"},{\"source_id\":\"ad-limit_183\",\"detail\":\"Ad limit ad-limit_183 caps ad_47 in scope_722 at $60.0.\"},{\"source_id\":\"outcome-report_2975\",\"detail\":\"ad_47 on West Coast produced outcomes at a cost of $8.28 per outcome.\"},{\"source_id\":\"secondary-report_1482\",\"detail\":\"ad_47 secondary failed guide delivery rate is 5.73%, meeting the 8.0% limit.\"},{\"source_id\":\"scope_721\",\"detail\":\"Eligible placement in Northeast. Spend cap $80.\"},{\"source_id\":\"ad-limit_181\",\"detail\":\"ad_46 in Northeast blocked ($0) from 2026-08-19: Updated operations approval for verified response capacity for the assigned guide. Availability is l\"},{\"source_id\":\"ad_47\",\"detail\":\"NVIDIA ad copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_1412\",\"detail\":\"ad_46 ran in Northeast on 2025-12-08: $496.85 spent, 29,595 impressions, 874 clicks.\"},{\"source_id\":\"outcome-report_2973\",\"detail\":\"ad_46 in Northeast: 90 unique_confirmed_ai_factory_guide_download on $496.85 spend.\"},{\"source_id\":\"secondary-report_1481\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 18 of 324 (5.56%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1413\",\"detail\":\"ad_47 ran in West Coast on 2025-12-08: $496.85 spent, 32,390 impressions, 1,045 clicks.\"}]",
+  "rationale": "Book ad_47 in West Coast for $60, limited by ad limit ad-limit_183 ($60), with a cost per outcome of $8.28 and a secondary percentage of 5.73%. Every other bookable option is either excluded due to a $0 active ad limit or at capacity, leaving $60 unallocated because every bookable option is at a cap."
+ },
+ "trace": {
+  "case_id": "case_148",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_148",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_148"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_721",
+      "scope_722"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1412",
+      "delivery_1413"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1412",
+      "delivery_1413"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_721",
+      "scope_722"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1412",
+      "delivery_1413"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1412",
+      "delivery_1413"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to achieve the primary objective of unique confirmed AI factory guide downloads."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 31.59,
+    "skipped_models": [],
+    "prompt_tokens": 1468,
+    "output_tokens": 120,
+    "thinking_tokens": 538
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.57,
+    "skipped_models": [],
+    "prompt_tokens": 4154,
+    "output_tokens": 402,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 36.71,
+   "tools_s": 0.0,
+   "write_s": 1.59,
+   "total_s": 38.33
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1252,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5622,
+    "output_tokens": 522,
+    "thinking_tokens": 538
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 38.33
+ }
+}

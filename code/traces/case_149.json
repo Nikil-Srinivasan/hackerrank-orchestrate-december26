@@ -1,0 +1,311 @@
+{
+ "row": {
+  "case_id": "case_149",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_393\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_393\"},\"spend_usd\":110.51,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_393\"},\"spend_usd\":110.51,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_149\",\"detail\":\"Commit the last $120 today with verified first sandbox campaigns published and require at least 8 confirmed outcomes before funding an unproven option.\"},{\"source_id\":\"scope_393\",\"detail\":\"Texas scope with max spend of $120.0.\"},{\"source_id\":\"outcome-report_1857\",\"detail\":\"ad_131 produced 19 outcomes at $5.82 cost per outcome in Texas.\"},{\"source_id\":\"secondary-report_981\",\"detail\":\"ad_131 secondary metric first_sandbox_publish_failure_rate is 7.28%, meeting the <= 10.0% limit.\"},{\"source_id\":\"ad-limit_86\",\"detail\":\"ad_132 is capped at $60 by ad limit ad-limit_86.\"},{\"source_id\":\"ad_131\",\"detail\":\"LinkedIn ad copy “New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign fro…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_912\",\"detail\":\"ad_131 ran in Texas on 2026-08-14: $110.51 spent, 6,752 impressions, 186 clicks.\"},{\"source_id\":\"delivery_913\",\"detail\":\"ad_132 ran in Texas on 2026-08-14: $110.51 spent, 9,554 impressions, 272 clicks.\"},{\"source_id\":\"outcome-report_1855\",\"detail\":\"ad_132 in Texas: 10 verified_first_sandbox_campaign_published on $110.51 spend.\"},{\"source_id\":\"secondary-report_982\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 7 of 86 (8.14%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate the full $120 budget to ad_131 in Texas. It ranks first with a cost per outcome of $5.82, producing 19 confirmed outcomes, which exceeds the required threshold of 8 outcomes, and its secondary failure rate of 7.28% meets the 10.0% limit. Every bookable option in scope_393 is at a cap, so no extra budget can be allocated elsewhere."
+ },
+ "trace": {
+  "case_id": "case_149",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_149",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_149"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_393"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_912",
+      "delivery_913"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_912",
+      "delivery_913"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_393"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_912",
+      "delivery_913"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_912",
+      "delivery_913"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_149",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_149"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_393"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_912",
+      "delivery_913"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_912",
+      "delivery_913"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_393"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_912",
+      "delivery_913"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_912",
+      "delivery_913"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 8,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-08-28",
+   "question_asks": [
+    "allocation",
+    "timestamp"
+   ],
+   "tools": [],
+   "reasoning": "The client is requesting to commit the remaining budget to sandbox campaigns before the booking deadline, while enforcing a minimum outcome threshold for funding eligibility."
+  },
+  "overrides": {
+   "min_outcomes": 8
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.25,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1386,
+    "output_tokens": 136,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.63,
+    "skipped_models": [],
+    "prompt_tokens": 3695,
+    "output_tokens": 395,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 10.17,
+   "tools_s": 0.0,
+   "write_s": 1.64,
+   "total_s": 11.87
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1212,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5081,
+    "output_tokens": 531,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 11.87
+ }
+}

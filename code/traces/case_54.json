@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_54",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_336\"},\"allocation_usd\":71},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_336\"},\"allocation_usd\":89}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_336\"},\"spend_usd\":1453.08,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":108,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_336\"},\"spend_usd\":1453.08,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":156,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_54\",\"detail\":\"Budget is $160.0, secondary limit is 10.0%, and objective is max_confirmed_outcomes.\"},{\"source_id\":\"scope_336\",\"detail\":\"California scope is eligible with a max spend of $160.0.\"},{\"source_id\":\"ad-limit_713\",\"detail\":\"ad_41 in scope_336 is capped at $150.0.\"},{\"source_id\":\"ad-limit_715\",\"detail\":\"ad_42 in scope_336 is capped at $71.0.\"},{\"source_id\":\"secondary-report_894\",\"detail\":\"ad_41 return rate is 7.63%, which meets the <= 10.0% limit.\"},{\"source_id\":\"secondary-report_895\",\"detail\":\"ad_42 return rate is 7.41%, which meets the <= 10.0% limit.\"},{\"source_id\":\"ad_42\",\"detail\":\"Samsung ad copy “Share photos with your friends on different phones. See how Quick Share works on the Galax…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_41\",\"detail\":\"Samsung ad copy “Curious what happens to your group chats when you switch? See how conversations carry over…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_827\",\"detail\":\"ad_41 ran in Seoul on 2026-03-08: $1,453.08 spent, 114,191 impressions, 2,519 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_825\",\"detail\":\"ad_41 ran in California on 2026-03-08: $1,453.08 spent, 120,388 impressions, 3,309 clicks.\"},{\"source_id\":\"outcome-report_1654\",\"detail\":\"ad_41 in California: 108 retained_eligible_fold8_switcher_order on $1,453.08 spend.\"},{\"source_id\":\"delivery_826\",\"detail\":\"ad_42 ran in California on 2026-03-08: $1,453.08 spent, 149,825 impressions, 4,276 clicks.\"},{\"source_id\":\"outcome-report_1653\",\"detail\":\"ad_42 in California: 156 retained_eligible_fold8_switcher_order on $1,453.08 spend.\"}]",
+  "rationale": "Book ad_42 in California for $71 under ad limit ad-limit_715 first because it ranks higher on confirmed outcomes (156 outcomes vs 108 for ad_41). Allocate the remaining $89 to ad_41 in California under ad limit ad-limit_713 to reach the total budget of $160. Both ads meet the secondary limit of 10.0% return rate."
+ },
+ "trace": {
+  "case_id": "case_54",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_54",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_54"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_336",
+      "scope_337"
+     ],
+     "as_of": "2026-03-26"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_825",
+      "delivery_826",
+      "delivery_827"
+     ],
+     "as_of": "2026-03-26"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_825",
+      "delivery_826",
+      "delivery_827"
+     ],
+     "as_of": "2026-03-26"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_336",
+      "scope_337"
+     ],
+     "as_of": "2026-03-26"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_825",
+      "delivery_826",
+      "delivery_827"
+     ],
+     "as_of": "2026-03-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_825",
+      "delivery_826",
+      "delivery_827"
+     ],
+     "as_of": "2026-03-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09",
+     "as_of": "2026-03-26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify which single booking (ad/scope combination) maximizes the projected number of retained Fold8 switcher orders, subject to a secondary metric limit (returns ceiling) and a specific projection formula."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 63.51,
+    "skipped_models": [],
+    "prompt_tokens": 1565,
+    "output_tokens": 134,
+    "thinking_tokens": 729
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.5,
+    "skipped_models": [],
+    "prompt_tokens": 4229,
+    "output_tokens": 361,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 63.52,
+   "tools_s": 0.0,
+   "write_s": 1.52,
+   "total_s": 65.1
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1364,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5794,
+    "output_tokens": 495,
+    "thinking_tokens": 729
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 65.1
+ }
+}

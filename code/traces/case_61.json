@@ -1,0 +1,359 @@
+{
+ "row": {
+  "case_id": "case_61",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1087\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_64\",\"element\":\"copy and image content\",\"reference\":\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\"proposed_change\":\"Update the copy and creative to explicitly feature the football-season first-app-session explainer as required by placement review.\",\"reason\":\"Placement approval requires the shipped creative to use football-season first-app-session explainer.\",\"source_id\":\"case_61\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_64 copy\",\"football-season first-app-session explainer copy\"],\"varied\":[\"copy and explainer phrasing\"],\"held_fixed\":[\"designated area A audience\",\"iOS placement\",\"placement channel\",\"budget\"],\"decision_rule\":\"Adopt the explainer copy if it improves verified opens and maintains an install eligibility rejection rate at or below 5.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_61\",\"detail\":\"Case requirements for placement review and football-season first-app-session explainer\"},{\"source_id\":\"scope_1087\",\"detail\":\"Scope 1087 is eligible with a max spend of $140.0\"},{\"source_id\":\"ad_64\",\"detail\":\"ad_64 details and creative inspection results\"},{\"source_id\":\"outcome-report_4138\",\"detail\":\"ad_64 cost per outcome report\"},{\"source_id\":\"secondary-report_2036\",\"detail\":\"ad_64 secondary report showing 2.27% rejection rate\"},{\"source_id\":\"ad_63\",\"detail\":\"DraftKings ad copy “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app a…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1970\",\"detail\":\"ad_164 ran in designated area B on 2026-07-18: $773.58 spent, 52,042 impressions, 2,361 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1968\",\"detail\":\"ad_63 ran in designated area A on 2026-08-01: $635.16 spent, 42,890 impressions, 1,299 clicks.\"},{\"source_id\":\"outcome-report_4136\",\"detail\":\"ad_63 in designated area A: 78 eligible_attributed_first_app_open on $635.16 spend.\"},{\"source_id\":\"secondary-report_2035\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 6 of 360 (1.67%) over 3 days, meets the <= 5% limit.\"},{\"source_id\":\"delivery_1969\",\"detail\":\"ad_64 ran in designated area A on 2026-08-01: $635.16 spent, 37,632 impressions, 1,017 clicks.\"}]",
+  "rationale": "Book ad_64 in designated area A under scope_1087 for $140, limited by the scope cap. Ad_64 is fundable, meets the secondary limit with a rejection rate of 2.27% (below the 5.0% limit), and achieves a cost per outcome of $8.14. Explaining the first session more plainly through the required football-season first-app-session explainer can improve verified opens while keeping eligibility rejections compliant."
+ },
+ "trace": {
+  "case_id": "case_61",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_61",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_61"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1087",
+      "scope_1088"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1970",
+      "delivery_1968",
+      "delivery_1969"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1970",
+      "delivery_1968",
+      "delivery_1969"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1087",
+      "scope_1088"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1970",
+      "delivery_1968",
+      "delivery_1969"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1970",
+      "delivery_1968",
+      "delivery_1969"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_164"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_68",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_68"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1092",
+      "scope_1093"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1976",
+      "delivery_1974",
+      "delivery_1975"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1976",
+      "delivery_1974",
+      "delivery_1975"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1092",
+      "scope_1093"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1976",
+      "delivery_1974",
+      "delivery_1975"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1976",
+      "delivery_1974",
+      "delivery_1975"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_64"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1301,
+    "output_tokens": 758,
+    "thinking_tokens": 1138
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_63"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_64"
+    }
+   ],
+   "reasoning": "The user wants to identify which fundable ad meets the placement review requirements regarding the 'football-season first-app-session explainer', requests specific creative edits, and asks if a test on the explanation would improve outcomes."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 65.87,
+    "skipped_models": [],
+    "prompt_tokens": 1478,
+    "output_tokens": 214,
+    "thinking_tokens": 848
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.02,
+    "skipped_models": [],
+    "prompt_tokens": 4996,
+    "output_tokens": 511,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 69.19,
+   "tools_s": 94.04,
+   "write_s": 2.04,
+   "total_s": 165.33
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1292,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 7775,
+    "output_tokens": 1483,
+    "thinking_tokens": 1986
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 165.34
+ }
+}

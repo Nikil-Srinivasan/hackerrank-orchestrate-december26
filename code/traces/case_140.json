@@ -1,0 +1,219 @@
+{
+ "row": {
+  "case_id": "case_140",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1133\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1133\"},\"spend_usd\":460.86,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1133\"},\"spend_usd\":460.86,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_140\",\"detail\":\"Budget is $145.0, objective is cost_per_outcome for verified_first_published_working_project, secondary metric post_publish_verification_failure_rate <= 10.0%, reference extract delivery_2035\"},{\"source_id\":\"scope_1133\",\"detail\":\"Northeast US facebook_feed iOS en-US eligible scope with max spend $145.0\"},{\"source_id\":\"outcome-report_4270\",\"detail\":\"ad_113 cost per outcome is $4.52 in Northeast scope_1133\"},{\"source_id\":\"secondary-report_2092\",\"detail\":\"ad_113 post-publish verification failure rate is 7.32% in scope_1133\"},{\"source_id\":\"ad_113\",\"detail\":\"Lovable ad copy “Ready to share your first Lovable project? Verify that the required workflow works, then p…”, with linked creative.\"},{\"source_id\":\"delivery_2035\",\"detail\":\"ad_113 ran in Northeast on 2026-01-07: $435.24 spent, 37,980 impressions, 708 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2034\",\"detail\":\"ad_114 ran in West Coast on 2025-12-31: $542.76 spent, 40,258 impressions, 2,098 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2032\",\"detail\":\"ad_113 ran in Northeast on 2026-01-28: $460.86 spent, 43,908 impressions, 876 clicks.\"},{\"source_id\":\"delivery_2033\",\"detail\":\"ad_114 ran in Northeast on 2026-01-28: $460.86 spent, 29,900 impressions, 1,140 clicks.\"},{\"source_id\":\"outcome-report_4272\",\"detail\":\"ad_114 in Northeast: 78 verified_first_published_working_project on $460.86 spend.\"},{\"source_id\":\"secondary-report_2093\",\"detail\":\"ad_114 in Northeast: post_publish_verification_failure_rate 18 of 282 (6.38%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The past campaign report delivery_2035 cannot be used as a direct usable benchmark because its results and metrics are specific to its own context and cutoff records. For this client, allocate the full $145.0 to ad_113 in the Northeast (scope_1133) at $4.52 per outcome, meeting the secondary limit of 7.32% <= 10.0%, ranked lowest cost per outcome first up to the $145 scope cap."
+ },
+ "trace": {
+  "case_id": "case_140",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_140",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_140"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1132",
+      "scope_1133",
+      "scope_1134"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2034",
+      "delivery_2035",
+      "delivery_2032",
+      "delivery_2033"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 9
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2034",
+      "delivery_2035",
+      "delivery_2032",
+      "delivery_2033"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1132",
+      "scope_1133",
+      "scope_1134"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2034",
+      "delivery_2035",
+      "delivery_2032",
+      "delivery_2033"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2034",
+      "delivery_2035",
+      "delivery_2032",
+      "delivery_2033"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24",
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to determine if a past campaign report (delivery_2035) provides a usable benchmark and requests a spending allocation for verified first published working projects."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 63.24,
+    "skipped_models": [],
+    "prompt_tokens": 1494,
+    "output_tokens": 156,
+    "thinking_tokens": 1071
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.46,
+    "skipped_models": [],
+    "prompt_tokens": 3979,
+    "output_tokens": 355,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 63.25,
+   "tools_s": 0.0,
+   "write_s": 1.47,
+   "total_s": 64.73
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1277,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5473,
+    "output_tokens": 511,
+    "thinking_tokens": 1071
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 64.73
+ }
+}

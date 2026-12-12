@@ -1,0 +1,385 @@
+{
+ "row": {
+  "case_id": "case_64",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1089\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_131\",\"element\":\"copy and structural order\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"proposed_change\":\"Move the draft-to-publish step to appear before the high-level benefit, using the views-without-conversions creative and copy (“3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”).\",\"reason\":\"Placement approval requires the shipped creative to use views-without-conversions creative and copy, and the draft-to-publish step must appear before the high-level benefit.\",\"source_id\":\"ad_131\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_131\",\"draft-to-publish first with views-without-conversions copy\"],\"varied\":[\"creative copy and structural order\"],\"held_fixed\":[\"audience\",\"placement\",\"budget\",\"channel\"],\"decision_rule\":\"Switch if the new structure and creative lower the cost per outcome while keeping the first sandbox publish failure rate at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_64\",\"detail\":\"Campaign 28 budget is $120.0 with objective cost_per_outcome and secondary limit first_sandbox_publish_failure_rate <= 10.0%\"},{\"source_id\":\"scope_1089\",\"detail\":\"Texas scope eligible with max spend $120.0\"},{\"source_id\":\"ad_131\",\"detail\":\"Ad 131 is booked under scope_1089 with cost per outcome $8.17 and failure rate 7.84%\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad 132 features views-without-conversions creative\"},{\"source_id\":\"delivery_1973\",\"detail\":\"ad_134 ran in New York on 2025-11-03: $358.24 spent, 26,469 impressions, 1,512 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1971\",\"detail\":\"ad_131 ran in Texas on 2025-11-17: $294.12 spent, 23,605 impressions, 776 clicks.\"},{\"source_id\":\"outcome-report_4142\",\"detail\":\"ad_131 in Texas: 36 verified_first_sandbox_campaign_published on $294.12 spend.\"},{\"source_id\":\"secondary-report_2038\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 16 of 204 (7.84%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1972\",\"detail\":\"ad_132 ran in Texas on 2025-11-17: $294.12 spent, 21,640 impressions, 784 clicks.\"},{\"source_id\":\"outcome-report_4144\",\"detail\":\"ad_132 in Texas: 36 verified_first_sandbox_campaign_published on $294.12 spend.\"},{\"source_id\":\"secondary-report_2039\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 16 of 252 (6.35%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Fund ad_131 in Texas (scope_1089) with $120.00 under the baseline allocation, ranked first by lowest cost per outcome ($8.17) while meeting the secondary failure rate limit of 7.84% <= 10.0%. Under the placement review, keep ad_132 visible as it uses the required views-without-conversions creative and copy (\"3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads\"). To satisfy the placement approval and question requirements, restructure ad_131 so that the draft-to-publish step appears before the high-level benefit and uses the views-without-conversions creative."
+ },
+ "trace": {
+  "case_id": "case_64",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_64",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_64"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1089",
+      "scope_1090"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1973",
+      "delivery_1971",
+      "delivery_1972"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1973",
+      "delivery_1971",
+      "delivery_1972"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1089",
+      "scope_1090"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1973",
+      "delivery_1971",
+      "delivery_1972"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1973",
+      "delivery_1971",
+      "delivery_1972"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_134"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_67",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_67"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_349",
+      "scope_350"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_843",
+      "delivery_844",
+      "delivery_845"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_843",
+      "delivery_844",
+      "delivery_845"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_349",
+      "scope_350"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_843",
+      "delivery_844",
+      "delivery_845"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_843",
+      "delivery_844",
+      "delivery_845"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_134"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1298,
+    "output_tokens": 275,
+    "thinking_tokens": 544
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_134"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_131"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_132"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_134"
+    }
+   ],
+   "reasoning": "The user is asking which ads are eligible for funding based on placement criteria and requesting guidance on creative content and structure (draft-to-publish vs. benefit). I need to inspect the creative assets to verify if they meet the 'views-without-conversions' requirement."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.95,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1467,
+    "output_tokens": 248,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.63,
+    "skipped_models": [],
+    "prompt_tokens": 4551,
+    "output_tokens": 480,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.21,
+    "skipped_models": [],
+    "prompt_tokens": 4621,
+    "output_tokens": 728,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.06,
+   "plan_s": 14.21,
+   "tools_s": 37.86,
+   "write_s": 1.65,
+   "total_s": 56.02
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1274,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.23
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 11937,
+    "output_tokens": 1731,
+    "thinking_tokens": 544
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash"
+  ],
+  "wall_s": 56.02
+ }
+}

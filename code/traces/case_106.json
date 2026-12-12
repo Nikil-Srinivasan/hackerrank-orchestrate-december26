@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_106",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1118\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1118\"},\"spend_usd\":1003.99,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1118\"},\"spend_usd\":1003.99,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"copy and messaging\",\"reference\":\"The world's clearest open-ear clip-on earbuds for calls, Mrwhosetheboss Tested. Anker soundcore AeroClip 2 Clear calls, open ears.\",\"proposed_change\":\"Incorporate the peer creative angle emphasizing professional testing and clarity: “Mrwhosetheboss Tested. Clear calls, open ears.”\",\"reason\":\"Anker soundcore's ad_122 successfully used expert validation and clarity positioning in delivery_2014.\",\"source_id\":\"delivery_2014\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current open-ear fit focus\",\"peer clarity and testing focus\"],\"varied\":[\"creative copy angle\"],\"held_fixed\":[\"California audience\",\"iOS\",\"facebook_feed\",\"CTA\"],\"decision_rule\":\"Switch if the new engagement target and creative lower cost per retained eligible Soundgear Clips order and seven-day return rates stay at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_106\",\"detail\":\"Budget is $150.0, objective is cost_per_outcome for retained_eligible_soundgear_clips_order, secondary metric is eligible_soundgear_clips_return_rate <= 10.0%, using delivery_2014 as reference extract\"},{\"source_id\":\"scope_1118\",\"detail\":\"California scope is eligible with a max spend of $150.0\"},{\"source_id\":\"ad_117\",\"detail\":\"JBL Soundgear Clips ad utilizing Shop now CTA and fit-focused copy\"},{\"source_id\":\"delivery_2014\",\"detail\":\"Anker soundcore AeroClip 2 delivery in California on facebook_feed with spend $338.36 and 1104 outbound clicks\"},{\"source_id\":\"outcome-report_4225\",\"detail\":\"California cost per outcome report for ad_117 showing $5.15 cost per outcome\"},{\"source_id\":\"secondary-report_2074\",\"detail\":\"California return rate report for ad_117 showing 8.33% return rate meeting the limit\"},{\"source_id\":\"delivery_2013\",\"detail\":\"ad_118 ran in Florida on 2026-06-09: $1,182.48 spent, 96,025 impressions, 3,055 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_119\",\"detail\":\"Peer ad from Anker soundcore, used as a benchmark only.\"},{\"source_id\":\"delivery_746\",\"detail\":\"Peer Anker soundcore delivery in California (facebook_feed) on 2026-07-07: $527.68 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_747\",\"detail\":\"Peer Anker soundcore delivery in Florida (instagram_feed) on 2026-07-08: $865.13 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"ad_122\",\"detail\":\"Peer ad from Anker soundcore, used as a benchmark only.\"},{\"source_id\":\"delivery_2203\",\"detail\":\"Peer Anker soundcore delivery in California (facebook_feed) on 2026-07-07: $893.09 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_748\",\"detail\":\"Peer Anker soundcore delivery in California (facebook_feed) on 2026-07-07: $509.49 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_749\",\"detail\":\"Peer Anker soundcore delivery in Florida (instagram_feed) on 2026-07-08: $805.56 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2011\",\"detail\":\"ad_117 ran in California on 2026-07-07: $1,003.99 spent, 82,589 impressions, 1,872 clicks.\"},{\"source_id\":\"delivery_2012\",\"detail\":\"ad_118 ran in California on 2026-07-07: $1,003.99 spent, 60,189 impressions, 1,252 clicks.\"},{\"source_id\":\"outcome-report_4227\",\"detail\":\"ad_118 in California: 143 retained_eligible_soundgear_clips_order on $1,003.99 spend.\"},{\"source_id\":\"secondary-report_2075\",\"detail\":\"ad_118 in California: eligible_soundgear_clips_return_rate 18 of 252 (7.14%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Yes, we can use Anker soundcore's delivery_2014 metrics (1104 outbound clicks) to set an engagement target for the next creative test. For retained Soundgear Clips orders, client spend makes sense up to the $150.0 scope cap in California. The baseline booking order allocates the full $150.0 to ad_117 in California (scope_1118) ranked by lowest cost per outcome ($5.15) with an 8.33% secondary return rate."
+ },
+ "trace": {
+  "case_id": "case_106",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_106",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_106"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1118",
+      "scope_1119"
+     ],
+     "as_of": "2026-07-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2013",
+      "delivery_2011",
+      "delivery_2012"
+     ],
+     "as_of": "2026-07-18"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2013",
+      "delivery_2011",
+      "delivery_2012"
+     ],
+     "as_of": "2026-07-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1118",
+      "scope_1119"
+     ],
+     "as_of": "2026-07-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2013",
+      "delivery_2011",
+      "delivery_2012"
+     ],
+     "as_of": "2026-07-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2013",
+      "delivery_2011",
+      "delivery_2012"
+     ],
+     "as_of": "2026-07-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 2
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "peer_benchmark",
+    "new_creative"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for budget allocation advice, a proposal for a new creative test using a competitor (Anker) as a benchmark, and a specific creative idea derived from peer ads."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 43.74,
+    "skipped_models": [],
+    "prompt_tokens": 1453,
+    "output_tokens": 174,
+    "thinking_tokens": 821
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.5,
+    "skipped_models": [],
+    "prompt_tokens": 5052,
+    "output_tokens": 794,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 46.87,
+   "tools_s": 0.0,
+   "write_s": 2.51,
+   "total_s": 49.43
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1244,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6505,
+    "output_tokens": 968,
+    "thinking_tokens": 821
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 49.43
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_107",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_107\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates, mutually exclusive assignment roster and matched audit window.\"],\"finding\":\"Arm 02 (ad_156) achieved 168 outcomes at $3.47 per outcome with an 8.55% return rate (80 out of 936), meeting the <=10.0% secondary limit. Arm 01 (ad_41) achieved 80 outcomes at $7.28 per outcome with an 8.7% return rate (48 out of 552), also meeting the secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_107\",\"detail\":\"Samsung campaign objectives, $160.0 budget, and California booking question\"},{\"source_id\":\"scope_160\",\"detail\":\"California scope eligibility and $160.0 max spend cap\"},{\"source_id\":\"ab-test_107\",\"detail\":\"Completed A/B comparison between ad_41 and ad_156 in California\"},{\"source_id\":\"outcome-report_1204\",\"detail\":\"Ad_156 primary outcome report for California\"},{\"source_id\":\"secondary-report_665\",\"detail\":\"Ad_156 secondary return rate report for California\"},{\"source_id\":\"outcome-report_1202\",\"detail\":\"ab-test_107 arm_01 (ad_41) outcomes: 80 outcomes on $582.48 spend.\"},{\"source_id\":\"secondary-report_664\",\"detail\":\"ab-test_107 arm_01 (ad_41) secondary metric: 48 of 552 (8.7%), confirmed.\"},{\"source_id\":\"outcome-report_1206\",\"detail\":\"ab-test_107 arm_02 (ad_156) outcomes: 168 outcomes on $582.48 spend.\"},{\"source_id\":\"secondary-report_666\",\"detail\":\"ab-test_107 arm_02 (ad_156) secondary metric: 80 of 936 (8.55%), confirmed.\"},{\"source_id\":\"ad_156\",\"detail\":\"Samsung ad copy “See what happens to your group chats when you switch to the Fold8.\\nCurious what happens to…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_576\",\"detail\":\"ad_42 ran in Texas on 2026-03-13: $312.72 spent, 35,565 impressions, 1,867 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_574\",\"detail\":\"ad_156 ran in California on 2026-03-13: $349.44 spent, 25,500 impressions, 1,383 clicks.\"},{\"source_id\":\"delivery_575\",\"detail\":\"ad_156 ran in California on 2026-03-13: $233.04 spent, 16,997 impressions, 840 clicks.\"},{\"source_id\":\"delivery_573\",\"detail\":\"ad_41 ran in California on 2026-03-13: $582.48 spent, 42,497 impressions, 1,642 clicks.\"}]",
+  "rationale": "Book ad_156 in California for the entire $160.00 budget, limited by the scope cap of $160.00, as it ranks first with the lowest cost per outcome of $3.47 while maintaining a secondary return rate of 8.55%, well below the 10.0% limit. Ad_156 earns the booking over ad_41 based on superior cost efficiency. No rerun is necessary since delivery and eligibility audits are complete and confirmed."
+ },
+ "trace": {
+  "case_id": "case_107",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_107",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_107"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_160",
+      "scope_161"
+     ],
+     "as_of": "2026-03-27"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_573",
+      "delivery_574",
+      "delivery_575",
+      "delivery_576"
+     ],
+     "as_of": "2026-03-27"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_573",
+      "delivery_574",
+      "delivery_575",
+      "delivery_576"
+     ],
+     "as_of": "2026-03-27"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_160",
+      "scope_161"
+     ],
+     "as_of": "2026-03-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_573",
+      "delivery_574",
+      "delivery_575",
+      "delivery_576"
+     ],
+     "as_of": "2026-03-27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_573",
+      "delivery_574",
+      "delivery_575",
+      "delivery_576"
+     ],
+     "as_of": "2026-03-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09",
+     "as_of": "2026-03-27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_156"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "forecast",
+    "propose_test"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which ad version should receive the California budget based on A/B test results, forecast the carry-forward gain, and decide if a rerun is needed based on delivery and eligibility audits."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 49.56,
+    "skipped_models": [],
+    "prompt_tokens": 1486,
+    "output_tokens": 155,
+    "thinking_tokens": 997
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 3.26,
+    "skipped_models": [],
+    "prompt_tokens": 4274,
+    "output_tokens": 617,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 83.12,
+   "tools_s": 0.0,
+   "write_s": 3.27,
+   "total_s": 86.46
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1310,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5760,
+    "output_tokens": 772,
+    "thinking_tokens": 997
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 86.46
+ }
+}

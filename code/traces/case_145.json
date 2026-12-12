@@ -1,0 +1,219 @@
+{
+ "row": {
+  "case_id": "case_145",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 125,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":1480.87,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":1480.87,\"qualifying_outcomes\":289,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_145\",\"detail\":\"Compare signed per-order contribution, expected retained mix, and incentive before recommending which ad should fill the California Air Monarch IV media block. Budget is $125.0.\"},{\"source_id\":\"scope_389\",\"detail\":\"California scope is eligible with a max spend of $125.0.\"},{\"source_id\":\"ad-limit_749\",\"detail\":\"Ad ad_92 in California has a $125 cap with contribution terms.\"},{\"source_id\":\"ad-limit_751\",\"detail\":\"Ad ad_93 in California has a $125 cap with contribution terms.\"},{\"source_id\":\"delivery_908\",\"detail\":\"ad_92 ran in São Paulo on 2026-05-14: $1,480.87 spent, 275,491 impressions, 8,986 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_906\",\"detail\":\"ad_92 ran in California on 2026-05-14: $1,480.87 spent, 122,039 impressions, 6,753 clicks.\"},{\"source_id\":\"outcome-report_1844\",\"detail\":\"ad_92 in California: 221 retained_eligible_air_monarch_iv_order on $1,480.87 spend.\"},{\"source_id\":\"secondary-report_975\",\"detail\":\"ad_92 in California: eligible_air_monarch_iv_return_rate 102 of 1428 (7.14%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_907\",\"detail\":\"ad_93 ran in California on 2026-05-14: $1,480.87 spent, 142,918 impressions, 4,172 clicks.\"},{\"source_id\":\"outcome-report_1843\",\"detail\":\"ad_93 in California: 289 retained_eligible_air_monarch_iv_order on $1,480.87 spend.\"},{\"source_id\":\"secondary-report_976\",\"detail\":\"ad_93 in California: eligible_air_monarch_iv_return_rate 119 of 1700 (7.0%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocation leaves the $125.0 budget unallocated because neither ad currently has a fundable unit value for net_value under the code records. The California Nike team reserved one Air Monarch IV media block with a full-budget alternative. Both ad options are unallocated in the baseline."
+ },
+ "trace": {
+  "case_id": "case_145",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_145",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_145"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_389",
+      "scope_390"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_906",
+      "delivery_907",
+      "delivery_908"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_906",
+      "delivery_907",
+      "delivery_908"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_389",
+      "scope_390"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_906",
+      "delivery_907",
+      "delivery_908"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_906",
+      "delivery_907",
+      "delivery_908"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which ad should be allocated to a reserved media block in California by calculating and comparing the net value of each option based on contribution, incentives, and reservation prices."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 56.17,
+    "skipped_models": [],
+    "prompt_tokens": 1583,
+    "output_tokens": 130,
+    "thinking_tokens": 1376
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.61,
+    "skipped_models": [],
+    "prompt_tokens": 4164,
+    "output_tokens": 394,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.35,
+    "skipped_models": [],
+    "prompt_tokens": 4227,
+    "output_tokens": 247,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.06,
+   "plan_s": 56.17,
+   "tools_s": 0.0,
+   "write_s": 1.63,
+   "total_s": 59.23
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1387,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $28.00, $18.00. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.36
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9974,
+    "output_tokens": 771,
+    "thinking_tokens": 1376
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 59.23
+ }
+}

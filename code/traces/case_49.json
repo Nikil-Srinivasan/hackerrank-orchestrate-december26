@@ -1,0 +1,209 @@
+{
+ "row": {
+  "case_id": "case_49",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_666\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_666\"},\"spend_usd\":382.88,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_668\"},\"spend_usd\":382.88,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":6.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_49\",\"detail\":\"Budget of $150.0, objective cost_per_outcome, success event verified_eligible_in_store_purchase, secondary metric invalid_campaign_code_rate <= 10.0%, cutoff 2026-05-22.\"},{\"source_id\":\"scope_666\",\"detail\":\"Parbhani / IN / facebook_feed / iOS / en-IN is eligible with max spend $150.0.\"},{\"source_id\":\"scope_668\",\"detail\":\"Nashik / IN / facebook_feed / Android / en-IN is eligible with max spend $150.0.\"},{\"source_id\":\"scope_667\",\"detail\":\"Parbhani / IN / facebook_feed / web / en-IN is not eligible.\"},{\"source_id\":\"scope_669\",\"detail\":\"Nashik / IN / facebook_feed / web / en-IN is not eligible.\"},{\"source_id\":\"outcome-report_2811\",\"detail\":\"Parbhani iOS outcome report for ad_72 showing cost per outcome of $5.98.\"},{\"source_id\":\"outcome-report_2815\",\"detail\":\"Nashik Android outcome report for ad_71 showing cost per outcome of $8.70.\"},{\"source_id\":\"secondary-report_1404\",\"detail\":\"Parbhani iOS secondary report showing 7.59% invalid campaign code rate.\"},{\"source_id\":\"secondary-report_1406\",\"detail\":\"Nashik Android secondary report showing 6.76% invalid campaign code rate.\"},{\"source_id\":\"ad_72\",\"detail\":\"Amul ad copy “Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats availa…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_1336\",\"detail\":\"ad_72 ran in Parbhani on 2026-03-13: $382.88 spent, 59,004 impressions, 1,606 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1338\",\"detail\":\"ad_71 ran in Nashik on 2026-03-13: $382.88 spent, 71,756 impressions, 2,336 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1335\",\"detail\":\"ad_72 ran in Parbhani on 2026-03-13: $382.88 spent, 58,029 impressions, 2,052 clicks.\"},{\"source_id\":\"delivery_1337\",\"detail\":\"ad_71 ran in Nashik on 2026-03-13: $382.88 spent, 57,507 impressions, 1,164 clicks.\"}]",
+  "rationale": "Allocate the $150.00 budget entirely to ad_72 in Parbhani (scope_666) via iOS, ranked first by lowest cost per outcome ($5.98 versus Nashik Android's $8.70). The region and OS breakdown matters because eligibility and delivery efficiency vary significantly between mobile app placements and web, as well as between Parbhani and Nashik. Both fundable options meet the secondary invalid campaign code rate limit of 10.0% (7.59% for Parbhani and 6.76% for Nashik)."
+ },
+ "trace": {
+  "case_id": "case_49",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_49",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_49"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_666",
+      "scope_667",
+      "scope_668",
+      "scope_669"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1335",
+      "delivery_1336",
+      "delivery_1337",
+      "delivery_1338"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1335",
+      "delivery_1336",
+      "delivery_1337",
+      "delivery_1338"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_666",
+      "scope_667",
+      "scope_668",
+      "scope_669"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1335",
+      "delivery_1336",
+      "delivery_1337",
+      "delivery_1338"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1335",
+      "delivery_1336",
+      "delivery_1337",
+      "delivery_1338"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend based on the cost per verified in-store purchase and wants to know which breakdown (e.g., region, OS) is the primary driver of that efficiency."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 47.61,
+    "skipped_models": [],
+    "prompt_tokens": 1502,
+    "output_tokens": 139,
+    "thinking_tokens": 590
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.01,
+    "skipped_models": [],
+    "prompt_tokens": 3999,
+    "output_tokens": 569,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 68.63,
+   "tools_s": 0.0,
+   "write_s": 2.03,
+   "total_s": 70.69
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1256,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5501,
+    "output_tokens": 708,
+    "thinking_tokens": 590
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 70.69
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "row": {
+  "case_id": "case_101",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1113\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1113\"},\"spend_usd\":709.17,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1113\"},\"spend_usd\":709.17,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_101\",\"element\":\"image variant\",\"reference\":\"tiramisu-teas-1-1714832280077078-02.jpg\",\"proposed_change\":\"Use the single served cocoa-topped cup version with an ingredient inset representing the Da Hong Pao with Cap.\",\"reason\":\"The participating shops can safely show the Da Hong Pao with Cap only, as two served drinks or any matcha hero are outside the placement sign-off.\",\"source_id\":\"ad-limit_653\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_101\",\"detail\":\"LA store ops pickup availability note for CHAGEE and cancellation review\"},{\"source_id\":\"ad_101\",\"detail\":\"Matcha Tiramisu drink creative ad_101 inspected\"},{\"source_id\":\"ad_102\",\"detail\":\"Da Hong Pao milk tea creative ad_102 inspected\"},{\"source_id\":\"scope_1113\",\"detail\":\"Los Angeles facebook_feed iOS scope with $135 max spend\"},{\"source_id\":\"ad-limit_653\",\"detail\":\"Ad limit on ad_101 restricting to Da Hong Pao with Cap single served cup\"},{\"source_id\":\"ad-limit_650\",\"detail\":\"Ad limit on ad_102 restricting to Da Hong Pao with Cap single served cup\"},{\"source_id\":\"delivery_2007\",\"detail\":\"ad_106 ran in Orange County on 2026-06-25: $842.17 spent, 55,721 impressions, 5,106 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2006\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-09: $709.17 spent, 59,630 impressions, 1,969 clicks.\"},{\"source_id\":\"outcome-report_4215\",\"detail\":\"ad_101 in Los Angeles: 161 fulfilled_paid_featured_tiramisu_drink_order on $709.17 spend.\"},{\"source_id\":\"secondary-report_2069\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 21 of 406 (5.17%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2005\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-09: $709.17 spent, 62,210 impressions, 1,928 clicks.\"},{\"source_id\":\"outcome-report_4213\",\"detail\":\"ad_102 in Los Angeles: 161 fulfilled_paid_featured_tiramisu_drink_order on $709.17 spend.\"},{\"source_id\":\"secondary-report_2068\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 21 of 357 (5.88%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Allocate $135 to ad_101 in Los Angeles (scope_1113) ranked first by lowest cost per outcome ($4.40). For today's placement, put ad_102 (tiramisu-teas-1-1714832280077078-01.jpg) into the placement because participating shops can only safely show the Da Hong Pao with Cap. For the refresh, carry over the single served cocoa-topped cup and the Da Hong Pao tea element while removing the matcha hero and two-drink format to align with store ops sign-off."
+ },
+ "trace": {
+  "case_id": "case_101",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_101",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_101"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1113",
+      "scope_1114"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2007",
+      "delivery_2005",
+      "delivery_2006"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2007",
+      "delivery_2005",
+      "delivery_2006"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1113",
+      "scope_1114"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2007",
+      "delivery_2005",
+      "delivery_2006"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2007",
+      "delivery_2005",
+      "delivery_2006"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_106"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "new_creative"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_101"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_102"
+    }
+   ],
+   "reasoning": "The user is asking for a recommendation on which image to use for the LA placement and which visual elements to retain for a refresh, which requires inspecting the media of the eligible ads."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 98.04,
+    "skipped_models": [],
+    "prompt_tokens": 1579,
+    "output_tokens": 201,
+    "thinking_tokens": 967
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.75,
+    "skipped_models": [],
+    "prompt_tokens": 5181,
+    "output_tokens": 500,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 128.0,
+   "tools_s": 0.0,
+   "write_s": 1.76,
+   "total_s": 129.8
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1310,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6760,
+    "output_tokens": 701,
+    "thinking_tokens": 967
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 129.8
+ }
+}

@@ -6,3 +6,4 @@ agent-trace/
 *.zip
 /output.csv
 code/cache/
+/agent_v1_snapshot/

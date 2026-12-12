@@ -1,0 +1,269 @@
+{
+ "row": {
+  "case_id": "case_47",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_162\",\"scope\":{\"scope_id\":\"scope_177\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_162\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_177\"},\"spend_usd\":453.12,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":11.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_162\",\"element\":\"opening caption line\",\"reference\":\"Open the preview and check both publishing destinations.\",\"proposed_change\":\"Open the caption with “Open the preview and check both publishing destinations.”\",\"reason\":\"Adding this opening line to the existing ad copy improved first verified two-channel cross-post outcomes.\",\"source_id\":\"ab-test_47\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_47\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (ad_58) achieved a cost per outcome of $9.44 and a secondary rate of 11.24%. Arm B (ad_162) achieved a cost per outcome of $4.36 and a secondary rate of 10.75%. Both arms met the secondary limit of <= 12.0%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"preview check opening\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"US Pacific audience\",\"workspace home prompt placement\",\"CTA label\",\"offer\"],\"decision_rule\":\"Switch if the edit lowers cost per first confirmed two-channel cross-post and the two-channel publication failure rate stays at or below 12.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_47\",\"detail\":\"Campaign objective is cost_per_outcome for first_confirmed_two_channel_cross_post with a budget of $135.00.\"},{\"source_id\":\"scope_177\",\"detail\":\"US Eastern scope is eligible with a max spend of $135.00.\"},{\"source_id\":\"ab-test_47\",\"detail\":\"Fanout control and treatment comparison in US Eastern isolating the added opening line.\"},{\"source_id\":\"outcome-report_1256\",\"detail\":\"ad_162 confirmed cost per outcome of $4.36 in US Eastern.\"},{\"source_id\":\"secondary-report_692\",\"detail\":\"ad_162 secondary rate of 10.75% meeting the limit.\"},{\"source_id\":\"outcome-report_1254\",\"detail\":\"ab-test_47 arm_01 (ad_58) outcomes: 48 outcomes on $453.12 spend.\"},{\"source_id\":\"secondary-report_691\",\"detail\":\"ab-test_47 arm_01 (ad_58) secondary metric: 40 of 356 (11.24%), confirmed.\"},{\"source_id\":\"ad_162\",\"detail\":\"Fanout ad copy “Open the preview and check both publishing destinations.\\nSchedule a test post\\nOpen on the …”, CTA “Schedule a test post”.\"},{\"source_id\":\"delivery_601\",\"detail\":\"ad_61 ran in US Pacific on 2025-10-11: $385.16 spent, 32,278 impressions, 1,738 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_600\",\"detail\":\"ad_162 ran in US Eastern on 2025-10-11: $453.12 spent, 28,189 impressions, 1,407 clicks.\"},{\"source_id\":\"delivery_599\",\"detail\":\"ad_58 ran in US Eastern on 2025-10-11: $453.12 spent, 28,189 impressions, 911 clicks.\"}]",
+  "rationale": "Book ad_162 in US Eastern for $135.00, limited by the scope cap of $135.00, ranked first by lowest cost per outcome ($4.36). We can claim that adding the opening line “Open the preview and check both publishing destinations.” drove the improvement in first verified two-channel cross-posts, as isolated by ab-test_47. This creative strategy can be repeated in eligible scopes such as US Pacific once eligibility is established."
+ },
+ "trace": {
+  "case_id": "case_47",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_47",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_47"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_177",
+      "scope_178"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_599",
+      "delivery_600",
+      "delivery_601"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_599",
+      "delivery_600",
+      "delivery_601"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_177",
+      "scope_178"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_599",
+      "delivery_600",
+      "delivery_601"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_599",
+      "delivery_600",
+      "delivery_601"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_13",
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_61"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_162"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_162"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_162"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_162"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_58"
+    }
+   ],
+   "reasoning": "The user wants to identify which specific creative edit drove the improvement in cross-post outcomes and determine where this successful creative strategy can be replicated."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.09,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1456,
+    "output_tokens": 192,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.02,
+    "skipped_models": [],
+    "prompt_tokens": 4247,
+    "output_tokens": 703,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.36,
+    "skipped_models": [],
+    "prompt_tokens": 4317,
+    "output_tokens": 814,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 29.8,
+   "tools_s": 0.01,
+   "write_s": 2.05,
+   "total_s": 34.27
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1257,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.37
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10020,
+    "output_tokens": 1709,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 34.27
+ }
+}

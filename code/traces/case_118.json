@@ -1,0 +1,305 @@
+{
+ "row": {
+  "case_id": "case_118",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_118\",\"detail\":\"Commit the last $155 with at least 8 confirmed outcomes required and secondary invalid estimate rate <= 8.0%\"},{\"source_id\":\"scope_376\",\"detail\":\"California scope for google_display on iOS in en-US\"},{\"source_id\":\"ad_38\",\"detail\":\"Ad 38 booked in California with 10 outcomes and cost per outcome of $10.39\"},{\"source_id\":\"ad-limit_81\",\"detail\":\"Ad limit capping ad_38 at $77\"},{\"source_id\":\"ad_37\",\"detail\":\"Ad 37 excluded because primary result is pending and 0 outcomes are below the required 8 outcomes\"},{\"source_id\":\"delivery_885\",\"detail\":\"ad_37 ran in California on 2026-10-24: $103.95 spent, 8,456 impressions, 261 clicks.\"},{\"source_id\":\"outcome-report_1793\",\"detail\":\"ad_37 in California: first_completed_eligible_trade_in_estimate pending at the cutoff, settles 2026-11-09.\"},{\"source_id\":\"secondary-report_954\",\"detail\":\"ad_37 in California: invalid_estimate_rate 6 of 97 (6.19%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_886\",\"detail\":\"ad_38 ran in California on 2026-10-24: $103.95 spent, 8,840 impressions, 234 clicks.\"},{\"source_id\":\"outcome-report_1792\",\"detail\":\"ad_38 in California: 10 first_completed_eligible_trade_in_estimate on $103.95 spend.\"},{\"source_id\":\"secondary-report_955\",\"detail\":\"ad_38 in California: invalid_estimate_rate 5 of 91 (5.49%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Book ad_38 in California for $77, limited by ad limit ad-limit_81 ($77), as it ranks first with 10 confirmed outcomes and a cost per outcome of $10.39, meeting the secondary invalid estimate rate limit of 5.49% <= 8.0%. Ad 37 remains unfunded because its primary result is pending and it has 0 outcomes, failing the requirement of at least 8 confirmed outcomes. The remaining budget of $78.0 cannot be allocated today."
+ },
+ "trace": {
+  "case_id": "case_118",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_118",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_376"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_885",
+      "delivery_886"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_885",
+      "delivery_886"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_376"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_885",
+      "delivery_886"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_885",
+      "delivery_886"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_37"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_38"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_118",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_376"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_885",
+      "delivery_886"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_885",
+      "delivery_886"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_376"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_885",
+      "delivery_886"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_885",
+      "delivery_886"
+     ],
+     "as_of": "2026-11-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_37"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_38"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 8,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $155, with a specific requirement that unproven options must have at least 8 confirmed outcomes to be funded."
+  },
+  "overrides": {
+   "min_outcomes": 8
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 50.34,
+    "skipped_models": [],
+    "prompt_tokens": 1382,
+    "output_tokens": 131,
+    "thinking_tokens": 732
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.64,
+    "skipped_models": [],
+    "prompt_tokens": 3494,
+    "output_tokens": 346,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 50.36,
+   "tools_s": 0.0,
+   "write_s": 1.66,
+   "total_s": 52.09
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1207,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 4876,
+    "output_tokens": 477,
+    "thinking_tokens": 732
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 52.09
+ }
+}

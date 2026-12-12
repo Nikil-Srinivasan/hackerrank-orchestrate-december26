@@ -27,10 +27,12 @@ CODE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE_DIR))
 
 import agent  # noqa: E402
+import llm  # noqa: E402
 import tools  # noqa: E402
 
 REPO_ROOT = CODE_DIR.parent
 TRACE_DIR = CODE_DIR / "traces"
+RUNS_LOG = CODE_DIR / "cache" / "runs.jsonl"  # one line per LLM batch run: run_id, start, requests file
 JSON_COLUMNS = ["allocations_json", "decision_metrics_json", "creative_recommendations_json",
                 "comparisons_json", "evidence_refs_json"]
 
@@ -177,7 +179,12 @@ def main() -> int:
     ap.add_argument("--limit", type=int, help="only the first N requests")
     ap.add_argument("--no-llm", action="store_true", help="baseline allocation only, no model calls")
     ap.add_argument("--force", action="store_true", help="rerun cases that already have a saved result")
+    ap.add_argument("--cache-only", action="store_true",
+                    help="answer every model call from code/cache/llm/ and never send a request "
+                         "(a cache miss makes that case fall back to the template answer)")
     args = ap.parse_args()
+    if args.cache_only:
+        llm.CACHE_ONLY = True
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
@@ -193,6 +200,17 @@ def main() -> int:
     todo = [r["case_id"] for r in selected if args.force or not (results_dir / f"{r['case_id']}.json").exists()]
     print(f"{len(selected)} cases selected from {req_path.name}; {len(selected) - len(todo)} already done, "
           f"{len(todo)} to run with {args.workers} workers ({'LLM' if use_llm else 'baseline only'})")
+
+    run_id = None
+    if use_llm and todo and not args.cache_only:
+        run_id = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + "-" + req_path.stem
+        llm.RUN_ID = run_id  # every usage.jsonl entry of this run carries it
+        RUNS_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with RUNS_LOG.open("a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps({"run_id": run_id, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                "requests": req_path.name, "out": str(out.name), "workers": args.workers,
+                                "cases": len(todo), "force": args.force}) + "\n")
+        print(f"run_id {run_id} (usage entries are tagged with it)")
 
     signal.signal(signal.SIGINT, lambda *_: (_stop.set(), print("\nStopping after running cases finish...")))
     done, fallbacks, secs, models = 0, 0, [], Counter()

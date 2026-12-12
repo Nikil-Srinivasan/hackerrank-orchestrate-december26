@@ -298,8 +298,15 @@ def parse_json(text: str) -> Any:
         return json.loads(t[start:end + 1])
 
 
+RUN_ID: str | None = os.environ.get("RUN_ID") or None  # set by main.py for each batch run
+# Cache-only mode (main.py --cache-only): answer from code/cache/llm/ or raise; never send a request.
+CACHE_ONLY: bool = os.environ.get("LLM_CACHE_ONLY", "").lower() in ("1", "true", "yes")
+
+
 def _log_usage(entry: dict) -> None:
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    if RUN_ID:
+        entry = {**entry, "run_id": RUN_ID}
     line = json.dumps(entry, ensure_ascii=False) + "\n"
     with _LOCK, USAGE_LOG.open("a", encoding="utf-8", newline="\n") as f:
         f.write(line)
@@ -451,8 +458,28 @@ def call_llm(prompt: str, model: str | list[str] | None = "write", json_schema: 
     est = estimate_tokens(prompt)
     quota, pacer = _state()
     errors_seen, skipped = [], []
+    chain = model_chain(model)
 
-    for name in model_chain(model):
+    # Cache first, across the whole chain: if any model in the list already answered this exact
+    # prompt, reuse that answer before sending a request to anyone. A rerun then reproduces the
+    # original answers (including ones a fallback model gave) and sends no requests.
+    if use_cache:
+        for name in chain:
+            cache_file = LLM_CACHE / f"{_cache_key(name, prompt, parts)}.json"
+            if cache_file.exists():
+                cached = json.loads(cache_file.read_text(encoding="utf-8"))
+                _log_usage({"ts": _utc_now_iso(), "model": name, "phase": phase, "case_id": case_id,
+                            **cached["usage"], "est_tokens": est, "latency_s": 0.0, "ok": True,
+                            "cached": True, "error": None})
+                return {"data": cached["data"], "text": cached["text"], "model": name,
+                        "usage": cached["usage"], "cached": True, "latency_s": 0.0, "skipped": skipped}
+
+    if CACHE_ONLY:
+        err = LLMError(f"cache miss for {', '.join(chain)} (cache-only mode, no request sent)")
+        err.kind = "cache_miss"
+        raise err
+
+    for name in chain:
         key = _cache_key(name, prompt, parts)
         cache_file = LLM_CACHE / f"{key}.json"
         if use_cache and cache_file.exists():

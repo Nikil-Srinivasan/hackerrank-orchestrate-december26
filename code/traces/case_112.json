@@ -1,0 +1,363 @@
+{
+ "row": {
+  "case_id": "case_112",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_172\",\"element\":\"opening caption line and CTA\",\"reference\":\"Check delivery for your PIN code before browsing the first-order offer.\",\"proposed_change\":\"Use the opening line “Check delivery for your PIN code before browsing the first-order offer.” and set the CTA to “Learn More”.\",\"reason\":\"The A/B test isolates this exact creative edit in Hyderabad, showing it improved outcomes from 112 to 224 and lowered the cost per outcome from $7.71 to $3.85 while maintaining a secondary failure rate of 8.85% (meeting the <= 10% limit).\",\"source_id\":\"ab-test_112\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_112\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy\",\"CTA changed from “Shop Now” to “Learn More”\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"Arm A (control ad_85) achieved 112 outcomes at a cost of $7.71 per outcome and a secondary failure rate of 9.09% (55/605), meeting the limit. Arm B (treatment ad_172) achieved 224 outcomes at a cost of $3.85 per outcome and a secondary failure rate of 8.85% (80/904), meeting the limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_112\",\"detail\":\"Campaign objective to optimize cost per first paid delivered eligible app order with a $120 budget and a secondary delivery failure rate limit of <= 10.0%.\"},{\"source_id\":\"ab-test_112\",\"detail\":\"A/B comparison between arm_01 (ad_85) and arm_02 (ad_172) in Hyderabad.\"},{\"source_id\":\"outcome-report_1338\",\"detail\":\"Ad_172 achieved 224 outcomes with a cost per outcome of $3.85 in scope_204.\"},{\"source_id\":\"secondary-report_735\",\"detail\":\"Ad_172 secondary delivery failure rate was 8.85% (80 out of 904).\"},{\"source_id\":\"outcome-report_1336\",\"detail\":\"ab-test_112 arm_01 (ad_85) outcomes: 112 outcomes on $863.12 spend.\"},{\"source_id\":\"secondary-report_734\",\"detail\":\"ab-test_112 arm_01 (ad_85) secondary metric: 55 of 605 (9.09%), confirmed.\"},{\"source_id\":\"scope_204\",\"detail\":\"Eligible Hyderabad placement, spend cap $120.\"},{\"source_id\":\"ad_172\",\"detail\":\"Flipkart ad copy “Check delivery for your PIN code before browsing the first-order offer.\\nNew to Flipkart? C…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_642\",\"detail\":\"ad_86 ran in Pune on 2026-07-25: $733.60 spent, 157,678 impressions, 4,072 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_641\",\"detail\":\"ad_172 ran in Hyderabad on 2026-07-25: $863.12 spent, 135,908 impressions, 3,629 clicks.\"},{\"source_id\":\"delivery_640\",\"detail\":\"ad_85 ran in Hyderabad on 2026-07-25: $863.12 spent, 135,908 impressions, 3,267 clicks.\"}]",
+  "rationale": "Allocate the full $120 budget to ad_172 in scope_204 (Hyderabad) under the booking order because it ranks first with the lowest cost per outcome of $3.85 and meets the secondary delivery failure rate limit at 8.85%. We can claim that adding the opening caption line “Check delivery for your PIN code before browsing the first-order offer.” and changing the CTA to “Learn More” drove the performance improvement, as isolated by ab-test_112. We can repeat this edit in other Google Display placements targeting new app users."
+ },
+ "trace": {
+  "case_id": "case_112",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_112",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_112"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_204",
+      "scope_205"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_640",
+      "delivery_641",
+      "delivery_642"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_640",
+      "delivery_641",
+      "delivery_642"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_204",
+      "scope_205"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_640",
+      "delivery_641",
+      "delivery_642"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_640",
+      "delivery_641",
+      "delivery_642"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-20"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_172"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_114",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_114"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_372"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_880",
+      "delivery_881"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_880",
+      "delivery_881"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_372"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_880",
+      "delivery_881"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_880",
+      "delivery_881"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_18",
+     "as_of": "2026-07-01"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_81"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_82"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_172"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1308,
+    "output_tokens": 248,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_172"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_172"
+    },
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to identify which specific creative edit drove the performance improvement in the top-performing ad and determine if this element can be replicated elsewhere."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.51,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1473,
+    "output_tokens": 183,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.4,
+    "skipped_models": [],
+    "prompt_tokens": 4581,
+    "output_tokens": 843,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.06,
+   "plan_s": 34.76,
+   "tools_s": 1.02,
+   "write_s": 2.41,
+   "total_s": 38.25
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1268,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 7362,
+    "output_tokens": 1274,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 38.25
+ }
+}

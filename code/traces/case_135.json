@@ -1,0 +1,202 @@
+{
+ "row": {
+  "case_id": "case_135",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_384\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_384\"},\"spend_usd\":388.88,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_384\"},\"spend_usd\":388.88,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_135\",\"detail\":\"Budget is $135.0, objective is cost_per_outcome, success event is first_confirmed_two_channel_cross_post, secondary metric is two_channel_publication_failure_rate <= 12.0%\"},{\"source_id\":\"scope_384\",\"detail\":\"US Eastern scope_384 is eligible with max spend $135.0\"},{\"source_id\":\"scope_385\",\"detail\":\"Sydney scope_385 is excluded because scope is not eligible\"},{\"source_id\":\"outcome-report_1825\",\"detail\":\"ad_61 in scope_384 achieved cost per outcome of $5.72 with 68 outcomes\"},{\"source_id\":\"secondary-report_968\",\"detail\":\"ad_61 secondary two_channel_publication_failure_rate is 9.3% (32/344), meeting the <= 12.0% limit\"},{\"source_id\":\"outcome-report_1826\",\"detail\":\"ad_58 in scope_384 achieved cost per outcome of $7.48 with 52 outcomes\"},{\"source_id\":\"secondary-report_967\",\"detail\":\"ad_58 secondary two_channel_publication_failure_rate is 9.38% (36/384), meeting the <= 12.0% limit\"},{\"source_id\":\"ad_61\",\"detail\":\"Fanout ad copy “Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist”, CTA “Schedule a test post”.\"},{\"source_id\":\"delivery_900\",\"detail\":\"ad_58 ran in Sydney on 2026-02-11: $388.88 spent, 36,384 impressions, 896 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_898\",\"detail\":\"ad_58 ran in US Eastern on 2026-02-11: $388.88 spent, 42,903 impressions, 1,363 clicks.\"},{\"source_id\":\"delivery_899\",\"detail\":\"ad_61 ran in US Eastern on 2026-02-11: $388.88 spent, 41,322 impressions, 1,423 clicks.\"}]",
+  "rationale": "The scheduled announcements differ from final results because ad_58 in Sydney (scope_385) showed strong initial deliveries and outcomes ($3.47 cost per outcome), but that scope is ineligible for funding. Allocate the next $135.0 to ad_61 in US Eastern (scope_384) because it ranks first by lowest cost per outcome ($5.72) and satisfies the secondary failure rate limit of 9.3%, bounded by the scope cap of $135.0."
+ },
+ "trace": {
+  "case_id": "case_135",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_135",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_135"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_384",
+      "scope_385"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_898",
+      "delivery_899",
+      "delivery_900"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_898",
+      "delivery_899",
+      "delivery_900"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_384",
+      "scope_385"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_898",
+      "delivery_899",
+      "delivery_900"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_898",
+      "delivery_899",
+      "delivery_900"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_13",
+     "as_of": "2026-04-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_61"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [],
+   "reasoning": "The client wants to understand the discrepancy between scheduled announcements and final results and asks for a recommendation on how to allocate an additional $135."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 45.52,
+    "skipped_models": [],
+    "prompt_tokens": 1399,
+    "output_tokens": 129,
+    "thinking_tokens": 856
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.97,
+    "skipped_models": [],
+    "prompt_tokens": 3522,
+    "output_tokens": 505,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 45.53,
+   "tools_s": 0.0,
+   "write_s": 1.98,
+   "total_s": 47.53
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1205,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 4921,
+    "output_tokens": 634,
+    "thinking_tokens": 856
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 47.53
+ }
+}

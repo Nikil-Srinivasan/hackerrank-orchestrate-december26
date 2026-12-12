@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_76",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_353\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_353\"},\"spend_usd\":1234.08,\"qualifying_outcomes\":288,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":83.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":88,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_353\"},\"spend_usd\":1234.08,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":88.18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":88,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_76\",\"detail\":\"Budget is $135.0 and evidence cutoff is 2026-12-11.\"},{\"source_id\":\"scope_353\",\"detail\":\"Greater London scope is eligible with max spend $135.0.\"},{\"source_id\":\"outcome-report_1712\",\"detail\":\"ad_23 produced 192 outcomes at $6.43 per confirmed gift claim.\"},{\"source_id\":\"secondary-report_2512\",\"detail\":\"ad_23 approved poster share of QR entries is 88.18% (97 out of 110), meeting the >= 88.0% limit.\"},{\"source_id\":\"outcome-report_1710\",\"detail\":\"ad_21 produced 288 outcomes at $4.29 per confirmed gift claim in Greater London.\"},{\"source_id\":\"secondary-report_2511\",\"detail\":\"ad_21 approved poster share of QR entries is 83.33% (90 out of 108), failing the >= 88.0% limit.\"},{\"source_id\":\"ad_23\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_852\",\"detail\":\"ad_21 ran in Dublin on 2026-11-26: $1,234.08 spent, 145,121 impressions, 6,533 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_850\",\"detail\":\"ad_21 ran in Greater London on 2026-11-26: $1,234.08 spent, 112,437 impressions, 4,762 clicks.\"},{\"source_id\":\"delivery_851\",\"detail\":\"ad_23 ran in Greater London on 2026-11-26: $1,234.08 spent, 106,987 impressions, 5,492 clicks.\"}]",
+  "rationale": "Allocate the $135.00 London budget entirely to ad_23 in Greater London (scope_353), limited by the scope cap of $135.00. Ad_23 ranks first because its audited approved poster share of QR entries is 88.18%, successfully meeting the >= 88.0% threshold. Ad_21 is excluded from funding because its secondary rate of 83.33% fails the required 88.0% limit."
+ },
+ "trace": {
+  "case_id": "case_76",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_76",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_76"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_353",
+      "scope_354"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_850",
+      "delivery_851",
+      "delivery_852"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_850",
+      "delivery_851",
+      "delivery_852"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 5
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_353",
+      "scope_354"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_850",
+      "delivery_851",
+      "delivery_852"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_850",
+      "delivery_851",
+      "delivery_852"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate the London budget based on the cost per confirmed gift claim, provided the audited QR session rate meets a minimum threshold of 88%."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 59.88,
+    "skipped_models": [],
+    "prompt_tokens": 1478,
+    "output_tokens": 126,
+    "thinking_tokens": 580
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.5,
+    "skipped_models": [],
+    "prompt_tokens": 3725,
+    "output_tokens": 434,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 59.89,
+   "tools_s": 0.0,
+   "write_s": 1.51,
+   "total_s": 61.46
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1291,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5203,
+    "output_tokens": 560,
+    "thinking_tokens": 580
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 61.46
+ }
+}

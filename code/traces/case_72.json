@@ -1,0 +1,399 @@
+{
+ "row": {
+  "case_id": "case_72",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"copy\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"proposed_change\":\"Update copy to adopt Meesho's engagement style: 'Another reason to try Flipkart? Get up to 35% off on your first order! Also enjoy Free Delivery, Cash-on-delivery, and Easy returns.'\",\"reason\":\"Peer ad ad_91 successfully drove 7,868 engagement interactions and 154 first paid delivered eligible app orders under delivery_1984 by highlighting a clear percentage discount and benefit badges.\",\"source_id\":\"delivery_1984\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_85 copy\",\"Meesho-inspired welcome offer copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Hyderabad audience\",\"image\",\"CTA\",\"placement\",\"spend\"],\"decision_rule\":\"Switch if the new copy lowers cost per first paid delivered eligible app order and the first-order delivery failure rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_72\",\"detail\":\"Budget is $120.0, objective is cost_per_outcome for first_paid_delivered_eligible_app_order with a secondary limit of first_order_delivery_failure_rate <= 10.0% as of 2026-11-21.\"},{\"source_id\":\"delivery_1984\",\"detail\":\"Meesho peer ad_91 achieved 7,868 engagement interactions and 154 first paid delivered eligible app orders in Hyderabad under delivery_1984.\"},{\"source_id\":\"ad_85\",\"detail\":\"ad_85 is booked in scope_1097 (Hyderabad) for $120 limited by scope cap $120, achieving cost per outcome of $5.23 and secondary failure rate of 6.25%.\"},{\"source_id\":\"scope_1097\",\"detail\":\"Eligible Hyderabad placement, spend cap $120.\"},{\"source_id\":\"delivery_1983\",\"detail\":\"ad_86 ran in Pune on 2026-10-13: $905.38 spent, 116,050 impressions, 3,097 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_88\",\"detail\":\"Peer ad from Meesho, used as a benchmark only.\"},{\"source_id\":\"delivery_735\",\"detail\":\"Peer Meesho delivery in Pune (instagram_feed) on 2026-11-11: $424.88 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_734\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-12: $353.96 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"ad_91\",\"detail\":\"Peer ad from Meesho, used as a benchmark only.\"},{\"source_id\":\"delivery_2187\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-10: $438.52 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_737\",\"detail\":\"Peer Meesho delivery in Pune (instagram_feed) on 2026-11-10: $913.95 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_736\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-12: $68 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_1981\",\"detail\":\"ad_85 ran in Hyderabad on 2026-11-10: $768.74 spent, 134,162 impressions, 2,191 clicks.\"},{\"source_id\":\"outcome-report_4163\",\"detail\":\"ad_85 in Hyderabad: 147 first_paid_delivered_eligible_app_order on $768.74 spend.\"},{\"source_id\":\"secondary-report_2047\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 14 of 224 (6.25%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1982\",\"detail\":\"ad_86 ran in Hyderabad on 2026-11-10: $768.74 spent, 101,762 impressions, 1,868 clicks.\"},{\"source_id\":\"outcome-report_4165\",\"detail\":\"ad_86 in Hyderabad: 119 first_paid_delivered_eligible_app_order on $768.74 spend.\"},{\"source_id\":\"secondary-report_2048\",\"detail\":\"ad_86 in Hyderabad: first_order_delivery_failure_rate 28 of 406 (6.9%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Meesho's peer ad_91 can be used to set an engagement target, having driven 7,868 engagement interactions and 154 qualifying orders under delivery_1984. Client spend makes sense for first paid delivered eligible app orders on ad_85 in Hyderabad (scope_1097), which is fully funded at its $120 scope cap with a confirmed cost per outcome of $5.23 and a safe secondary failure rate of 6.25%. The baseline allocates the entire $120 budget to ad_85 in scope_1097 because it ranks first by lowest cost per outcome among eligible scopes."
+ },
+ "trace": {
+  "case_id": "case_72",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_72",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_72"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1097",
+      "scope_1098"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1983",
+      "delivery_1981",
+      "delivery_1982"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1983",
+      "delivery_1981",
+      "delivery_1982"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1097",
+      "scope_1098"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1983",
+      "delivery_1981",
+      "delivery_1982"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1983",
+      "delivery_1981",
+      "delivery_1982"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-21"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_75",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_75"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1102",
+      "scope_1103"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1991",
+      "delivery_1989",
+      "delivery_1990"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1991",
+      "delivery_1989",
+      "delivery_1990"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1102",
+      "scope_1103"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1991",
+      "delivery_1989",
+      "delivery_1990"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1991",
+      "delivery_1989",
+      "delivery_1990"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_161"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_85"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1293,
+    "output_tokens": 224,
+    "thinking_tokens": 679
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_86"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1311,
+    "output_tokens": 220,
+    "thinking_tokens": 680
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "propose_test",
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_85"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_86"
+    }
+   ],
+   "reasoning": "The user wants to define an engagement target for a new creative test using Meesho as a benchmark and determine optimal spend for first-order outcomes based on delivery_1984 data."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.39,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1452,
+    "output_tokens": 225,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.71,
+    "skipped_models": [],
+    "prompt_tokens": 5504,
+    "output_tokens": 747,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.07,
+   "plan_s": 67.9,
+   "tools_s": 17.13,
+   "write_s": 2.73,
+   "total_s": 87.84
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1255,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 9560,
+    "output_tokens": 1416,
+    "thinking_tokens": 1359
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash"
+  ],
+  "wall_s": 87.84
+ }
+}

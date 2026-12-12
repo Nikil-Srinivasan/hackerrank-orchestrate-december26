@@ -1,0 +1,235 @@
+{
+ "row": {
+  "case_id": "case_122",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_325\"},\"allocation_usd\":68},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_326\"},\"allocation_usd\":71}]",
+  "unallocated_budget_usd": 37,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_325\"},\"spend_usd\":106.0,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":10.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_325\"},\"spend_usd\":106.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_326\"},\"spend_usd\":106.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_102\",\"ad_101\"],\"varied\":[\"product crop: Da Hong Pao oolong versus Matcha\"],\"held_fixed\":[\"Los Angeles audience\",\"facebook_feed\",\"iOS\",\"en-US\",\"18+\"],\"decision_rule\":\"Switch if the oolong tiramisu test arm yields a lower cost per fulfilled paid featured tiramisu drink order and the paid pickup cancellation rate remains at or below 8.0% after both arms settle.\",\"estimated_cost_usd\":54,\"available_for_test_usd\":37,\"fits_budget\":false}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_122\",\"detail\":\"CHAGEE oolong tiramisu crop test request, $176 budget, secondary limit 8.0%\"},{\"source_id\":\"scope_325\",\"detail\":\"Los Angeles scope ID scope_325 with max spend $86.0\"},{\"source_id\":\"scope_326\",\"detail\":\"Orange County scope ID scope_326 with max spend $71.0\"},{\"source_id\":\"ad_102\",\"detail\":\"ad_102 Da Hong Pao oolong tiramisu ad\"},{\"source_id\":\"ad_101\",\"detail\":\"ad_101 Matcha tiramisu ad\"},{\"source_id\":\"ad-limit_67\",\"detail\":\"Ad limit ad-limit_67 capping ad_102 in Los Angeles at $68\"},{\"source_id\":\"delivery_809\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-11: $106 spent, 10,700 impressions, 336 clicks.\"},{\"source_id\":\"outcome-report_1617\",\"detail\":\"ad_101 in Los Angeles: 28 fulfilled_paid_featured_tiramisu_drink_order on $106 spend.\"},{\"source_id\":\"secondary-report_878\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 6 of 56 (10.71%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_807\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-11: $106 spent, 9,880 impressions, 258 clicks.\"},{\"source_id\":\"outcome-report_1613\",\"detail\":\"ad_102 in Los Angeles: 21 fulfilled_paid_featured_tiramisu_drink_order on $106 spend.\"},{\"source_id\":\"secondary-report_876\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 2 of 48 (4.17%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_808\",\"detail\":\"ad_101 ran in Orange County on 2026-07-11: $106 spent, 10,290 impressions, 297 clicks.\"},{\"source_id\":\"outcome-report_1615\",\"detail\":\"ad_101 in Orange County: 15 fulfilled_paid_featured_tiramisu_drink_order on $106 spend.\"},{\"source_id\":\"secondary-report_877\",\"detail\":\"ad_101 in Orange County: paid_pickup_cancellation_rate 3 of 45 (6.67%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocates $68 to ad_102 in Los Angeles (limited by ad limit ad-limit_67) and $71 to ad_101 in Orange County (limited by scope cap $71) based on lowest cost per outcome first, leaving an unallocated budget of $37.0. This remaining balance exceeds the $27 minimum spend required per arm, fully supporting the proposed Los Angeles test comparing the oolong and matcha product crops."
+ },
+ "trace": {
+  "case_id": "case_122",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_122",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_122"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_325",
+      "scope_326"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_807",
+      "delivery_808",
+      "delivery_809"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_807",
+      "delivery_808",
+      "delivery_809"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_325",
+      "scope_326"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_807",
+      "delivery_808",
+      "delivery_809"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_807",
+      "delivery_808",
+      "delivery_809"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 27.0,
+    "total_usd": null,
+    "n_arms": null,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "ab_finding",
+    "forecast"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_101"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_102"
+    }
+   ],
+   "reasoning": "The user wants to fund rollout placements in LA and Orange County and design an A/B test in LA to evaluate the impact of a larger product crop on orders, checking if the remaining budget supports a minimum spend of $27 per arm."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 55.48,
+    "skipped_models": [],
+    "prompt_tokens": 1554,
+    "output_tokens": 277,
+    "thinking_tokens": 1306
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.76,
+    "skipped_models": [],
+    "prompt_tokens": 4903,
+    "output_tokens": 460,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 58.6,
+   "tools_s": 0.0,
+   "write_s": 1.78,
+   "total_s": 60.42
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1340,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6457,
+    "output_tokens": 737,
+    "thinking_tokens": 1306
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 60.42
+ }
+}

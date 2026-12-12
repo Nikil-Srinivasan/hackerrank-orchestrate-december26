@@ -1,0 +1,342 @@
+{
+ "row": {
+  "case_id": "case_100",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"allocation_usd\":95},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1383\"},\"spend_usd\":661.71,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_129\",\"scope\":{\"scope_id\":\"scope_1383\"},\"spend_usd\":661.71,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":15.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1384\"},\"spend_usd\":661.71,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_127\",\"element\":\"video opening\",\"reference\":\"00:00–00:01\",\"proposed_change\":\"Open with an isolated first-flavor shot of the Salted Caramel Creme bar before showing multiple flavors.\",\"reason\":\"Test whether an isolated first-flavor shot improves qualified orders.\",\"source_id\":\"case_100\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"isolated first-flavor shot\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per retained order with a featured Creme Bar and the substitution rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_100\",\"detail\":\"$160 budget for retained orders containing a featured Creme Bar with a secondary substitution limit of 10.0%\"},{\"source_id\":\"scope_1383\",\"detail\":\"Northeast eligible scope with max spend $160.0\"},{\"source_id\":\"scope_1384\",\"detail\":\"Midwest eligible scope with max spend $160.0\"},{\"source_id\":\"ad-limit_494\",\"detail\":\"ad_127 in scope_1383 is capped at $95 by ad limit ad-limit_494\"},{\"source_id\":\"ad-limit_495\",\"detail\":\"ad_128 in scope_1384 is capped at $90 by ad limit ad-limit_495\"},{\"source_id\":\"ad_127\",\"detail\":\"Hershey’s ad copy “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at …”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_128\",\"detail\":\"Hershey’s ad copy “Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a part…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2378\",\"detail\":\"ad_127 ran in Northeast on 2026-04-24: $661.71 spent, 38,057 impressions, 2,068 clicks.\"},{\"source_id\":\"outcome-report_4992\",\"detail\":\"ad_127 in Northeast: 140 retained_order_with_featured_creme_bar on $661.71 spend.\"},{\"source_id\":\"secondary-report_2389\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 65 of 815 (7.98%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2380\",\"detail\":\"ad_129 ran in Northeast on 2026-04-24: $661.71 spent, 47,478 impressions, 1,532 clicks.\"},{\"source_id\":\"outcome-report_4996\",\"detail\":\"ad_129 in Northeast: 196 retained_order_with_featured_creme_bar on $661.71 spend.\"},{\"source_id\":\"secondary-report_2391\",\"detail\":\"ad_129 in Northeast: featured_bar_substitution_rate 78 of 507 (15.38%) over 3 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_2379\",\"detail\":\"ad_128 ran in Midwest on 2026-04-24: $661.71 spent, 52,254 impressions, 2,422 clicks.\"},{\"source_id\":\"outcome-report_4994\",\"detail\":\"ad_128 in Midwest: 91 retained_order_with_featured_creme_bar on $661.71 spend.\"},{\"source_id\":\"secondary-report_2390\",\"detail\":\"ad_128 in Midwest: featured_bar_substitution_rate 64 of 840 (7.62%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate the $160 budget by ranking options by lowest cost per outcome first: order 1 places $95 on ad_127 in the Northeast limited by ad limit ad-limit_494 ($95), and order 2 places the remaining $65 on ad_128 in the Midwest limited by remaining budget $65. The draft creative question concerning an isolated first-flavor shot should not affect today's spend because the test is awaiting approval."
+ },
+ "trace": {
+  "case_id": "case_100",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_100",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_100"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1383",
+      "scope_1384"
+     ],
+     "as_of": "2026-05-05"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2378",
+      "delivery_2379",
+      "delivery_2380"
+     ],
+     "as_of": "2026-05-05"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2378",
+      "delivery_2379",
+      "delivery_2380"
+     ],
+     "as_of": "2026-05-05"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1383",
+      "scope_1384"
+     ],
+     "as_of": "2026-05-05"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2378",
+      "delivery_2379",
+      "delivery_2380"
+     ],
+     "as_of": "2026-05-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2378",
+      "delivery_2379",
+      "delivery_2380"
+     ],
+     "as_of": "2026-05-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_129"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_127"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1525,
+    "output_tokens": 804,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_128"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 734,
+    "output_tokens": 405,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_129"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_129"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 731,
+    "output_tokens": 467,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_129"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_127"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_128"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_129"
+    }
+   ],
+   "reasoning": "The user is asking for a budget allocation across two markets and wants a recommendation on whether a proposed creative test regarding a 'first-flavor shot' should be implemented."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 54.29,
+    "skipped_models": [],
+    "prompt_tokens": 1648,
+    "output_tokens": 227,
+    "thinking_tokens": 901
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.95,
+    "skipped_models": [],
+    "prompt_tokens": 5869,
+    "output_tokens": 646,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 54.3,
+   "tools_s": 5.01,
+   "write_s": 1.96,
+   "total_s": 61.3
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1373,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 5,
+    "prompt_tokens": 10507,
+    "output_tokens": 2549,
+    "thinking_tokens": 901
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 61.3
+ }
+}

@@ -1,0 +1,266 @@
+{
+ "row": {
+  "case_id": "case_77",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_158\",\"scope\":{\"scope_id\":\"scope_167\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_158\",\"scope\":{\"scope_id\":\"scope_167\"},\"spend_usd\":720.12,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_167\"},\"spend_usd\":720.12,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_158\",\"element\":\"opening caption and CTA\",\"reference\":\"Start here if you are planning AI factory infrastructure.\\nPlanning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"proposed_change\":\"Retain the opening line “Start here if you are planning AI factory infrastructure.” and the CTA “See Details” which improved unique confirmed AI factory guide downloads.\",\"reason\":\"The account team credits this single creative edit for the improvement in unique confirmed AI factory guide downloads, yielding a lower cost per outcome of $4.45 compared to $9.23 for the control ad_46.\",\"source_id\":\"ab-test_77\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_77\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (“Start here if you are planning AI factory infrastructure.”) and changed CTA from “Learn more” to “See Details”.\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"Arm 1 (control ad_46) achieved a cost per outcome of $9.23 with a failed guide delivery rate of 7.14% (36/504), meeting the limit. Arm 2 (treatment ad_158) achieved a cost per outcome of $4.45 with a failed guide delivery rate of 7.14% (48/672), meeting the limit and successfully improving unique confirmed guide downloads.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current control ad_46\",\"treatment ad_158 with opening line and See Details CTA\"],\"varied\":[\"opening line and CTA\"],\"held_fixed\":[\"Northeast audience\",\"Facebook feed placement\",\"media asset\",\"spend\"],\"decision_rule\":\"Switch or repeat if the edit lowers cost per unique confirmed AI factory guide download and the failed guide delivery rate remains at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_77\",\"detail\":\"Campaign request for campaign_10 with $120.00 budget and objective cost_per_outcome for unique_confirmed_ai_factory_guide_download\"},{\"source_id\":\"ab-test_77\",\"detail\":\"Completed A/B test comparing ad_46 control and ad_158 treatment in Northeast\"},{\"source_id\":\"scope_167\",\"detail\":\"Eligible scope in Northeast / US / facebook_feed / iOS / en-US with max spend $120.00\"},{\"source_id\":\"outcome-report_1226\",\"detail\":\"Northeast qualifying outcome report for ad_158 showing cost per outcome of $4.45\"},{\"source_id\":\"secondary-report_676\",\"detail\":\"Failed guide delivery rate for ad_158 was 7.14% (48 of 672)\"},{\"source_id\":\"outcome-report_1224\",\"detail\":\"ab-test_77 arm_01 (ad_46) outcomes: 78 outcomes on $720.12 spend.\"},{\"source_id\":\"secondary-report_675\",\"detail\":\"ab-test_77 arm_01 (ad_46) secondary metric: 36 of 504 (7.14%), confirmed.\"},{\"source_id\":\"ad_158\",\"detail\":\"NVIDIA ad copy “Start here if you are planning AI factory infrastructure.\\nPlanning an AI factory? Read the…”, CTA “See Details”, with linked creative.\"},{\"source_id\":\"delivery_586\",\"detail\":\"ad_47 ran in West Coast on 2026-03-30: $612.12 spent, 53,317 impressions, 2,157 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_585\",\"detail\":\"ad_158 ran in Northeast on 2026-03-30: $720.12 spent, 56,279 impressions, 2,182 clicks.\"},{\"source_id\":\"delivery_584\",\"detail\":\"ad_46 ran in Northeast on 2026-03-30: $720.12 spent, 56,279 impressions, 2,110 clicks.\"}]",
+  "rationale": "Book ad_158 in the Northeast (scope_167) for the full $120.00 budget, as it ranked first with the lowest cost per outcome of $4.45 while meeting the failed guide delivery rate limit of 7.14% (below 8.0%). We can claim that adding the opening line 'Start here if you are planning AI factory infrastructure.' and changing the CTA to 'See Details' drove the performance improvement. We can repeat this edit across other eligible placements where similar B2B technical guides are promoted."
+ },
+ "trace": {
+  "case_id": "case_77",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_77",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_77"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_167",
+      "scope_168"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_584",
+      "delivery_585",
+      "delivery_586"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_584",
+      "delivery_585",
+      "delivery_586"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_167",
+      "scope_168"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_584",
+      "delivery_585",
+      "delivery_586"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_584",
+      "delivery_585",
+      "delivery_586"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_158"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_158"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_158"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "429 per-day quota exhausted"
+     }
+    ],
+    "prompt_tokens": 1290,
+    "output_tokens": 306,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_158"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_158"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_46"
+    }
+   ],
+   "reasoning": "The user wants to analyze the performance improvement attributed to a creative edit and determine how to repeat that success in the budget allocation."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 41.11,
+    "skipped_models": [],
+    "prompt_tokens": 1461,
+    "output_tokens": 187,
+    "thinking_tokens": 996
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.81,
+    "skipped_models": [],
+    "prompt_tokens": 4823,
+    "output_tokens": 1032,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 86.7,
+   "tools_s": 1.48,
+   "write_s": 2.82,
+   "total_s": 91.03
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1281,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 7574,
+    "output_tokens": 1525,
+    "thinking_tokens": 996
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 91.03
+ }
+}

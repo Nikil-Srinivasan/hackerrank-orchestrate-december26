@@ -1,0 +1,203 @@
+{
+ "row": {
+  "case_id": "case_116",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_373\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_373\"},\"spend_usd\":586.98,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_374\"},\"spend_usd\":586.98,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_116\",\"detail\":\"Client is optimizing for receipt-verified eligible in-store purchases with a $150 budget and a maximum invalid campaign-code rate of 10%.\"},{\"source_id\":\"scope_373\",\"detail\":\"Parbhani scope is eligible for booking.\"},{\"source_id\":\"delivery_882\",\"detail\":\"Delivery record for ad_72 in Parbhani.\"},{\"source_id\":\"outcome-report_1785\",\"detail\":\"Outcome report showing cost per outcome of $6.52 for ad_72 in Parbhani.\"},{\"source_id\":\"secondary-report_951\",\"detail\":\"Secondary report showing invalid campaign-code rate of 10.0% for ad_72 in Parbhani, meeting the 10.0% limit.\"},{\"source_id\":\"scope_374\",\"detail\":\"Eligible placement in Nashik. Spend cap $150.\"},{\"source_id\":\"ad_72\",\"detail\":\"Amul ad copy “Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats availa…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_884\",\"detail\":\"ad_72 ran in Nashik on 2026-03-21: $733.68 spent, 125,388 impressions, 4,683 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_883\",\"detail\":\"ad_71 ran in Nashik on 2026-04-02: $586.98 spent, 140,353 impressions, 2,627 clicks.\"},{\"source_id\":\"outcome-report_1787\",\"detail\":\"ad_71 in Nashik: 60 verified_eligible_in_store_purchase on $586.98 spend.\"},{\"source_id\":\"secondary-report_952\",\"detail\":\"ad_71 in Nashik: invalid_campaign_code_rate 48 of 600 (8.0%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Ad_72 earns the next $150. Under the baseline allocation, ad_72 in Parbhani is ranked first due to the lowest cost per outcome of $6.52 and successfully meets the 10.0% secondary limit for the invalid campaign-code rate."
+ },
+ "trace": {
+  "case_id": "case_116",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_116",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_116"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_373",
+      "scope_374",
+      "scope_375"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_884",
+      "delivery_882",
+      "delivery_883"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_884",
+      "delivery_882",
+      "delivery_883"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_373",
+      "scope_374",
+      "scope_375"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_884",
+      "delivery_882",
+      "delivery_883"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_884",
+      "delivery_882",
+      "delivery_883"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should be allocated the next $150 of budget based on the primary objective of cost per verified eligible in-store purchase, subject to a 10% cap on the invalid campaign-code rate."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 37.43,
+    "skipped_models": [],
+    "prompt_tokens": 1435,
+    "output_tokens": 142,
+    "thinking_tokens": 745
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.2,
+    "skipped_models": [],
+    "prompt_tokens": 3675,
+    "output_tokens": 313,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 37.44,
+   "tools_s": 0.0,
+   "write_s": 1.22,
+   "total_s": 38.69
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1222,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5110,
+    "output_tokens": 455,
+    "thinking_tokens": 745
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 38.69
+ }
+}

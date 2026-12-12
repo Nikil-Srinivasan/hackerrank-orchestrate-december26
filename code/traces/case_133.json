@@ -1,0 +1,208 @@
+{
+ "row": {
+  "case_id": "case_133",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1130\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1130\"},\"spend_usd\":276.24,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.42,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1130\"},\"spend_usd\":276.24,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_133\",\"detail\":\"Campaign 12 review with a budget of $130.0, objective cost_per_outcome, success_event attended_qualified_token_spend_demo, and secondary metric qualified_demo_no_show_rate <= 20.0% as of 2026-01-17.\"},{\"source_id\":\"delivery_2031\",\"detail\":\"Reference extract showing delivery and spend of $260.88 for ad_54 in scope_1129, which is excluded because the scope is not eligible, primary result is unavailable by the cutoff, secondary qualified_demo_no_show_rate is unavailable, and there are too few outcomes (0 < 1).\"},{\"source_id\":\"scope_1130\",\"detail\":\"Eligible Northeast scope with a max spend of $130.0.\"},{\"source_id\":\"outcome-report_4261\",\"detail\":\"Confirmed outcome report for ad_54 in scope_1130 showing 60 outcomes at a cost per outcome of $4.6.\"},{\"source_id\":\"secondary-report_2089\",\"detail\":\"Confirmed secondary report for ad_54 in scope_1130 showing a qualified demo no-show rate of 18.42% (21/114), meeting the limit.\"},{\"source_id\":\"ad_54\",\"detail\":\"Ramp ad copy “Need to know which teams own your AI spend? See how Ramp Token Spend Management helps fina…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_2030\",\"detail\":\"ad_55 ran in West Coast on 2025-12-09: $325.35 spent, 19,166 impressions, 562 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2028\",\"detail\":\"ad_54 ran in Northeast on 2026-01-06: $276.24 spent, 20,466 impressions, 246 clicks.\"},{\"source_id\":\"delivery_2029\",\"detail\":\"ad_55 ran in Northeast on 2026-01-06: $276.24 spent, 22,527 impressions, 578 clicks.\"},{\"source_id\":\"outcome-report_4263\",\"detail\":\"ad_55 in Northeast: 48 attended_qualified_token_spend_demo on $276.24 spend.\"},{\"source_id\":\"secondary-report_2090\",\"detail\":\"ad_55 in Northeast: qualified_demo_no_show_rate 16 of 102 (15.69%) over 3 days, meets the <= 20% limit.\"}]",
+  "rationale": "The reference extract delivery_2031 (ad_54 in scope_1129) is unusable as a benchmark because the scope is ineligible, the primary outcome result is unavailable by the cutoff, and the secondary no-show rate is unavailable with 0 outcomes. For this client, we allocate the full $130.0 budget to ad_54 in scope_1130, ranking first based on the lowest cost per outcome of $4.60 while keeping the secondary no-show rate at 18.42% (within the 20.0% limit)."
+ },
+ "trace": {
+  "case_id": "case_133",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_133",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_133"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1129",
+      "scope_1130",
+      "scope_1131"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2030",
+      "delivery_2031",
+      "delivery_2028",
+      "delivery_2029"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 9
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2030",
+      "delivery_2031",
+      "delivery_2028",
+      "delivery_2029"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1129",
+      "scope_1130",
+      "scope_1131"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2030",
+      "delivery_2031",
+      "delivery_2028",
+      "delivery_2029"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2030",
+      "delivery_2031",
+      "delivery_2028",
+      "delivery_2029"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to know if a past campaign report (delivery_2031) provides a usable benchmark and is asking for a budget allocation to optimize for attended qualified demos."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 61.7,
+    "skipped_models": [],
+    "prompt_tokens": 1503,
+    "output_tokens": 136,
+    "thinking_tokens": 1118
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.33,
+    "skipped_models": [],
+    "prompt_tokens": 3962,
+    "output_tokens": 539,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 61.71,
+   "tools_s": 0.0,
+   "write_s": 2.34,
+   "total_s": 64.09
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1294,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5465,
+    "output_tokens": 675,
+    "thinking_tokens": 1118
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 64.09
+ }
+}

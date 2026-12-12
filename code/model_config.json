@@ -1,16 +1,79 @@
 {
   "_comment": "Model fallback lists per phase and free-tier limits per model. Lists can be overridden in the repo-root .env with PLAN_MODELS / WRITE_MODELS / MEDIA_MODELS (comma-separated). rpm = requests per minute, tpm = input tokens per minute, rpd = requests per day (resets at midnight Pacific). null = no client-side limit.",
   "chains": {
-    "plan": ["gemma-4-31b-it", "gemini-3.1-flash-lite"],
-    "write": ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemma-4-31b-it"],
-    "media": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.7-flash", "gemini-3.5-flash-lite"]
+    "plan": [
+      "gemma-4-31b-it",
+      "gemini-3.1-flash-lite"
+    ],
+    "write": [
+      "gemini-3.5-flash-lite",
+      "gemini-3.1-flash-lite",
+      "gemma-4-31b-it"
+    ],
+    "media": [
+      "gemini-3.8-flash",
+      "gemini-3.6-flash",
+      "gemini-3.7-flash",
+      "gemini-3.5-flash-lite"
+    ]
   },
   "limits": {
-    "gemma-4-31b-it": {"rpm": 30, "tpm": 16000, "rpd": 14400},
-    "gemini-3.5-flash-lite": {"rpm": 15, "tpm": null, "rpd": 500},
-    "gemini-3.1-flash-lite": {"rpm": 15, "tpm": null, "rpd": 500},
-    "gemini-3.8-flash": {"rpm": 5, "tpm": null, "rpd": 20},
-    "gemini-3.6-flash": {"rpm": 5, "tpm": null, "rpd": 20},
-    "gemini-3.7-flash": {"rpm": 5, "tpm": null, "rpd": 20}
+    "gemma-4-31b-it": {
+      "rpm": 30,
+      "tpm": 16000,
+      "rpd": 14400
+    },
+    "gemini-3.5-flash-lite": {
+      "rpm": 15,
+      "tpm": null,
+      "rpd": 500
+    },
+    "gemini-3.1-flash-lite": {
+      "rpm": 15,
+      "tpm": null,
+      "rpd": 500
+    },
+    "gemini-3.8-flash": {
+      "rpm": 5,
+      "tpm": null,
+      "rpd": 20
+    },
+    "gemini-3.6-flash": {
+      "rpm": 5,
+      "tpm": null,
+      "rpd": 20
+    },
+    "gemini-3.7-flash": {
+      "rpm": 5,
+      "tpm": null,
+      "rpd": 20
+    }
+  },
+  "prices_usd_per_1m_tokens": {
+    "_note": "PLACEHOLDER: paid-tier prices are not verified, so every value is null and usage_report.py prints 'price not set'. Fill in input/output USD per 1M tokens from the provider's official pricing page to get a paid-tier equivalent. Thinking tokens are billed as output.",
+    "gemma-4-31b-it": {
+      "input": null,
+      "output": null
+    },
+    "gemini-3.5-flash-lite": {
+      "input": null,
+      "output": null
+    },
+    "gemini-3.1-flash-lite": {
+      "input": null,
+      "output": null
+    },
+    "gemini-3.8-flash": {
+      "input": null,
+      "output": null
+    },
+    "gemini-3.6-flash": {
+      "input": null,
+      "output": null
+    },
+    "gemini-3.7-flash": {
+      "input": null,
+      "output": null
+    }
   }
 }

@@ -13,6 +13,7 @@ from __future__ import annotations
 import csv
 import re
 import sqlite3
+import threading
 from functools import wraps
 from pathlib import Path
 from typing import Any, Iterable
@@ -21,7 +22,39 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "dataset"
 BRIEFS_DIR = DATA_DIR / "campaign_briefs"
 
-TRACE: list[dict] = []
+class _ThreadTrace:
+    """Tool-call log kept per thread, so parallel cases never mix their traces.
+    Behaves like a list for append / extend / clear / iteration / len."""
+
+    def __init__(self) -> None:
+        self._local = threading.local()
+
+    @property
+    def _items(self) -> list[dict]:
+        if not hasattr(self._local, "items"):
+            self._local.items = []
+        return self._local.items
+
+    def append(self, item: dict) -> None:
+        self._items.append(item)
+
+    def extend(self, items) -> None:
+        self._items.extend(items)
+
+    def clear(self) -> None:
+        self._items.clear()
+
+    def __iter__(self):
+        return iter(list(self._items))
+
+    def __len__(self) -> int:
+        return len(self._items)
+
+    def __getitem__(self, i):
+        return self._items[i]
+
+
+TRACE = _ThreadTrace()
 
 
 # --------------------------------------------------------------------------- helpers

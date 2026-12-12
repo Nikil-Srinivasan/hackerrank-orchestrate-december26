@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_147",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_391\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_391\"},\"spend_usd\":307.44,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":21.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_391\"},\"spend_usd\":307.44,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.49,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_147\",\"detail\":\"Optimize for attended qualified demos with a qualified demo no-show rate cap of 20% and a $130 budget.\"},{\"source_id\":\"scope_391\",\"detail\":\"Northeast scope_391 has an eligible status and a max spend of $130.0.\"},{\"source_id\":\"outcome-report_1850\",\"detail\":\"Ad_55 in Northeast produced outcomes at a cost of $5.49 per outcome.\"},{\"source_id\":\"secondary-report_979\",\"detail\":\"Ad_55 in Northeast met the secondary limit with an 18.0% qualified demo no-show rate.\"},{\"source_id\":\"outcome-report_1848\",\"detail\":\"Ad_54 in Northeast failed the secondary limit with a 21.0% qualified demo no-show rate.\"},{\"source_id\":\"ad_55\",\"detail\":\"Ramp ad copy “Give Finance a clearer view of connected AI spend across supported providers with Ramp Tok…”, CTA “Request a demo”, with linked creative.\"},{\"source_id\":\"delivery_911\",\"detail\":\"ad_54 ran in West Coast on 2025-12-16: $384.28 spent, 17,403 impressions, 464 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_909\",\"detail\":\"ad_54 ran in Northeast on 2025-12-28: $307.44 spent, 27,200 impressions, 893 clicks.\"},{\"source_id\":\"secondary-report_978\",\"detail\":\"ad_54 in Northeast: qualified_demo_no_show_rate 42 of 200 (21.0%) over 3 days, misses the <= 20% limit.\"},{\"source_id\":\"delivery_910\",\"detail\":\"ad_55 ran in Northeast on 2025-12-28: $307.44 spent, 16,396 impressions, 476 clicks.\"}]",
+  "rationale": "Ad_55 in Northeast is booked for $130. Ad_54 in Northeast is excluded because it fails the secondary limit with a 21.0% no-show rate versus the <= 20.0% requirement. Ad_54 in West Coast is excluded because the scope is not eligible. Every bookable option is at a cap, leaving $0.0 unallocated."
+ },
+ "trace": {
+  "case_id": "case_147",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_147",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_147"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_391",
+      "scope_392"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_911",
+      "delivery_909",
+      "delivery_910"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_911",
+      "delivery_909",
+      "delivery_910"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_391",
+      "scope_392"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_911",
+      "delivery_909",
+      "delivery_910"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_911",
+      "delivery_909",
+      "delivery_910"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should receive the next $130 of budget based on the primary objective of cost per attended qualified demo, while ensuring the qualified demo no-show rate is capped at 20%."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 46.95,
+    "skipped_models": [],
+    "prompt_tokens": 1424,
+    "output_tokens": 139,
+    "thinking_tokens": 664
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.45,
+    "skipped_models": [],
+    "prompt_tokens": 3885,
+    "output_tokens": 348,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 51.55,
+   "tools_s": 0.0,
+   "write_s": 1.47,
+   "total_s": 53.06
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1239,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5309,
+    "output_tokens": 487,
+    "thinking_tokens": 664
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 53.06
+ }
+}

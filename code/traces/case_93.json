@@ -1,0 +1,428 @@
+{
+ "row": {
+  "case_id": "case_93",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1108\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":74,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_215\",\"element\":\"image\",\"reference\":\"iphone-trade-in-1446205074020714.jpg\",\"proposed_change\":\"Test an updated silver-device front-and-back render variant against the currently cleared white-device hero.\",\"reason\":\"Verify performance on the rollout-ready creative while keeping the approved audience, placement, offer, destination, and CTA fixed.\",\"source_id\":\"ad-limit_904\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_93\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad creative and presentation\"],\"held_fixed\":[\"eligible randomized audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"Arm 01 (ad_214) achieved a cost per outcome of $9.51 with an invalid estimate rate of 4.76% (24 out of 504), meeting the <= 8.0% limit. Arm 02 (ad_215) achieved a cost per outcome of $7.04 with an invalid estimate rate of 5.97% (32 out of 536), meeting the <= 8.0% limit. Both arms confirmed.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current white-device hero\",\"silver-device render variant\"],\"varied\":[\"device color/render in product image\"],\"held_fixed\":[\"California audience\",\"placement\",\"copy\",\"CTA\",\"offer\",\"destination\"],\"decision_rule\":\"Switch if the silver-device render variant lowers cost per outcome and the invalid estimate rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_93\",\"detail\":\"California trade-in placement objective and budget of $155.00\"},{\"source_id\":\"scope_1108\",\"detail\":\"California iOS Facebook feed eligible scope with max spend $155.00\"},{\"source_id\":\"ad_215\",\"detail\":\"Delivered ad with iPhone trade-in image and $7.04 cost per outcome\"},{\"source_id\":\"ad-limit_904\",\"detail\":\"Ad limit capping ad_215 at $155.00 effective 2026-11-05\"},{\"source_id\":\"ab-test_93\",\"detail\":\"Completed A/B comparison between ad_214 and ad_215\"},{\"source_id\":\"outcome-report_5262\",\"detail\":\"ab-test_93 arm_01 (ad_214) outcomes: 74 outcomes on $703.52 spend.\"},{\"source_id\":\"secondary-report_2062\",\"detail\":\"ab-test_93 arm_01 (ad_214) secondary metric: 24 of 504 (4.76%), confirmed.\"},{\"source_id\":\"outcome-report_5263\",\"detail\":\"ab-test_93 arm_02 (ad_215) outcomes: 100 outcomes on $703.52 spend.\"},{\"source_id\":\"secondary-report_2063\",\"detail\":\"ab-test_93 arm_02 (ad_215) secondary metric: 32 of 536 (5.97%), confirmed.\"},{\"source_id\":\"ad-limit_903\",\"detail\":\"ad_214 in California capped at $155 from 2026-11-05: Signed trafficking handoff for both trial variants in this placement. The dark device hero is the ve\"},{\"source_id\":\"delivery_2000\",\"detail\":\"ad_40 ran in New York on 2026-10-02: $835.44 spent, 47,775 impressions, 1,884 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1998\",\"detail\":\"ad_214 ran in California on 2026-10-16: $703.52 spent, 42,016 impressions, 1,372 clicks.\"},{\"source_id\":\"delivery_1999\",\"detail\":\"ad_215 ran in California on 2026-10-16: $703.52 spent, 55,334 impressions, 1,615 clicks.\"}]",
+  "rationale": "Book ad_215 in California for $155.00 first, limited by ad limit ad-limit_904 ($155), because it ranks lowest by cost per outcome ($7.04). Ad_215 successfully verified one trade-in estimate for the eligible model while keeping the invalid estimate rate at 5.97%, meeting the <= 8.0% secondary limit. Propose a follow-up A/B test comparing the current white-device hero against a silver-device render variant."
+ },
+ "trace": {
+  "case_id": "case_93",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_93",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_93"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1108",
+      "scope_1109"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2000",
+      "delivery_1998",
+      "delivery_1999"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2000",
+      "delivery_1998",
+      "delivery_1999"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1108",
+      "scope_1109"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2000",
+      "delivery_1998",
+      "delivery_1999"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2000",
+      "delivery_1998",
+      "delivery_1999"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_40"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_214"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_215"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_93",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_93"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1108",
+      "scope_1109"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2000",
+      "delivery_1998",
+      "delivery_1999"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2000",
+      "delivery_1998",
+      "delivery_1999"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1108",
+      "scope_1109"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2000",
+      "delivery_1998",
+      "delivery_1999"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2000",
+      "delivery_1998",
+      "delivery_1999"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_40"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_214"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_215"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_214"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_214"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1286,
+    "output_tokens": 255,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_214"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_215"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_215"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1286,
+    "output_tokens": 240,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_215"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 1,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-11-10",
+   "question_asks": [
+    "creative_edit",
+    "ab_finding",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_214"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_215"
+    }
+   ],
+   "reasoning": "The user needs to verify current creative assets against inventory requirements, summarize past performance, and propose a controlled A/B test while identifying specific details for immediate deployment."
+  },
+  "overrides": {
+   "min_outcomes": 1
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.0,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1612,
+    "output_tokens": 221,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.2,
+    "skipped_models": [],
+    "prompt_tokens": 5323,
+    "output_tokens": 923,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 5.65,
+   "tools_s": 2.12,
+   "write_s": 2.22,
+   "total_s": 10.04
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1378,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 9507,
+    "output_tokens": 1639,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 10.04
+ }
+}

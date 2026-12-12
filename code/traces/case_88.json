@@ -1,0 +1,221 @@
+{
+ "row": {
+  "case_id": "case_88",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_289\"},\"allocation_usd\":81},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_290\"},\"allocation_usd\":68}]",
+  "unallocated_budget_usd": 17,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_289\"},\"spend_usd\":91.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_289\"},\"spend_usd\":91.0,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_290\"},\"spend_usd\":91.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_01\",\"element\":\"copy\",\"reference\":\"Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and request the free anchoring kit.\",\"proposed_change\":\"Open with the model-check prompt and request the free anchoring kit.\",\"reason\":\"Test the model-check opening test in New York City as required by the question.\",\"source_id\":\"ad_01\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"model-check opening test\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"New York City audience\",\"CTA\",\"media\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per confirmed eligible kit request and kit eligibility rejection rate stays at or below 12.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_88\",\"detail\":\"Approve next IKEA bookings in New York City and Chicago, and check balance for model-check opening test in New York City.\"},{\"source_id\":\"scope_289\",\"detail\":\"New York City scope with $99.0 max spend and eligible status.\"},{\"source_id\":\"scope_290\",\"detail\":\"Chicago scope with $68.0 max spend and eligible status.\"},{\"source_id\":\"ad-limit_13\",\"detail\":\"Signed placement clearance for ad_01 in scope_289 capped at $81.0.\"},{\"source_id\":\"outcome-report_1505\",\"detail\":\"ad_01 in New York City produced 21 outcomes at $4.33 cost per outcome.\"},{\"source_id\":\"secondary-report_822\",\"detail\":\"ad_01 in New York City met secondary limit with 8.33% rejection rate.\"},{\"source_id\":\"outcome-report_1507\",\"detail\":\"ad_05 in Chicago produced 15 outcomes at $6.07 cost per outcome.\"},{\"source_id\":\"secondary-report_823\",\"detail\":\"ad_05 in Chicago met secondary limit with 8.89% rejection rate.\"},{\"source_id\":\"ad_01\",\"detail\":\"IKEA ad copy “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and requ…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_05\",\"detail\":\"IKEA ad copy “Anchoring furniture keeps homes safer Make your home safer Safer homes start here”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_753\",\"detail\":\"ad_01 ran in New York City on 2026-01-16: $91 spent, 5,365 impressions, 174 clicks.\"},{\"source_id\":\"delivery_755\",\"detail\":\"ad_05 ran in New York City on 2026-01-16: $91 spent, 6,185 impressions, 252 clicks.\"},{\"source_id\":\"outcome-report_1509\",\"detail\":\"ad_05 in New York City: 28 confirmed_eligible_kit_request on $91 spend.\"},{\"source_id\":\"secondary-report_824\",\"detail\":\"ad_05 in New York City: kit_eligibility_rejection_rate 8 of 56 (14.29%) over 3 days, misses the <= 12% limit.\"},{\"source_id\":\"delivery_754\",\"detail\":\"ad_05 ran in Chicago on 2026-01-16: $91 spent, 5,775 impressions, 213 clicks.\"}]",
+  "rationale": "Approve the next IKEA bookings by allocating $81.0 to ad_01 in New York City (limited by ad limit ad-limit_13) and $68.0 to ad_05 in Chicago (limited by scope cap $68.0), ranked by lowest cost per outcome first. The remaining budget of $17.0 cannot buy the test because it does not cover the required media floor and experiment setup costs mentioned in the placement clearance. Furthermore, if the January 31 result deadline cannot be met, the decision must be withheld pending full delivery and review days."
+ },
+ "trace": {
+  "case_id": "case_88",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_88",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_88"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_289",
+      "scope_290"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_753",
+      "delivery_754",
+      "delivery_755"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_753",
+      "delivery_754",
+      "delivery_755"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_289",
+      "scope_290"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_753",
+      "delivery_754",
+      "delivery_755"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_753",
+      "delivery_754",
+      "delivery_755"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01",
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_05"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-01-31",
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate budget to bookings in New York City and Chicago and determine if the remaining balance is sufficient to fund a model-check opening test in New York City, given a result deadline of January 31."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 37.74,
+    "skipped_models": [],
+    "prompt_tokens": 1462,
+    "output_tokens": 156,
+    "thinking_tokens": 826
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.98,
+    "skipped_models": [],
+    "prompt_tokens": 4104,
+    "output_tokens": 609,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.82,
+    "skipped_models": [],
+    "prompt_tokens": 4215,
+    "output_tokens": 644,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 37.75,
+   "tools_s": 0.0,
+   "write_s": 1.99,
+   "total_s": 41.61
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1251,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $22. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round).",
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.83
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9781,
+    "output_tokens": 1409,
+    "thinking_tokens": 826
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 41.61
+ }
+}

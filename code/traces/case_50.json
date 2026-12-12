@@ -1,0 +1,286 @@
+{
+ "row": {
+  "case_id": "case_50",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_287\"},\"allocation_usd\":47},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_288\"},\"allocation_usd\":68}]",
+  "unallocated_budget_usd": 51,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_287\"},\"spend_usd\":91.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_287\"},\"spend_usd\":91.0,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_288\"},\"spend_usd\":91.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"New York City test\",\"Chicago roll-out\"],\"varied\":[\"market and dresser model check visibility\"],\"held_fixed\":[\"creative\",\"CTA\",\"objective\",\"secondary limit\"],\"decision_rule\":\"Both arms can report by January 31 if cost per confirmed eligible kit request remains favorable and the kit eligibility rejection rate stays at or below 12.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_50\",\"detail\":\"IKEA New York City test and rollout in New York City and Chicago with budget $166.0\"},{\"source_id\":\"scope_287\",\"detail\":\"New York City scope with max spend $99.0\"},{\"source_id\":\"scope_288\",\"detail\":\"Chicago scope with max spend $68.0\"},{\"source_id\":\"ad-limit_10\",\"detail\":\"Signed placement clearance, test slot January 28, media floor $22, readout setup $6, and 2-day reporting window\"},{\"source_id\":\"ad_01\",\"detail\":\"IKEA ad copy “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and requ…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_05\",\"detail\":\"IKEA ad copy “Anchoring furniture keeps homes safer Make your home safer Safer homes start here”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_750\",\"detail\":\"ad_01 ran in New York City on 2026-01-16: $91 spent, 5,365 impressions, 174 clicks.\"},{\"source_id\":\"outcome-report_1499\",\"detail\":\"ad_01 in New York City: 21 confirmed_eligible_kit_request on $91 spend.\"},{\"source_id\":\"secondary-report_819\",\"detail\":\"ad_01 in New York City: kit_eligibility_rejection_rate 4 of 48 (8.33%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_752\",\"detail\":\"ad_05 ran in New York City on 2026-01-16: $91 spent, 6,185 impressions, 252 clicks.\"},{\"source_id\":\"outcome-report_1503\",\"detail\":\"ad_05 in New York City: 28 confirmed_eligible_kit_request on $91 spend.\"},{\"source_id\":\"secondary-report_821\",\"detail\":\"ad_05 in New York City: kit_eligibility_rejection_rate 8 of 56 (14.29%) over 3 days, misses the <= 12% limit.\"},{\"source_id\":\"delivery_751\",\"detail\":\"ad_05 ran in Chicago on 2026-01-16: $91 spent, 5,775 impressions, 213 clicks.\"},{\"source_id\":\"outcome-report_1501\",\"detail\":\"ad_05 in Chicago: 15 confirmed_eligible_kit_request on $91 spend.\"},{\"source_id\":\"secondary-report_820\",\"detail\":\"ad_05 in Chicago: kit_eligibility_rejection_rate 4 of 45 (8.89%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "Book the baseline allocation: $47 for ad_01 in New York City (limited by ad limit ad-limit_10) followed by $68 for ad_05 in Chicago (limited by scope cap $68), ranked by lowest cost per outcome first. The signed New York placement quote prices the test and supports reporting by January 31, allowing both arms to meet the deadline."
+ },
+ "trace": {
+  "case_id": "case_50",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_50",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_50"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_287",
+      "scope_288"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_750",
+      "delivery_751",
+      "delivery_752"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_750",
+      "delivery_751",
+      "delivery_752"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_287",
+      "scope_288"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_750",
+      "delivery_751",
+      "delivery_752"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_750",
+      "delivery_751",
+      "delivery_752"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01",
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_160"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1295,
+    "output_tokens": 435,
+    "thinking_tokens": 577
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_160"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_01"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1301,
+    "output_tokens": 264,
+    "thinking_tokens": 796
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-01-31",
+   "question_asks": [
+    "propose_test",
+    "forecast"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_01"
+    }
+   ],
+   "reasoning": "The user wants to initiate an A/B test in NYC and Chicago, requiring a feasibility check on reporting timelines and pricing based on a specific placement quote."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.21,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1462,
+    "output_tokens": 223,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.75,
+    "skipped_models": [],
+    "prompt_tokens": 4348,
+    "output_tokens": 456,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 69.28,
+   "tools_s": 10.94,
+   "write_s": 1.77,
+   "total_s": 82.04
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1254,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 8406,
+    "output_tokens": 1378,
+    "thinking_tokens": 1373
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash"
+  ],
+  "wall_s": 82.04
+ }
+}

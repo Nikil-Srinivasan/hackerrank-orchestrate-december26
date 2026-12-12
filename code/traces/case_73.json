@@ -1,0 +1,224 @@
+{
+ "row": {
+  "case_id": "case_73",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1100\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1100\"},\"spend_usd\":373.04,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1100\"},\"spend_usd\":373.04,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_73\",\"detail\":\"Campaign 29 budget of $125.0, objective cost_per_outcome, success event first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12.0%, as of 2026-10-10\"},{\"source_id\":\"delivery_1988\",\"detail\":\"Reference extract delivery_1988 showing ad_135 in scope_1099 with unavailable outcomes and failure rate\"},{\"source_id\":\"scope_1100\",\"detail\":\"Northeast US facebook_feed web en-US 18+ scope is eligible with a max spend of $125.0\"},{\"source_id\":\"outcome-report_4172\",\"detail\":\"Ad 135 cost per outcome $4.91 in scope 1100\"},{\"source_id\":\"secondary-report_2050\",\"detail\":\"Ad 135 secondary first_exercise_test_failure_rate 10.0% meeting the limit\"},{\"source_id\":\"ad_135\",\"detail\":\"Cursor ad copy “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’…”, CTA “Open the starter exercise”, with linked creative.\"},{\"source_id\":\"delivery_1987\",\"detail\":\"ad_136 ran in West Coast on 2026-09-01: $439.32 spent, 39,068 impressions, 1,362 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1985\",\"detail\":\"ad_135 ran in Northeast on 2026-09-29: $373.04 spent, 36,416 impressions, 744 clicks.\"},{\"source_id\":\"delivery_1986\",\"detail\":\"ad_136 ran in Northeast on 2026-09-29: $373.04 spent, 23,618 impressions, 643 clicks.\"},{\"source_id\":\"outcome-report_4174\",\"detail\":\"ad_136 in Northeast: 60 first_submitted_review_of_passing_agent_change on $373.04 spend.\"},{\"source_id\":\"secondary-report_2051\",\"detail\":\"ad_136 in Northeast: first_exercise_test_failure_rate 20 of 204 (9.8%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "A past campaign report such as delivery_1988 does not provide a usable benchmark because its primary and secondary results are unavailable by the cutoff. For this client, allocate the full $125.00 budget to ad_135 in scope_1100 (Northeast) at $125.00, limited by the scope cap. It ranks first based on the lowest cost per outcome of $4.91 while meeting the secondary test failure rate limit of 10.0%."
+ },
+ "trace": {
+  "case_id": "case_73",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_73",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_73"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1099",
+      "scope_1100",
+      "scope_1101"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1987",
+      "delivery_1988",
+      "delivery_1985",
+      "delivery_1986"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1987",
+      "delivery_1988",
+      "delivery_1985",
+      "delivery_1986"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1099",
+      "scope_1100",
+      "scope_1101"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1987",
+      "delivery_1988",
+      "delivery_1985",
+      "delivery_1986"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1987",
+      "delivery_1988",
+      "delivery_1985",
+      "delivery_1986"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking to compare current performance against a past campaign (delivery_1988) to establish a benchmark and determine the optimal budget allocation for the specified success event."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.18,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1516,
+    "output_tokens": 158,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.78,
+    "skipped_models": [],
+    "prompt_tokens": 3998,
+    "output_tokens": 462,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 89.64,
+   "tools_s": 0.0,
+   "write_s": 1.79,
+   "total_s": 91.46
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1303,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5514,
+    "output_tokens": 620,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 91.46
+ }
+}

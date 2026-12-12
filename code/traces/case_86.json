@@ -1,0 +1,344 @@
+{
+ "row": {
+  "case_id": "case_86",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1106\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1106\"},\"spend_usd\":791.44,\"qualifying_outcomes\":101,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_209\",\"scope\":{\"scope_id\":\"scope_1106\"},\"spend_usd\":791.44,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_208\",\"element\":\"video opening\",\"reference\":\"00:02.219–00:03.1\",\"proposed_change\":\"Move the train scene where a woman and a bald man with glasses sit on the subway and the man holds up a Hershey's bar earlier in the video playback.\",\"reason\":\"This segment earned the highest cta_clicks_per_100_playbacks (0.67) and shows content worth moving earlier.\",\"source_id\":\"video-segment_608\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_86\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\"],\"held_fixed\":[\"eligible randomized audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"Arm 01 (ad_209) cost $10.55 per outcome with a 7.41% secondary rate (32/432 substitutions), meeting the <=10.0% limit. Arm 02 (ad_208) cost $7.84 per outcome with a 6.52% secondary rate (24/368 substitutions), also meeting the <=10.0% limit. Both arms confirmed.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"man holding bar shown earlier\"],\"varied\":[\"opening scene timing\"],\"held_fixed\":[\"Northeast audience\",\"copy\",\"CTA\",\"offer\",\"destination\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per retained order with featured creme bar and the featured bar substitution rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_86\",\"detail\":\"Northeast retail partner wants one Hershey's Creme Bar creative; $160 budget; secondary limit featured_bar_substitution_rate <= 10.0%\"},{\"source_id\":\"scope_1106\",\"detail\":\"Northeast / US / youtube_in_feed / iOS / en-US eligible with max spend $160.0\"},{\"source_id\":\"ad-limit_867\",\"detail\":\"Ad_208 capped at $160 by signed trafficking handoff effective 2026-05-06\"},{\"source_id\":\"outcome-report_5250\",\"detail\":\"Ad_208 produced 101 outcomes at $7.84 cost per outcome\"},{\"source_id\":\"secondary-report_2059\",\"detail\":\"Ad_208 substitution rate was 6.52% (24/368)\"},{\"source_id\":\"outcome-report_5251\",\"detail\":\"Ad_209 produced 75 outcomes at $10.55 cost per outcome\"},{\"source_id\":\"secondary-report_2060\",\"detail\":\"Ad_209 substitution rate was 7.41% (32/432)\"},{\"source_id\":\"ab-test_86\",\"detail\":\"Completed A/B comparison between arm_01 (ad_209) and arm_02 (ad_208)\"},{\"source_id\":\"video-segment_608\",\"detail\":\"Segment from 00:02.219 to 00:03.1 for delivery_1995 with 0.67 cta clicks per 100 playbacks\"},{\"source_id\":\"ad-limit_868\",\"detail\":\"ad_209 in Northeast capped at $160 from 2026-05-06: Signed trafficking handoff for both trial variants in this placement. The commuter-story placement m\"},{\"source_id\":\"ad_208\",\"detail\":\"Hershey’s ad copy “Check which featured HERSHEY’S Creme Bars are available at a participating retailer.”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1997\",\"detail\":\"ad_130 ran in Midwest on 2026-04-10: $835.44 spent, 78,368 impressions, 3,713 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1995\",\"detail\":\"ad_208 ran in Northeast on 2026-04-24: $791.44 spent, 65,523 impressions, 1,581 clicks.\"},{\"source_id\":\"delivery_1996\",\"detail\":\"ad_209 ran in Northeast on 2026-04-24: $791.44 spent, 68,196 impressions, 2,059 clicks.\"}]",
+  "rationale": "Allocate the $160 budget entirely to ad_208 in scope_1106 (Northeast), limited by ad limit ad-limit_867 ($160). Ad_208 ranks first because it achieved a lower cost per outcome ($7.84) compared to ad_209 ($10.55). Both completed arms met the 10.0% secondary substitution limit. Live today with ad_208 based on the active 2026-05-06 trafficking handoff."
+ },
+ "trace": {
+  "case_id": "case_86",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_86",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_86"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1106",
+      "scope_1107"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1997",
+      "delivery_1995",
+      "delivery_1996"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1997",
+      "delivery_1995",
+      "delivery_1996"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1106",
+      "scope_1107"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1997",
+      "delivery_1995",
+      "delivery_1996"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1997",
+      "delivery_1995",
+      "delivery_1996"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_130"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_208"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_209"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_208"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_208"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1516,
+    "output_tokens": 725,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_208"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_209"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_178"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4404,
+    "output_tokens": 1648,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_178"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_209"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 724,
+    "output_tokens": 444,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_209"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_208"
+    },
+    "n_results": 3
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_208"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_209"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_208"
+    }
+   ],
+   "reasoning": "The user wants to analyze the A/B test results for the Northeast region, identify the winning creative by citing specific visual or textual details (timestamps/copy), and propose a subsequent test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 68.37,
+    "skipped_models": [],
+    "prompt_tokens": 1636,
+    "output_tokens": 246,
+    "thinking_tokens": 1475
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 3.34,
+    "skipped_models": [],
+    "prompt_tokens": 6264,
+    "output_tokens": 1193,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 71.81,
+   "tools_s": 3.97,
+   "write_s": 3.36,
+   "total_s": 79.2
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1391,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 5,
+    "prompt_tokens": 14544,
+    "output_tokens": 4256,
+    "thinking_tokens": 1475
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 79.2
+ }
+}

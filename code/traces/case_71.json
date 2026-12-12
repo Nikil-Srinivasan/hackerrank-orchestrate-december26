@@ -1,0 +1,411 @@
+{
+ "row": {
+  "case_id": "case_71",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1094\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"video segment\",\"reference\":\"00:34.61–00:35.8\",\"proposed_change\":\"Move the high-engagement segment featuring outdoor running and music listening earlier in the video structure.\",\"reason\":\"This segment achieved 0.68 CTA clicks per 100 playbacks with an 88.71% retention rate, indicating strong viewer interest.\",\"source_id\":\"video-segment_560\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_71\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"Arm 01 (ad_200) achieved a cost per outcome of $13.45 with a 6.67% secondary return rate (20/300), meeting the limit. Arm 02 (ad_201) achieved a cost per outcome of $9.94 with a 6.35% secondary return rate (20/315), meeting the limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current running sequence\",\"earlier high-retention segment\"],\"varied\":[\"timing of the high-engagement running and listening segment\"],\"held_fixed\":[\"California audience\",\"instagram_feed placement\",\"iOS\",\"en-US\",\"Shop now CTA\",\"offer\",\"destination\"],\"decision_rule\":\"Switch if the edit lowers the cost per retained eligible Soundgear Clips order and the seven-day return rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_71\",\"detail\":\"JBL California open-ear placement and budget of $150.0\"},{\"source_id\":\"scope_1094\",\"detail\":\"California instagram_feed iOS eligible scope with max spend $150.0\"},{\"source_id\":\"ad_200\",\"detail\":\"Ad variant 200 with training-story video footage\"},{\"source_id\":\"ad_201\",\"detail\":\"Ad variant 201 with training-story video footage\"},{\"source_id\":\"ab-test_71\",\"detail\":\"Completed A/B comparison between arm_01 and arm_02\"},{\"source_id\":\"outcome-report_5234\",\"detail\":\"Arm 01 outcome report showing $13.45 per outcome\"},{\"source_id\":\"secondary-report_2044\",\"detail\":\"Arm 01 secondary return rate of 6.67%\"},{\"source_id\":\"outcome-report_5235\",\"detail\":\"Arm 02 outcome report showing $9.94 per outcome\"},{\"source_id\":\"secondary-report_2045\",\"detail\":\"Arm 02 secondary return rate of 6.35%\"},{\"source_id\":\"ad-limit_820\",\"detail\":\"Ad limit of $150.0 for ad_201\"},{\"source_id\":\"video-segment_560\",\"detail\":\"High-performing video segment for ad_201 with 0.68 cta clicks per 100 playbacks\"},{\"source_id\":\"ad-limit_819\",\"detail\":\"ad_200 in California capped at $150 from 2026-07-15: Signed trafficking handoff for both trial variants in this placement. The training-story slot needs \"},{\"source_id\":\"delivery_1980\",\"detail\":\"ad_181 ran in Florida on 2026-06-17: $757.35 spent, 54,094 impressions, 2,118 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1978\",\"detail\":\"ad_200 ran in California on 2026-06-23: $685.71 spent, 58,936 impressions, 1,659 clicks.\"},{\"source_id\":\"delivery_1979\",\"detail\":\"ad_201 ran in California on 2026-06-23: $685.71 spent, 64,839 impressions, 1,576 clicks.\"}]",
+  "rationale": "Allocate $150.0 to ad_201 in California (scope_1094) as it ranks first by lowest cost per outcome ($9.94 versus $13.45 for ad_200) while keeping the secondary return rate at 6.35%, well below the 10.0% limit. Both completed trial arms confirmed valid performance under the signed trafficking handoff. Propose an A/B test moving the high-engagement running segment earlier in the rollout-ready creative."
+ },
+ "trace": {
+  "case_id": "case_71",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_71",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_71"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1094",
+      "scope_1095"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1980",
+      "delivery_1978",
+      "delivery_1979"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1980",
+      "delivery_1978",
+      "delivery_1979"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1094",
+      "scope_1095"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1980",
+      "delivery_1978",
+      "delivery_1979"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1980",
+      "delivery_1978",
+      "delivery_1979"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_181"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_200"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_201"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_77",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_77"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_167",
+      "scope_168"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_584",
+      "delivery_585",
+      "delivery_586"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_584",
+      "delivery_585",
+      "delivery_586"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_167",
+      "scope_168"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_584",
+      "delivery_585",
+      "delivery_586"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_584",
+      "delivery_585",
+      "delivery_586"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_158"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_200"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5106,
+    "output_tokens": 1191,
+    "thinking_tokens": 1126
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_200"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_201"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_201"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": true,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5106,
+    "output_tokens": 1191,
+    "thinking_tokens": 1126
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_201"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_201"
+    },
+    "n_results": 3
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "propose_test",
+    "creative_edit",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_200"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_201"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_201"
+    }
+   ],
+   "reasoning": "The user wants to determine the winning ad version for the California placement based on trial results and visual evidence, and then propose a specific creative edit for a follow-up A/B test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 77.35,
+    "skipped_models": [],
+    "prompt_tokens": 1631,
+    "output_tokens": 253,
+    "thinking_tokens": 1706
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.77,
+    "skipped_models": [],
+    "prompt_tokens": 7343,
+    "output_tokens": 1171,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.07,
+   "plan_s": 103.97,
+   "tools_s": 13.7,
+   "write_s": 2.78,
+   "total_s": 120.52
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1382,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 14080,
+    "output_tokens": 2615,
+    "thinking_tokens": 2832
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 5106,
+    "output_tokens": 1191,
+    "thinking_tokens": 1126
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 120.52
+ }
+}

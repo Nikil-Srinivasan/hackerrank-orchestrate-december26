@@ -1,0 +1,571 @@
+{
+ "row": {
+  "case_id": "case_41",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_147\",\"element\":\"caption opening line\",\"reference\":\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"proposed_change\":\"Open the caption with “Find a participating Secret Santa poster to start your gift claim.”\",\"reason\":\"Adding this specific opening line to the caption drove the improvement in confirmed free-gift claims.\",\"source_id\":\"ab-test_41\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_41\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (“Find a participating Secret Santa poster to start your gift claim.”)\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_147) with the opening copy edit achieved a confirmed cost per outcome of $3.80 with a 6.86% rejected eligible area claim rate (49 out of 714), meeting the <= 8.0% limit. Arm A (control ad_21) had a cost per outcome of $8.64 and a secondary rate of 7.27% (56 out of 770).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control opening\",\"find a participating secret santa poster opening\"],\"varied\":[\"caption opening line\"],\"held_fixed\":[\"Greater London audience\",\"media asset\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per confirmed eligible gift claim and the rejected eligible area claim rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_41\",\"detail\":\"The account team credits a single creative edit for the improvement in confirmed free-gift claims with a budget of $135.00.\"},{\"source_id\":\"ab-test_41\",\"detail\":\"A/B comparison between ad_21 and ad_147 in Greater London.\"},{\"source_id\":\"outcome-report_1144\",\"detail\":\"Ad_147 produced 175 outcomes at $3.80 cost per outcome in Greater London.\"},{\"source_id\":\"secondary-report_634\",\"detail\":\"Ad_147 secondary rejected eligible area claim rate was 6.86% (49 of 714).\"},{\"source_id\":\"outcome-report_1142\",\"detail\":\"Ad_21 produced 77 outcomes at $8.64 cost per outcome in Greater London.\"},{\"source_id\":\"secondary-report_633\",\"detail\":\"Ad_21 secondary rejected eligible area claim rate was 7.27% (56 of 770).\"},{\"source_id\":\"scope_140\",\"detail\":\"Eligible Greater London placement, spend cap $135.\"},{\"source_id\":\"ad_147\",\"detail\":\"Cadbury ad copy “Find a participating Secret Santa poster to start your gift claim.\\nWhat if you could send …”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_545\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-23: $565.53 spent, 43,529 impressions, 3,566 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_20\",\"detail\":\"Peer ad from Lindt, used as a benchmark only.\"},{\"source_id\":\"delivery_726\",\"detail\":\"Peer Lindt delivery in Greater London (facebook_feed) on 2026-12-01: $358.64 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2050\",\"detail\":\"Peer Lindt delivery in Greater London (facebook_feed) on 2026-12-02: $735.84 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2096\",\"detail\":\"Peer Lindt delivery in Greater London (facebook_feed) on 2026-12-02: $895.70 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_727\",\"detail\":\"Peer Lindt delivery in West Midlands (instagram_feed) on 2026-12-03: $516.15 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_544\",\"detail\":\"ad_147 ran in Greater London on 2026-11-23: $665.35 spent, 54,681 impressions, 3,533 clicks.\"},{\"source_id\":\"delivery_543\",\"detail\":\"ad_21 ran in Greater London on 2026-11-23: $665.35 spent, 54,681 impressions, 3,081 clicks.\"}]",
+  "rationale": "Book ad_147 in Greater London for $135.00, limited by the scope cap $135. It ranks first with the lowest cost per outcome of $3.80 while meeting the secondary limit of 6.86% <= 8.0%. We can claim that adding the opening caption line “Find a participating Secret Santa poster to start your gift claim.” drove the improvement in confirmed gift claims, and this successful edit can be repeated across other eligible regions."
+ },
+ "trace": {
+  "case_id": "case_41",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_41",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_41"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_140",
+      "scope_141"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_543",
+      "delivery_544",
+      "delivery_545"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_543",
+      "delivery_544",
+      "delivery_545"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_37"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_140",
+      "scope_141"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_655",
+      "scope_656"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_38"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_36"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_543",
+      "delivery_544",
+      "delivery_545"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_329",
+      "scope_330"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1379"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_655",
+      "scope_656"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_543",
+      "delivery_544",
+      "delivery_545"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_329",
+      "scope_330"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1379"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_147"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_147"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 763,
+    "output_tokens": 571,
+    "thinking_tokens": 947
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_147"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding",
+    "peer_benchmark"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_147"
+    },
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to identify which specific creative edit drove the improvement in gift claims and determine if this successful creative element can be replicated elsewhere by comparing it against peer benchmarks."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.0,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1492,
+    "output_tokens": 195,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.02,
+    "skipped_models": [],
+    "prompt_tokens": 5701,
+    "output_tokens": 531,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.31,
+    "skipped_models": [],
+    "prompt_tokens": 5771,
+    "output_tokens": 890,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.06,
+   "plan_s": 12.33,
+   "tools_s": 27.2,
+   "write_s": 2.04,
+   "total_s": 43.96
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1289,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.33
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 13727,
+    "output_tokens": 2187,
+    "thinking_tokens": 947
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash"
+  ],
+  "wall_s": 43.96
+ }
+}

@@ -1,0 +1,401 @@
+{
+ "row": {
+  "case_id": "case_128",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":91,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":154,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"caption opening line\",\"reference\":\"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\"proposed_change\":\"Add the opening line: “Check holiday pickup availability for this Apple Watch before you order.”\",\"reason\":\"The A/B test in Twin Cities compares ad_09 (control) and ad_145 (treatment with the added opening line). The team wants to evaluate whether this proposed creative edit can be applied before the next flight.\",\"source_id\":\"ab-test_128\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_128\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening line\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm 1 (control ad_09) achieved 91 confirmed outcomes at $8.95 per outcome with a confirmed secondary late gift fulfillment rate of 5.49% (35/637), meeting the <= 6.0% limit. Arm 2 (treatment ad_145) achieved 154 confirmed outcomes at $5.29 per outcome, but its secondary late gift fulfillment rate report is pending and settles on 2026-12-23.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_09 control\",\"ad_145 treatment\"],\"varied\":[\"caption opening line\"],\"held_fixed\":[\"Twin Cities audience\",\"platform and placement\",\"media asset\",\"offer\",\"CTA\",\"total spend\"],\"decision_rule\":\"Apply the proposed creative edit if ad_145 lowers cost per net fulfilled featured Apple unit and its seven-day late gift fulfillment rate stays at or below 6.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_128\",\"detail\":\"Case review for net fulfilled featured Apple units in Twin Cities with a $125 budget and decision deadline of 2026-12-22.\"},{\"source_id\":\"scope_133\",\"detail\":\"Twin Cities scope eligible with max spend $125.\"},{\"source_id\":\"ab-test_128\",\"detail\":\"A/B test comparing ad_09 and ad_145 in Twin Cities.\"},{\"source_id\":\"outcome-report_1120\",\"detail\":\"ad_09 produced 91 confirmed outcomes.\"},{\"source_id\":\"secondary-report_621\",\"detail\":\"ad_09 secondary rate was 5.49%, meeting the limit.\"},{\"source_id\":\"outcome-report_1122\",\"detail\":\"ad_145 produced 154 confirmed outcomes.\"},{\"source_id\":\"secondary-report_622\",\"detail\":\"ad_145 secondary rate is pending and settles on 2026-12-23.\"},{\"source_id\":\"ad_09\",\"detail\":\"Target ad copy “Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See …”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_534\",\"detail\":\"ad_11 ran in Chicago on 2026-12-05: $692.65 spent, 53,901 impressions, 2,510 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_532\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-05: $814.87 spent, 50,095 impressions, 1,838 clicks.\"},{\"source_id\":\"delivery_533\",\"detail\":\"ad_145 ran in Twin Cities on 2026-12-05: $814.87 spent, 50,095 impressions, 2,129 clicks.\"}]",
+  "rationale": "Book ad_09 in Twin Cities for $125, limited by the scope cap. The team cannot apply the proposed creative edit (ad_145) in Twin Cities before the next flight because its secondary late gift fulfillment rate report is pending and does not settle until 2026-12-23, which is past the 2026-12-22 decision deadline. Therefore, ad_145 remains unfunded for today's allocation."
+ },
+ "trace": {
+  "case_id": "case_128",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_128",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_128"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_133",
+      "scope_134"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_532",
+      "delivery_533",
+      "delivery_534"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_532",
+      "delivery_533",
+      "delivery_534"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_133",
+      "scope_134"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_532",
+      "delivery_533",
+      "delivery_534"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_532",
+      "delivery_533",
+      "delivery_534"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_02",
+     "as_of": "2026-12-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_145"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_198"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_09"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1315,
+    "output_tokens": 478,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_145"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_198"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1515,
+    "output_tokens": 775,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_198"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_199"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_199"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": true,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1515,
+    "output_tokens": 775,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_199"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_198"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_145"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1328,
+    "output_tokens": 516,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_145"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-12-22",
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_09"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_145"
+    }
+   ],
+   "reasoning": "The user is requesting an analysis of the A/B test results for specific Apple units and wants to determine if a creative edit can be implemented in the Twin Cities region before the campaign flight ends."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.53,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1500,
+    "output_tokens": 213,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.12,
+    "skipped_models": [],
+    "prompt_tokens": 5421,
+    "output_tokens": 725,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.51,
+    "skipped_models": [],
+    "prompt_tokens": 5491,
+    "output_tokens": 1063,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.06,
+   "plan_s": 14.5,
+   "tools_s": 3.13,
+   "write_s": 2.15,
+   "total_s": 22.37
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1310,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.53
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 6,
+    "prompt_tokens": 16570,
+    "output_tokens": 3770,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1515,
+    "output_tokens": 775,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 22.37
+ }
+}

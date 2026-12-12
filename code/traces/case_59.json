@@ -1,0 +1,202 @@
+{
+ "row": {
+  "case_id": "case_59",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_340\"},\"spend_usd\":1024.2,\"qualifying_outcomes\":220,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_59\",\"detail\":\"Campaign budget is $135.00 with objective net_value and secondary limit paid_pickup_cancellation_rate <= 8.0%\"},{\"source_id\":\"scope_340\",\"detail\":\"Los Angeles scope_340 is eligible with max spend $135.00\"},{\"source_id\":\"ad-limit_737\",\"detail\":\"Signed terms for ad_101: $9.20 contribution per qualifying order before incentive\"},{\"source_id\":\"ad-limit_739\",\"detail\":\"Signed terms for ad_102: $6.30 contribution per qualifying order before incentive\"},{\"source_id\":\"secondary-report_901\",\"detail\":\"ad_101 secondary cancellation rate is 6.19% (60/970), meeting the limit <= 8.0%\"},{\"source_id\":\"secondary-report_900\",\"detail\":\"ad_102 secondary cancellation rate is 5.88% (47/799), meeting the limit <= 8.0%\"},{\"source_id\":\"delivery_833\",\"detail\":\"ad_102 ran in Ho Chi Minh City on 2026-07-10: $1,024.20 spent, 120,744 impressions, 3,127 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_832\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-10: $1,024.20 spent, 71,155 impressions, 2,996 clicks.\"},{\"source_id\":\"outcome-report_1668\",\"detail\":\"ad_101 in Los Angeles: 160 fulfilled_paid_featured_tiramisu_drink_order on $1,024.20 spend.\"},{\"source_id\":\"delivery_831\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-10: $1,024.20 spent, 88,982 impressions, 1,658 clicks.\"},{\"source_id\":\"outcome-report_1666\",\"detail\":\"ad_102 in Los Angeles: 220 fulfilled_paid_featured_tiramisu_drink_order on $1,024.20 spend.\"}]",
+  "rationale": "Leave the budget unallocated at $135.00 because neither ad option provides a positive net value under the given reservation prices and contributions. Both ads in Los Angeles meet the secondary paid pickup cancellation rate limit of 8.0%."
+ },
+ "trace": {
+  "case_id": "case_59",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_59",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_59"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_340",
+      "scope_341"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_831",
+      "delivery_832",
+      "delivery_833"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_831",
+      "delivery_832",
+      "delivery_833"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_340",
+      "scope_341"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_831",
+      "delivery_832",
+      "delivery_833"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_831",
+      "delivery_832",
+      "delivery_833"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine the optimal budget allocation by projecting net value for different booking options, considering reservation prices, historical performance, and a secondary cancellation rate constraint."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 56.09,
+    "skipped_models": [],
+    "prompt_tokens": 1614,
+    "output_tokens": 130,
+    "thinking_tokens": 1273
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.57,
+    "skipped_models": [],
+    "prompt_tokens": 4182,
+    "output_tokens": 416,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 56.1,
+   "tools_s": 0.0,
+   "write_s": 1.58,
+   "total_s": 57.74
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1410,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5796,
+    "output_tokens": 546,
+    "thinking_tokens": 1273
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 57.74
+ }
+}

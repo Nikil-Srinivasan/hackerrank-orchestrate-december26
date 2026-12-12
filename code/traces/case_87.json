@@ -1,0 +1,305 @@
+{
+ "row": {
+  "case_id": "case_87",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_87\",\"detail\":\"Budget is $130, objective is cost per first fulfilled attributed app order with secondary seven day uninstall rate <= 10.0%\"},{\"source_id\":\"scope_360\",\"detail\":\"Seattle scope eligible with max spend $130\"},{\"source_id\":\"ad-limit_77\",\"detail\":\"Ad limit for ad_12 at $65\"},{\"source_id\":\"outcome-report_1737\",\"detail\":\"ad_12 confirmed cost per outcome of $5.99 with 13 outcomes\"},{\"source_id\":\"secondary-report_931\",\"detail\":\"ad_12 secondary 7-day uninstall rate 7.84% meets limit\"},{\"source_id\":\"outcome-report_1738\",\"detail\":\"ad_13 primary result is pending and settles on 2026-06-05, with 0 outcomes (< 11)\"},{\"source_id\":\"ad_12\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”.\"},{\"source_id\":\"delivery_862\",\"detail\":\"ad_12 ran in Seattle on 2026-05-22: $77.87 spent, 6,585 impressions, 300 clicks.\"},{\"source_id\":\"delivery_861\",\"detail\":\"ad_13 ran in Seattle on 2026-05-22: $77.87 spent, 5,365 impressions, 260 clicks.\"},{\"source_id\":\"secondary-report_930\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 9 of 122 (7.38%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate $65 to ad_12 in scope_360 (Seattle) as it is ranked first by lowest cost per outcome ($5.99) and meets the secondary uninstall limit (7.84%), but is capped at $65 by ad limit ad-limit_77. Ad_13 is excluded because its primary result is pending and it has too few outcomes (0 < 11)."
+ },
+ "trace": {
+  "case_id": "case_87",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_87",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_87"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_360"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_861",
+      "delivery_862"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_861",
+      "delivery_862"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_360"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_861",
+      "delivery_862"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_861",
+      "delivery_862"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_87",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_87"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_360"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_861",
+      "delivery_862"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_861",
+      "delivery_862"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_360"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_861",
+      "delivery_862"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_861",
+      "delivery_862"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 11,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $130, with a specific constraint that unproven options require at least 11 confirmed outcomes before they can be funded."
+  },
+  "overrides": {
+   "min_outcomes": 11
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 65.22,
+    "skipped_models": [],
+    "prompt_tokens": 1395,
+    "output_tokens": 134,
+    "thinking_tokens": 711
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.41,
+    "skipped_models": [],
+    "prompt_tokens": 3500,
+    "output_tokens": 346,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 65.23,
+   "tools_s": 0.0,
+   "write_s": 1.43,
+   "total_s": 66.74
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1233,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 4895,
+    "output_tokens": 480,
+    "thinking_tokens": 711
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 66.74
+ }
+}

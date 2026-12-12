@@ -1,0 +1,371 @@
+{
+ "row": {
+  "case_id": "case_52",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_191\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_191\"},\"spend_usd\":211.32,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_191\"},\"spend_usd\":352.23,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_193\"},\"spend_usd\":140.91,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_71\",\"element\":\"storefront image crop\",\"reference\":\"full uncropped image\",\"proposed_change\":\"Display only the top 76% of the height of the common storefront photo (nashik-scooping-parlour-1931441694681199.jpg) showing the interior and signage.\",\"reason\":\"Comply with the signed storefront artwork clearance for the next booking.\",\"source_id\":\"ad-limit_703\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_52\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “Visit the Panchvati parlour in Nashik for this campaign.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"],\"finding\":\"Arm_01 (ad_71) achieved 48 outcomes at a cost of $7.34 per outcome with a 9.17% invalid campaign code rate (30/327), meeting the limit. Arm_02 (ad_167) achieved 81 outcomes at a cost of $4.35 per outcome with an 8.41% invalid campaign code rate (27/321), meeting the limit. Both arms met the secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_52\",\"detail\":\"Nashik receipt pilot, $150 budget, and secondary limit <= 10.0% invalid campaign code rate.\"},{\"source_id\":\"ab-test_52\",\"detail\":\"Completed A/B comparison between arm_01 and arm_02.\"},{\"source_id\":\"scope_191\",\"detail\":\"Nashik eligible scope with $150 max spend.\"},{\"source_id\":\"ad-limit_703\",\"detail\":\"Ad limit for ad_71 capping spend at $150 and requiring the top 76% height render of the storefront photo.\"},{\"source_id\":\"outcome-report_1298\",\"detail\":\"ab-test_52 arm_01 (ad_71) outcomes: 48 outcomes on $352.23 spend.\"},{\"source_id\":\"secondary-report_714\",\"detail\":\"ab-test_52 arm_01 (ad_71) secondary metric: 30 of 327 (9.17%), confirmed.\"},{\"source_id\":\"outcome-report_1300\",\"detail\":\"ab-test_52 arm_02 (ad_167) outcomes: 81 outcomes on $352.23 spend.\"},{\"source_id\":\"outcome-report_1302\",\"detail\":\"ab-test_52 arm_02 (ad_167) outcomes: 81 outcomes on $352.23 spend.\"},{\"source_id\":\"secondary-report_715\",\"detail\":\"ab-test_52 arm_02 (ad_167) secondary metric: 27 of 321 (8.41%), confirmed.\"},{\"source_id\":\"secondary-report_716\",\"detail\":\"ab-test_52 arm_02 (ad_167) secondary metric: 27 of 321 (8.41%), confirmed.\"},{\"source_id\":\"ad-limit_704\",\"detail\":\"ad_167 in Nashik capped at $150 from 2026-05-21: For the next Nashik placement, the only cleared render of the common storefront photo is the top 76%\"},{\"source_id\":\"ad_71\",\"detail\":\"Amul ad copy “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_624\",\"detail\":\"ad_72 ran in Parbhani on 2026-03-19: $299.37 spent, 51,550 impressions, 2,376 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_623\",\"detail\":\"ad_167 ran in Nashik on 2026-03-19: $140.91 spent, 24,074 impressions, 1,178 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_622\",\"detail\":\"ad_167 ran in Nashik on 2026-03-19: $211.32 spent, 36,109 impressions, 1,428 clicks.\"},{\"source_id\":\"delivery_621\",\"detail\":\"ad_71 ran in Nashik on 2026-03-19: $352.23 spent, 60,183 impressions, 1,992 clicks.\"}]",
+  "rationale": "Book ad_71 in Nashik (scope_191) for $150, limited by ad limit ad-limit_703 ($150) and ranked first due to the lowest cost per outcome ($7.34). Unallocated budget is $0.0. For the next booking, display only the top 76% of the common storefront photo height as required by the signed artwork clearance."
+ },
+ "trace": {
+  "case_id": "case_52",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_52",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_52"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_191",
+      "scope_192",
+      "scope_193"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_621",
+      "delivery_622",
+      "delivery_623",
+      "delivery_624"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_621",
+      "delivery_622",
+      "delivery_623",
+      "delivery_624"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_191",
+      "scope_192",
+      "scope_193"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_621",
+      "delivery_622",
+      "delivery_623",
+      "delivery_624"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_621",
+      "delivery_622",
+      "delivery_623",
+      "delivery_624"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_167"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_57",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_57"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1084",
+      "scope_1085",
+      "scope_1086"
+     ],
+     "as_of": "2026-03-15"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1966",
+      "delivery_1967",
+      "delivery_1964",
+      "delivery_1965"
+     ],
+     "as_of": "2026-03-15"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1966",
+      "delivery_1967",
+      "delivery_1964",
+      "delivery_1965"
+     ],
+     "as_of": "2026-03-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1084",
+      "scope_1085",
+      "scope_1086"
+     ],
+     "as_of": "2026-03-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1966",
+      "delivery_1967",
+      "delivery_1964",
+      "delivery_1965"
+     ],
+     "as_of": "2026-03-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1966",
+      "delivery_1967",
+      "delivery_1964",
+      "delivery_1965"
+     ],
+     "as_of": "2026-03-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_06",
+     "as_of": "2026-03-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_167"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1288,
+    "output_tokens": 484,
+    "thinking_tokens": 1060
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_167"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_71"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_167"
+    }
+   ],
+   "reasoning": "The user wants to allocate budget for the next slot based on the Nashik pilot results, reconcile performance data to determine credits, and verify artwork requirements for the creative."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 51.4,
+    "skipped_models": [],
+    "prompt_tokens": 1652,
+    "output_tokens": 202,
+    "thinking_tokens": 975
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.28,
+    "skipped_models": [],
+    "prompt_tokens": 6058,
+    "output_tokens": 710,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 51.41,
+   "tools_s": 28.82,
+   "write_s": 2.3,
+   "total_s": 82.57
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1373,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 8998,
+    "output_tokens": 1396,
+    "thinking_tokens": 2035
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 82.57
+ }
+}

@@ -1,0 +1,315 @@
+{
+ "row": {
+  "case_id": "case_43",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_333\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_333\"},\"spend_usd\":82.98,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_333\"},\"spend_usd\":82.98,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_43\",\"detail\":\"Commit the last $160 today for retained Fold8 switcher orders before the booking deadline of 2026-03-27 with at least 9 confirmed outcomes and eligibility return rate <= 10.0%.\"},{\"source_id\":\"scope_333\",\"detail\":\"California / US / instagram_feed / iOS / en-US with max spend $160.00.\"},{\"source_id\":\"outcome-report_1643\",\"detail\":\"Ad ad_41 produced 20 confirmed outcomes at $4.15 per outcome.\"},{\"source_id\":\"secondary-report_889\",\"detail\":\"Ad ad_41 return rate is 7.14% (4 of 56), which meets the <= 10.0% limit.\"},{\"source_id\":\"outcome-report_1641\",\"detail\":\"Ad ad_42 produced 11 confirmed outcomes at $7.54 per outcome.\"},{\"source_id\":\"secondary-report_890\",\"detail\":\"Ad ad_42 return rate is 7.41% (6 of 81), which meets the <= 10.0% limit.\"},{\"source_id\":\"ad-limit_71\",\"detail\":\"Ad ad_42 in scope_333 is capped at $80 by ad limit effective 2026-03-23.\"},{\"source_id\":\"ad_41\",\"detail\":\"Samsung ad copy “Curious what happens to your group chats when you switch? See how conversations carry over…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_820\",\"detail\":\"ad_41 ran in California on 2026-03-13: $82.98 spent, 4,901 impressions, 146 clicks.\"},{\"source_id\":\"delivery_821\",\"detail\":\"ad_42 ran in California on 2026-03-13: $82.98 spent, 8,662 impressions, 252 clicks.\"}]",
+  "rationale": "Commit the $160 budget to ad_41 in scope_333 (California) because it ranks first with the lowest cost per outcome at $4.15 and meets both the outcome threshold of 9 confirmed outcomes and the 10% secondary return rate limit (7.14%). Ad ad_42 is capped at $80 and has a higher cost per outcome of $7.54, making ad_41 the optimal choice to exhaust the remaining $160 allocation under the scope cap of $160."
+ },
+ "trace": {
+  "case_id": "case_43",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_43",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_43"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_333"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_820",
+      "delivery_821"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_820",
+      "delivery_821"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_333"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_820",
+      "delivery_821"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_820",
+      "delivery_821"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09",
+     "as_of": "2026-03-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_43",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_43"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_333"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_820",
+      "delivery_821"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_820",
+      "delivery_821"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_333"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_820",
+      "delivery_821"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_820",
+      "delivery_821"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09",
+     "as_of": "2026-03-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 9,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-03-27",
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to allocate the remaining $160 budget to the campaign while ensuring the selected options meet a minimum threshold of 9 confirmed outcomes and adhere to the return rate limit before the booking deadline."
+  },
+  "overrides": {
+   "min_outcomes": 9
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 12.28,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1402,
+    "output_tokens": 172,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.84,
+    "skipped_models": [],
+    "prompt_tokens": 3456,
+    "output_tokens": 510,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.07,
+   "plan_s": 22.15,
+   "tools_s": 0.0,
+   "write_s": 1.86,
+   "total_s": 24.12
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1236,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 4858,
+    "output_tokens": 682,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 24.12
+ }
+}

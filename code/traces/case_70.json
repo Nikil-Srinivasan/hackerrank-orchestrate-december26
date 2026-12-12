@@ -1,0 +1,305 @@
+{
+ "row": {
+  "case_id": "case_70",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_70\",\"detail\":\"Commit the last $125 today for retained eligible Air Monarch IV orders under 10% return rate limit.\"},{\"source_id\":\"scope_351\",\"detail\":\"California scope with eligible status.\"},{\"source_id\":\"outcome-report_1703\",\"detail\":\"ad_92 produced 19 confirmed outcomes at $4.18 cost per outcome.\"},{\"source_id\":\"secondary-report_915\",\"detail\":\"ad_92 met secondary return rate limit at 7.89% (3/38).\"},{\"source_id\":\"outcome-report_1701\",\"detail\":\"ad_93 produced 10 confirmed outcomes at $7.95 cost per outcome.\"},{\"source_id\":\"secondary-report_916\",\"detail\":\"ad_93 met secondary return rate limit at 7.69% (3/39).\"},{\"source_id\":\"ad-limit_73\",\"detail\":\"ad_93 in California capped at $62 from 2026-09-22: Current approved ceiling for this delivery line.\"},{\"source_id\":\"ad_92\",\"detail\":\"Nike ad copy “A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_846\",\"detail\":\"ad_92 ran in California on 2026-09-12: $79.45 spent, 5,725 impressions, 184 clicks.\"},{\"source_id\":\"delivery_847\",\"detail\":\"ad_93 ran in California on 2026-09-12: $79.45 spent, 7,705 impressions, 216 clicks.\"}]",
+  "rationale": "Allocate the entire $125 budget to ad_92 in scope_351 (California) ranked by lowest cost per outcome first ($4.18 per outcome). Both ad_92 and ad_93 meet the requirement of at least 8 confirmed outcomes and stay well under the 10.0% secondary return rate limit, but ad_92 is more cost-effective."
+ },
+ "trace": {
+  "case_id": "case_70",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_70",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_70"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_351"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_846",
+      "delivery_847"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_846",
+      "delivery_847"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_351"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_846",
+      "delivery_847"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_846",
+      "delivery_847"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_70",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_70"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_351"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_846",
+      "delivery_847"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_846",
+      "delivery_847"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_351"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_846",
+      "delivery_847"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_846",
+      "delivery_847"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 8,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $125, with a specific requirement of at least 8 confirmed outcomes before funding any unproven options."
+  },
+  "overrides": {
+   "min_outcomes": 8
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 52.15,
+    "skipped_models": [],
+    "prompt_tokens": 1377,
+    "output_tokens": 129,
+    "thinking_tokens": 862
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.48,
+    "skipped_models": [],
+    "prompt_tokens": 3420,
+    "output_tokens": 335,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 52.17,
+   "tools_s": 0.0,
+   "write_s": 1.5,
+   "total_s": 53.79
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1195,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 4797,
+    "output_tokens": 464,
+    "thinking_tokens": 862
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 53.79
+ }
+}

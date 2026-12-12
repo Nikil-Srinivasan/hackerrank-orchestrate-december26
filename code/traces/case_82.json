@@ -1,0 +1,261 @@
+{
+ "row": {
+  "case_id": "case_82",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"allocation_usd\":53}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"spend_usd\":407.45,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"spend_usd\":407.45,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"reference\":\"00:00–00:27\",\"proposed_change\":\"Show a passing test result before the demo preview in the opening sequence.\",\"reason\":\"Test whether showing a passing test result first increases first submitted reviews of passing agent changes while keeping test failures at or below 12.0%.\",\"source_id\":\"ad_135\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"passing test result shown first\"],\"varied\":[\"showing a passing test result before the demo preview\"],\"held_fixed\":[\"audience\",\"placement\",\"CTA\",\"copy\",\"spend\"],\"decision_rule\":\"Switch to the variant if it lowers cost per first submitted review of a passing agent change and first exercise test failure rate remains at or below 12.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_82\",\"detail\":\"$125 remaining budget and draft creative question about showing a passing test result before the demo preview.\"},{\"source_id\":\"scope_1381\",\"detail\":\"Northeast scope eligible with max spend $125.0.\"},{\"source_id\":\"scope_1382\",\"detail\":\"West Coast scope eligible with max spend $125.0.\"},{\"source_id\":\"ad_135\",\"detail\":\"ad_135 details and creative inspection.\"},{\"source_id\":\"ad_136\",\"detail\":\"ad_136 details and creative inspection.\"},{\"source_id\":\"ad-limit_490\",\"detail\":\"ad_135 spend clearance capped at $72 effective 2026-10-05.\"},{\"source_id\":\"ad-limit_491\",\"detail\":\"ad_136 spend clearance capped at $53 effective 2026-10-05.\"},{\"source_id\":\"delivery_2376\",\"detail\":\"ad_135 ran in Northeast on 2026-09-09: $407.45 spent, 39,662 impressions, 1,125 clicks.\"},{\"source_id\":\"outcome-report_4988\",\"detail\":\"ad_135 in Northeast: 80 first_submitted_review_of_passing_agent_change on $407.45 spend.\"},{\"source_id\":\"secondary-report_2387\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 60 of 660 (9.09%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_2377\",\"detail\":\"ad_136 ran in West Coast on 2026-09-09: $407.45 spent, 21,668 impressions, 632 clicks.\"},{\"source_id\":\"outcome-report_4990\",\"detail\":\"ad_136 in West Coast: 50 first_submitted_review_of_passing_agent_change on $407.45 spend.\"},{\"source_id\":\"secondary-report_2388\",\"detail\":\"ad_136 in West Coast: first_exercise_test_failure_rate 36 of 344 (10.47%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "Allocate the $125 budget using the baseline ranking: order 1 places $72 into ad_135 in the Northeast, limited by ad limit ad-limit_490 ($72), and order 2 places $53 into ad_136 in the West Coast, limited by ad limit ad-limit_491 ($53). This fully allocates the $125 budget by prioritizing the lowest cost per outcome first. To test the second variant, compare the current opening against an edit showing a passing test result before the demo preview, measuring success by cost per qualifying outcome and holding the secondary test failure rate at or below 12.0%."
+ },
+ "trace": {
+  "case_id": "case_82",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_82",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_82"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1381",
+      "scope_1382"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2376",
+      "delivery_2377"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2376",
+      "delivery_2377"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1381",
+      "scope_1382"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2376",
+      "delivery_2377"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2376",
+      "delivery_2377"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_135"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 2757,
+    "output_tokens": 205,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-10-09",
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_135"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_136"
+    }
+   ],
+   "reasoning": "The client wants to allocate remaining budget for the next week and needs a recommendation for an A/B test regarding the ad creative's messaging about passing test results."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.18,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1630,
+    "output_tokens": 214,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.3,
+    "skipped_models": [],
+    "prompt_tokens": 4849,
+    "output_tokens": 772,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 36.78,
+   "tools_s": 1.64,
+   "write_s": 2.31,
+   "total_s": 40.75
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1383,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9236,
+    "output_tokens": 1191,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 40.75
+ }
+}

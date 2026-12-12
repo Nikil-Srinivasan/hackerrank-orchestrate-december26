@@ -1,0 +1,202 @@
+{
+ "row": {
+  "case_id": "case_67",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_349\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_349\"},\"spend_usd\":958.08,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"net_value\",\"value\":2401.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_349\"},\"spend_usd\":958.08,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":3745.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_67\",\"detail\":\"Maximize net value from retained eligible Coastal Collection orders with a $155 budget and 8.0% return rate limit.\"},{\"source_id\":\"scope_349\",\"detail\":\"New York instagram_feed iOS 55+ scope with a $155 max spend cap.\"},{\"source_id\":\"outcome-report_1695\",\"detail\":\"Ad 124 net value outcome report showing $3,745.92 from 112 outcomes.\"},{\"source_id\":\"secondary-report_913\",\"detail\":\"Ad 124 return rate of 6.32% (12 returns out of 190 denominator).\"},{\"source_id\":\"ad_124\",\"detail\":\"Bose ad copy “QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coa…”, CTA “Check availability”, with linked creative.\"},{\"source_id\":\"delivery_845\",\"detail\":\"ad_123 ran in Osaka on 2026-05-31: $958.08 spent, 62,157 impressions, 1,327 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_843\",\"detail\":\"ad_123 ran in New York on 2026-05-31: $958.08 spent, 75,144 impressions, 2,093 clicks.\"},{\"source_id\":\"outcome-report_1696\",\"detail\":\"ad_123 in New York: 80 retained_eligible_coastal_collection_order on $958.08 spend.\"},{\"source_id\":\"secondary-report_912\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 28 of 488 (5.74%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_844\",\"detail\":\"ad_124 ran in New York on 2026-05-31: $958.08 spent, 48,637 impressions, 882 clicks.\"}]",
+  "rationale": "The discrepancy between total orders placed and the final result is accounted for by returns within the 7-day window. Allocate the remaining $155 budget entirely to ad_124 in New York, ranked first because it delivers the highest net value per dollar ($3.91) while comfortably meeting the 8.0% return rate limit at 6.32%."
+ },
+ "trace": {
+  "case_id": "case_67",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_67",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_67"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_349",
+      "scope_350"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_843",
+      "delivery_844",
+      "delivery_845"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_843",
+      "delivery_844",
+      "delivery_845"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_349",
+      "scope_350"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_843",
+      "delivery_844",
+      "delivery_845"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_843",
+      "delivery_844",
+      "delivery_845"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [],
+   "reasoning": "The client wants to understand the discrepancy between total orders placed and the final retained orders (accounting for returns) and seeks a recommendation for allocating the remaining $155 budget."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 49.33,
+    "skipped_models": [],
+    "prompt_tokens": 1427,
+    "output_tokens": 135,
+    "thinking_tokens": 916
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.46,
+    "skipped_models": [],
+    "prompt_tokens": 3664,
+    "output_tokens": 331,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 52.41,
+   "tools_s": 0.0,
+   "write_s": 1.48,
+   "total_s": 53.92
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1229,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5091,
+    "output_tokens": 466,
+    "thinking_tokens": 916
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 53.93
+ }
+}

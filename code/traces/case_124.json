@@ -1,0 +1,252 @@
+{
+ "row": {
+  "case_id": "case_124",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_381\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_381\"},\"spend_usd\":383.05,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_381\"},\"spend_usd\":454.85,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"video opening\",\"reference\":\"00:01–00:06\",\"proposed_change\":\"Open with the prompt box showing 'Create a shared shift schedule with attendance and leave' and the schedule interface.\",\"reason\":\"Revise the creative for ad_113 following the disappointing launch with zero confirmed outcomes, focusing on the core prompt and schedule building flow.\",\"source_id\":\"case_124\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_113 creative\",\"revised ad_113 creative\"],\"varied\":[\"creative hook and opening sequence\"],\"held_fixed\":[\"audience\",\"placement\",\"copy\",\"budget\"],\"decision_rule\":\"Switch if the revised creative achieves a settled cost per verified first published working project and keeps the post-publish verification failure rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_124\",\"detail\":\"Client asks whether to revise the next creative after a disappointing launch for verified first published working projects, with $145.0 budget.\"},{\"source_id\":\"scope_381\",\"detail\":\"Northeast / US / linkedin_feed / iOS / en-US scope eligible with max spend $145.0.\"},{\"source_id\":\"outcome-report_1813\",\"detail\":\"ad_113 in scope_381 produced 0 confirmed outcomes.\"},{\"source_id\":\"secondary-report_962\",\"detail\":\"ad_113 secondary post-publish verification failure rate was 7.41%.\"},{\"source_id\":\"ad-limit_83\",\"detail\":\"ad_114 in Northeast capped at $72.\"},{\"source_id\":\"ad_114\",\"detail\":\"Lovable ad copy “Start with the example brief and build a working version in Lovable. Check the starter wor…”, with linked creative.\"},{\"source_id\":\"ad_113\",\"detail\":\"Lovable ad copy “Ready to share your first Lovable project? Verify that the required workflow works, then p…”, with linked creative.\"},{\"source_id\":\"delivery_895\",\"detail\":\"ad_113 ran in West Coast on 2026-01-11: $191.55 spent, 17,571 impressions, 431 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_893\",\"detail\":\"ad_113 ran in Northeast on 2026-01-20: $383.05 spent, 31,440 impressions, 1,075 clicks.\"},{\"source_id\":\"delivery_894\",\"detail\":\"ad_114 ran in Northeast on 2026-01-20: $454.85 spent, 28,955 impressions, 914 clicks.\"},{\"source_id\":\"outcome-report_1811\",\"detail\":\"ad_114 in Northeast: 50 verified_first_published_working_project on $454.85 spend.\"},{\"source_id\":\"secondary-report_963\",\"detail\":\"ad_114 in Northeast: post_publish_verification_failure_rate 40 of 535 (7.48%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book ad_114 in the Northeast for $72, limited by ad limit ad-limit_83, as it is the only fundable option with a confirmed cost per outcome of $9.10. We can commit $72 to ad_114 while leaving $73 unallocated. The test for ad_113 should be followed up with a creative revision since its current cohort has a settled count of zero outcomes."
+ },
+ "trace": {
+  "case_id": "case_124",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_124",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_124"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_381",
+      "scope_382"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_895",
+      "delivery_893",
+      "delivery_894"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_895",
+      "delivery_893",
+      "delivery_894"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_381",
+      "scope_382"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_895",
+      "delivery_893",
+      "delivery_894"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_895",
+      "delivery_893",
+      "delivery_894"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24",
+     "as_of": "2026-02-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_196"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_113"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1520,
+    "output_tokens": 589,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_113"
+    }
+   ],
+   "reasoning": "The client is evaluating whether to revise the creative for ad_113 due to poor performance and is requesting a recommendation for a follow-up test based on specific outcome criteria."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 0.88,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1473,
+    "output_tokens": 172,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.89,
+    "skipped_models": [],
+    "prompt_tokens": 4380,
+    "output_tokens": 620,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 69.39,
+   "tools_s": 1.57,
+   "write_s": 7.53,
+   "total_s": 78.53
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1273,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 7373,
+    "output_tokens": 1381,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 78.53
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "row": {
+  "case_id": "case_91",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_313\"},\"allocation_usd\":83},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_314\"},\"allocation_usd\":64}]",
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_313\"},\"spend_usd\":109.0,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_313\"},\"spend_usd\":109.0,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":14.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_314\"},\"spend_usd\":109.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"copy\",\"reference\":\"Schedule a test post\\nOpen on the calendar\",\"proposed_change\":\"Schedule a test post\\nOpen on the calendar\\nPublish to both channels\",\"reason\":\"Test a text-only prompt variation requiring publication to both channels for first-time workspaces.\",\"source_id\":\"ad_58\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current text prompt\",\"updated text prompt for two-channel publishing\"],\"varied\":[\"workspace prompt text\"],\"held_fixed\":[\"US Eastern audience\",\"web placement\",\"language\",\"age band\"],\"decision_rule\":\"Switch if the text-only A/B test lowers cost per first confirmed two-channel cross-post and the two-channel publication failure rate stays at or below 12.0% after both arms settle.\",\"estimated_cost_usd\":48,\"available_for_test_usd\":27,\"fits_budget\":false}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_91\",\"detail\":\"Campaign 13 budget $174.0, objective cost_per_outcome, success event first_confirmed_two_channel_cross_post, secondary metric two_channel_publication_failure_rate <= 12.0%\"},{\"source_id\":\"scope_313\",\"detail\":\"US Eastern scope_313 max spend $101.0\"},{\"source_id\":\"scope_314\",\"detail\":\"US Pacific scope_314 max spend $64.0\"},{\"source_id\":\"ad_58\",\"detail\":\"ad_58 in US Eastern is funded at $83.0 limited by ad limit ad-limit_49\"},{\"source_id\":\"ad_61\",\"detail\":\"ad_61 in US Pacific is funded at $64.0 limited by scope cap\"},{\"source_id\":\"ad-limit_49\",\"detail\":\"ad_58 in US Eastern capped at $83.\"},{\"source_id\":\"delivery_789\",\"detail\":\"ad_58 ran in US Eastern on 2026-03-27: $109 spent, 7,945 impressions, 222 clicks.\"},{\"source_id\":\"outcome-report_1577\",\"detail\":\"ad_58 in US Eastern: 26 first_confirmed_two_channel_cross_post on $109 spend.\"},{\"source_id\":\"secondary-report_858\",\"detail\":\"ad_58 in US Eastern: two_channel_publication_failure_rate 5 of 53 (9.43%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_791\",\"detail\":\"ad_61 ran in US Eastern on 2026-03-27: $109 spent, 8,765 impressions, 300 clicks.\"},{\"source_id\":\"outcome-report_1581\",\"detail\":\"ad_61 in US Eastern: 33 first_confirmed_two_channel_cross_post on $109 spend.\"},{\"source_id\":\"secondary-report_860\",\"detail\":\"ad_61 in US Eastern: two_channel_publication_failure_rate 9 of 61 (14.75%) over 3 days, misses the <= 12% limit.\"},{\"source_id\":\"delivery_790\",\"detail\":\"ad_61 ran in US Pacific on 2026-03-27: $109 spent, 8,355 impressions, 261 clicks.\"},{\"source_id\":\"outcome-report_1579\",\"detail\":\"ad_61 in US Pacific: 20 first_confirmed_two_channel_cross_post on $109 spend.\"},{\"source_id\":\"secondary-report_859\",\"detail\":\"ad_61 in US Pacific: two_channel_publication_failure_rate 5 of 50 (10.0%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "Fund ad_58 in US Eastern for $83 and ad_61 in US Pacific for $64 according to the baseline booking order, ranking lowest cost per outcome first. The remaining unallocated budget of $27.0 supports a test slot of at least $24 per arm in US Eastern. The budget and decision deadline of 2026-04-10 support this comparison."
+ },
+ "trace": {
+  "case_id": "case_91",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_91",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_91"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_313",
+      "scope_314"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_789",
+      "delivery_790",
+      "delivery_791"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_789",
+      "delivery_790",
+      "delivery_791"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_313",
+      "scope_314"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_789",
+      "delivery_790",
+      "delivery_791"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_789",
+      "delivery_790",
+      "delivery_791"
+     ],
+     "as_of": "2026-04-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_13",
+     "as_of": "2026-04-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_61"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 24.0,
+    "total_usd": null,
+    "n_arms": 2,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "ab_finding",
+    "forecast",
+    "timestamp"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to fund existing rollout placements in US Eastern and Pacific and propose a new A/B test in US Eastern with a minimum spend of $24 per arm, while verifying if the remaining budget and deadline support the test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 109.73,
+    "skipped_models": [],
+    "prompt_tokens": 1510,
+    "output_tokens": 216,
+    "thinking_tokens": 1969
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.07,
+    "skipped_models": [],
+    "prompt_tokens": 3926,
+    "output_tokens": 655,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 109.74,
+   "tools_s": 0.0,
+   "write_s": 2.09,
+   "total_s": 111.86
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1318,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5436,
+    "output_tokens": 871,
+    "thinking_tokens": 1969
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 111.86
+ }
+}

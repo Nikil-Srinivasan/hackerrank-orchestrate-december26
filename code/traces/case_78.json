@@ -1,0 +1,399 @@
+{
+ "row": {
+  "case_id": "case_78",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_218\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1104\"},\"spend_usd\":518.14,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_219\",\"element\":\"product presentation\",\"reference\":\"air-monarch-on-and-off-field-1362780035846833.jpg\",\"proposed_change\":\"Maintain the white Nike Air Monarch IV sneaker with navy accents against a white background.\",\"reason\":\"Preserves the approved SKU presentation showing a light upper and contrasting Swoosh under the signed trafficking handoff.\",\"source_id\":\"ad-limit_927\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_78\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the served ad catalog and export to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"Arm 01 (ad_218) achieved a cost per outcome of $7.51 with a 7.14% return rate (23/322), meeting the <=10.0% secondary limit. Arm 02 (ad_219) achieved a cost per outcome of $5.57 with a 7.02% return rate (28/399), also meeting the secondary limit and winning on cost per outcome.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current white and navy presentation\",\"alternative lighting or lifestyle crop\"],\"varied\":[\"product background or lighting while keeping the white SKU presentation\"],\"held_fixed\":[\"California audience\",\"google_display placement\",\"iOS\",\"en-US\",\"Shop Now CTA\"],\"decision_rule\":\"Switch if the follow-up edit lowers cost per retained eligible Air Monarch IV order and the 7-day return rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_78\",\"detail\":\"California Air Monarch IV placement budget allocation and success criteria\"},{\"source_id\":\"scope_1104\",\"detail\":\"California scope eligible for Google Display iOS\"},{\"source_id\":\"ad_219\",\"detail\":\"Winning ad variant featuring the white Nike Air Monarch IV with navy accents\"},{\"source_id\":\"ad_218\",\"detail\":\"Alternative ad variant featuring the black Nike Air Monarch IV\"},{\"source_id\":\"ad-limit_927\",\"detail\":\"Ad limit and signed trafficking handoff for ad_219 effective 2026-09-24\"},{\"source_id\":\"ab-test_78\",\"detail\":\"Completed A/B test comparing arm_01 and arm_02\"},{\"source_id\":\"outcome-report_5270\",\"detail\":\"Confirmed outcome report for ad_219 showing $5.57 cost per outcome\"},{\"source_id\":\"secondary-report_2056\",\"detail\":\"Confirmed secondary return rate report for ad_219 showing 7.02%\"},{\"source_id\":\"outcome-report_5271\",\"detail\":\"ab-test_78 arm_01 (ad_218) outcomes: 69 outcomes on $518.14 spend.\"},{\"source_id\":\"secondary-report_2057\",\"detail\":\"ab-test_78 arm_01 (ad_218) secondary metric: 23 of 322 (7.14%), confirmed.\"},{\"source_id\":\"ad-limit_928\",\"detail\":\"ad_218 in California capped at $125 from 2026-09-24: Signed trafficking handoff for both trial variants in this placement. The white SKU display is the o\"},{\"source_id\":\"delivery_1994\",\"detail\":\"ad_173 ran in New York on 2026-07-12: $546.98 spent, 51,207 impressions, 1,769 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1993\",\"detail\":\"ad_218 ran in California on 2026-07-26: $518.14 spent, 35,907 impressions, 705 clicks.\"},{\"source_id\":\"delivery_1992\",\"detail\":\"ad_219 ran in California on 2026-07-26: $518.14 spent, 66,481 impressions, 1,211 clicks.\"}]",
+  "rationale": "Allocate the $125 budget entirely to ad_219 in scope_1104 (California) at $125, limited by ad limit ad-limit_927 ($125). Ad_219 ranks first due to its lower cost per outcome of $5.57 compared to ad_218 ($7.51), while both meet the 10.0% secondary return rate limit. Count one paid and fulfilled eligible Air Monarch IV order once it is retained after the 7-day returns window."
+ },
+ "trace": {
+  "case_id": "case_78",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_78",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_78"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1104",
+      "scope_1105"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1994",
+      "delivery_1992",
+      "delivery_1993"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1994",
+      "delivery_1992",
+      "delivery_1993"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1104",
+      "scope_1105"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1994",
+      "delivery_1992",
+      "delivery_1993"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1994",
+      "delivery_1992",
+      "delivery_1993"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_173"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_218"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_219"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_81",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_81"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_355"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_853",
+      "delivery_854"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_853",
+      "delivery_854"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_355"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_853",
+      "delivery_854"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_853",
+      "delivery_854"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_218"
+    },
+    "model": "gemini-3.6-flash",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1280,
+    "output_tokens": 227,
+    "thinking_tokens": 730
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_218"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_219"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_219"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily limit 20 reached"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1280,
+    "output_tokens": 224,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_219"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "ab_finding",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_218"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_219"
+    }
+   ],
+   "reasoning": "The user wants to analyze the results of a completed A/B test, identify the winning creative by citing specific visual or text details, allocate the budget, and propose a subsequent creative edit and follow-up test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 35.75,
+    "skipped_models": [],
+    "prompt_tokens": 1622,
+    "output_tokens": 226,
+    "thinking_tokens": 932
+   },
+   {
+    "phase": "write",
+    "error": "gemini-3.5-flash-lite: invalid JSON: Expecting property name enclosed in double quotes: line 37 column 7 (char 1285)"
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.59,
+    "skipped_models": [],
+    "prompt_tokens": 5346,
+    "output_tokens": 836,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 35.75,
+   "tools_s": 19.81,
+   "write_s": 5.47,
+   "total_s": 61.07
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1396,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 9528,
+    "output_tokens": 1513,
+    "thinking_tokens": 1662
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 61.07
+ }
+}

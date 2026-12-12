@@ -21,6 +21,7 @@ from pathlib import Path
 
 import llm
 import tools
+import facts as facts_mod
 from facts import build_facts
 
 CODE_DIR = Path(__file__).resolve().parent
@@ -167,6 +168,93 @@ def _plan_facts_view(facts: dict) -> str:
     return json.dumps(view, ensure_ascii=False, separators=(",", ":"), default=str)
 
 
+def room_after_booking(facts: dict, allocations: list[dict]) -> dict:
+    """What is left after a booking, computed in code: per eligible scope its cap, amount booked and
+    room left, the ad-limit room of every bookable option there, and where extra budget could go."""
+    opts = _option_index(facts)
+    booked_scope, booked_pair = {}, {}
+    for a in allocations:
+        sid = a["scope"]["scope_id"]
+        booked_scope[sid] = booked_scope.get(sid, 0) + a["allocation_usd"]
+        booked_pair[(a["ad_variant_id"], sid)] = a["allocation_usd"]
+    budget = facts["request"].get("budget_usd") or 0
+    unalloc = round(budget - sum(booked_pair.values()), 2)
+    scopes, next_dollar = [], []
+    objective = facts["request"].get("objective")
+    fundable = sorted((o for o in facts["options"] if o["fundable"]), key=lambda o: facts_mod._rank_key(o, objective))
+    for sc in facts["scopes"]:
+        if sc.get("eligible") != 1:
+            continue
+        sid, cap = sc["scope_id"], sc.get("max_spend_usd")
+        booked = round(booked_scope.get(sid, 0), 2)
+        room = None if cap is None else round(max(cap - booked, 0), 2)
+        bookable = []
+        for o in fundable:
+            if o["scope_id"] != sid:
+                continue
+            lim = (o["active_limit"] or {}).get("max_spend_usd")
+            pair_booked = booked_pair.get((o["ad_id"], sid), 0)
+            pair_room = room if lim is None else (round(max(lim - pair_booked, 0), 2) if room is None
+                                                  else round(max(min(lim - pair_booked, room), 0), 2))
+            bookable.append({"ad": o["ad_id"], "booked_usd": pair_booked,
+                             "ad_limit_usd": lim, "room_usd": pair_room})
+            if pair_room is None or pair_room >= 1:
+                next_dollar.append(f"{o['ad_id']} in {sid}")
+        scopes.append({"scope": sid, "where": sc.get("region") or sc.get("country"),
+                       "scope_cap_usd": cap, "booked_usd": booked,
+                       "room_usd": room if cap is not None else "no scope cap",
+                       "at_cap": cap is not None and room < 1,
+                       "bookable_options": bookable})
+    return {"unallocated_budget_usd": unalloc, "scopes": scopes,
+            "extra_budget_could_go_to": next_dollar[:5] or ["nowhere: every bookable option is at a cap"]}
+
+
+_ROOM_YES = re.compile(r"\b(room|headroom|spare|capacity to|could (?:absorb|take)|can (?:absorb|take)|more budget|"
+                       r"additional budget|extra (?:dollar|budget|spend)|next dollar|another dollar|"
+                       r"(?:below|under) (?:its|the) (?:scope )?cap|not (?:yet )?(?:at|hit|reached) (?:its|the) cap)\b", re.I)
+_ROOM_NO = re.compile(r"\b(no (?:more )?(?:room|headroom|capacity)|at (?:its|the) (?:scope )?cap|(?:hit|hits|reached|reaches|"
+                      r"fills|filled|maxed out) (?:its|the) (?:scope )?cap|fully (?:booked|used|allocated)|is full|maxed)\b", re.I)
+_ROOM_AMOUNT = re.compile(r"\$\s?(\d[\d,]*(?:\.\d+)?)\s+(?:of\s+)?(?:room|headroom|left|remaining|unused)", re.I)
+
+
+def room_claim_problems(text: str, facts: dict, room: dict) -> list[str]:
+    """Clauses of the rationale that claim room / no room / an amount of room in one scope,
+    checked against room_after_booking. Clauses naming several scopes or an ad limit are skipped."""
+    names = {}
+    counts = {}
+    for sc in facts["scopes"]:
+        n = sc.get("region") or sc.get("country")
+        if n:
+            counts[n] = counts.get(n, 0) + 1
+    by_id = {r["scope"]: r for r in room["scopes"]}
+    for r in room["scopes"]:
+        if r["where"] and counts.get(r["where"]) == 1:
+            names[r["where"]] = r["scope"]
+    out = []
+    for clause in re.split(r"(?<=[.;!?])\s+|,\s+|\s+(?:while|whereas|but|and then)\s+", text or ""):
+        refs = {sid for sid in by_id if re.search(rf"\b{re.escape(sid)}\b", clause)}
+        refs |= {sid for n, sid in names.items() if re.search(rf"\b{re.escape(n)}\b", clause)}
+        # skip clauses about an ad limit or about the secondary metric ("4 points of room at 5.9%")
+        if len(refs) != 1 or re.search(r"\blimit\b|ad-limit|%|\bpoints?\b|percent", clause, re.I):
+            continue
+        r = by_id[refs.pop()]
+        room_usd = r["room_usd"]
+        has_room = room_usd == "no scope cap" or room_usd >= 1
+        what = (f"{r['where']} ({r['scope']}) has no scope cap" if room_usd == "no scope cap" else
+                f"{r['where']} ({r['scope']}) has {_usd(room_usd)} of room (cap {_usd(r['scope_cap_usd'])}, "
+                f"booked {_usd(r['booked_usd'])})")
+        quote = clause.strip()[:140]
+        if _ROOM_NO.search(clause) and has_room:
+            out.append(f"The rationale says \"{quote}\", but after this booking {what}.")
+        elif _ROOM_YES.search(clause) and not _ROOM_NO.search(clause) and not has_room:
+            out.append(f"The rationale says \"{quote}\", but after this booking {what}.")
+        for m in _ROOM_AMOUNT.finditer(clause):
+            amt = float(m.group(1).replace(",", ""))
+            if room_usd != "no scope cap" and abs(amt - room_usd) >= 0.5:
+                out.append(f"The rationale says \"{quote}\", but after this booking {what}.")
+    return list(dict.fromkeys(out))
+
+
 def _baseline_view(facts: dict) -> dict:
     """The baseline as a numbered booking order (the order code filled it in), with each
     booking's metrics and what limited the amount."""
@@ -198,6 +286,7 @@ def _baseline_view(facts: dict) -> dict:
         spent += amt
         scope_used[o["scope_id"]] = scope_used.get(o["scope_id"], 0) + amt
     return {"booking_order": order, "unallocated_budget_usd": base["unallocated_budget_usd"],
+            "room_after_booking": room_after_booking(facts, base["allocations"]),
             "ranking_rule": {"cost_per_outcome": "lowest cost per outcome first",
                              "net_value": "highest net value per dollar first",
                              "max_confirmed_outcomes": "most confirmed outcomes first"}.get(
@@ -781,7 +870,9 @@ def _call_json(prompt: str, phase: str, case_id: str, required: dict, trace: dic
             return res["data"]
         except llm.LLMError as exc:
             trace["llm_calls"].append({"phase": phase, "error": str(exc)[:300]})
-            if getattr(exc, "kind", None) != "invalid_json" or attempt == 2:
+            # cache_miss (cache-only reruns): the original first attempt may have returned invalid JSON,
+            # so the answer that was used is cached under the nudged retry prompt
+            if getattr(exc, "kind", None) not in ("invalid_json", "cache_miss") or attempt == 2:
                 raise
     raise llm.LLMError("unreachable")
 
@@ -940,9 +1031,10 @@ def run_case(case_id: str, requests_file: str = "marketing_requests.csv", use_ll
         known = _known_amounts(facts, allocs, unalloc, comps, ab_pooled, plan)
         bad = unverified_amounts([rationale] + [c.get("finding", "") or "" for c in comps]
                                  + [c.get("decision_rule", "") or "" for c in comps], known)
+        room_bad = room_claim_problems(rationale, facts, room_after_booking(facts, allocs))
         return {"allocations": allocs, "guard": guard, "unallocated": unalloc, "comparisons": comps,
                 "creative": creative, "evidence": evidence, "dropped": dropped, "rationale": rationale,
-                "unverified": bad}
+                "unverified": bad, "room_claims": room_bad}
 
     out = assemble(written if written and not trace["fallback"] else None)
 
@@ -952,6 +1044,8 @@ def run_case(case_id: str, requests_file: str = "marketing_requests.csv", use_ll
         found = [f"These dollar figures match no value in the facts: {', '.join(o['unverified'])}. Copy every "
                  "dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."] \
             if o["unverified"] else []
+        found += [p + " Every claim about remaining room, caps or where extra budget could go must match "
+                  "`room_after_booking` in the baseline." for p in o["room_claims"]]
         asks = set((plan or {}).get("question_asks") or [])
         reported = {c.get("comparison_id") for c in o["comparisons"] if c.get("status") == "analyzed"}
         missing = [t["comparison_id"] for t in ab_pooled if t["comparison_id"] not in reported]
@@ -983,6 +1077,9 @@ def run_case(case_id: str, requests_file: str = "marketing_requests.csv", use_ll
                 out = retried
         except llm.LLMError as exc:
             trace["repair_retry"] = {"before": first, "error": str(exc)[:300], "kept": "original"}
+
+    if out["room_claims"]:
+        trace["room_claims_unresolved"] = out["room_claims"]
 
     known_tests = {t["comparison_id"]: t for t in ab_pooled}
     cleaned = [c for c in out["comparisons"] if c.get("status") != "analyzed" or c.get("comparison_id") in known_tests]

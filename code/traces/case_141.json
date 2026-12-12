@@ -1,0 +1,210 @@
+{
+ "row": {
+  "case_id": "case_141",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_387\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_387\"},\"spend_usd\":898.7,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_387\"},\"spend_usd\":898.7,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":9.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_141\",\"detail\":\"Targeting fulfilled paid featured-drink orders with a paid pickup cancellation rate <= 8.0% and a $135 budget as of 2026-07-26.\"},{\"source_id\":\"scope_387\",\"detail\":\"Los Angeles scope_387 is eligible with a max spend of $135.0.\"},{\"source_id\":\"outcome-report_1837\",\"detail\":\"ad_101 in scope_387 produced outcomes at a cost of $5.62 per outcome.\"},{\"source_id\":\"secondary-report_973\",\"detail\":\"ad_101 in scope_387 achieved a paid pickup cancellation rate of 6.0% (45/750), meeting the limit.\"},{\"source_id\":\"outcome-report_1835\",\"detail\":\"ad_102 in scope_387 produced outcomes at a cost of $4.28 per outcome.\"},{\"source_id\":\"secondary-report_972\",\"detail\":\"ad_102 in scope_387 had a paid pickup cancellation rate of 9.0% (45/500), failing the 8.0% limit.\"},{\"source_id\":\"ad_101\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"delivery_905\",\"detail\":\"ad_102 ran in Orange County on 2026-06-26: $1,123.40 spent, 71,412 impressions, 2,108 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_904\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-08: $898.70 spent, 41,174 impressions, 1,686 clicks.\"},{\"source_id\":\"delivery_903\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-08: $898.70 spent, 43,549 impressions, 1,213 clicks.\"}]",
+  "rationale": "Ad 101 earns the next $135 in Los Angeles. Although ad 102 has a lower cost per outcome ($4.28 versus $5.62), it is excluded because its paid pickup cancellation rate of 9.0% exceeds the 8.0% limit. Ad 101 successfully meets the secondary limit with a 6.0% cancellation rate."
+ },
+ "trace": {
+  "case_id": "case_141",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_141",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_141"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_387",
+      "scope_388"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_905",
+      "delivery_903",
+      "delivery_904"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_905",
+      "delivery_903",
+      "delivery_904"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_387",
+      "scope_388"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_905",
+      "delivery_903",
+      "delivery_904"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_905",
+      "delivery_903",
+      "delivery_904"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking to identify which creative should receive the next budget allocation based on performance metrics and a specific secondary constraint."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.45,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1440,
+    "output_tokens": 139,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.5,
+    "skipped_models": [],
+    "prompt_tokens": 3672,
+    "output_tokens": 435,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 5.52,
+   "tools_s": 0.0,
+   "write_s": 1.51,
+   "total_s": 7.06
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1226,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5112,
+    "output_tokens": 574,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 7.06
+ }
+}

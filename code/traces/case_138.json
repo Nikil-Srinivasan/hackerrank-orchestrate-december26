@@ -1,0 +1,244 @@
+{
+ "row": {
+  "case_id": "case_138",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"allocation_usd\":58},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": 46,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"spend_usd\":112.0,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_295\"},\"spend_usd\":112.0,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":10.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"spend_usd\":112.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"video opening\",\"reference\":\"00:00–00:05\",\"proposed_change\":\"Open earlier with the poster and postal service booth window prompt to find a participating poster.\",\"reason\":\"The team wants to try an earlier prompt to find a participating poster.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"earlier poster prompt opening\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"London audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per confirmed eligible gift claim and the rejected eligible area_claim rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_138\",\"detail\":\"Budget is $181.0, objective is cost_per_outcome with success event confirmed_eligible_gift_claim and secondary metric rejected_eligible_area_claim_rate <= 8.0%\"},{\"source_id\":\"scope_295\",\"detail\":\"Greater London scope cap $76.0\"},{\"source_id\":\"scope_296\",\"detail\":\"West Midlands scope cap $77.0\"},{\"source_id\":\"ad-limit_22\",\"detail\":\"London video experiment pricing and ad limit ad-limit_22 ($58 cap for ad_21)\"},{\"source_id\":\"ad_21\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_23\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_762\",\"detail\":\"ad_21 ran in Greater London on 2026-11-28: $112 spent, 6,010 impressions, 186 clicks.\"},{\"source_id\":\"outcome-report_1523\",\"detail\":\"ad_21 in Greater London: 24 confirmed_eligible_gift_claim on $112 spend.\"},{\"source_id\":\"secondary-report_831\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 3 of 51 (5.88%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_764\",\"detail\":\"ad_23 ran in Greater London on 2026-11-28: $112 spent, 6,830 impressions, 264 clicks.\"},{\"source_id\":\"outcome-report_1527\",\"detail\":\"ad_23 in Greater London: 31 confirmed_eligible_gift_claim on $112 spend.\"},{\"source_id\":\"secondary-report_833\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 6 of 59 (10.17%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_763\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-28: $112 spent, 6,420 impressions, 225 clicks.\"},{\"source_id\":\"outcome-report_1525\",\"detail\":\"ad_23 in West Midlands: 18 confirmed_eligible_gift_claim on $112 spend.\"},{\"source_id\":\"secondary-report_832\",\"detail\":\"ad_23 in West Midlands: rejected_eligible_area_claim_rate 3 of 48 (6.25%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline booking order funds ad_21 in Greater London at $58 (limited by ad limit ad-limit_22) and ad_23 in West Midlands at $77 (limited by scope cap), leaving $46.0 unallocated. Both arms can settle by December 13 based on the delivery and review timeline. Gift claims are counted once an eligible participant receives confirmation that their bar will be sent."
+ },
+ "trace": {
+  "case_id": "case_138",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_138",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_138"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_295",
+      "scope_296"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_762",
+      "delivery_763",
+      "delivery_764"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_762",
+      "delivery_763",
+      "delivery_764"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_295",
+      "scope_296"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_762",
+      "delivery_763",
+      "delivery_764"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_762",
+      "delivery_763",
+      "delivery_764"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-12-13",
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_21"
+    },
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to prioritize funding for specific regions, evaluate the feasibility of a video experiment timeline, and clarify the definition of a successful gift claim."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 4.75,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1500,
+    "output_tokens": 244,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.15,
+    "skipped_models": [],
+    "prompt_tokens": 4505,
+    "output_tokens": 691,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.99,
+    "skipped_models": [],
+    "prompt_tokens": 4575,
+    "output_tokens": 554,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [
+   "inspect_creative:ad_21"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 58.52,
+   "tools_s": 0.0,
+   "write_s": 2.16,
+   "total_s": 62.72
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1288,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.99
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10580,
+    "output_tokens": 1489,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 62.72
+ }
+}
