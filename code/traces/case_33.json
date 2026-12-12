@@ -1,0 +1,197 @@
+{
+ "row": {
+  "case_id": "case_33",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_124\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_124\"},\"spend_usd\":40.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"copy\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"proposed_change\":\"New to Flipkart? Check the first-order offer in the app and enjoy free delivery on eligible styles delivered to your PIN code.\",\"reason\":\"Test the delivery message angle from the peer creative while keeping the rest of the first-order offer intact.\",\"source_id\":\"ad_85\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"delivery-message copy\"],\"varied\":[\"delivery message\"],\"held_fixed\":[\"Hyderabad audience\",\"CTA\",\"offer\",\"placement\",\"spend\"],\"decision_rule\":\"Switch if the delivery-message copy lowers cost per first paid delivered eligible app order and the first-order delivery failure rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_33\",\"detail\":\"Hyderabad $50 budget decision for first-order ad and objective cost_per_outcome with 10.0% secondary limit\"},{\"source_id\":\"ad_85\",\"detail\":\"Flipkart peer benchmark and baseline ad copy\"},{\"source_id\":\"ad_91\",\"detail\":\"Meesho peer ad with bundled incentive including free delivery\"},{\"source_id\":\"scope_124\",\"detail\":\"Eligible Hyderabad placement, spend cap $50.\"},{\"source_id\":\"ad_88\",\"detail\":\"Peer ad from Meesho, used as a benchmark only.\"},{\"source_id\":\"delivery_735\",\"detail\":\"Peer Meesho delivery in Pune (instagram_feed) on 2026-11-11: $424.88 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_734\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-12: $353.96 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_1984\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-10: $1,387.82 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2187\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-10: $438.52 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_737\",\"detail\":\"Peer Meesho delivery in Pune (instagram_feed) on 2026-11-10: $913.95 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_736\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-12: $68 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_519\",\"detail\":\"ad_85 ran in Hyderabad on 2026-11-06: $40 spent, 6,000 impressions, 150 clicks.\"},{\"source_id\":\"outcome-report_1038\",\"detail\":\"ad_85 in Hyderabad: 10 first_paid_delivered_eligible_app_order on $40 spend.\"},{\"source_id\":\"secondary-report_580\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 2 of 50 (4.0%) over 4 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate the full $50 budget to ad_85 in Hyderabad, as it is the only fundable option and ranks first with a cost per outcome of $4.00 and a passing secondary failure rate of 4.0%. The peer ad (ad_91 from Meesho) features a bundled incentive of up to 35% off plus free delivery, cash-on-delivery, and easy returns; its performance cannot set a fair benchmark because it mixes multiple incentives and targets different audience segments at varying scales. Propose an approved delivery-message test alongside the client-funded booking to measure the isolated impact of adding a free delivery mention."
+ },
+ "trace": {
+  "case_id": "case_33",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_33",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_124"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_519"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_519"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_124"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_519"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_519"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 2
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "propose_test",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to analyze a peer ad from Meesho to identify a bundled incentive, explain why the peer performance is not a fair benchmark, and propose a delivery-message test alongside the budget allocation."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1293,
+    "output_tokens": 169,
+    "thinking_tokens": 841
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.84,
+    "skipped_models": [],
+    "prompt_tokens": 4408,
+    "output_tokens": 471,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.93,
+   "total_s": 1.98
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1176,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 4408,
+    "output_tokens": 471,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1293,
+    "output_tokens": 169,
+    "thinking_tokens": 841
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.98
+ }
+}

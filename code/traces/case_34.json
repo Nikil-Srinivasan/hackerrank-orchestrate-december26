@@ -1,0 +1,211 @@
+{
+ "row": {
+  "case_id": "case_34",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_125\"},\"spend_usd\":54.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"reference\":\"00:03–00:04\",\"proposed_change\":\"Open with the pickup-time selector scene and the on-screen text “Pick the time that works for you” and the pickup time options “3-6 mins or schedule”, “ASAP in 3-6 mins”, “11:10-11:15”, “11:15-11:20”.\",\"reason\":\"The pickup-time selector segment achieved 1.84 CTA clicks per 100 playbacks compared to 0.71 at the start of the video, making it a stronger opener for testing.\",\"source_id\":\"video-segment_444\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"pickup-time selector opening\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit achieves a lower cost per first fulfilled attributed app order and seven-day uninstalls stay at or below 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_34\",\"detail\":\"Seattle Starbucks spend assigned with zero budget remaining and 10% maximum uninstall rate.\"},{\"source_id\":\"video-segment_443\",\"detail\":\"Start of current opening (00:00-00:03) had 0.71 CTA clicks per 100 playbacks.\"},{\"source_id\":\"video-segment_444\",\"detail\":\"Pickup-time selector segment (00:03-00:04) had 1.84 CTA clicks per 100 playbacks.\"},{\"source_id\":\"outcome-report_1040\",\"detail\":\"Seattle qualifying outcome report for ad_13 showing $6 cost per outcome.\"},{\"source_id\":\"secondary-report_581\",\"detail\":\"Seattle secondary uninstall report for ad_13 showing 7.14% uninstall rate, meeting the limit.\"},{\"source_id\":\"scope_125\",\"detail\":\"Eligible placement in Seattle. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_13\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_520\",\"detail\":\"ad_13 ran in Seattle on 2026-06-05: $54 spent, 6,000 impressions, 150 clicks.\"}]",
+  "rationale": "Seattle has assigned the Starbucks spend with $0 remaining budget, meaning no booking changes are made. Comparing the click rates, the start of the current opening achieved 0.71 CTA clicks per 100 playbacks while the pickup-time selector achieved 1.84 CTA clicks per 100 playbacks. We recommend opening a future test at timestamp 00:03 with the pickup-time selector scene and evaluating the result on fulfilled first paid orders from new customers who installed after clicking the ad, keeping seven-day uninstalls below 10%."
+ },
+ "trace": {
+  "case_id": "case_34",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_34",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_125"
+     ],
+     "as_of": "2026-06-15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_520"
+     ],
+     "as_of": "2026-06-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_520"
+     ],
+     "as_of": "2026-06-15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_125"
+     ],
+     "as_of": "2026-06-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_520"
+     ],
+     "as_of": "2026-06-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_520"
+     ],
+     "as_of": "2026-06-15"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_13"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_13"
+    }
+   ],
+   "reasoning": "The user wants to compare CTA click rates between the opening and the pickup-time selector segments of the video to propose a creative edit and a test evaluation plan."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1292,
+    "output_tokens": 210,
+    "thinking_tokens": 824
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.46,
+    "skipped_models": [],
+    "prompt_tokens": 4048,
+    "output_tokens": 768,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 2.48,
+   "total_s": 2.54
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1191,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 4048,
+    "output_tokens": 768,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1292,
+    "output_tokens": 210,
+    "thinking_tokens": 824
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 2.54
+ }
+}

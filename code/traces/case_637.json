@@ -1,0 +1,222 @@
+{
+ "row": {
+  "case_id": "case_637",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_328\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_328\"},\"spend_usd\":80.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_142\",\"scope\":{\"scope_id\":\"scope_328\"},\"spend_usd\":80.0,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_139\",\"element\":\"copy\",\"reference\":\"Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check the result in your practice organization.\",\"proposed_change\":\"Turn merged PRs into release notes automatically. Schedule the GitHub Copilot app to summarize the week’s key changes and draft an update.\",\"reason\":\"Test the copy from ad_142 on ad_139 to form a two-arm copy test while respecting verification limits.\",\"source_id\":\"ad_139\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_139 original copy\",\"ad_142 copy variant\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Northeast US audience\",\"facebook_feed\",\"iOS\",\"media\",\"CTA\",\"spend\"],\"decision_rule\":\"Switch to the copy variant if it lowers cost per outcome while keeping the workflow verification failure rate at or below 6.0% after both arms settle.\",\"estimated_cost_usd\":50,\"available_for_test_usd\":30,\"fits_budget\":false}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_637\",\"detail\":\"Northeast Copilot rollout budget of $150 and verification limit of 6.0%\"},{\"source_id\":\"scope_328\",\"detail\":\"Eligible Northeast scope with $150 max spend\"},{\"source_id\":\"ad_139\",\"detail\":\"Fundable ad_139 with $120 cap and 5.0% verification failure rate\"},{\"source_id\":\"ad_142\",\"detail\":\"Unfunded ad_142 failing secondary limit at 8.33%\"},{\"source_id\":\"ad-limit_70\",\"detail\":\"Signed Northeast rollout clearance capping ad_139 at $120\"},{\"source_id\":\"delivery_812\",\"detail\":\"ad_139 ran in Northeast on 2026-11-13: $80 spent, 6,200 impressions, 176 clicks.\"},{\"source_id\":\"outcome-report_1624\",\"detail\":\"ad_139 in Northeast: 19 first_verified_assigned_workflow_after_install on $80 spend.\"},{\"source_id\":\"secondary-report_881\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 1 of 20 (5.0%) over 6 days, meets the <= 6% limit.\"},{\"source_id\":\"delivery_813\",\"detail\":\"ad_142 ran in Northeast on 2026-11-13: $80 spent, 6,600 impressions, 246 clicks.\"},{\"source_id\":\"outcome-report_1626\",\"detail\":\"ad_142 in Northeast: 22 first_verified_assigned_workflow_after_install on $80 spend.\"},{\"source_id\":\"secondary-report_882\",\"detail\":\"ad_142 in Northeast: workflow_verification_failure_rate 2 of 24 (8.33%) over 6 days, misses the <= 6% limit.\"}]",
+  "rationale": "Allocate $120 to ad_139 in the Northeast as the sole funded option under ad limit ad-limit_70, leaving $30 unallocated. Ad_142 is excluded for exceeding the 6.0% verification failure rate at 8.33%. Each arm of the proposed two-arm copy test could afford $25 with the current balance, matching the $25 minimum per arm with no shortfall, and counting one first workflow with verified output after an attributed new installation for the booked ad."
+ },
+ "trace": {
+  "case_id": "case_637",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_637",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_30"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_637"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_328"
+     ],
+     "as_of": "2026-11-22"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_812",
+      "delivery_813"
+     ],
+     "as_of": "2026-11-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_812",
+      "delivery_813"
+     ],
+     "as_of": "2026-11-22"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_328"
+     ],
+     "as_of": "2026-11-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_812",
+      "delivery_813"
+     ],
+     "as_of": "2026-11-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_812",
+      "delivery_813"
+     ],
+     "as_of": "2026-11-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_30",
+     "as_of": "2026-11-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_142"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 25.0,
+    "total_usd": null,
+    "n_arms": 2,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "propose_test",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to maximize the budget for the best-performing ad up to its cap, compare existing results against a secondary limit, and design a 2-arm A/B test, calculating the budget shortfall relative to a $25 per arm minimum."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1431,
+    "output_tokens": 216,
+    "thinking_tokens": 940
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.07,
+    "skipped_models": [],
+    "prompt_tokens": 3607,
+    "output_tokens": 532,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.68,
+    "skipped_models": [],
+    "prompt_tokens": 3677,
+    "output_tokens": 544,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 0.01,
+   "tools_s": 0.0,
+   "write_s": 2.1,
+   "total_s": 3.85
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1283,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.69
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7284,
+    "output_tokens": 1076,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1431,
+    "output_tokens": 216,
+    "thinking_tokens": 940
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 3.86
+ }
+}

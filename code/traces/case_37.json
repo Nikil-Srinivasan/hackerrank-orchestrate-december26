@@ -1,0 +1,361 @@
+{
+ "row": {
+  "case_id": "case_37",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_655\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_656\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_655\"},\"spend_usd\":1045.0,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_655\"},\"spend_usd\":1045.0,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_656\"},\"spend_usd\":1110.34,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_37\",\"detail\":\"Budget $130, cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, cutoff 2026-10-15.\"},{\"source_id\":\"scope_655\",\"detail\":\"Eligible Colorado placement, spend cap $65.\"},{\"source_id\":\"ad-limit_131\",\"detail\":\"ad_98 in Colorado capped at $65.\"},{\"source_id\":\"scope_656\",\"detail\":\"Eligible Texas placement, spend cap $35.\"},{\"source_id\":\"delivery_1315\",\"detail\":\"ad_97 ran in Colorado on 2026-09-04: $1,045 spent, 64,213 impressions, 2,492 clicks.\"},{\"source_id\":\"outcome-report_2770\",\"detail\":\"ad_97 in Colorado: 88 fulfilled_first_app_order_from_new_install on $1,045 spend.\"},{\"source_id\":\"secondary-report_1384\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate 33 of 561 (5.88%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1314\",\"detail\":\"ad_98 ran in Colorado on 2026-09-04: $1,045 spent, 82,906 impressions, 3,179 clicks.\"},{\"source_id\":\"outcome-report_2768\",\"detail\":\"ad_98 in Colorado: 154 fulfilled_first_app_order_from_new_install on $1,045 spend.\"},{\"source_id\":\"secondary-report_1383\",\"detail\":\"ad_98 in Colorado: seven_day_uninstall_rate 88 of 1112 (7.91%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1316\",\"detail\":\"ad_98 ran in Texas on 2026-09-04: $1,110.34 spent, 60,837 impressions, 1,335 clicks.\"},{\"source_id\":\"outcome-report_2772\",\"detail\":\"ad_98 in Texas: 55 fulfilled_first_app_order_from_new_install on $1,110.34 spend.\"},{\"source_id\":\"secondary-report_1385\",\"detail\":\"ad_98 in Texas: seven_day_uninstall_rate 22 of 352 (6.25%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Fund ad_98 in scope_655 $65; ad_98 in scope_656 $35, the best cost_per_outcome options that meet the seven_day_uninstall_rate limit within their caps. $30 stays unallocated."
+ },
+ "trace": {
+  "case_id": "case_37",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_36",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_37",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_38",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_37"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_38"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_36"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_329",
+      "scope_330"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_655",
+      "scope_656"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1379"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_329",
+      "scope_330"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_655",
+      "scope_656"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1379"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": null,
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "total_s": 0.03
+  },
+  "mode": "baseline",
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [],
+  "wall_s": 0.03
+ }
+}

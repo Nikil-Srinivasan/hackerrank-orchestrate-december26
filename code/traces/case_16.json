@@ -1,0 +1,289 @@
+{
+ "row": {
+  "case_id": "case_16",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_69\",\"scope\":{\"scope_id\":\"scope_93\"},\"allocation_usd\":30},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_121\"},\"allocation_usd\":89},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_93\"},\"allocation_usd\":45}]",
+  "unallocated_budget_usd": 36,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_121\"},\"spend_usd\":59.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_121\"},\"spend_usd\":76.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_69\",\"scope\":{\"scope_id\":\"scope_121\"},\"spend_usd\":61.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_121\"},\"spend_usd\":82.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":52.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":67.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_69\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":58.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_93\"},\"spend_usd\":73.0,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"multipack_stock_cancellation_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_16\",\"detail\":\"The Red Bull retailer will take part of the London booking for the cheapest qualifying multipack ad and offers additional eligible capacity elsewhere. Show the order in which you would place the ad-specific London top-up, the West Midlands buy, and the other London booking. Reconcile what remains after all three. Count each paid order for the featured multipack once it is fulfilled.\"},{\"source_id\":\"scope_93\",\"detail\":\"Greater London scope eligible with max spend $75.0\"},{\"source_id\":\"scope_121\",\"detail\":\"West Midlands scope eligible with max spend $89.0\"},{\"source_id\":\"ad-limit_05\",\"detail\":\"Ad limit on ad_69 in scope_93 capped at $30.0\"},{\"source_id\":\"outcome-report_508\",\"detail\":\"ad_69 in scope_93 primary outcome report showing $3.62 cost per outcome\"},{\"source_id\":\"outcome-report_524\",\"detail\":\"ad_70 in scope_121 primary outcome report showing $4.56 cost per outcome\"},{\"source_id\":\"outcome-report_512\",\"detail\":\"ad_70 in scope_93 primary outcome report showing $6.64 cost per outcome\"},{\"source_id\":\"secondary-report_283\",\"detail\":\"ad_69 in scope_93 secondary report showing 5.88% stock cancellation rate\"},{\"source_id\":\"secondary-report_292\",\"detail\":\"ad_70 in scope_121 secondary report showing 5.26% stock cancellation rate\"},{\"source_id\":\"secondary-report_286\",\"detail\":\"ad_70 in scope_93 secondary report showing 8.33% stock cancellation rate\"},{\"source_id\":\"ad_69\",\"detail\":\"Red Bull ad copy “A season full of plans? Red Bull gives you wiiings to do it all and make the most of every…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"ad_70\",\"detail\":\"Red Bull ad copy “A season full of plans? Red Bull gives you wiiings to do it all and make the most of every…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_265\",\"detail\":\"ad_67 ran in West Midlands on 2026-12-05: $70 spent, 5,182 impressions, 127 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_268\",\"detail\":\"ad_68 ran in West Midlands on 2026-12-06: $57 spent, 3,564 impressions, 162 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_266\",\"detail\":\"ad_69 ran in West Midlands on 2026-12-04: $80 spent, 9,034 impressions, 165 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_267\",\"detail\":\"ad_70 ran in West Midlands on 2026-12-05: $77 spent, 7,200 impressions, 148 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_260\",\"detail\":\"ad_67 ran in Greater London on 2026-12-04: $59 spent, 7,058 impressions, 151 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_259\",\"detail\":\"ad_68 ran in Greater London on 2026-12-04: $52 spent, 6,015 impressions, 160 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_257\",\"detail\":\"ad_69 ran in Greater London on 2026-12-04: $52 spent, 6,964 impressions, 105 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_258\",\"detail\":\"ad_70 ran in Greater London on 2026-12-05: $72 spent, 8,848 impressions, 153 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_261\",\"detail\":\"ad_67 ran in West Midlands on 2026-12-04: $59 spent, 3,207 impressions, 137 clicks.\"},{\"source_id\":\"outcome-report_522\",\"detail\":\"ad_67 in West Midlands: 20 fulfilled_featured_multipack_order on $59 spend.\"},{\"source_id\":\"secondary-report_291\",\"detail\":\"ad_67 in West Midlands: multipack_stock_cancellation_rate 5 of 25 (20.0%) over 3 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_264\",\"detail\":\"ad_68 ran in West Midlands on 2026-12-04: $76 spent, 4,805 impressions, 103 clicks.\"},{\"source_id\":\"outcome-report_528\",\"detail\":\"ad_68 in West Midlands: 12 fulfilled_featured_multipack_order on $76 spend.\"},{\"source_id\":\"secondary-report_295\",\"detail\":\"ad_68 in West Midlands: multipack_stock_cancellation_rate 1 of 13 (7.69%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_263\",\"detail\":\"ad_69 ran in West Midlands on 2026-12-04: $61 spent, 5,021 impressions, 145 clicks.\"},{\"source_id\":\"outcome-report_526\",\"detail\":\"ad_69 in West Midlands: 14 fulfilled_featured_multipack_order on $61 spend.\"},{\"source_id\":\"secondary-report_293\",\"detail\":\"ad_69 in West Midlands: multipack_stock_cancellation_rate pending at the cutoff, settles 2026-12-18.\"},{\"source_id\":\"delivery_262\",\"detail\":\"ad_70 ran in West Midlands on 2026-12-06: $82 spent, 5,252 impressions, 61 clicks.\"},{\"source_id\":\"delivery_255\",\"detail\":\"ad_67 ran in Greater London on 2026-12-04: $52 spent, 8,772 impressions, 83 clicks.\"},{\"source_id\":\"outcome-report_510\",\"detail\":\"ad_67 in Greater London: 13 fulfilled_featured_multipack_order on $52 spend.\"},{\"source_id\":\"secondary-report_284\",\"detail\":\"ad_67 in Greater London: multipack_stock_cancellation_rate pending at the cutoff, settles 2026-12-18.\"},{\"source_id\":\"delivery_253\",\"detail\":\"ad_68 ran in Greater London on 2026-12-05: $67 spent, 4,024 impressions, 114 clicks.\"},{\"source_id\":\"outcome-report_506\",\"detail\":\"ad_68 in Greater London: 20 fulfilled_featured_multipack_order on $67 spend.\"},{\"source_id\":\"secondary-report_282\",\"detail\":\"ad_68 in Greater London: multipack_stock_cancellation_rate 5 of 25 (20.0%) over 3 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_254\",\"detail\":\"ad_69 ran in Greater London on 2026-12-05: $58 spent, 6,384 impressions, 132 clicks.\"},{\"source_id\":\"delivery_256\",\"detail\":\"ad_70 ran in Greater London on 2026-12-06: $73 spent, 7,324 impressions, 93 clicks.\"}]",
+  "rationale": "Place the ad-specific London top-up first on ad_69 in Greater London (scope_93) for $30, limited by ad limit ad-limit_05 ($30). Place the West Midlands buy second on ad_70 in West Midlands (scope_121) for $89, limited by the scope cap. Place the other London booking third on ad_70 in Greater London (scope_93) for $45, using the remainder of the shared scope cap ($75). After all three placements totaling $164, an unallocated budget of $36 remains out of the $200 total budget. Certain ads in scopes 93 and 121 have pending secondary reports settling on 2026-12-18, but they do not affect today's fundable allocations."
+ },
+ "trace": {
+  "case_id": "case_16",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_16",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_121",
+      "scope_30",
+      "scope_77",
+      "scope_93"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_255",
+      "delivery_257",
+      "delivery_259",
+      "delivery_260",
+      "delivery_261",
+      "delivery_263",
+      "delivery_264",
+      "delivery_266",
+      "delivery_253",
+      "delivery_254",
+      "delivery_258",
+      "delivery_265",
+      "delivery_267",
+      "delivery_256",
+      "delivery_262",
+      "delivery_268"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_255",
+      "delivery_257",
+      "delivery_259",
+      "delivery_260",
+      "delivery_261",
+      "delivery_263",
+      "delivery_264",
+      "delivery_266",
+      "delivery_253",
+      "delivery_254",
+      "delivery_258",
+      "delivery_265",
+      "delivery_267",
+      "delivery_256",
+      "delivery_262",
+      "delivery_268"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_121",
+      "scope_30",
+      "scope_77",
+      "scope_93"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_255",
+      "delivery_257",
+      "delivery_259",
+      "delivery_260",
+      "delivery_261",
+      "delivery_263",
+      "delivery_264",
+      "delivery_266",
+      "delivery_253",
+      "delivery_254",
+      "delivery_258",
+      "delivery_265",
+      "delivery_267",
+      "delivery_256",
+      "delivery_262",
+      "delivery_268"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_255",
+      "delivery_257",
+      "delivery_259",
+      "delivery_260",
+      "delivery_261",
+      "delivery_263",
+      "delivery_264",
+      "delivery_266",
+      "delivery_253",
+      "delivery_254",
+      "delivery_258",
+      "delivery_265",
+      "delivery_267",
+      "delivery_256",
+      "delivery_262",
+      "delivery_268"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_69"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_70"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_69"
+    },
+    "n_results": 8
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_69"
+    }
+   ],
+   "reasoning": "The user wants to prioritize ad placements across specific regions (London and West Midlands) based on cost-efficiency and capacity, while reconciling the remaining budget and explaining the status of pending ads."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 2131,
+    "output_tokens": 171,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.19,
+    "skipped_models": [],
+    "prompt_tokens": 8509,
+    "output_tokens": 723,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.06,
+   "plan_s": 3.98,
+   "tools_s": 0.0,
+   "write_s": 2.21,
+   "total_s": 6.26
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1619,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 8509,
+    "output_tokens": 723,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2131,
+    "output_tokens": 171,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 6.26
+ }
+}

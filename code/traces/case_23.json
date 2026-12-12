@@ -1,0 +1,294 @@
+{
+ "row": {
+  "case_id": "case_23",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_59\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_59\"},\"spend_usd\":75.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_59\"},\"spend_usd\":75.0,\"qualifying_outcomes\":25,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":19.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_59\"},\"spend_usd\":73.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_104\",\"scope\":{\"scope_id\":\"scope_59\"},\"spend_usd\":63.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_106\",\"scope\":{\"scope_id\":\"scope_59\"},\"spend_usd\":81.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_79\"},\"spend_usd\":64.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_79\"},\"spend_usd\":77.0,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_103\",\"scope\":{\"scope_id\":\"scope_79\"},\"spend_usd\":79.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_104\",\"scope\":{\"scope_id\":\"scope_79\"},\"spend_usd\":53.0,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":17.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_106\",\"scope\":{\"scope_id\":\"scope_79\"},\"spend_usd\":51.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_23\",\"detail\":\"Compare Orange County cancellations, determine budget allocation up to $137 into the available pickup window.\"},{\"source_id\":\"scope_59\",\"detail\":\"Orange County scope with max spend of $77.0.\"},{\"source_id\":\"scope_79\",\"detail\":\"Los Angeles scope with scope cap of $0.0.\"},{\"source_id\":\"delivery_379\",\"detail\":\"ad_102 delivery in Orange County with 25 outcomes and $75.0 spend.\"},{\"source_id\":\"delivery_380\",\"detail\":\"ad_103 delivery in Orange County with 21 outcomes and $73.0 spend.\"},{\"source_id\":\"secondary-report_423\",\"detail\":\"ad_102 paid pickup cancellation rate in Orange County was 19.35% (6 of 31), failing the <= 9.0% limit.\"},{\"source_id\":\"secondary-report_424\",\"detail\":\"ad_103 paid pickup cancellation rate in Orange County was 4.55% (1 of 22), meeting the <= 9.0% limit.\"},{\"source_id\":\"ad_103\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"delivery_378\",\"detail\":\"ad_101 ran in Singapore on 2026-07-06: $68 spent, 7,619 impressions, 115 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_376\",\"detail\":\"ad_102 ran in Singapore on 2026-07-07: $75 spent, 9,025 impressions, 157 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_377\",\"detail\":\"ad_103 ran in Singapore on 2026-07-08: $72 spent, 4,188 impressions, 162 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_374\",\"detail\":\"ad_104 ran in Singapore on 2026-07-07: $81 spent, 5,375 impressions, 189 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_375\",\"detail\":\"ad_106 ran in Singapore on 2026-07-06: $73 spent, 6,254 impressions, 171 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_387\",\"detail\":\"ad_101 ran in Orange County on 2026-07-08: $79 spent, 6,244 impressions, 109 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_388\",\"detail\":\"ad_102 ran in Orange County on 2026-07-08: $70 spent, 5,899 impressions, 130 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_385\",\"detail\":\"ad_103 ran in Orange County on 2026-07-08: $65 spent, 4,261 impressions, 185 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_384\",\"detail\":\"ad_104 ran in Orange County on 2026-07-08: $74 spent, 8,001 impressions, 195 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_386\",\"detail\":\"ad_106 ran in Orange County on 2026-07-07: $51 spent, 3,179 impressions, 177 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_383\",\"detail\":\"ad_101 ran in Orange County on 2026-07-08: $75 spent, 7,115 impressions, 63 clicks.\"},{\"source_id\":\"outcome-report_766\",\"detail\":\"ad_101 in Orange County: 13 fulfilled_paid_featured_tiramisu_drink_order on $75 spend.\"},{\"source_id\":\"secondary-report_428\",\"detail\":\"ad_101 in Orange County: paid_pickup_cancellation_rate 1 of 14 (7.14%) over 3 days, meets the <= 9% limit.\"},{\"source_id\":\"outcome-report_758\",\"detail\":\"ad_102 in Orange County: 25 fulfilled_paid_featured_tiramisu_drink_order on $75 spend.\"},{\"source_id\":\"outcome-report_760\",\"detail\":\"ad_103 in Orange County: 21 fulfilled_paid_featured_tiramisu_drink_order on $73 spend.\"},{\"source_id\":\"delivery_381\",\"detail\":\"ad_104 ran in Orange County on 2026-07-06: $63 spent, 7,883 impressions, 127 clicks.\"},{\"source_id\":\"outcome-report_762\",\"detail\":\"ad_104 in Orange County: 17 fulfilled_paid_featured_tiramisu_drink_order on $63 spend.\"},{\"source_id\":\"secondary-report_425\",\"detail\":\"ad_104 in Orange County: paid_pickup_cancellation_rate pending at the cutoff, settles 2026-07-20.\"},{\"source_id\":\"delivery_382\",\"detail\":\"ad_106 ran in Orange County on 2026-07-08: $81 spent, 6,971 impressions, 122 clicks.\"},{\"source_id\":\"outcome-report_764\",\"detail\":\"ad_106 in Orange County: 15 fulfilled_paid_featured_tiramisu_drink_order on $81 spend.\"},{\"source_id\":\"secondary-report_427\",\"detail\":\"ad_106 in Orange County: paid_pickup_cancellation_rate 1 of 16 (6.25%) over 3 days, meets the <= 9% limit.\"},{\"source_id\":\"delivery_373\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-06: $64 spent, 4,507 impressions, 101 clicks.\"},{\"source_id\":\"outcome-report_746\",\"detail\":\"ad_101 in Los Angeles: 12 fulfilled_paid_featured_tiramisu_drink_order on $64 spend.\"},{\"source_id\":\"secondary-report_417\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 1 of 13 (7.69%) over 3 days, meets the <= 9% limit.\"},{\"source_id\":\"delivery_370\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-06: $77 spent, 4,308 impressions, 80 clicks.\"},{\"source_id\":\"outcome-report_740\",\"detail\":\"ad_102 in Los Angeles: 22 fulfilled_paid_featured_tiramisu_drink_order on $77 spend.\"},{\"source_id\":\"secondary-report_413\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 1 of 23 (4.35%) over 3 days, meets the <= 9% limit.\"},{\"source_id\":\"delivery_372\",\"detail\":\"ad_103 ran in Los Angeles on 2026-07-08: $79 spent, 9,147 impressions, 156 clicks.\"},{\"source_id\":\"outcome-report_744\",\"detail\":\"ad_103 in Los Angeles: 16 fulfilled_paid_featured_tiramisu_drink_order on $79 spend.\"},{\"source_id\":\"secondary-report_416\",\"detail\":\"ad_103 in Los Angeles: paid_pickup_cancellation_rate 1 of 17 (5.88%) over 3 days, meets the <= 9% limit.\"},{\"source_id\":\"delivery_369\",\"detail\":\"ad_104 ran in Los Angeles on 2026-07-08: $53 spent, 3,808 impressions, 75 clicks.\"},{\"source_id\":\"outcome-report_738\",\"detail\":\"ad_104 in Los Angeles: 23 fulfilled_paid_featured_tiramisu_drink_order on $53 spend.\"},{\"source_id\":\"secondary-report_412\",\"detail\":\"ad_104 in Los Angeles: paid_pickup_cancellation_rate 5 of 28 (17.86%) over 3 days, misses the <= 9% limit.\"},{\"source_id\":\"delivery_371\",\"detail\":\"ad_106 ran in Los Angeles on 2026-07-08: $51 spent, 5,054 impressions, 94 clicks.\"},{\"source_id\":\"outcome-report_742\",\"detail\":\"ad_106 in Los Angeles: 19 fulfilled_paid_featured_tiramisu_drink_order on $51 spend.\"},{\"source_id\":\"secondary-report_414\",\"detail\":\"ad_106 in Los Angeles: paid_pickup_cancellation_rate pending at the cutoff, settles 2026-07-20.\"}]",
+  "rationale": "In Orange County, ad_102 achieved 25 fulfilled volume outcomes but had a 19.35% paid pickup cancellation rate (6 of 31), which fails the secondary limit of <= 9.0%. By comparison, ad_103 achieved a paid pickup cancellation rate of 4.55% (1 of 22). Therefore, $77.0 of the $137.0 budget is allocated to ad_103 in Orange County up to its scope cap, leaving $60.0 unallocated."
+ },
+ "trace": {
+  "case_id": "case_23",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_23",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_23"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_06",
+      "scope_59",
+      "scope_79",
+      "scope_98"
+     ],
+     "as_of": "2026-07-19"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_370",
+      "delivery_373",
+      "delivery_375",
+      "delivery_378",
+      "delivery_379",
+      "delivery_380",
+      "delivery_381",
+      "delivery_374",
+      "delivery_376",
+      "delivery_386",
+      "delivery_369",
+      "delivery_371",
+      "delivery_372",
+      "delivery_377",
+      "delivery_382",
+      "delivery_383",
+      "delivery_384",
+      "delivery_385",
+      "delivery_387",
+      "delivery_388"
+     ],
+     "as_of": "2026-07-19"
+    },
+    "n_results": 40
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_370",
+      "delivery_373",
+      "delivery_375",
+      "delivery_378",
+      "delivery_379",
+      "delivery_380",
+      "delivery_381",
+      "delivery_374",
+      "delivery_376",
+      "delivery_386",
+      "delivery_369",
+      "delivery_371",
+      "delivery_372",
+      "delivery_377",
+      "delivery_382",
+      "delivery_383",
+      "delivery_384",
+      "delivery_385",
+      "delivery_387",
+      "delivery_388"
+     ],
+     "as_of": "2026-07-19"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_06",
+      "scope_59",
+      "scope_79",
+      "scope_98"
+     ],
+     "as_of": "2026-07-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_370",
+      "delivery_373",
+      "delivery_375",
+      "delivery_378",
+      "delivery_379",
+      "delivery_380",
+      "delivery_381",
+      "delivery_374",
+      "delivery_376",
+      "delivery_386",
+      "delivery_369",
+      "delivery_371",
+      "delivery_372",
+      "delivery_377",
+      "delivery_382",
+      "delivery_383",
+      "delivery_384",
+      "delivery_385",
+      "delivery_387",
+      "delivery_388"
+     ],
+     "as_of": "2026-07-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_370",
+      "delivery_373",
+      "delivery_375",
+      "delivery_378",
+      "delivery_379",
+      "delivery_380",
+      "delivery_381",
+      "delivery_374",
+      "delivery_376",
+      "delivery_386",
+      "delivery_369",
+      "delivery_371",
+      "delivery_372",
+      "delivery_377",
+      "delivery_382",
+      "delivery_383",
+      "delivery_384",
+      "delivery_385",
+      "delivery_387",
+      "delivery_388"
+     ],
+     "as_of": "2026-07-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_103"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_104"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_106"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine the budget allocation for Orange County, comparing the cancellation rates of the high-volume ad against the recommended ad to decide how to spend the $137 budget."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2352,
+    "output_tokens": 131,
+    "thinking_tokens": 742
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.66,
+    "skipped_models": [],
+    "prompt_tokens": 8500,
+    "output_tokens": 424,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.68,
+   "total_s": 1.73
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1725,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 8500,
+    "output_tokens": 424,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2352,
+    "output_tokens": 131,
+    "thinking_tokens": 742
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.73
+ }
+}

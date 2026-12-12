@@ -1,0 +1,554 @@
+{
+ "row": {
+  "case_id": "case_02",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_54\"},\"allocation_usd\":77},{\"ad_variant_id\":\"ad_04\",\"scope\":{\"scope_id\":\"scope_40\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": 17,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":62.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_02\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":82.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_03\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":58.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_04\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":75.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_40\"},\"spend_usd\":72.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":79.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":11.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_02\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":68.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":19.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_03\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":65.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_04\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":82.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_54\"},\"spend_usd\":52.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_request_rejection_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_02\",\"detail\":\"30 Chicago kit requests review, $171 budget, and delivery tracing\"},{\"source_id\":\"scope_40\",\"detail\":\"Chicago eligible scope_40 with scope cap $77.0\"},{\"source_id\":\"scope_35\",\"detail\":\"Chicago ineligible scope_35\"},{\"source_id\":\"scope_54\",\"detail\":\"New York City eligible scope_54 with scope cap $77.0\"},{\"source_id\":\"delivery_19\",\"detail\":\"Delivery source for Chicago requests in scope_40 using ad_03\"},{\"source_id\":\"delivery_20\",\"detail\":\"Delivery source for Chicago requests in scope_35 using ad_03\"},{\"source_id\":\"ad_05\",\"detail\":\"IKEA ad copy “Anchoring furniture keeps homes safer Make your home safer Safer homes start here”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_04\",\"detail\":\"IKEA ad copy “Looking after little ones also means keeping them safe. Anchoring helps. Safer homes start…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_23\",\"detail\":\"ad_01 ran in Chicago on 2026-01-05: $68 spent, 3,827 impressions, 107 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_21\",\"detail\":\"ad_02 ran in Chicago on 2026-01-06: $75 spent, 5,361 impressions, 133 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_24\",\"detail\":\"ad_04 ran in Chicago on 2026-01-05: $59 spent, 3,041 impressions, 157 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_22\",\"detail\":\"ad_05 ran in Chicago on 2026-01-05: $68 spent, 6,247 impressions, 133 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_10\",\"detail\":\"ad_01 ran in Stockholm on 2026-01-06: $70 spent, 3,945 impressions, 179 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_12\",\"detail\":\"ad_02 ran in Stockholm on 2026-01-04: $53 spent, 7,701 impressions, 149 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_14\",\"detail\":\"ad_03 ran in Stockholm on 2026-01-06: $50 spent, 9,095 impressions, 141 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_13\",\"detail\":\"ad_04 ran in Stockholm on 2026-01-04: $60 spent, 5,073 impressions, 146 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_11\",\"detail\":\"ad_05 ran in Stockholm on 2026-01-06: $57 spent, 7,064 impressions, 171 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_18\",\"detail\":\"ad_01 ran in Chicago on 2026-01-04: $62 spent, 7,340 impressions, 100 clicks.\"},{\"source_id\":\"outcome-report_36\",\"detail\":\"ad_01 in Chicago: 13 confirmed_eligible_kit_request on $62 spend.\"},{\"source_id\":\"secondary-report_21\",\"detail\":\"ad_01 in Chicago: kit_request_rejection_rate 1 of 14 (7.14%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_17\",\"detail\":\"ad_02 ran in Chicago on 2026-01-05: $82 spent, 4,254 impressions, 133 clicks.\"},{\"source_id\":\"outcome-report_34\",\"detail\":\"ad_02 in Chicago: 16 confirmed_eligible_kit_request on $82 spend.\"},{\"source_id\":\"secondary-report_19\",\"detail\":\"ad_02 in Chicago: kit_request_rejection_rate pending at the cutoff, settles 2026-01-18.\"},{\"source_id\":\"outcome-report_38\",\"detail\":\"ad_03 in Chicago: 10 confirmed_eligible_kit_request on $58 spend.\"},{\"source_id\":\"secondary-report_22\",\"detail\":\"ad_03 in Chicago: kit_request_rejection_rate 1 of 11 (9.09%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_16\",\"detail\":\"ad_04 ran in Chicago on 2026-01-06: $75 spent, 8,601 impressions, 98 clicks.\"},{\"source_id\":\"outcome-report_32\",\"detail\":\"ad_04 in Chicago: 19 confirmed_eligible_kit_request on $75 spend.\"},{\"source_id\":\"secondary-report_18\",\"detail\":\"ad_04 in Chicago: kit_request_rejection_rate 1 of 20 (5.0%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_15\",\"detail\":\"ad_05 ran in Chicago on 2026-01-06: $72 spent, 8,619 impressions, 143 clicks.\"},{\"source_id\":\"outcome-report_30\",\"detail\":\"ad_05 in Chicago: 20 confirmed_eligible_kit_request on $72 spend.\"},{\"source_id\":\"secondary-report_17\",\"detail\":\"ad_05 in Chicago: kit_request_rejection_rate 5 of 25 (20.0%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_09\",\"detail\":\"ad_01 ran in New York City on 2026-01-06: $79 spent, 8,754 impressions, 118 clicks.\"},{\"source_id\":\"outcome-report_18\",\"detail\":\"ad_01 in New York City: 8 confirmed_eligible_kit_request on $79 spend.\"},{\"source_id\":\"secondary-report_11\",\"detail\":\"ad_01 in New York City: kit_request_rejection_rate 1 of 9 (11.11%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_05\",\"detail\":\"ad_02 ran in New York City on 2026-01-06: $68 spent, 6,611 impressions, 108 clicks.\"},{\"source_id\":\"outcome-report_10\",\"detail\":\"ad_02 in New York City: 21 confirmed_eligible_kit_request on $68 spend.\"},{\"source_id\":\"secondary-report_06\",\"detail\":\"ad_02 in New York City: kit_request_rejection_rate 5 of 26 (19.23%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_08\",\"detail\":\"ad_03 ran in New York City on 2026-01-04: $65 spent, 8,339 impressions, 131 clicks.\"},{\"source_id\":\"outcome-report_16\",\"detail\":\"ad_03 in New York City: 13 confirmed_eligible_kit_request on $65 spend.\"},{\"source_id\":\"secondary-report_10\",\"detail\":\"ad_03 in New York City: kit_request_rejection_rate 1 of 14 (7.14%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_07\",\"detail\":\"ad_04 ran in New York City on 2026-01-06: $82 spent, 5,987 impressions, 95 clicks.\"},{\"source_id\":\"outcome-report_14\",\"detail\":\"ad_04 in New York City: 16 confirmed_eligible_kit_request on $82 spend.\"},{\"source_id\":\"secondary-report_08\",\"detail\":\"ad_04 in New York City: kit_request_rejection_rate pending at the cutoff, settles 2026-01-18.\"},{\"source_id\":\"delivery_06\",\"detail\":\"ad_05 ran in New York City on 2026-01-06: $52 spent, 5,020 impressions, 129 clicks.\"},{\"source_id\":\"outcome-report_12\",\"detail\":\"ad_05 in New York City: 19 confirmed_eligible_kit_request on $52 spend.\"},{\"source_id\":\"secondary-report_07\",\"detail\":\"ad_05 in New York City: kit_request_rejection_rate 1 of 20 (5.0%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Allocate the $171 budget by booking New York City (ad_05 for $77) first, followed by Chicago (ad_04 for $77), leaving $17 unallocated, based on lowest cost per outcome. Relying on the city name alone gives the wrong answer because Chicago spans multiple audiences (scope_35 is ineligible while scope_40 is eligible). Each eligible wall-anchoring kit request is counted once after fulfillment confirms it."
+ },
+ "trace": {
+  "case_id": "case_02",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_01",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_02",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_03",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_02"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_35",
+      "scope_40",
+      "scope_54",
+      "scope_64"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_08",
+      "delivery_12",
+      "delivery_13",
+      "delivery_18",
+      "delivery_19",
+      "delivery_17",
+      "delivery_20",
+      "delivery_22",
+      "delivery_23",
+      "delivery_24",
+      "delivery_05",
+      "delivery_06",
+      "delivery_07",
+      "delivery_09",
+      "delivery_10",
+      "delivery_11",
+      "delivery_14",
+      "delivery_15",
+      "delivery_16",
+      "delivery_21"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 40
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_01"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_03"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_110",
+      "scope_29"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_08",
+      "delivery_12",
+      "delivery_13",
+      "delivery_18",
+      "delivery_19",
+      "delivery_17",
+      "delivery_20",
+      "delivery_22",
+      "delivery_23",
+      "delivery_24",
+      "delivery_05",
+      "delivery_06",
+      "delivery_07",
+      "delivery_09",
+      "delivery_10",
+      "delivery_11",
+      "delivery_14",
+      "delivery_15",
+      "delivery_16",
+      "delivery_21"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_111",
+      "scope_115",
+      "scope_50",
+      "scope_76"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_35",
+      "scope_40",
+      "scope_54",
+      "scope_64"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_08",
+      "delivery_12",
+      "delivery_13",
+      "delivery_18",
+      "delivery_19",
+      "delivery_17",
+      "delivery_20",
+      "delivery_22",
+      "delivery_23",
+      "delivery_24",
+      "delivery_05",
+      "delivery_06",
+      "delivery_07",
+      "delivery_09",
+      "delivery_10",
+      "delivery_11",
+      "delivery_14",
+      "delivery_15",
+      "delivery_16",
+      "delivery_21"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_25",
+      "delivery_26",
+      "delivery_28",
+      "delivery_29",
+      "delivery_39",
+      "delivery_41",
+      "delivery_43",
+      "delivery_27",
+      "delivery_34",
+      "delivery_36",
+      "delivery_38",
+      "delivery_40",
+      "delivery_42",
+      "delivery_30",
+      "delivery_31",
+      "delivery_32",
+      "delivery_33",
+      "delivery_35",
+      "delivery_37",
+      "delivery_44"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 40
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_110",
+      "scope_29"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_08",
+      "delivery_12",
+      "delivery_13",
+      "delivery_18",
+      "delivery_19",
+      "delivery_17",
+      "delivery_20",
+      "delivery_22",
+      "delivery_23",
+      "delivery_24",
+      "delivery_05",
+      "delivery_06",
+      "delivery_07",
+      "delivery_09",
+      "delivery_10",
+      "delivery_11",
+      "delivery_14",
+      "delivery_15",
+      "delivery_16",
+      "delivery_21"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_25",
+      "delivery_26",
+      "delivery_28",
+      "delivery_29",
+      "delivery_39",
+      "delivery_41",
+      "delivery_43",
+      "delivery_27",
+      "delivery_34",
+      "delivery_36",
+      "delivery_38",
+      "delivery_40",
+      "delivery_42",
+      "delivery_30",
+      "delivery_31",
+      "delivery_32",
+      "delivery_33",
+      "delivery_35",
+      "delivery_37",
+      "delivery_44"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01",
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_111",
+      "scope_115",
+      "scope_50",
+      "scope_76"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_25",
+      "delivery_26",
+      "delivery_28",
+      "delivery_29",
+      "delivery_39",
+      "delivery_41",
+      "delivery_43",
+      "delivery_27",
+      "delivery_34",
+      "delivery_36",
+      "delivery_38",
+      "delivery_40",
+      "delivery_42",
+      "delivery_30",
+      "delivery_31",
+      "delivery_32",
+      "delivery_33",
+      "delivery_35",
+      "delivery_37",
+      "delivery_44"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_25",
+      "delivery_26",
+      "delivery_28",
+      "delivery_29",
+      "delivery_39",
+      "delivery_41",
+      "delivery_43",
+      "delivery_27",
+      "delivery_34",
+      "delivery_36",
+      "delivery_38",
+      "delivery_40",
+      "delivery_42",
+      "delivery_30",
+      "delivery_31",
+      "delivery_32",
+      "delivery_33",
+      "delivery_35",
+      "delivery_37",
+      "delivery_44"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_05"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine the budget allocation for New York and Chicago using the $171 budget and requires an explanation of why using only the city name for identification is incorrect, while also tracing a specific set of 30 requests."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2258,
+    "output_tokens": 141,
+    "thinking_tokens": 881
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 4.3,
+    "skipped_models": [],
+    "prompt_tokens": 8288,
+    "output_tokens": 333,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.08,
+   "plan_s": 0.6,
+   "tools_s": 0.0,
+   "write_s": 4.37,
+   "total_s": 5.06
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1675,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 8288,
+    "output_tokens": 333,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2258,
+    "output_tokens": 141,
+    "thinking_tokens": 881
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 5.06
+ }
+}

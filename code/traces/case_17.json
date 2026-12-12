@@ -1,0 +1,271 @@
+{
+ "row": {
+  "case_id": "case_17",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_114\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_63\"},\"allocation_usd\":59}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_114\"},\"spend_usd\":62.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_114\"},\"spend_usd\":73.0,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"value\":18.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_114\"},\"spend_usd\":56.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_74\",\"scope\":{\"scope_id\":\"scope_114\"},\"spend_usd\":66.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_63\"},\"spend_usd\":68.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_63\"},\"spend_usd\":69.0,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"value\":17.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_63\"},\"spend_usd\":52.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_74\",\"scope\":{\"scope_id\":\"scope_63\"},\"spend_usd\":63.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"parlour_code_rejection_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_17\",\"detail\":\"Campaign allocation request for case_17 with $128 budget.\"},{\"source_id\":\"scope_114\",\"detail\":\"Parbhani scope configuration with $69 max spend.\"},{\"source_id\":\"scope_63\",\"detail\":\"Nashik scope configuration with $71 max spend.\"},{\"source_id\":\"ad_73\",\"detail\":\"Ad 73 copy mentioning Amul Parlour near you.\"},{\"source_id\":\"ad_71\",\"detail\":\"Ad 71 copy mentioning Panchvati, Nashik and the Amul Scooping Parlour.\"},{\"source_id\":\"ad_72\",\"detail\":\"Ad 72 copy mentioning Parbhani parlour.\"},{\"source_id\":\"ad_74\",\"detail\":\"Ad 74 copy mentioning Panchvati, Nashik.\"},{\"source_id\":\"ad-limit_02\",\"detail\":\"Active ad limit of $0 on ad_71 in scope_114 because the creative names the other market's parlour.\"},{\"source_id\":\"ad-limit_03\",\"detail\":\"Active ad limit of $0 on ad_74 in scope_114 because the creative names the other market's parlour.\"},{\"source_id\":\"ad-limit_04\",\"detail\":\"Active ad limit of $0 on ad_72 in scope_63 because the creative names the other market's parlour.\"},{\"source_id\":\"delivery_276\",\"detail\":\"ad_71 ran in Parbhani on 2026-04-27: $61 spent, 7,699 impressions, 99 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_274\",\"detail\":\"ad_72 ran in Parbhani on 2026-04-29: $77 spent, 5,721 impressions, 174 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_273\",\"detail\":\"ad_73 ran in Parbhani on 2026-04-29: $62 spent, 6,323 impressions, 105 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_275\",\"detail\":\"ad_74 ran in Parbhani on 2026-04-27: $60 spent, 3,510 impressions, 121 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_284\",\"detail\":\"ad_71 ran in Nashik on 2026-04-28: $75 spent, 8,646 impressions, 134 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_283\",\"detail\":\"ad_72 ran in Nashik on 2026-04-28: $54 spent, 5,020 impressions, 139 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_282\",\"detail\":\"ad_73 ran in Nashik on 2026-04-28: $70 spent, 3,947 impressions, 143 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_281\",\"detail\":\"ad_74 ran in Nashik on 2026-04-29: $77 spent, 7,837 impressions, 122 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_271\",\"detail\":\"ad_71 ran in Parbhani on 2026-04-27: $62 spent, 8,205 impressions, 82 clicks.\"},{\"source_id\":\"outcome-report_542\",\"detail\":\"ad_71 in Parbhani: 17 verified_eligible_in_store_purchase on $62 spend.\"},{\"source_id\":\"secondary-report_302\",\"detail\":\"ad_71 in Parbhani: parlour_code_rejection_rate pending at the cutoff, settles 2026-05-11.\"},{\"source_id\":\"delivery_269\",\"detail\":\"ad_72 ran in Parbhani on 2026-04-28: $73 spent, 7,860 impressions, 100 clicks.\"},{\"source_id\":\"outcome-report_538\",\"detail\":\"ad_72 in Parbhani: 22 verified_eligible_in_store_purchase on $73 spend.\"},{\"source_id\":\"secondary-report_300\",\"detail\":\"ad_72 in Parbhani: parlour_code_rejection_rate 5 of 27 (18.52%) over 3 days, misses the <= 12% limit.\"},{\"source_id\":\"delivery_270\",\"detail\":\"ad_73 ran in Parbhani on 2026-04-29: $56 spent, 4,351 impressions, 129 clicks.\"},{\"source_id\":\"outcome-report_540\",\"detail\":\"ad_73 in Parbhani: 18 verified_eligible_in_store_purchase on $56 spend.\"},{\"source_id\":\"secondary-report_301\",\"detail\":\"ad_73 in Parbhani: parlour_code_rejection_rate 1 of 19 (5.26%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_272\",\"detail\":\"ad_74 ran in Parbhani on 2026-04-27: $66 spent, 3,674 impressions, 115 clicks.\"},{\"source_id\":\"outcome-report_544\",\"detail\":\"ad_74 in Parbhani: 13 verified_eligible_in_store_purchase on $66 spend.\"},{\"source_id\":\"secondary-report_304\",\"detail\":\"ad_74 in Parbhani: parlour_code_rejection_rate 1 of 14 (7.14%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_278\",\"detail\":\"ad_71 ran in Nashik on 2026-04-28: $68 spent, 4,110 impressions, 63 clicks.\"},{\"source_id\":\"outcome-report_556\",\"detail\":\"ad_71 in Nashik: 20 verified_eligible_in_store_purchase on $68 spend.\"},{\"source_id\":\"secondary-report_310\",\"detail\":\"ad_71 in Nashik: parlour_code_rejection_rate 1 of 21 (4.76%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_277\",\"detail\":\"ad_72 ran in Nashik on 2026-04-29: $69 spent, 4,031 impressions, 93 clicks.\"},{\"source_id\":\"outcome-report_554\",\"detail\":\"ad_72 in Nashik: 23 verified_eligible_in_store_purchase on $69 spend.\"},{\"source_id\":\"secondary-report_309\",\"detail\":\"ad_72 in Nashik: parlour_code_rejection_rate 5 of 28 (17.86%) over 3 days, misses the <= 12% limit.\"},{\"source_id\":\"delivery_280\",\"detail\":\"ad_73 ran in Nashik on 2026-04-27: $52 spent, 7,171 impressions, 74 clicks.\"},{\"source_id\":\"outcome-report_560\",\"detail\":\"ad_73 in Nashik: 13 verified_eligible_in_store_purchase on $52 spend.\"},{\"source_id\":\"secondary-report_313\",\"detail\":\"ad_73 in Nashik: parlour_code_rejection_rate 1 of 14 (7.14%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_279\",\"detail\":\"ad_74 ran in Nashik on 2026-04-28: $63 spent, 5,832 impressions, 119 clicks.\"},{\"source_id\":\"outcome-report_558\",\"detail\":\"ad_74 in Nashik: 16 verified_eligible_in_store_purchase on $63 spend.\"},{\"source_id\":\"secondary-report_311\",\"detail\":\"ad_74 in Nashik: parlour_code_rejection_rate pending at the cutoff, settles 2026-05-11.\"}]",
+  "rationale": "Ads naming a specific local parlour (such as Nashik-specific ads in Parbhani or vice versa) encounter a hard stop due to active $0 ad limits preventing cross-city creative use. Ads like ad_73 feature general messaging ('Amul Parlour near you') that can travel freely. The baseline allocates $69 to ad_73 in Parbhani limited by the scope cap, and $59 to ad_71 in Nashik limited by the remaining budget."
+ },
+ "trace": {
+  "case_id": "case_17",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_17",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_114",
+      "scope_13",
+      "scope_63",
+      "scope_84"
+     ],
+     "as_of": "2026-05-10"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_271",
+      "delivery_272",
+      "delivery_275",
+      "delivery_276",
+      "delivery_280",
+      "delivery_269",
+      "delivery_278",
+      "delivery_279",
+      "delivery_282",
+      "delivery_283",
+      "delivery_284",
+      "delivery_270",
+      "delivery_273",
+      "delivery_274",
+      "delivery_277",
+      "delivery_281"
+     ],
+     "as_of": "2026-05-10"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_271",
+      "delivery_272",
+      "delivery_275",
+      "delivery_276",
+      "delivery_280",
+      "delivery_269",
+      "delivery_278",
+      "delivery_279",
+      "delivery_282",
+      "delivery_283",
+      "delivery_284",
+      "delivery_270",
+      "delivery_273",
+      "delivery_274",
+      "delivery_277",
+      "delivery_281"
+     ],
+     "as_of": "2026-05-10"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_114",
+      "scope_13",
+      "scope_63",
+      "scope_84"
+     ],
+     "as_of": "2026-05-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_271",
+      "delivery_272",
+      "delivery_275",
+      "delivery_276",
+      "delivery_280",
+      "delivery_269",
+      "delivery_278",
+      "delivery_279",
+      "delivery_282",
+      "delivery_283",
+      "delivery_284",
+      "delivery_270",
+      "delivery_273",
+      "delivery_274",
+      "delivery_277",
+      "delivery_281"
+     ],
+     "as_of": "2026-05-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_271",
+      "delivery_272",
+      "delivery_275",
+      "delivery_276",
+      "delivery_280",
+      "delivery_269",
+      "delivery_278",
+      "delivery_279",
+      "delivery_282",
+      "delivery_283",
+      "delivery_284",
+      "delivery_270",
+      "delivery_273",
+      "delivery_274",
+      "delivery_277",
+      "delivery_281"
+     ],
+     "as_of": "2026-05-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_73"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_74"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify which ad creatives are suitable for cross-city use based on their copy and existing limits, and then requests a budget allocation for both cities."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 77.52,
+    "skipped_models": [],
+    "prompt_tokens": 2219,
+    "output_tokens": 126,
+    "thinking_tokens": 1422
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.83,
+    "skipped_models": [],
+    "prompt_tokens": 7742,
+    "output_tokens": 502,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 77.52,
+   "tools_s": 0.0,
+   "write_s": 1.85,
+   "total_s": 79.41
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1641,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 9961,
+    "output_tokens": 628,
+    "thinking_tokens": 1422
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 79.41
+ }
+}

@@ -1,0 +1,354 @@
+{
+ "row": {
+  "case_id": "case_38",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_329\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_329\"},\"spend_usd\":1007.36,\"qualifying_outcomes\":384,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_329\"},\"spend_usd\":1007.36,\"qualifying_outcomes\":304,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_38\",\"detail\":\"Budget $145, cost_per_outcome on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, cutoff 2026-12-20.\"},{\"source_id\":\"scope_329\",\"detail\":\"Eligible Greater London placement, no scope cap.\"},{\"source_id\":\"delivery_814\",\"detail\":\"ad_67 ran in Greater London on 2026-12-04: $1,007.36 spent, 103,468 impressions, 2,906 clicks.\"},{\"source_id\":\"outcome-report_1628\",\"detail\":\"ad_67 in Greater London: 384 fulfilled_featured_multipack_order on $1,007.36 spend.\"},{\"source_id\":\"secondary-report_883\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 82 of 1025 (8.0%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_815\",\"detail\":\"ad_68 ran in Greater London on 2026-12-04: $1,007.36 spent, 68,019 impressions, 2,442 clicks.\"},{\"source_id\":\"outcome-report_1630\",\"detail\":\"ad_68 in Greater London: 304 fulfilled_featured_multipack_order on $1,007.36 spend.\"},{\"source_id\":\"secondary-report_884\",\"detail\":\"ad_68 in Greater London: stock_related_cancellation_rate 48 of 800 (6.0%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Fund ad_67 in scope_329 $145, the best cost_per_outcome options that meet the stock_related_cancellation_rate limit within their caps. $0 stays unallocated."
+ },
+ "trace": {
+  "case_id": "case_38",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_36",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_37",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_38",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_37"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_38"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_36"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_329",
+      "scope_330"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_655",
+      "scope_656"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1379"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_329",
+      "scope_330"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_655",
+      "scope_656"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1379"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1314",
+      "delivery_1315",
+      "delivery_1316"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_816",
+      "delivery_814",
+      "delivery_815"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2372",
+      "delivery_2373"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": null,
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "total_s": 0.03
+  },
+  "mode": "baseline",
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [],
+  "wall_s": 0.03
+ }
+}

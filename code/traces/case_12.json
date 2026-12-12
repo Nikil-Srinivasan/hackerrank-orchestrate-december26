@@ -1,0 +1,271 @@
+{
+ "row": {
+  "case_id": "case_12",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_101\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_46\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":76.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"net_value\",\"value\":132.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"value\":11.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":76.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"net_value\",\"value\":392.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"value\":18.18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_52\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":72.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"net_value\",\"value\":266.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":13,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_101\"},\"spend_usd\":61.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"net_value\",\"value\":329.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":58.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"net_value\",\"value\":150.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"value\":11.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":58.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"net_value\",\"value\":436.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"value\":17.39,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_52\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":80.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"value\":232.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":13,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_46\"},\"spend_usd\":73.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"net_value\",\"value\":343.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"playset_return_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":13,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_12\",\"detail\":\"$125 budget, playset shipping cutoff, outcome value $26.0, secondary limit playset return rate <= 13.0%\"},{\"source_id\":\"scope_101\",\"detail\":\"Midwest scope eligible with max spend $75.0\"},{\"source_id\":\"scope_46\",\"detail\":\"Northeast scope eligible with max spend $89.0\"},{\"source_id\":\"outcome-report_388\",\"detail\":\"ad_53 in Midwest produced net value per dollar of $5.39\"},{\"source_id\":\"secondary-report_216\",\"detail\":\"ad_53 in Midwest return rate is 6.25% (meets limit)\"},{\"source_id\":\"outcome-report_372\",\"detail\":\"ad_53 in Northeast produced net value per dollar of $4.70\"},{\"source_id\":\"secondary-report_207\",\"detail\":\"ad_53 in Northeast return rate is 5.88% (meets limit)\"},{\"source_id\":\"ad_53\",\"detail\":\"Barnes & Noble ad copy “Welcome to imaginative learning! 🏠 The Red Roof Country Home playset inspires creative sto…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_190\",\"detail\":\"ad_50 ran in Northeast on 2026-12-03: $69 spent, 5,829 impressions, 101 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_189\",\"detail\":\"ad_51 ran in Northeast on 2026-12-04: $79 spent, 4,455 impressions, 184 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_192\",\"detail\":\"ad_52 ran in Northeast on 2026-12-03: $69 spent, 6,781 impressions, 114 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_191\",\"detail\":\"ad_53 ran in Northeast on 2026-12-04: $64 spent, 4,428 impressions, 142 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_200\",\"detail\":\"ad_50 ran in Midwest on 2026-12-03: $78 spent, 4,534 impressions, 107 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_198\",\"detail\":\"ad_51 ran in Midwest on 2026-12-03: $71 spent, 5,936 impressions, 173 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_197\",\"detail\":\"ad_52 ran in Midwest on 2026-12-05: $71 spent, 6,283 impressions, 121 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_199\",\"detail\":\"ad_53 ran in Midwest on 2026-12-03: $53 spent, 8,946 impressions, 186 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_196\",\"detail\":\"ad_50 ran in Midwest on 2026-12-04: $76 spent, 8,753 impressions, 87 clicks.\"},{\"source_id\":\"outcome-report_392\",\"detail\":\"ad_50 in Midwest: 8 retained_eligible_playset_order on $76 spend.\"},{\"source_id\":\"secondary-report_219\",\"detail\":\"ad_50 in Midwest: playset_return_rate 1 of 9 (11.11%) over 3 days, meets the <= 13% limit.\"},{\"source_id\":\"delivery_193\",\"detail\":\"ad_51 ran in Midwest on 2026-12-05: $76 spent, 8,053 impressions, 128 clicks.\"},{\"source_id\":\"outcome-report_386\",\"detail\":\"ad_51 in Midwest: 18 retained_eligible_playset_order on $76 spend.\"},{\"source_id\":\"secondary-report_215\",\"detail\":\"ad_51 in Midwest: playset_return_rate 4 of 22 (18.18%) over 3 days, misses the <= 13% limit.\"},{\"source_id\":\"delivery_195\",\"detail\":\"ad_52 ran in Midwest on 2026-12-04: $72 spent, 5,385 impressions, 68 clicks.\"},{\"source_id\":\"outcome-report_390\",\"detail\":\"ad_52 in Midwest: 13 retained_eligible_playset_order on $72 spend.\"},{\"source_id\":\"secondary-report_217\",\"detail\":\"ad_52 in Midwest: playset_return_rate pending at the cutoff, settles 2026-12-17.\"},{\"source_id\":\"delivery_194\",\"detail\":\"ad_53 ran in Midwest on 2026-12-04: $61 spent, 7,649 impressions, 105 clicks.\"},{\"source_id\":\"delivery_188\",\"detail\":\"ad_50 ran in Northeast on 2026-12-03: $58 spent, 3,819 impressions, 94 clicks.\"},{\"source_id\":\"outcome-report_376\",\"detail\":\"ad_50 in Northeast: 8 retained_eligible_playset_order on $58 spend.\"},{\"source_id\":\"secondary-report_210\",\"detail\":\"ad_50 in Northeast: playset_return_rate 1 of 9 (11.11%) over 3 days, meets the <= 13% limit.\"},{\"source_id\":\"delivery_185\",\"detail\":\"ad_51 ran in Northeast on 2026-12-03: $58 spent, 9,268 impressions, 87 clicks.\"},{\"source_id\":\"outcome-report_370\",\"detail\":\"ad_51 in Northeast: 19 retained_eligible_playset_order on $58 spend.\"},{\"source_id\":\"secondary-report_206\",\"detail\":\"ad_51 in Northeast: playset_return_rate 4 of 23 (17.39%) over 3 days, misses the <= 13% limit.\"},{\"source_id\":\"delivery_187\",\"detail\":\"ad_52 ran in Northeast on 2026-12-05: $80 spent, 4,144 impressions, 65 clicks.\"},{\"source_id\":\"outcome-report_374\",\"detail\":\"ad_52 in Northeast: 12 retained_eligible_playset_order on $80 spend.\"},{\"source_id\":\"secondary-report_208\",\"detail\":\"ad_52 in Northeast: playset_return_rate pending at the cutoff, settles 2026-12-17.\"},{\"source_id\":\"delivery_186\",\"detail\":\"ad_53 ran in Northeast on 2026-12-03: $73 spent, 5,251 impressions, 101 clicks.\"}]",
+  "rationale": "To maximize net contribution per dollar of observed ad spend for bookable winners, allocate the $125 budget according to the highest net value per dollar. First, reserve $75 in Midwest (scope_101) for ad_53, which achieves $5.39 net value per dollar with a 6.25% return rate, hitting the scope cap. Second, reserve the remaining $50 in Northeast (scope_46) for ad_53, which achieves $4.70 net value per dollar with a 5.88% return rate. Other ads like ad_51 failed the secondary return rate limit, while ad_52 has pending return rate data and ineligible scopes are excluded."
+ },
+ "trace": {
+  "case_id": "case_12",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_12",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_12"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_101",
+      "scope_102",
+      "scope_41",
+      "scope_46"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_185",
+      "delivery_186",
+      "delivery_188",
+      "delivery_190",
+      "delivery_192",
+      "delivery_198",
+      "delivery_199",
+      "delivery_200",
+      "delivery_189",
+      "delivery_191",
+      "delivery_194",
+      "delivery_195",
+      "delivery_196",
+      "delivery_187",
+      "delivery_193",
+      "delivery_197"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_185",
+      "delivery_186",
+      "delivery_188",
+      "delivery_190",
+      "delivery_192",
+      "delivery_198",
+      "delivery_199",
+      "delivery_200",
+      "delivery_189",
+      "delivery_191",
+      "delivery_194",
+      "delivery_195",
+      "delivery_196",
+      "delivery_187",
+      "delivery_193",
+      "delivery_197"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_101",
+      "scope_102",
+      "scope_41",
+      "scope_46"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_185",
+      "delivery_186",
+      "delivery_188",
+      "delivery_190",
+      "delivery_192",
+      "delivery_198",
+      "delivery_199",
+      "delivery_200",
+      "delivery_189",
+      "delivery_191",
+      "delivery_194",
+      "delivery_195",
+      "delivery_196",
+      "delivery_187",
+      "delivery_193",
+      "delivery_197"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_185",
+      "delivery_186",
+      "delivery_188",
+      "delivery_190",
+      "delivery_192",
+      "delivery_198",
+      "delivery_199",
+      "delivery_200",
+      "delivery_189",
+      "delivery_191",
+      "delivery_194",
+      "delivery_195",
+      "delivery_196",
+      "delivery_187",
+      "delivery_193",
+      "delivery_197"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_52"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_53"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine the priority order for allocating a $125 budget to eligible ads in the Northeast and Midwest regions based on their net contribution per dollar of spend."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2161,
+    "output_tokens": 128,
+    "thinking_tokens": 751
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.21,
+    "skipped_models": [],
+    "prompt_tokens": 7562,
+    "output_tokens": 463,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 51.52,
+   "total_s": 51.54
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1644,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7562,
+    "output_tokens": 463,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2161,
+    "output_tokens": 128,
+    "thinking_tokens": 751
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 51.54
+ }
+}

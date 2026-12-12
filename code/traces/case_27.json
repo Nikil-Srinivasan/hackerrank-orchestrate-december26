@@ -1,0 +1,272 @@
+{
+ "row": {
+  "case_id": "case_27",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_26\"},\"allocation_usd\":84},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_07\"},\"allocation_usd\":86}]",
+  "unallocated_budget_usd": 27,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_07\"},\"spend_usd\":52.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"net_value\",\"value\":536.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_07\"},\"spend_usd\":68.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"net_value\",\"value\":688.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":18.18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_125\",\"scope\":{\"scope_id\":\"scope_07\"},\"spend_usd\":78.0,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"net_value\",\"value\":384.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_126\",\"scope\":{\"scope_id\":\"scope_07\"},\"spend_usd\":74.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"net_value\",\"value\":304.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_26\"},\"spend_usd\":70.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"value\":434.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_26\"},\"spend_usd\":52.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"net_value\",\"value\":620.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_125\",\"scope\":{\"scope_id\":\"scope_26\"},\"spend_usd\":75.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"net_value\",\"value\":345.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_126\",\"scope\":{\"scope_id\":\"scope_26\"},\"spend_usd\":71.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"net_value\",\"value\":727.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":17.39,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_27\",\"detail\":\"Maximize net value with $197 budget, objective net_value, success event retained_eligible_coastal_collection_order at $42.0 unit value, and coastal_collection_return_rate <= 7.0% as of 2026-06-27.\"},{\"source_id\":\"scope_26\",\"detail\":\"New York / US / facebook_feed / iOS / en-US eligible scope with max spend $84.0.\"},{\"source_id\":\"scope_07\",\"detail\":\"Massachusetts / US / facebook_feed / Android / en-US eligible scope with max spend $86.0.\"},{\"source_id\":\"delivery_438\",\"detail\":\"New York delivery for ad_124: spend $52.0, outcomes 16, net value $620.0, net value per dollar 11.9231.\"},{\"source_id\":\"secondary-report_489\",\"detail\":\"New York secondary report for ad_124: return rate 5.88% (1 return out of 17), meeting limit <= 7.0%.\"},{\"source_id\":\"delivery_446\",\"detail\":\"Massachusetts delivery for ad_123: spend $52.0, outcomes 14, net value $536.0, net value per dollar 10.3077.\"},{\"source_id\":\"secondary-report_498\",\"detail\":\"Massachusetts secondary report for ad_123: return rate 6.67% (1 return out of 15), meeting limit <= 7.0%.\"},{\"source_id\":\"ad_124\",\"detail\":\"Bose ad copy “QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coa…”, CTA “Check availability”, with linked creative.\"},{\"source_id\":\"ad_123\",\"detail\":\"Bose ad copy “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coa…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_444\",\"detail\":\"ad_123 ran in Madrid on 2026-06-15: $81 spent, 7,470 impressions, 176 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_441\",\"detail\":\"ad_124 ran in Madrid on 2026-06-14: $64 spent, 4,584 impressions, 189 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_442\",\"detail\":\"ad_125 ran in Madrid on 2026-06-15: $58 spent, 3,746 impressions, 135 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_443\",\"detail\":\"ad_126 ran in Madrid on 2026-06-15: $65 spent, 3,809 impressions, 127 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_451\",\"detail\":\"ad_123 ran in Massachusetts on 2026-06-15: $71 spent, 3,362 impressions, 120 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_452\",\"detail\":\"ad_124 ran in Massachusetts on 2026-06-15: $76 spent, 9,003 impressions, 177 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_449\",\"detail\":\"ad_125 ran in Massachusetts on 2026-06-15: $59 spent, 3,891 impressions, 123 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_450\",\"detail\":\"ad_126 ran in Massachusetts on 2026-06-13: $52 spent, 4,302 impressions, 119 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"outcome-report_892\",\"detail\":\"ad_123 in Massachusetts: 14 retained_eligible_coastal_collection_order on $52 spend.\"},{\"source_id\":\"delivery_445\",\"detail\":\"ad_124 ran in Massachusetts on 2026-06-13: $68 spent, 6,591 impressions, 111 clicks.\"},{\"source_id\":\"outcome-report_890\",\"detail\":\"ad_124 in Massachusetts: 18 retained_eligible_coastal_collection_order on $68 spend.\"},{\"source_id\":\"secondary-report_497\",\"detail\":\"ad_124 in Massachusetts: coastal_collection_return_rate 4 of 22 (18.18%) over 3 days, misses the <= 7% limit.\"},{\"source_id\":\"delivery_447\",\"detail\":\"ad_125 ran in Massachusetts on 2026-06-14: $78 spent, 6,792 impressions, 120 clicks.\"},{\"source_id\":\"outcome-report_894\",\"detail\":\"ad_125 in Massachusetts: 11 retained_eligible_coastal_collection_order on $78 spend.\"},{\"source_id\":\"secondary-report_499\",\"detail\":\"ad_125 in Massachusetts: coastal_collection_return_rate pending at the cutoff, settles 2026-06-28.\"},{\"source_id\":\"delivery_448\",\"detail\":\"ad_126 ran in Massachusetts on 2026-06-15: $74 spent, 7,113 impressions, 148 clicks.\"},{\"source_id\":\"outcome-report_896\",\"detail\":\"ad_126 in Massachusetts: 9 retained_eligible_coastal_collection_order on $74 spend.\"},{\"source_id\":\"secondary-report_501\",\"detail\":\"ad_126 in Massachusetts: coastal_collection_return_rate 1 of 10 (10.0%) over 3 days, misses the <= 7% limit.\"},{\"source_id\":\"delivery_439\",\"detail\":\"ad_123 ran in New York on 2026-06-14: $70 spent, 6,470 impressions, 110 clicks.\"},{\"source_id\":\"outcome-report_878\",\"detail\":\"ad_123 in New York: 12 retained_eligible_coastal_collection_order on $70 spend.\"},{\"source_id\":\"secondary-report_490\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate pending at the cutoff, settles 2026-06-28.\"},{\"source_id\":\"outcome-report_876\",\"detail\":\"ad_124 in New York: 16 retained_eligible_coastal_collection_order on $52 spend.\"},{\"source_id\":\"delivery_440\",\"detail\":\"ad_125 ran in New York on 2026-06-13: $75 spent, 5,229 impressions, 60 clicks.\"},{\"source_id\":\"outcome-report_880\",\"detail\":\"ad_125 in New York: 10 retained_eligible_coastal_collection_order on $75 spend.\"},{\"source_id\":\"secondary-report_492\",\"detail\":\"ad_125 in New York: coastal_collection_return_rate 1 of 11 (9.09%) over 3 days, misses the <= 7% limit.\"},{\"source_id\":\"delivery_437\",\"detail\":\"ad_126 ran in New York on 2026-06-13: $71 spent, 5,748 impressions, 133 clicks.\"},{\"source_id\":\"outcome-report_874\",\"detail\":\"ad_126 in New York: 19 retained_eligible_coastal_collection_order on $71 spend.\"},{\"source_id\":\"secondary-report_488\",\"detail\":\"ad_126 in New York: coastal_collection_return_rate 4 of 23 (17.39%) over 3 days, misses the <= 7% limit.\"}]",
+  "rationale": "The funded New York variant is ad_124 with an observed net contribution of $620.0 at the stated $42.0 unit value, and reversing one credited order reduces net value by $42.0. The funded Massachusetts variant is ad_123 with an observed net contribution of $536.0 at the stated $42.0 unit value, and reversing one credited order reduces net value by $42.0. The baseline allocates $84 to ad_124 in New York, limited by the scope cap of $84, and $86 to ad_123 in Massachusetts, limited by the scope cap of $86, ranking by highest net value per dollar first within the $197 budget."
+ },
+ "trace": {
+  "case_id": "case_27",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_27",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_27"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_07",
+      "scope_120",
+      "scope_26",
+      "scope_49"
+     ],
+     "as_of": "2026-06-27"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_437",
+      "delivery_440",
+      "delivery_445",
+      "delivery_446",
+      "delivery_450",
+      "delivery_438",
+      "delivery_439",
+      "delivery_441",
+      "delivery_447",
+      "delivery_442",
+      "delivery_443",
+      "delivery_444",
+      "delivery_448",
+      "delivery_449",
+      "delivery_451",
+      "delivery_452"
+     ],
+     "as_of": "2026-06-27"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_437",
+      "delivery_440",
+      "delivery_445",
+      "delivery_446",
+      "delivery_450",
+      "delivery_438",
+      "delivery_439",
+      "delivery_441",
+      "delivery_447",
+      "delivery_442",
+      "delivery_443",
+      "delivery_444",
+      "delivery_448",
+      "delivery_449",
+      "delivery_451",
+      "delivery_452"
+     ],
+     "as_of": "2026-06-27"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_07",
+      "scope_120",
+      "scope_26",
+      "scope_49"
+     ],
+     "as_of": "2026-06-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_437",
+      "delivery_440",
+      "delivery_445",
+      "delivery_446",
+      "delivery_450",
+      "delivery_438",
+      "delivery_439",
+      "delivery_441",
+      "delivery_447",
+      "delivery_442",
+      "delivery_443",
+      "delivery_444",
+      "delivery_448",
+      "delivery_449",
+      "delivery_451",
+      "delivery_452"
+     ],
+     "as_of": "2026-06-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_437",
+      "delivery_440",
+      "delivery_445",
+      "delivery_446",
+      "delivery_450",
+      "delivery_438",
+      "delivery_439",
+      "delivery_441",
+      "delivery_447",
+      "delivery_442",
+      "delivery_443",
+      "delivery_444",
+      "delivery_448",
+      "delivery_449",
+      "delivery_451",
+      "delivery_452"
+     ],
+     "as_of": "2026-06-27"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_125"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_126"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the funded variants in New York and Massachusetts, calculate their net contribution, and determine the financial impact of reversing one credited order per cohort."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2123,
+    "output_tokens": 130,
+    "thinking_tokens": 919
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.98,
+    "skipped_models": [],
+    "prompt_tokens": 7647,
+    "output_tokens": 608,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 22.15,
+   "total_s": 22.19
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1627,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7647,
+    "output_tokens": 608,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2123,
+    "output_tokens": 130,
+    "thinking_tokens": 919
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 22.19
+ }
+}

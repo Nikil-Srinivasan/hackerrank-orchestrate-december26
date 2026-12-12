@@ -1,0 +1,276 @@
+{
+ "row": {
+  "case_id": "case_21",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_68\"},\"allocation_usd\":99},{\"ad_variant_id\":\"ad_94\",\"scope\":{\"scope_id\":\"scope_08\"},\"allocation_usd\":55}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_08\"},\"spend_usd\":55.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"air_monarch_return_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_08\"},\"spend_usd\":80.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"air_monarch_return_rate\",\"value\":17.39,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_94\",\"scope\":{\"scope_id\":\"scope_08\"},\"spend_usd\":80.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"air_monarch_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_96\",\"scope\":{\"scope_id\":\"scope_08\"},\"spend_usd\":77.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"air_monarch_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_68\"},\"spend_usd\":63.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"air_monarch_return_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_68\"},\"spend_usd\":63.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"air_monarch_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_94\",\"scope\":{\"scope_id\":\"scope_68\"},\"spend_usd\":80.0,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"air_monarch_return_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_96\",\"scope\":{\"scope_id\":\"scope_68\"},\"spend_usd\":60.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"air_monarch_return_rate\",\"value\":18.18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_21\",\"detail\":\"Identify fundable ads for California and New York and calculate percentage-point cushion to the 10% return ceiling.\"},{\"source_id\":\"scope_68\",\"detail\":\"California scope eligible with max spend $99.\"},{\"source_id\":\"scope_08\",\"detail\":\"New York scope eligible with max spend $71.\"},{\"source_id\":\"ad_92\",\"detail\":\"Nike ad copy “A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_94\",\"detail\":\"Nike ad copy “Get the gear that goes hard on and off the field. Nike Air Monarch IV”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_349\",\"detail\":\"ad_92 ran in Guadalajara on 2026-09-18: $50 spent, 5,292 impressions, 131 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_351\",\"detail\":\"ad_93 ran in Guadalajara on 2026-09-16: $79 spent, 6,417 impressions, 110 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_352\",\"detail\":\"ad_94 ran in Guadalajara on 2026-09-16: $63 spent, 8,488 impressions, 176 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_350\",\"detail\":\"ad_96 ran in Guadalajara on 2026-09-18: $55 spent, 5,320 impressions, 176 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_343\",\"detail\":\"ad_92 ran in São Paulo on 2026-09-18: $51 spent, 4,072 impressions, 192 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_342\",\"detail\":\"ad_93 ran in São Paulo on 2026-09-18: $56 spent, 8,968 impressions, 191 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_344\",\"detail\":\"ad_94 ran in São Paulo on 2026-09-17: $57 spent, 7,065 impressions, 100 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_341\",\"detail\":\"ad_96 ran in São Paulo on 2026-09-17: $72 spent, 3,449 impressions, 158 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_348\",\"detail\":\"ad_92 ran in New York on 2026-09-17: $55 spent, 6,980 impressions, 150 clicks.\"},{\"source_id\":\"outcome-report_696\",\"detail\":\"ad_92 in New York: 9 retained_eligible_air_monarch_iv_order on $55 spend.\"},{\"source_id\":\"secondary-report_389\",\"detail\":\"ad_92 in New York: air_monarch_return_rate 1 of 10 (10.0%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_345\",\"detail\":\"ad_93 ran in New York on 2026-09-16: $80 spent, 3,532 impressions, 120 clicks.\"},{\"source_id\":\"outcome-report_690\",\"detail\":\"ad_93 in New York: 19 retained_eligible_air_monarch_iv_order on $80 spend.\"},{\"source_id\":\"secondary-report_385\",\"detail\":\"ad_93 in New York: air_monarch_return_rate 4 of 23 (17.39%) over 7 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_346\",\"detail\":\"ad_94 ran in New York on 2026-09-18: $80 spent, 6,497 impressions, 140 clicks.\"},{\"source_id\":\"outcome-report_692\",\"detail\":\"ad_94 in New York: 17 retained_eligible_air_monarch_iv_order on $80 spend.\"},{\"source_id\":\"secondary-report_386\",\"detail\":\"ad_94 in New York: air_monarch_return_rate 1 of 18 (5.56%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_347\",\"detail\":\"ad_96 ran in New York on 2026-09-18: $77 spent, 4,377 impressions, 68 clicks.\"},{\"source_id\":\"outcome-report_694\",\"detail\":\"ad_96 in New York: 13 retained_eligible_air_monarch_iv_order on $77 spend.\"},{\"source_id\":\"secondary-report_387\",\"detail\":\"ad_96 in New York: air_monarch_return_rate pending at the cutoff, settles 2026-10-01.\"},{\"source_id\":\"delivery_338\",\"detail\":\"ad_92 ran in California on 2026-09-16: $63 spent, 8,260 impressions, 129 clicks.\"},{\"source_id\":\"outcome-report_676\",\"detail\":\"ad_92 in California: 16 retained_eligible_air_monarch_iv_order on $63 spend.\"},{\"source_id\":\"secondary-report_377\",\"detail\":\"ad_92 in California: air_monarch_return_rate 1 of 17 (5.88%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_339\",\"detail\":\"ad_93 ran in California on 2026-09-18: $63 spent, 8,944 impressions, 143 clicks.\"},{\"source_id\":\"outcome-report_678\",\"detail\":\"ad_93 in California: 14 retained_eligible_air_monarch_iv_order on $63 spend.\"},{\"source_id\":\"secondary-report_378\",\"detail\":\"ad_93 in California: air_monarch_return_rate pending at the cutoff, settles 2026-10-01.\"},{\"source_id\":\"delivery_340\",\"detail\":\"ad_94 ran in California on 2026-09-18: $80 spent, 9,245 impressions, 88 clicks.\"},{\"source_id\":\"outcome-report_680\",\"detail\":\"ad_94 in California: 11 retained_eligible_air_monarch_iv_order on $80 spend.\"},{\"source_id\":\"secondary-report_380\",\"detail\":\"ad_94 in California: air_monarch_return_rate 1 of 12 (8.33%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_337\",\"detail\":\"ad_96 ran in California on 2026-09-18: $60 spent, 4,387 impressions, 136 clicks.\"},{\"source_id\":\"outcome-report_674\",\"detail\":\"ad_96 in California: 18 retained_eligible_air_monarch_iv_order on $60 spend.\"},{\"source_id\":\"secondary-report_376\",\"detail\":\"ad_96 in California: air_monarch_return_rate 4 of 22 (18.18%) over 7 days, misses the <= 10% limit.\"}]",
+  "rationale": "For California, the fundable ads are ad_92 (return rate 5.88%, cushion 4.11 percentage points) and ad_94 (return rate 8.33%, cushion 1.67 percentage points). For New York, the fundable ads are ad_92 (return rate 10.00%, cushion 0.00 percentage points) and ad_94 (return rate 5.56%, cushion 4.44 percentage points). The baseline allocation funds ad_92 in California ($99) and ad_94 in New York ($55) to exhaust the $154 budget based on the lowest cost per outcome first."
+ },
+ "trace": {
+  "case_id": "case_21",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_21",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_21"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_08",
+      "scope_68",
+      "scope_89",
+      "scope_97"
+     ],
+     "as_of": "2026-09-30"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_338",
+      "delivery_345",
+      "delivery_351",
+      "delivery_352",
+      "delivery_341",
+      "delivery_344",
+      "delivery_348",
+      "delivery_337",
+      "delivery_339",
+      "delivery_340",
+      "delivery_342",
+      "delivery_343",
+      "delivery_346",
+      "delivery_347",
+      "delivery_349",
+      "delivery_350"
+     ],
+     "as_of": "2026-09-30"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_338",
+      "delivery_345",
+      "delivery_351",
+      "delivery_352",
+      "delivery_341",
+      "delivery_344",
+      "delivery_348",
+      "delivery_337",
+      "delivery_339",
+      "delivery_340",
+      "delivery_342",
+      "delivery_343",
+      "delivery_346",
+      "delivery_347",
+      "delivery_349",
+      "delivery_350"
+     ],
+     "as_of": "2026-09-30"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_08",
+      "scope_68",
+      "scope_89",
+      "scope_97"
+     ],
+     "as_of": "2026-09-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_338",
+      "delivery_345",
+      "delivery_351",
+      "delivery_352",
+      "delivery_341",
+      "delivery_344",
+      "delivery_348",
+      "delivery_337",
+      "delivery_339",
+      "delivery_340",
+      "delivery_342",
+      "delivery_343",
+      "delivery_346",
+      "delivery_347",
+      "delivery_349",
+      "delivery_350"
+     ],
+     "as_of": "2026-09-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_338",
+      "delivery_345",
+      "delivery_351",
+      "delivery_352",
+      "delivery_341",
+      "delivery_344",
+      "delivery_348",
+      "delivery_337",
+      "delivery_339",
+      "delivery_340",
+      "delivery_342",
+      "delivery_343",
+      "delivery_346",
+      "delivery_347",
+      "delivery_349",
+      "delivery_350"
+     ],
+     "as_of": "2026-09-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-30"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_94"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_96"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the fundable ads for California and New York and calculate the difference (cushion) between their return rates and the 10% return ceiling."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2063,
+    "output_tokens": 129,
+    "thinking_tokens": 552
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.51,
+    "skipped_models": [],
+    "prompt_tokens": 7237,
+    "output_tokens": 459,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [
+   "option_0",
+   "option_1",
+   "option_2",
+   "option_3"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.52,
+   "total_s": 1.57
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1555,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7237,
+    "output_tokens": 459,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2063,
+    "output_tokens": 129,
+    "thinking_tokens": 552
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.57
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "row": {
+  "case_id": "case_32",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_123\"},\"allocation_usd\":40}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_123\"},\"spend_usd\":36.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":3.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_123\"},\"spend_usd\":36.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":2.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"product image\",\"reference\":\"tiramisu-teas-1-1714832280077078-01.jpg\",\"proposed_change\":\"Change the product image to show a single-cup framing highlighting the tea'ramisu Matcha Latte with Cap (tiramisu base, Matcha tea base, silky cap) exactly like ad_101, while keeping all other elements identical.\",\"reason\":\"Isolate the single-cup framing claim by matching the product composition across both drink variants.\",\"source_id\":\"ad_101\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_32\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"product image changing both cup composition and featured flavor\"],\"held_fixed\":[\"audience\",\"placement\",\"caption\",\"total arm spend\"],\"finding\":\"Arm 01 (ad_102 control) achieved 18 outcomes at $2.0 per fulfilled order with a 2.0% cancellation rate. Arm 02 (ad_101 treatment) achieved 12 outcomes at $3.0 per fulfilled order with a 3.0% cancellation rate. Both arms met the <= 8.0% cancellation rate limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"dual-cup framing\",\"single-cup framing\"],\"varied\":[\"cup composition in product image\"],\"held_fixed\":[\"Los Angeles audience\",\"facebook_feed placement\",\"caption\",\"total arm spend\"],\"decision_rule\":\"Switch if the single-cup framing lowers cost per fulfilled paid featured tiramisu drink order and the paid pickup cancellation rate remains at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_32\",\"detail\":\"CHAGEE campaign budget $40 with success event fulfilled_paid_featured_tiramisu_drink_order and secondary metric paid_pickup_cancellation_rate <= 8.0%\"},{\"source_id\":\"ab-test_32\",\"detail\":\"Completed A/B comparison for Los Angeles facebook_feed\"},{\"source_id\":\"outcome-report_1034\",\"detail\":\"Ad_102 produced 18 qualifying orders at $2.0 per outcome\"},{\"source_id\":\"secondary-report_578\",\"detail\":\"Ad_102 paid pickup cancellation rate was 2.0% (2 out of 100)\"},{\"source_id\":\"outcome-report_1036\",\"detail\":\"Ad_101 produced 12 qualifying orders at $3.0 per outcome\"},{\"source_id\":\"secondary-report_579\",\"detail\":\"Ad_101 paid pickup cancellation rate was 3.0% (3 out of 100)\"},{\"source_id\":\"scope_123\",\"detail\":\"Eligible Los Angeles placement, spend cap $40.\"},{\"source_id\":\"ad_102\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"delivery_518\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-02: $36 spent, 6,000 impressions, 150 clicks.\"},{\"source_id\":\"delivery_517\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-02: $36 spent, 6,000 impressions, 150 clicks.\"},{\"source_id\":\"ad_101\",\"detail\":\"ad_102 product image at tiramisu-teas-1-1714832280077078-01.jpg supports the creative recommendation.\"}]",
+  "rationale": "Use ad_102 for the existing $40 budget in Los Angeles. Ad_102 achieved 18 fulfilled orders at a lower cost of $2.0 per outcome compared to ad_101's $3.0, while both met the <= 8.0% cancellation limit. To isolate the designer's single-cup framing claim, propose a test keeping the featured flavor and caption fixed while varying only the cup composition in the product image."
+ },
+ "trace": {
+  "case_id": "case_32",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_32",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_32"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_123"
+     ],
+     "as_of": "2026-07-12"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_517",
+      "delivery_518"
+     ],
+     "as_of": "2026-07-12"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_517",
+      "delivery_518"
+     ],
+     "as_of": "2026-07-12"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_123"
+     ],
+     "as_of": "2026-07-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_517",
+      "delivery_518"
+     ],
+     "as_of": "2026-07-12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_517",
+      "delivery_518"
+     ],
+     "as_of": "2026-07-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_101"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_102"
+    }
+   ],
+   "reasoning": "The user wants to determine the performance difference from a completed A/B test, allocate the remaining $40 budget to the winning creative, and design a follow-up test to isolate the effect of 'single-cup framing'."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1385,
+    "output_tokens": 217,
+    "thinking_tokens": 1003
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.2,
+    "skipped_models": [],
+    "prompt_tokens": 4782,
+    "output_tokens": 784,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 0.0,
+   "tools_s": 0.01,
+   "write_s": 4.21,
+   "total_s": 4.26
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1215,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 4782,
+    "output_tokens": 784,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1385,
+    "output_tokens": 217,
+    "thinking_tokens": 1003
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 4.26
+ }
+}

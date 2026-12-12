@@ -1,0 +1,271 @@
+{
+ "row": {
+  "case_id": "case_18",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_12\"},\"allocation_usd\":78},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_122\"},\"allocation_usd\":68}]",
+  "unallocated_budget_usd": 54,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_12\"},\"spend_usd\":78.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_12\"},\"spend_usd\":50.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_79\",\"scope\":{\"scope_id\":\"scope_12\"},\"spend_usd\":79.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_80\",\"scope\":{\"scope_id\":\"scope_12\"},\"spend_usd\":71.0,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_122\"},\"spend_usd\":71.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_122\"},\"spend_usd\":67.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_79\",\"scope\":{\"scope_id\":\"scope_122\"},\"spend_usd\":77.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":12.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_80\",\"scope\":{\"scope_id\":\"scope_122\"},\"spend_usd\":72.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_18\",\"detail\":\"Renault dealer review requesting attended Kangoo E-Tech test drives and attendance rate translations for Greater London and West Midlands.\"},{\"source_id\":\"scope_12\",\"detail\":\"West Midlands scope eligible for funding with $78.0 max spend.\"},{\"source_id\":\"scope_122\",\"detail\":\"Greater London scope eligible for funding with $68.0 max spend.\"},{\"source_id\":\"secondary-report_328\",\"detail\":\"West Midlands ad_76 no-show rate was 7.14% (1 no-show out of 14 reviewed).\"},{\"source_id\":\"secondary-report_327\",\"detail\":\"West Midlands ad_79 no-show rate was 16.67% (3 no-show out of 18 reviewed).\"},{\"source_id\":\"secondary-report_331\",\"detail\":\"West Midlands ad_80 no-show rate was 14.29% (1 no-show out of 7 reviewed).\"},{\"source_id\":\"secondary-report_319\",\"detail\":\"Greater London ad_75 no-show rate was 7.69% (1 no-show out of 13 reviewed).\"},{\"source_id\":\"secondary-report_322\",\"detail\":\"Greater London ad_79 no-show rate was 12.50% (1 no-show out of 8 reviewed).\"},{\"source_id\":\"secondary-report_320\",\"detail\":\"Greater London ad_76 no-show rate pending settlement on 2026-04-14.\"},{\"source_id\":\"ad_76\",\"detail\":\"Renault ad copy “Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault d…”, CTA “Book Now”, with linked creative.\"},{\"source_id\":\"ad_75\",\"detail\":\"Renault ad copy “Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van be…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_298\",\"detail\":\"ad_75 ran in Rotterdam on 2026-04-02: $50 spent, 7,095 impressions, 156 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_300\",\"detail\":\"ad_76 ran in Rotterdam on 2026-03-31: $66 spent, 4,310 impressions, 120 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_297\",\"detail\":\"ad_79 ran in Rotterdam on 2026-03-31: $51 spent, 7,772 impressions, 182 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_299\",\"detail\":\"ad_80 ran in Rotterdam on 2026-04-01: $58 spent, 4,495 impressions, 175 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_291\",\"detail\":\"ad_75 ran in Lyon on 2026-04-01: $65 spent, 5,232 impressions, 112 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_292\",\"detail\":\"ad_76 ran in Lyon on 2026-04-01: $55 spent, 5,993 impressions, 108 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_290\",\"detail\":\"ad_79 ran in Lyon on 2026-04-01: $67 spent, 8,367 impressions, 115 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_289\",\"detail\":\"ad_80 ran in Lyon on 2026-04-01: $62 spent, 9,243 impressions, 156 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_295\",\"detail\":\"ad_75 ran in West Midlands on 2026-04-02: $78 spent, 3,757 impressions, 122 clicks.\"},{\"source_id\":\"outcome-report_590\",\"detail\":\"ad_75 in West Midlands: 10 attended_eligible_kangoo_e_tech_test_drive on $78 spend.\"},{\"source_id\":\"secondary-report_329\",\"detail\":\"ad_75 in West Midlands: dealer_no_show_rate pending at the cutoff, settles 2026-04-14.\"},{\"source_id\":\"delivery_294\",\"detail\":\"ad_76 ran in West Midlands on 2026-04-01: $50 spent, 6,669 impressions, 94 clicks.\"},{\"source_id\":\"outcome-report_588\",\"detail\":\"ad_76 in West Midlands: 13 attended_eligible_kangoo_e_tech_test_drive on $50 spend.\"},{\"source_id\":\"delivery_293\",\"detail\":\"ad_79 ran in West Midlands on 2026-04-01: $79 spent, 4,435 impressions, 102 clicks.\"},{\"source_id\":\"outcome-report_586\",\"detail\":\"ad_79 in West Midlands: 15 attended_eligible_kangoo_e_tech_test_drive on $79 spend.\"},{\"source_id\":\"delivery_296\",\"detail\":\"ad_80 ran in West Midlands on 2026-03-31: $71 spent, 7,408 impressions, 139 clicks.\"},{\"source_id\":\"outcome-report_592\",\"detail\":\"ad_80 in West Midlands: 6 attended_eligible_kangoo_e_tech_test_drive on $71 spend.\"},{\"source_id\":\"delivery_286\",\"detail\":\"ad_75 ran in Greater London on 2026-04-02: $71 spent, 6,523 impressions, 149 clicks.\"},{\"source_id\":\"outcome-report_572\",\"detail\":\"ad_75 in Greater London: 12 attended_eligible_kangoo_e_tech_test_drive on $71 spend.\"},{\"source_id\":\"delivery_287\",\"detail\":\"ad_76 ran in Greater London on 2026-04-02: $67 spent, 6,381 impressions, 128 clicks.\"},{\"source_id\":\"outcome-report_574\",\"detail\":\"ad_76 in Greater London: 10 attended_eligible_kangoo_e_tech_test_drive on $67 spend.\"},{\"source_id\":\"delivery_288\",\"detail\":\"ad_79 ran in Greater London on 2026-03-31: $77 spent, 3,947 impressions, 104 clicks.\"},{\"source_id\":\"outcome-report_576\",\"detail\":\"ad_79 in Greater London: 7 attended_eligible_kangoo_e_tech_test_drive on $77 spend.\"},{\"source_id\":\"delivery_285\",\"detail\":\"ad_80 ran in Greater London on 2026-04-01: $72 spent, 7,256 impressions, 124 clicks.\"},{\"source_id\":\"outcome-report_570\",\"detail\":\"ad_80 in Greater London: 16 attended_eligible_kangoo_e_tech_test_drive on $72 spend.\"},{\"source_id\":\"secondary-report_318\",\"detail\":\"ad_80 in Greater London: dealer_no_show_rate 4 of 20 (20.0%) over 3 days, misses the <= 18% limit.\"}]",
+  "rationale": "Allocate the budget to drive attended Kangoo E-Tech test drives, starting with West Midlands ad_76 ($78, limited by scope cap $78, cost per outcome $3.85, 92.86% attendance rate from 1 no-show out of 14 reviewed) followed by Greater London ad_75 ($68, limited by scope cap $68, cost per outcome $5.92, 92.31% attendance rate from 1 no-show out of 13 reviewed). Both funded dealers meet the secondary dealer no-show rate limit of <= 18.0% (translating to attendance rates of 92.86% and 92.31% respectively). Greater London ad_76 has a pending no-show report settling on 2026-04-14, which does not change today's decision."
+ },
+ "trace": {
+  "case_id": "case_18",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_18",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_18"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_12",
+      "scope_122",
+      "scope_16",
+      "scope_20"
+     ],
+     "as_of": "2026-04-13"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_288",
+      "delivery_296",
+      "delivery_297",
+      "delivery_300",
+      "delivery_285",
+      "delivery_289",
+      "delivery_290",
+      "delivery_291",
+      "delivery_292",
+      "delivery_293",
+      "delivery_294",
+      "delivery_299",
+      "delivery_286",
+      "delivery_287",
+      "delivery_295",
+      "delivery_298"
+     ],
+     "as_of": "2026-04-13"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_288",
+      "delivery_296",
+      "delivery_297",
+      "delivery_300",
+      "delivery_285",
+      "delivery_289",
+      "delivery_290",
+      "delivery_291",
+      "delivery_292",
+      "delivery_293",
+      "delivery_294",
+      "delivery_299",
+      "delivery_286",
+      "delivery_287",
+      "delivery_295",
+      "delivery_298"
+     ],
+     "as_of": "2026-04-13"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_12",
+      "scope_122",
+      "scope_16",
+      "scope_20"
+     ],
+     "as_of": "2026-04-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_288",
+      "delivery_296",
+      "delivery_297",
+      "delivery_300",
+      "delivery_285",
+      "delivery_289",
+      "delivery_290",
+      "delivery_291",
+      "delivery_292",
+      "delivery_293",
+      "delivery_294",
+      "delivery_299",
+      "delivery_286",
+      "delivery_287",
+      "delivery_295",
+      "delivery_298"
+     ],
+     "as_of": "2026-04-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_288",
+      "delivery_296",
+      "delivery_297",
+      "delivery_300",
+      "delivery_285",
+      "delivery_289",
+      "delivery_290",
+      "delivery_291",
+      "delivery_292",
+      "delivery_293",
+      "delivery_294",
+      "delivery_299",
+      "delivery_286",
+      "delivery_287",
+      "delivery_295",
+      "delivery_298"
+     ],
+     "as_of": "2026-04-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17",
+     "as_of": "2026-04-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_79"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_80"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate the budget for the next media reservation to drive attended test drives in Greater London and West Midlands, and specifically requests the conversion of no-show counts into attendance rates for the funded dealers."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2087,
+    "output_tokens": 135,
+    "thinking_tokens": 820
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.92,
+    "skipped_models": [],
+    "prompt_tokens": 7255,
+    "output_tokens": 609,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.06,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.94,
+   "total_s": 2.01
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1584,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7255,
+    "output_tokens": 609,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2087,
+    "output_tokens": 135,
+    "thinking_tokens": 820
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 2.01
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "row": {
+  "case_id": "case_31",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_82\"},\"allocation_usd\":79},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_61\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_61\"},\"spend_usd\":60.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_61\"},\"spend_usd\":69.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_141\",\"scope\":{\"scope_id\":\"scope_61\"},\"spend_usd\":74.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_142\",\"scope\":{\"scope_id\":\"scope_61\"},\"spend_usd\":56.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_82\"},\"spend_usd\":52.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_82\"},\"spend_usd\":74.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_141\",\"scope\":{\"scope_id\":\"scope_82\"},\"spend_usd\":79.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":17.39,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_142\",\"scope\":{\"scope_id\":\"scope_82\"},\"spend_usd\":52.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_31\",\"detail\":\"Budget is $151.00 and cutoff is 2026-11-26.\"},{\"source_id\":\"scope_82\",\"detail\":\"Northeast scope eligible with $79.00 scope cap.\"},{\"source_id\":\"scope_61\",\"detail\":\"West Coast scope eligible with $79.00 scope cap.\"},{\"source_id\":\"outcome-report_1004\",\"detail\":\"Northeast ad_139 cost per outcome is $3.06.\"},{\"source_id\":\"secondary-report_561\",\"detail\":\"Northeast ad_139 verification failure rate is 5.56% (meets limit <= 6.0%).\"},{\"source_id\":\"outcome-report_1020\",\"detail\":\"West Coast ad_139 cost per outcome is $3.75.\"},{\"source_id\":\"secondary-report_570\",\"detail\":\"West Coast ad_139 verification failure rate is 5.88% (meets limit <= 6.0%).\"},{\"source_id\":\"ad_139\",\"detail\":\"GitHub ad copy “Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_515\",\"detail\":\"ad_139 ran in West Coast on 2026-11-14: $54 spent, 9,095 impressions, 140 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_513\",\"detail\":\"ad_140 ran in West Coast on 2026-11-15: $51 spent, 6,310 impressions, 119 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_514\",\"detail\":\"ad_141 ran in West Coast on 2026-11-13: $52 spent, 4,387 impressions, 141 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_516\",\"detail\":\"ad_142 ran in West Coast on 2026-11-14: $55 spent, 7,480 impressions, 117 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_508\",\"detail\":\"ad_139 ran in Yokohama on 2026-11-13: $57 spent, 3,605 impressions, 187 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_506\",\"detail\":\"ad_140 ran in Yokohama on 2026-11-15: $64 spent, 4,556 impressions, 143 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_505\",\"detail\":\"ad_141 ran in Yokohama on 2026-11-13: $72 spent, 9,030 impressions, 127 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_507\",\"detail\":\"ad_142 ran in Yokohama on 2026-11-13: $74 spent, 5,139 impressions, 102 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_510\",\"detail\":\"ad_139 ran in West Coast on 2026-11-13: $60 spent, 4,837 impressions, 152 clicks.\"},{\"source_id\":\"delivery_511\",\"detail\":\"ad_140 ran in West Coast on 2026-11-14: $69 spent, 3,839 impressions, 143 clicks.\"},{\"source_id\":\"outcome-report_1022\",\"detail\":\"ad_140 in West Coast: 13 first_verified_assigned_workflow_after_install on $69 spend.\"},{\"source_id\":\"secondary-report_571\",\"detail\":\"ad_140 in West Coast: workflow_verification_failure_rate pending at the cutoff, settles 2026-11-27.\"},{\"source_id\":\"delivery_509\",\"detail\":\"ad_141 ran in West Coast on 2026-11-13: $74 spent, 6,766 impressions, 61 clicks.\"},{\"source_id\":\"outcome-report_1018\",\"detail\":\"ad_141 in West Coast: 20 first_verified_assigned_workflow_after_install on $74 spend.\"},{\"source_id\":\"secondary-report_569\",\"detail\":\"ad_141 in West Coast: workflow_verification_failure_rate 5 of 25 (20.0%) over 3 days, misses the <= 6% limit.\"},{\"source_id\":\"delivery_512\",\"detail\":\"ad_142 ran in West Coast on 2026-11-14: $56 spent, 5,065 impressions, 57 clicks.\"},{\"source_id\":\"outcome-report_1024\",\"detail\":\"ad_142 in West Coast: 9 first_verified_assigned_workflow_after_install on $56 spend.\"},{\"source_id\":\"secondary-report_573\",\"detail\":\"ad_142 in West Coast: workflow_verification_failure_rate 1 of 10 (10.0%) over 3 days, misses the <= 6% limit.\"},{\"source_id\":\"delivery_502\",\"detail\":\"ad_139 ran in Northeast on 2026-11-13: $52 spent, 9,099 impressions, 73 clicks.\"},{\"source_id\":\"delivery_504\",\"detail\":\"ad_140 ran in Northeast on 2026-11-15: $74 spent, 3,875 impressions, 94 clicks.\"},{\"source_id\":\"outcome-report_1008\",\"detail\":\"ad_140 in Northeast: 10 first_verified_assigned_workflow_after_install on $74 spend.\"},{\"source_id\":\"secondary-report_564\",\"detail\":\"ad_140 in Northeast: workflow_verification_failure_rate 1 of 11 (9.09%) over 3 days, misses the <= 6% limit.\"},{\"source_id\":\"delivery_501\",\"detail\":\"ad_141 ran in Northeast on 2026-11-15: $79 spent, 3,461 impressions, 69 clicks.\"},{\"source_id\":\"outcome-report_1002\",\"detail\":\"ad_141 in Northeast: 19 first_verified_assigned_workflow_after_install on $79 spend.\"},{\"source_id\":\"secondary-report_560\",\"detail\":\"ad_141 in Northeast: workflow_verification_failure_rate 4 of 23 (17.39%) over 3 days, misses the <= 6% limit.\"},{\"source_id\":\"delivery_503\",\"detail\":\"ad_142 ran in Northeast on 2026-11-13: $52 spent, 2,903 impressions, 75 clicks.\"},{\"source_id\":\"outcome-report_1006\",\"detail\":\"ad_142 in Northeast: 12 first_verified_assigned_workflow_after_install on $52 spend.\"},{\"source_id\":\"secondary-report_562\",\"detail\":\"ad_142 in Northeast: workflow_verification_failure_rate pending at the cutoff, settles 2026-11-27.\"}]",
+  "rationale": "Book ad_139 in the Northeast scope first with an allocation of $79.00, limited by the scope cap $79, achieving a cost per verified workflow of $3.06. Book ad_139 in the West Coast scope second with an allocation of $72.00, limited by the remaining budget $72, achieving a cost per verified workflow of $3.75. The Northeast booking has reached its $79.00 scope cap and cannot expand further, so the West Coast booking is the current booking that absorbs the remaining budget."
+ },
+ "trace": {
+  "case_id": "case_31",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_31",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_30"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_31"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_100",
+      "scope_61",
+      "scope_75",
+      "scope_82"
+     ],
+     "as_of": "2026-11-26"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_502",
+      "delivery_503",
+      "delivery_505",
+      "delivery_507",
+      "delivery_508",
+      "delivery_509",
+      "delivery_510",
+      "delivery_514",
+      "delivery_511",
+      "delivery_512",
+      "delivery_515",
+      "delivery_516",
+      "delivery_501",
+      "delivery_504",
+      "delivery_506",
+      "delivery_513"
+     ],
+     "as_of": "2026-11-26"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_502",
+      "delivery_503",
+      "delivery_505",
+      "delivery_507",
+      "delivery_508",
+      "delivery_509",
+      "delivery_510",
+      "delivery_514",
+      "delivery_511",
+      "delivery_512",
+      "delivery_515",
+      "delivery_516",
+      "delivery_501",
+      "delivery_504",
+      "delivery_506",
+      "delivery_513"
+     ],
+     "as_of": "2026-11-26"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_100",
+      "scope_61",
+      "scope_75",
+      "scope_82"
+     ],
+     "as_of": "2026-11-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_502",
+      "delivery_503",
+      "delivery_505",
+      "delivery_507",
+      "delivery_508",
+      "delivery_509",
+      "delivery_510",
+      "delivery_514",
+      "delivery_511",
+      "delivery_512",
+      "delivery_515",
+      "delivery_516",
+      "delivery_501",
+      "delivery_504",
+      "delivery_506",
+      "delivery_513"
+     ],
+     "as_of": "2026-11-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_502",
+      "delivery_503",
+      "delivery_505",
+      "delivery_507",
+      "delivery_508",
+      "delivery_509",
+      "delivery_510",
+      "delivery_514",
+      "delivery_511",
+      "delivery_512",
+      "delivery_515",
+      "delivery_516",
+      "delivery_501",
+      "delivery_504",
+      "delivery_506",
+      "delivery_513"
+     ],
+     "as_of": "2026-11-26"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_30",
+     "as_of": "2026-11-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_140"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_141"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_142"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to analyze the cost per outcome for the currently funded cohorts and identify which funded booking has remaining capacity to expand based on its cap."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2114,
+    "output_tokens": 122,
+    "thinking_tokens": 628
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.6,
+    "skipped_models": [],
+    "prompt_tokens": 7385,
+    "output_tokens": 441,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 3.72,
+   "total_s": 3.77
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1645,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7385,
+    "output_tokens": 441,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2114,
+    "output_tokens": 122,
+    "thinking_tokens": 628
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 3.77
+ }
+}

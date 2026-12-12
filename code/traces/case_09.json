@@ -1,0 +1,271 @@
+{
+ "row": {
+  "case_id": "case_09",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_118\"},\"allocation_usd\":98},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_90\"},\"allocation_usd\":66}]",
+  "unallocated_budget_usd": 36,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_118\"},\"spend_usd\":52.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_118\"},\"spend_usd\":59.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_39\",\"scope\":{\"scope_id\":\"scope_118\"},\"spend_usd\":59.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_118\"},\"spend_usd\":50.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_90\"},\"spend_usd\":56.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_90\"},\"spend_usd\":58.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_39\",\"scope\":{\"scope_id\":\"scope_90\"},\"spend_usd\":64.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_90\"},\"spend_usd\":73.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"trade_in_estimate_disqualification_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_09\",\"detail\":\"Budget is $200.0, objective is cost_per_outcome, secondary metric trade_in_estimate_disqualification_rate <= 12.0%.\"},{\"source_id\":\"scope_118\",\"detail\":\"California / US / facebook_feed / iOS / en-US eligible scope with max spend $98.0.\"},{\"source_id\":\"scope_90\",\"detail\":\"New York / US / facebook_feed / Android / en-US eligible scope with max spend $66.0.\"},{\"source_id\":\"ad_38\",\"detail\":\"Copy: Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on its model and condition.\"},{\"source_id\":\"ad_40\",\"detail\":\"Copy: Save on a new iPhone 18 Pro by trading in your current iPhone.\"},{\"source_id\":\"outcome-report_276\",\"detail\":\"California ad_38 cost per outcome is $3.28.\"},{\"source_id\":\"secondary-report_153\",\"detail\":\"California ad_38 trade-in estimate disqualification rate is 5.26%.\"},{\"source_id\":\"outcome-report_292\",\"detail\":\"New York ad_40 cost per outcome is $4.29.\"},{\"source_id\":\"secondary-report_162\",\"detail\":\"New York ad_40 trade-in estimate disqualification rate is 5.56%.\"},{\"source_id\":\"delivery_141\",\"detail\":\"ad_37 ran in California on 2026-10-26: $58 spent, 7,588 impressions, 132 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_144\",\"detail\":\"ad_38 ran in California on 2026-10-25: $52 spent, 8,022 impressions, 124 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_142\",\"detail\":\"ad_39 ran in California on 2026-10-26: $74 spent, 7,260 impressions, 115 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_143\",\"detail\":\"ad_40 ran in California on 2026-10-26: $72 spent, 5,277 impressions, 96 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_150\",\"detail\":\"ad_37 ran in New York on 2026-10-26: $72 spent, 5,027 impressions, 136 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_152\",\"detail\":\"ad_38 ran in New York on 2026-10-25: $65 spent, 7,853 impressions, 127 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_151\",\"detail\":\"ad_39 ran in New York on 2026-10-25: $67 spent, 5,765 impressions, 115 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_149\",\"detail\":\"ad_40 ran in New York on 2026-10-27: $75 spent, 3,486 impressions, 183 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_137\",\"detail\":\"ad_37 ran in California on 2026-10-26: $52 spent, 8,247 impressions, 58 clicks.\"},{\"source_id\":\"outcome-report_274\",\"detail\":\"ad_37 in California: 20 first_completed_eligible_trade_in_estimate on $52 spend.\"},{\"source_id\":\"secondary-report_152\",\"detail\":\"ad_37 in California: trade_in_estimate_disqualification_rate 5 of 25 (20.0%) over 3 days, misses the <= 12% limit.\"},{\"source_id\":\"delivery_138\",\"detail\":\"ad_38 ran in California on 2026-10-25: $59 spent, 7,376 impressions, 93 clicks.\"},{\"source_id\":\"delivery_139\",\"detail\":\"ad_39 ran in California on 2026-10-27: $59 spent, 9,178 impressions, 74 clicks.\"},{\"source_id\":\"outcome-report_278\",\"detail\":\"ad_39 in California: 15 first_completed_eligible_trade_in_estimate on $59 spend.\"},{\"source_id\":\"secondary-report_154\",\"detail\":\"ad_39 in California: trade_in_estimate_disqualification_rate pending at the cutoff, settles 2026-11-08.\"},{\"source_id\":\"delivery_140\",\"detail\":\"ad_40 ran in California on 2026-10-25: $50 spent, 2,904 impressions, 88 clicks.\"},{\"source_id\":\"outcome-report_280\",\"detail\":\"ad_40 in California: 13 first_completed_eligible_trade_in_estimate on $50 spend.\"},{\"source_id\":\"secondary-report_156\",\"detail\":\"ad_40 in California: trade_in_estimate_disqualification_rate 1 of 14 (7.14%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_145\",\"detail\":\"ad_37 ran in New York on 2026-10-25: $56 spent, 6,607 impressions, 133 clicks.\"},{\"source_id\":\"outcome-report_290\",\"detail\":\"ad_37 in New York: 20 first_completed_eligible_trade_in_estimate on $56 spend.\"},{\"source_id\":\"secondary-report_161\",\"detail\":\"ad_37 in New York: trade_in_estimate_disqualification_rate 5 of 25 (20.0%) over 3 days, misses the <= 12% limit.\"},{\"source_id\":\"delivery_148\",\"detail\":\"ad_38 ran in New York on 2026-10-25: $58 spent, 3,225 impressions, 144 clicks.\"},{\"source_id\":\"outcome-report_296\",\"detail\":\"ad_38 in New York: 13 first_completed_eligible_trade_in_estimate on $58 spend.\"},{\"source_id\":\"secondary-report_165\",\"detail\":\"ad_38 in New York: trade_in_estimate_disqualification_rate 1 of 14 (7.14%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_147\",\"detail\":\"ad_39 ran in New York on 2026-10-27: $64 spent, 5,522 impressions, 135 clicks.\"},{\"source_id\":\"outcome-report_294\",\"detail\":\"ad_39 in New York: 15 first_completed_eligible_trade_in_estimate on $64 spend.\"},{\"source_id\":\"secondary-report_163\",\"detail\":\"ad_39 in New York: trade_in_estimate_disqualification_rate pending at the cutoff, settles 2026-11-08.\"},{\"source_id\":\"delivery_146\",\"detail\":\"ad_40 ran in New York on 2026-10-27: $73 spent, 9,268 impressions, 58 clicks.\"}]",
+  "rationale": "Allocate $98.0 to ad_38 in California (scope_118) and $66.0 to ad_40 in New York (scope_90) based on the lowest cost per outcome ranking rule, leaving $36.0 unallocated from the $200.0 budget. In California, the selected variant (ad_38) emphasizes checking the trade-in estimate for your current iPhone based on its model and condition, achieving a $3.28 cost per outcome and a 5.26% disqualification rate. In New York, the selected variant (ad_40) emphasizes saving on a new iPhone 18 Pro by trading in your current iPhone, achieving a $4.29 cost per outcome and a 5.56% disqualification rate."
+ },
+ "trace": {
+  "case_id": "case_09",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_09",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_09"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_11",
+      "scope_118",
+      "scope_65",
+      "scope_90"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_138",
+      "delivery_140",
+      "delivery_144",
+      "delivery_145",
+      "delivery_148",
+      "delivery_151",
+      "delivery_152",
+      "delivery_137",
+      "delivery_141",
+      "delivery_142",
+      "delivery_143",
+      "delivery_150",
+      "delivery_139",
+      "delivery_146",
+      "delivery_147",
+      "delivery_149"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_138",
+      "delivery_140",
+      "delivery_144",
+      "delivery_145",
+      "delivery_148",
+      "delivery_151",
+      "delivery_152",
+      "delivery_137",
+      "delivery_141",
+      "delivery_142",
+      "delivery_143",
+      "delivery_150",
+      "delivery_139",
+      "delivery_146",
+      "delivery_147",
+      "delivery_149"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_11",
+      "scope_118",
+      "scope_65",
+      "scope_90"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_138",
+      "delivery_140",
+      "delivery_144",
+      "delivery_145",
+      "delivery_148",
+      "delivery_151",
+      "delivery_152",
+      "delivery_137",
+      "delivery_141",
+      "delivery_142",
+      "delivery_143",
+      "delivery_150",
+      "delivery_139",
+      "delivery_146",
+      "delivery_147",
+      "delivery_149"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_138",
+      "delivery_140",
+      "delivery_144",
+      "delivery_145",
+      "delivery_148",
+      "delivery_151",
+      "delivery_152",
+      "delivery_137",
+      "delivery_141",
+      "delivery_142",
+      "delivery_143",
+      "delivery_150",
+      "delivery_139",
+      "delivery_146",
+      "delivery_147",
+      "delivery_149"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_37"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_38"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_39"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_40"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the best performing ad for California and New York independently, provide their costs and copy, and analyze the emphasis of the selected messages."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2080,
+    "output_tokens": 124,
+    "thinking_tokens": 1039
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.7,
+    "skipped_models": [],
+    "prompt_tokens": 7238,
+    "output_tokens": 584,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.72,
+   "total_s": 1.75
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1576,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7238,
+    "output_tokens": 584,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2080,
+    "output_tokens": 124,
+    "thinking_tokens": 1039
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.75
+ }
+}

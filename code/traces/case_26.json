@@ -1,0 +1,271 @@
+{
+ "row": {
+  "case_id": "case_26",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_120\",\"scope\":{\"scope_id\":\"scope_70\"},\"allocation_usd\":25},{\"ad_variant_id\":\"ad_120\",\"scope\":{\"scope_id\":\"scope_113\"},\"allocation_usd\":87},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_70\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_113\"},\"spend_usd\":82.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"soundgear_clips_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_113\"},\"spend_usd\":56.0,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"soundgear_clips_return_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_120\",\"scope\":{\"scope_id\":\"scope_113\"},\"spend_usd\":82.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"soundgear_clips_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_121\",\"scope\":{\"scope_id\":\"scope_113\"},\"spend_usd\":57.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"soundgear_clips_return_rate\",\"value\":18.18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_70\"},\"spend_usd\":64.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"soundgear_clips_return_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_70\"},\"spend_usd\":60.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"soundgear_clips_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_120\",\"scope\":{\"scope_id\":\"scope_70\"},\"spend_usd\":72.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"soundgear_clips_return_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_121\",\"scope\":{\"scope_id\":\"scope_70\"},\"spend_usd\":52.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"soundgear_clips_return_rate\",\"value\":17.39,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_26\",\"detail\":\"Budget is $162.0, objective is cost_per_outcome with success event retained_eligible_soundgear_clips_order.\"},{\"source_id\":\"scope_70\",\"detail\":\"Florida scope with eligible status and max spend $105.0.\"},{\"source_id\":\"scope_113\",\"detail\":\"California scope with eligible status and max spend $87.0.\"},{\"source_id\":\"ad-limit_06\",\"detail\":\"Florida ad limit for ad_120 capped at $25.0.\"},{\"source_id\":\"delivery_430\",\"detail\":\"Florida delivery for ad_120.\"},{\"source_id\":\"delivery_422\",\"detail\":\"California delivery for ad_120.\"},{\"source_id\":\"delivery_432\",\"detail\":\"Florida delivery for ad_117.\"},{\"source_id\":\"outcome-report_860\",\"detail\":\"Cost per outcome report for Florida ad_120.\"},{\"source_id\":\"outcome-report_844\",\"detail\":\"Cost per outcome report for California ad_120.\"},{\"source_id\":\"outcome-report_864\",\"detail\":\"Cost per outcome report for Florida ad_117.\"},{\"source_id\":\"ad_120\",\"detail\":\"JBL ad copy “Somehow this turned into sister training camp 😭 @jblaudio Soundgear Clips keeping the vibe…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"ad_117\",\"detail\":\"JBL ad copy “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear C…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_427\",\"detail\":\"ad_117 ran in Osaka on 2026-07-11: $67 spent, 6,959 impressions, 133 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_426\",\"detail\":\"ad_118 ran in Osaka on 2026-07-12: $76 spent, 3,721 impressions, 182 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_428\",\"detail\":\"ad_120 ran in Osaka on 2026-07-12: $52 spent, 5,789 impressions, 145 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_425\",\"detail\":\"ad_121 ran in Osaka on 2026-07-12: $66 spent, 6,263 impressions, 120 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_433\",\"detail\":\"ad_117 ran in Cape Town on 2026-07-12: $76 spent, 9,028 impressions, 195 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_436\",\"detail\":\"ad_118 ran in Cape Town on 2026-07-10: $68 spent, 9,010 impressions, 104 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_435\",\"detail\":\"ad_120 ran in Cape Town on 2026-07-10: $75 spent, 3,774 impressions, 143 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_434\",\"detail\":\"ad_121 ran in Cape Town on 2026-07-11: $52 spent, 5,238 impressions, 101 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_423\",\"detail\":\"ad_117 ran in California on 2026-07-10: $82 spent, 4,640 impressions, 101 clicks.\"},{\"source_id\":\"outcome-report_846\",\"detail\":\"ad_117 in California: 14 retained_eligible_soundgear_clips_order on $82 spend.\"},{\"source_id\":\"secondary-report_472\",\"detail\":\"ad_117 in California: soundgear_clips_return_rate pending at the cutoff, settles 2026-07-24.\"},{\"source_id\":\"delivery_424\",\"detail\":\"ad_118 ran in California on 2026-07-10: $56 spent, 3,785 impressions, 154 clicks.\"},{\"source_id\":\"outcome-report_848\",\"detail\":\"ad_118 in California: 11 retained_eligible_soundgear_clips_order on $56 spend.\"},{\"source_id\":\"secondary-report_474\",\"detail\":\"ad_118 in California: soundgear_clips_return_rate 1 of 12 (8.33%) over 7 days, meets the <= 12% limit.\"},{\"source_id\":\"secondary-report_471\",\"detail\":\"ad_120 in California: soundgear_clips_return_rate 1 of 18 (5.56%) over 7 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_421\",\"detail\":\"ad_121 ran in California on 2026-07-11: $57 spent, 8,897 impressions, 111 clicks.\"},{\"source_id\":\"outcome-report_842\",\"detail\":\"ad_121 in California: 18 retained_eligible_soundgear_clips_order on $57 spend.\"},{\"source_id\":\"secondary-report_470\",\"detail\":\"ad_121 in California: soundgear_clips_return_rate 4 of 22 (18.18%) over 7 days, misses the <= 12% limit.\"},{\"source_id\":\"secondary-report_483\",\"detail\":\"ad_117 in Florida: soundgear_clips_return_rate 1 of 10 (10.0%) over 7 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_431\",\"detail\":\"ad_118 ran in Florida on 2026-07-11: $60 spent, 5,717 impressions, 76 clicks.\"},{\"source_id\":\"outcome-report_862\",\"detail\":\"ad_118 in Florida: 14 retained_eligible_soundgear_clips_order on $60 spend.\"},{\"source_id\":\"secondary-report_481\",\"detail\":\"ad_118 in Florida: soundgear_clips_return_rate pending at the cutoff, settles 2026-07-24.\"},{\"source_id\":\"secondary-report_480\",\"detail\":\"ad_120 in Florida: soundgear_clips_return_rate 1 of 17 (5.88%) over 7 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_429\",\"detail\":\"ad_121 ran in Florida on 2026-07-11: $52 spent, 4,331 impressions, 117 clicks.\"},{\"source_id\":\"outcome-report_858\",\"detail\":\"ad_121 in Florida: 19 retained_eligible_soundgear_clips_order on $52 spend.\"},{\"source_id\":\"secondary-report_479\",\"detail\":\"ad_121 in Florida: soundgear_clips_return_rate 4 of 23 (17.39%) over 7 days, misses the <= 12% limit.\"}]",
+  "rationale": "Allocate the $162.0 budget following the required spending order: first use the Florida ad cap of $25 on ad_120 (delivery_430), then fill the best California slot with $87 on ad_120 (delivery_422) up to its scope cap, and finally allocate the remaining $50 to Florida delivery_432 for ad_117 to use the balance. This counts paid, fulfilled Soundgear Clips orders kept through the 7-day return window while respecting all caps and secondary limits."
+ },
+ "trace": {
+  "case_id": "case_26",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_26",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_26"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_107",
+      "scope_113",
+      "scope_56",
+      "scope_70"
+     ],
+     "as_of": "2026-07-23"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_423",
+      "delivery_424",
+      "delivery_432",
+      "delivery_435",
+      "delivery_436",
+      "delivery_421",
+      "delivery_422",
+      "delivery_427",
+      "delivery_429",
+      "delivery_431",
+      "delivery_434",
+      "delivery_425",
+      "delivery_426",
+      "delivery_428",
+      "delivery_430",
+      "delivery_433"
+     ],
+     "as_of": "2026-07-23"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_423",
+      "delivery_424",
+      "delivery_432",
+      "delivery_435",
+      "delivery_436",
+      "delivery_421",
+      "delivery_422",
+      "delivery_427",
+      "delivery_429",
+      "delivery_431",
+      "delivery_434",
+      "delivery_425",
+      "delivery_426",
+      "delivery_428",
+      "delivery_430",
+      "delivery_433"
+     ],
+     "as_of": "2026-07-23"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_107",
+      "scope_113",
+      "scope_56",
+      "scope_70"
+     ],
+     "as_of": "2026-07-23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_423",
+      "delivery_424",
+      "delivery_432",
+      "delivery_435",
+      "delivery_436",
+      "delivery_421",
+      "delivery_422",
+      "delivery_427",
+      "delivery_429",
+      "delivery_431",
+      "delivery_434",
+      "delivery_425",
+      "delivery_426",
+      "delivery_428",
+      "delivery_430",
+      "delivery_433"
+     ],
+     "as_of": "2026-07-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_423",
+      "delivery_424",
+      "delivery_432",
+      "delivery_435",
+      "delivery_436",
+      "delivery_421",
+      "delivery_422",
+      "delivery_427",
+      "delivery_429",
+      "delivery_431",
+      "delivery_434",
+      "delivery_425",
+      "delivery_426",
+      "delivery_428",
+      "delivery_430",
+      "delivery_433"
+     ],
+     "as_of": "2026-07-23"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_120"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_121"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is requesting a specific sequence for budget allocation: first applying a cap in Florida, then filling the best California slot, and finally allocating the remaining budget to another Florida delivery."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2158,
+    "output_tokens": 129,
+    "thinking_tokens": 553
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.54,
+    "skipped_models": [],
+    "prompt_tokens": 7580,
+    "output_tokens": 453,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.56,
+   "total_s": 1.62
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1607,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7580,
+    "output_tokens": 453,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2158,
+    "output_tokens": 129,
+    "thinking_tokens": 553
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.62
+ }
+}

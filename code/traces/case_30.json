@@ -1,0 +1,273 @@
+{
+ "row": {
+  "case_id": "case_30",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_71\"},\"allocation_usd\":71},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_27\"},\"allocation_usd\":81}]",
+  "unallocated_budget_usd": 36,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_27\"},\"spend_usd\":66.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":19.05,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_27\"},\"spend_usd\":79.0,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":16,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_27\"},\"spend_usd\":55.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_138\",\"scope\":{\"scope_id\":\"scope_27\"},\"spend_usd\":53.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":11.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_71\"},\"spend_usd\":58.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_71\"},\"spend_usd\":53.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":19.05,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_71\"},\"spend_usd\":56.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":16,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_138\",\"scope\":{\"scope_id\":\"scope_71\"},\"spend_usd\":77.0,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"starter_review_test_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":16,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_137\",\"element\":\"copy\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review demos, not diffs.\",\"proposed_change\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"reason\":\"Contrast ad_137 with ad_136 as a clearing ad pair at market level for the Northeast and West Coast bookings.\",\"source_id\":\"ad_136\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_137 copy\",\"ad_136 copy\"],\"varied\":[\"ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"media\",\"CTA\"],\"decision_rule\":\"Switch the copy if the new arm yields a lower cost per first submitted review of a passing agent change while keeping the starter review test failure rate at or below 16.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_30\",\"detail\":\"Cursor Northeast and West Coast booking request with $188.0 budget, cost_per_outcome objective, and <= 16.0% secondary limit.\"},{\"source_id\":\"scope_71\",\"detail\":\"West Coast scope eligible with a max spend of $71.0.\"},{\"source_id\":\"scope_27\",\"detail\":\"Northeast scope eligible with a max spend of $81.0.\"},{\"source_id\":\"ad_137\",\"detail\":\"Clearing ad variant used in Northeast and West Coast markets.\"},{\"source_id\":\"ad_136\",\"detail\":\"Contrasting clearing ad variant for copy testing.\"},{\"source_id\":\"ad_135\",\"detail\":\"Cursor ad copy “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’…”, CTA “Open the starter exercise”, with linked creative.\"},{\"source_id\":\"delivery_498\",\"detail\":\"ad_135 ran in Singapore on 2026-10-10: $55 spent, 5,419 impressions, 131 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_499\",\"detail\":\"ad_136 ran in Singapore on 2026-10-10: $75 spent, 5,985 impressions, 157 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_497\",\"detail\":\"ad_137 ran in Singapore on 2026-10-10: $53 spent, 5,883 impressions, 111 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_500\",\"detail\":\"ad_138 ran in Singapore on 2026-10-08: $52 spent, 4,962 impressions, 191 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_489\",\"detail\":\"ad_135 ran in Munich on 2026-10-08: $55 spent, 3,470 impressions, 195 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_492\",\"detail\":\"ad_136 ran in Munich on 2026-10-09: $74 spent, 5,490 impressions, 139 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_491\",\"detail\":\"ad_137 ran in Munich on 2026-10-08: $82 spent, 5,312 impressions, 166 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_490\",\"detail\":\"ad_138 ran in Munich on 2026-10-10: $61 spent, 8,950 impressions, 133 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_485\",\"detail\":\"ad_135 ran in Northeast on 2026-10-09: $66 spent, 2,911 impressions, 74 clicks.\"},{\"source_id\":\"outcome-report_970\",\"detail\":\"ad_135 in Northeast: 17 first_submitted_review_of_passing_agent_change on $66 spend.\"},{\"source_id\":\"secondary-report_542\",\"detail\":\"ad_135 in Northeast: starter_review_test_failure_rate 4 of 21 (19.05%) over 3 days, misses the <= 16% limit.\"},{\"source_id\":\"delivery_487\",\"detail\":\"ad_136 ran in Northeast on 2026-10-08: $79 spent, 9,133 impressions, 142 clicks.\"},{\"source_id\":\"outcome-report_974\",\"detail\":\"ad_136 in Northeast: 11 first_submitted_review_of_passing_agent_change on $79 spend.\"},{\"source_id\":\"secondary-report_544\",\"detail\":\"ad_136 in Northeast: starter_review_test_failure_rate pending at the cutoff, settles 2026-10-22.\"},{\"source_id\":\"delivery_486\",\"detail\":\"ad_137 ran in Northeast on 2026-10-08: $55 spent, 3,559 impressions, 92 clicks.\"},{\"source_id\":\"outcome-report_972\",\"detail\":\"ad_137 in Northeast: 14 first_submitted_review_of_passing_agent_change on $55 spend.\"},{\"source_id\":\"secondary-report_543\",\"detail\":\"ad_137 in Northeast: starter_review_test_failure_rate 1 of 15 (6.67%) over 3 days, meets the <= 16% limit.\"},{\"source_id\":\"delivery_488\",\"detail\":\"ad_138 ran in Northeast on 2026-10-09: $53 spent, 7,841 impressions, 74 clicks.\"},{\"source_id\":\"outcome-report_976\",\"detail\":\"ad_138 in Northeast: 8 first_submitted_review_of_passing_agent_change on $53 spend.\"},{\"source_id\":\"secondary-report_546\",\"detail\":\"ad_138 in Northeast: starter_review_test_failure_rate 1 of 9 (11.11%) over 3 days, meets the <= 16% limit.\"},{\"source_id\":\"delivery_494\",\"detail\":\"ad_135 ran in West Coast on 2026-10-09: $58 spent, 7,516 impressions, 75 clicks.\"},{\"source_id\":\"outcome-report_988\",\"detail\":\"ad_135 in West Coast: 16 first_submitted_review_of_passing_agent_change on $58 spend.\"},{\"source_id\":\"secondary-report_552\",\"detail\":\"ad_135 in West Coast: starter_review_test_failure_rate 1 of 17 (5.88%) over 3 days, meets the <= 16% limit.\"},{\"source_id\":\"delivery_493\",\"detail\":\"ad_136 ran in West Coast on 2026-10-09: $53 spent, 5,058 impressions, 101 clicks.\"},{\"source_id\":\"outcome-report_986\",\"detail\":\"ad_136 in West Coast: 17 first_submitted_review_of_passing_agent_change on $53 spend.\"},{\"source_id\":\"secondary-report_551\",\"detail\":\"ad_136 in West Coast: starter_review_test_failure_rate 4 of 21 (19.05%) over 3 days, misses the <= 16% limit.\"},{\"source_id\":\"delivery_496\",\"detail\":\"ad_137 ran in West Coast on 2026-10-10: $56 spent, 4,862 impressions, 84 clicks.\"},{\"source_id\":\"outcome-report_992\",\"detail\":\"ad_137 in West Coast: 10 first_submitted_review_of_passing_agent_change on $56 spend.\"},{\"source_id\":\"secondary-report_555\",\"detail\":\"ad_137 in West Coast: starter_review_test_failure_rate 1 of 11 (9.09%) over 3 days, meets the <= 16% limit.\"},{\"source_id\":\"delivery_495\",\"detail\":\"ad_138 ran in West Coast on 2026-10-10: $77 spent, 6,002 impressions, 127 clicks.\"},{\"source_id\":\"outcome-report_990\",\"detail\":\"ad_138 in West Coast: 11 first_submitted_review_of_passing_agent_change on $77 spend.\"},{\"source_id\":\"secondary-report_553\",\"detail\":\"ad_138 in West Coast: starter_review_test_failure_rate pending at the cutoff, settles 2026-10-22.\"}]",
+  "rationale": "Book West Coast ($71) with ad_135 and Northeast ($81) with ad_137 in that order based on lowest cost per outcome first, leaving $36.0 unallocated under the $188.0 budget. Run the starter tests once the assigned change passes, and credit one review per eligible developer upon submission. Switch the copy if the qualifying review result on cost per outcome and the 16.0% secondary limit justifies it."
+ },
+ "trace": {
+  "case_id": "case_30",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_30",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_30"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_03",
+      "scope_116",
+      "scope_27",
+      "scope_71"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_486",
+      "delivery_487",
+      "delivery_489",
+      "delivery_491",
+      "delivery_500",
+      "delivery_485",
+      "delivery_488",
+      "delivery_492",
+      "delivery_493",
+      "delivery_494",
+      "delivery_490",
+      "delivery_495",
+      "delivery_496",
+      "delivery_497",
+      "delivery_498",
+      "delivery_499"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_486",
+      "delivery_487",
+      "delivery_489",
+      "delivery_491",
+      "delivery_500",
+      "delivery_485",
+      "delivery_488",
+      "delivery_492",
+      "delivery_493",
+      "delivery_494",
+      "delivery_490",
+      "delivery_495",
+      "delivery_496",
+      "delivery_497",
+      "delivery_498",
+      "delivery_499"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_03",
+      "scope_116",
+      "scope_27",
+      "scope_71"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_486",
+      "delivery_487",
+      "delivery_489",
+      "delivery_491",
+      "delivery_500",
+      "delivery_485",
+      "delivery_488",
+      "delivery_492",
+      "delivery_493",
+      "delivery_494",
+      "delivery_490",
+      "delivery_495",
+      "delivery_496",
+      "delivery_497",
+      "delivery_498",
+      "delivery_499"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_486",
+      "delivery_487",
+      "delivery_489",
+      "delivery_491",
+      "delivery_500",
+      "delivery_485",
+      "delivery_488",
+      "delivery_492",
+      "delivery_493",
+      "delivery_494",
+      "delivery_490",
+      "delivery_495",
+      "delivery_496",
+      "delivery_497",
+      "delivery_498",
+      "delivery_499"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_137"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_138"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "propose_test",
+    "creative_edit"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify a pair of high-performing ads in the Northeast and West Coast regions and propose a copy-based A/B test with a specific success criterion for switching the copy."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2127,
+    "output_tokens": 149,
+    "thinking_tokens": 1603
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.08,
+    "skipped_models": [],
+    "prompt_tokens": 7348,
+    "output_tokens": 648,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 2.09,
+   "total_s": 2.14
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1633,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7348,
+    "output_tokens": 648,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2127,
+    "output_tokens": 149,
+    "thinking_tokens": 1603
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 2.14
+ }
+}

@@ -1,0 +1,271 @@
+{
+ "row": {
+  "case_id": "case_22",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_99\",\"scope\":{\"scope_id\":\"scope_23\"},\"allocation_usd\":78},{\"ad_variant_id\":\"ad_100\",\"scope\":{\"scope_id\":\"scope_109\"},\"allocation_usd\":78}]",
+  "unallocated_budget_usd": 44,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_100\",\"scope\":{\"scope_id\":\"scope_109\"},\"spend_usd\":52.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":2.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_109\"},\"spend_usd\":68.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_109\"},\"spend_usd\":59.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":18.18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_99\",\"scope\":{\"scope_id\":\"scope_109\"},\"spend_usd\":74.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":2.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_100\",\"scope\":{\"scope_id\":\"scope_23\"},\"spend_usd\":69.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":18.37,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_23\"},\"spend_usd\":65.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_23\"},\"spend_usd\":54.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":1.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_99\",\"scope\":{\"scope_id\":\"scope_23\"},\"spend_usd\":66.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":3.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_22\",\"detail\":\"PUMA budget allocation for $200.0 with objective cost_per_outcome\"},{\"source_id\":\"scope_23\",\"detail\":\"Texas scope 23 eligible with max spend $78.0\"},{\"source_id\":\"scope_109\",\"detail\":\"Colorado scope 109 eligible with max spend $78.0\"},{\"source_id\":\"outcome-report_724\",\"detail\":\"Texas outcome report for ad_99\"},{\"source_id\":\"secondary-report_404\",\"detail\":\"Texas secondary report for ad_99\"},{\"source_id\":\"outcome-report_712\",\"detail\":\"Colorado outcome report for ad_100\"},{\"source_id\":\"secondary-report_398\",\"detail\":\"Colorado secondary report for ad_100\"},{\"source_id\":\"ad_99\",\"detail\":\"PUMA ad copy “Shop the PUMA App for exclusive drops, offers, and more. It's Better On The App”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"ad_100\",\"detail\":\"PUMA ad copy “Early Access and much more are waiting for you on the PUMA App PUMA APP”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_359\",\"detail\":\"ad_100 ran in Dubai on 2026-10-03: $67 spent, 7,862 impressions, 173 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_357\",\"detail\":\"ad_97 ran in Dubai on 2026-10-04: $58 spent, 6,314 impressions, 146 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_358\",\"detail\":\"ad_98 ran in Dubai on 2026-10-04: $71 spent, 5,226 impressions, 152 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_360\",\"detail\":\"ad_99 ran in Dubai on 2026-10-03: $65 spent, 4,754 impressions, 158 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_365\",\"detail\":\"ad_100 ran in Melbourne on 2026-10-03: $73 spent, 6,458 impressions, 134 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_366\",\"detail\":\"ad_97 ran in Melbourne on 2026-10-05: $71 spent, 6,264 impressions, 141 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_368\",\"detail\":\"ad_98 ran in Melbourne on 2026-10-04: $53 spent, 5,528 impressions, 133 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_367\",\"detail\":\"ad_99 ran in Melbourne on 2026-10-03: $57 spent, 8,633 impressions, 118 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_356\",\"detail\":\"ad_100 ran in Colorado on 2026-10-05: $52 spent, 7,919 impressions, 98 clicks.\"},{\"source_id\":\"delivery_355\",\"detail\":\"ad_97 ran in Colorado on 2026-10-03: $68 spent, 5,394 impressions, 102 clicks.\"},{\"source_id\":\"outcome-report_710\",\"detail\":\"ad_97 in Colorado: 15 fulfilled_first_app_order_from_new_install on $68 spend.\"},{\"source_id\":\"secondary-report_396\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate pending at the cutoff, settles 2026-10-17.\"},{\"source_id\":\"delivery_353\",\"detail\":\"ad_98 ran in Colorado on 2026-10-03: $59 spent, 3,997 impressions, 112 clicks.\"},{\"source_id\":\"outcome-report_706\",\"detail\":\"ad_98 in Colorado: 20 fulfilled_first_app_order_from_new_install on $59 spend.\"},{\"source_id\":\"secondary-report_394\",\"detail\":\"ad_98 in Colorado: seven_day_uninstall_rate 8 of 44 (18.18%) over 7 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_354\",\"detail\":\"ad_99 ran in Colorado on 2026-10-04: $74 spent, 8,528 impressions, 146 clicks.\"},{\"source_id\":\"outcome-report_708\",\"detail\":\"ad_99 in Colorado: 17 fulfilled_first_app_order_from_new_install on $74 spend.\"},{\"source_id\":\"secondary-report_395\",\"detail\":\"ad_99 in Colorado: seven_day_uninstall_rate 1 of 45 (2.22%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_361\",\"detail\":\"ad_100 ran in Texas on 2026-10-03: $69 spent, 6,985 impressions, 152 clicks.\"},{\"source_id\":\"outcome-report_722\",\"detail\":\"ad_100 in Texas: 20 fulfilled_first_app_order_from_new_install on $69 spend.\"},{\"source_id\":\"secondary-report_403\",\"detail\":\"ad_100 in Texas: seven_day_uninstall_rate 9 of 49 (18.37%) over 7 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_363\",\"detail\":\"ad_97 ran in Texas on 2026-10-04: $65 spent, 7,326 impressions, 139 clicks.\"},{\"source_id\":\"outcome-report_726\",\"detail\":\"ad_97 in Texas: 15 fulfilled_first_app_order_from_new_install on $65 spend.\"},{\"source_id\":\"secondary-report_405\",\"detail\":\"ad_97 in Texas: seven_day_uninstall_rate pending at the cutoff, settles 2026-10-17.\"},{\"source_id\":\"delivery_364\",\"detail\":\"ad_98 ran in Texas on 2026-10-03: $54 spent, 7,013 impressions, 98 clicks.\"},{\"source_id\":\"outcome-report_728\",\"detail\":\"ad_98 in Texas: 10 fulfilled_first_app_order_from_new_install on $54 spend.\"},{\"source_id\":\"secondary-report_407\",\"detail\":\"ad_98 in Texas: seven_day_uninstall_rate 1 of 51 (1.96%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_362\",\"detail\":\"ad_99 ran in Texas on 2026-10-04: $66 spent, 6,517 impressions, 132 clicks.\"}]",
+  "rationale": "Allocate $78 to ad_99 in Texas (scope_23) and $78 to ad_100 in Colorado (scope_109), leaving an unallocated budget of $44.0. Both selections meet the secondary limit of a seven-day uninstall rate <= 8.0% and follow the ranking rule of lowest cost per outcome first, respecting their scope caps of $78."
+ },
+ "trace": {
+  "case_id": "case_22",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_22",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_106",
+      "scope_109",
+      "scope_23",
+      "scope_87"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_353",
+      "delivery_355",
+      "delivery_359",
+      "delivery_360",
+      "delivery_361",
+      "delivery_364",
+      "delivery_365",
+      "delivery_367",
+      "delivery_354",
+      "delivery_357",
+      "delivery_358",
+      "delivery_362",
+      "delivery_363",
+      "delivery_368",
+      "delivery_356",
+      "delivery_366"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_353",
+      "delivery_355",
+      "delivery_359",
+      "delivery_360",
+      "delivery_361",
+      "delivery_364",
+      "delivery_365",
+      "delivery_367",
+      "delivery_354",
+      "delivery_357",
+      "delivery_358",
+      "delivery_362",
+      "delivery_363",
+      "delivery_368",
+      "delivery_356",
+      "delivery_366"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_106",
+      "scope_109",
+      "scope_23",
+      "scope_87"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_353",
+      "delivery_355",
+      "delivery_359",
+      "delivery_360",
+      "delivery_361",
+      "delivery_364",
+      "delivery_365",
+      "delivery_367",
+      "delivery_354",
+      "delivery_357",
+      "delivery_358",
+      "delivery_362",
+      "delivery_363",
+      "delivery_368",
+      "delivery_356",
+      "delivery_366"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_353",
+      "delivery_355",
+      "delivery_359",
+      "delivery_360",
+      "delivery_361",
+      "delivery_364",
+      "delivery_365",
+      "delivery_367",
+      "delivery_354",
+      "delivery_357",
+      "delivery_358",
+      "delivery_362",
+      "delivery_363",
+      "delivery_368",
+      "delivery_356",
+      "delivery_366"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_99"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_100"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the ad with the most installs in each approved market, verify if those ads qualify for funding based on the campaign's criteria, and then allocate the remaining budget using the results from Texas and Colorado."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2091,
+    "output_tokens": 138,
+    "thinking_tokens": 710
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.31,
+    "skipped_models": [],
+    "prompt_tokens": 7249,
+    "output_tokens": 324,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.33,
+   "total_s": 1.38
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1576,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7249,
+    "output_tokens": 324,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2091,
+    "output_tokens": 138,
+    "thinking_tokens": 710
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.38
+ }
+}

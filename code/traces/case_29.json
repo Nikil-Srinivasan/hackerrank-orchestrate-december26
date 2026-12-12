@@ -1,0 +1,271 @@
+{
+ "row": {
+  "case_id": "case_29",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_55\"},\"allocation_usd\":96}]",
+  "unallocated_budget_usd": 49,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_47\"},\"spend_usd\":61.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"value\":88.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":90,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_47\"},\"spend_usd\":51.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"value\":93.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":90,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_133\",\"scope\":{\"scope_id\":\"scope_47\"},\"spend_usd\":56.0,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\">=\",\"limit\":90,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_134\",\"scope\":{\"scope_id\":\"scope_47\"},\"spend_usd\":80.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"value\":80.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":90,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_55\"},\"spend_usd\":52.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\">=\",\"limit\":90,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_55\"},\"spend_usd\":60.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"value\":93.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":90,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_133\",\"scope\":{\"scope_id\":\"scope_55\"},\"spend_usd\":51.0,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"value\":80.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":90,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_134\",\"scope\":{\"scope_id\":\"scope_55\"},\"spend_usd\":73.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"sandbox_publish_verification_rate\",\"value\":87.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":90,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_29\",\"detail\":\"Campaign case for campaign_28 with $145.0 budget and sandbox publish verification rate >= 90.0%\"},{\"source_id\":\"scope_80\",\"detail\":\"Dublin scope is not eligible\"},{\"source_id\":\"outcome-report_946\",\"detail\":\"Dublin outcome report for ad_132 showing 26 outcomes and cost per outcome of 2.65\"},{\"source_id\":\"scope_55\",\"detail\":\"Texas scope with $96.0 max spend and eligibility\"},{\"source_id\":\"delivery_470\",\"detail\":\"Texas delivery for ad_132\"},{\"source_id\":\"outcome-report_940\",\"detail\":\"Texas qualifying outcome report for ad_132\"},{\"source_id\":\"secondary-report_525\",\"detail\":\"Texas secondary report for ad_132 showing 93.75% verification rate\"},{\"source_id\":\"scope_47\",\"detail\":\"Eligible placement in New York. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_132\",\"detail\":\"LinkedIn ad copy “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”, CTA “Try the campaign exercise”, with linked creative.\"},{\"source_id\":\"delivery_475\",\"detail\":\"ad_131 ran in Dublin on 2026-08-26: $79 spent, 6,921 impressions, 167 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_473\",\"detail\":\"ad_132 ran in Dublin on 2026-08-28: $69 spent, 6,258 impressions, 128 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_476\",\"detail\":\"ad_133 ran in Dublin on 2026-08-26: $58 spent, 5,820 impressions, 178 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_474\",\"detail\":\"ad_134 ran in Dublin on 2026-08-28: $59 spent, 4,056 impressions, 156 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_484\",\"detail\":\"ad_131 ran in Mexico City on 2026-08-26: $77 spent, 8,298 impressions, 168 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_483\",\"detail\":\"ad_132 ran in Mexico City on 2026-08-26: $75 spent, 4,334 impressions, 149 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_481\",\"detail\":\"ad_133 ran in Mexico City on 2026-08-26: $55 spent, 3,973 impressions, 158 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_482\",\"detail\":\"ad_134 ran in Mexico City on 2026-08-27: $56 spent, 4,952 impressions, 195 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_480\",\"detail\":\"ad_131 ran in New York on 2026-08-27: $61 spent, 8,615 impressions, 67 clicks.\"},{\"source_id\":\"outcome-report_960\",\"detail\":\"ad_131 in New York: 8 verified_first_sandbox_campaign_published on $61 spend.\"},{\"source_id\":\"secondary-report_537\",\"detail\":\"ad_131 in New York: sandbox_publish_verification_rate 8 of 9 (88.89%) over 3 days, misses the >= 90% limit.\"},{\"source_id\":\"delivery_478\",\"detail\":\"ad_132 ran in New York on 2026-08-26: $51 spent, 3,925 impressions, 99 clicks.\"},{\"source_id\":\"outcome-report_956\",\"detail\":\"ad_132 in New York: 15 verified_first_sandbox_campaign_published on $51 spend.\"},{\"source_id\":\"secondary-report_534\",\"detail\":\"ad_132 in New York: sandbox_publish_verification_rate 15 of 16 (93.75%) over 3 days, meets the >= 90% limit.\"},{\"source_id\":\"delivery_479\",\"detail\":\"ad_133 ran in New York on 2026-08-26: $56 spent, 5,028 impressions, 135 clicks.\"},{\"source_id\":\"outcome-report_958\",\"detail\":\"ad_133 in New York: 11 verified_first_sandbox_campaign_published on $56 spend.\"},{\"source_id\":\"secondary-report_535\",\"detail\":\"ad_133 in New York: sandbox_publish_verification_rate pending at the cutoff, settles 2026-09-09.\"},{\"source_id\":\"delivery_477\",\"detail\":\"ad_134 ran in New York on 2026-08-26: $80 spent, 4,381 impressions, 95 clicks.\"},{\"source_id\":\"outcome-report_954\",\"detail\":\"ad_134 in New York: 16 verified_first_sandbox_campaign_published on $80 spend.\"},{\"source_id\":\"secondary-report_533\",\"detail\":\"ad_134 in New York: sandbox_publish_verification_rate 16 of 20 (80.0%) over 3 days, misses the >= 90% limit.\"},{\"source_id\":\"delivery_471\",\"detail\":\"ad_131 ran in Texas on 2026-08-26: $52 spent, 8,634 impressions, 74 clicks.\"},{\"source_id\":\"outcome-report_942\",\"detail\":\"ad_131 in Texas: 10 verified_first_sandbox_campaign_published on $52 spend.\"},{\"source_id\":\"secondary-report_526\",\"detail\":\"ad_131 in Texas: sandbox_publish_verification_rate pending at the cutoff, settles 2026-09-09.\"},{\"source_id\":\"delivery_469\",\"detail\":\"ad_133 ran in Texas on 2026-08-28: $51 spent, 8,453 impressions, 57 clicks.\"},{\"source_id\":\"outcome-report_938\",\"detail\":\"ad_133 in Texas: 17 verified_first_sandbox_campaign_published on $51 spend.\"},{\"source_id\":\"secondary-report_524\",\"detail\":\"ad_133 in Texas: sandbox_publish_verification_rate 17 of 21 (80.95%) over 3 days, misses the >= 90% limit.\"},{\"source_id\":\"delivery_472\",\"detail\":\"ad_134 ran in Texas on 2026-08-28: $73 spent, 9,145 impressions, 128 clicks.\"},{\"source_id\":\"outcome-report_944\",\"detail\":\"ad_134 in Texas: 7 verified_first_sandbox_campaign_published on $73 spend.\"},{\"source_id\":\"secondary-report_528\",\"detail\":\"ad_134 in Texas: sandbox_publish_verification_rate 7 of 8 (87.5%) over 3 days, misses the >= 90% limit.\"}]",
+  "rationale": "The highest verified-publish count in the archive is 26 outcomes in Dublin (scope_80, delivery_473 with ad_132), but that scope cannot receive the money because it is not eligible. Book Texas (scope_55) with ad_132 for $96.00 using delivery_470, as it ranks first by lowest cost per outcome ($4.00) and meets the secondary limit with a 93.75% sandbox publish verification rate. Each eligible organization is counted once when its first campaign is verified as published in the sandbox."
+ },
+ "trace": {
+  "case_id": "case_29",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_29",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_29"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_47",
+      "scope_55",
+      "scope_80",
+      "scope_95"
+     ],
+     "as_of": "2026-09-08"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_470",
+      "delivery_471",
+      "delivery_475",
+      "delivery_476",
+      "delivery_477",
+      "delivery_478",
+      "delivery_479",
+      "delivery_481",
+      "delivery_483",
+      "delivery_484",
+      "delivery_480",
+      "delivery_482",
+      "delivery_469",
+      "delivery_472",
+      "delivery_473",
+      "delivery_474"
+     ],
+     "as_of": "2026-09-08"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_470",
+      "delivery_471",
+      "delivery_475",
+      "delivery_476",
+      "delivery_477",
+      "delivery_478",
+      "delivery_479",
+      "delivery_481",
+      "delivery_483",
+      "delivery_484",
+      "delivery_480",
+      "delivery_482",
+      "delivery_469",
+      "delivery_472",
+      "delivery_473",
+      "delivery_474"
+     ],
+     "as_of": "2026-09-08"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_47",
+      "scope_55",
+      "scope_80",
+      "scope_95"
+     ],
+     "as_of": "2026-09-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_470",
+      "delivery_471",
+      "delivery_475",
+      "delivery_476",
+      "delivery_477",
+      "delivery_478",
+      "delivery_479",
+      "delivery_481",
+      "delivery_483",
+      "delivery_484",
+      "delivery_480",
+      "delivery_482",
+      "delivery_469",
+      "delivery_472",
+      "delivery_473",
+      "delivery_474"
+     ],
+     "as_of": "2026-09-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_470",
+      "delivery_471",
+      "delivery_475",
+      "delivery_476",
+      "delivery_477",
+      "delivery_478",
+      "delivery_479",
+      "delivery_481",
+      "delivery_483",
+      "delivery_484",
+      "delivery_480",
+      "delivery_482",
+      "delivery_469",
+      "delivery_472",
+      "delivery_473",
+      "delivery_474"
+     ],
+     "as_of": "2026-09-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-09-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_133"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_134"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the scope with the highest outcome count, explain why it is ineligible for funding, and determine which Texas delivery is both performing and fundable."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2089,
+    "output_tokens": 126,
+    "thinking_tokens": 993
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.74,
+    "skipped_models": [],
+    "prompt_tokens": 7292,
+    "output_tokens": 412,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 25.21,
+   "total_s": 25.26
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1597,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7292,
+    "output_tokens": 412,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2089,
+    "output_tokens": 126,
+    "thinking_tokens": 993
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 25.26
+ }
+}

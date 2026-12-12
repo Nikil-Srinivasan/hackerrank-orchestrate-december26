@@ -1,0 +1,195 @@
+{
+ "row": {
+  "case_id": "case_35",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_126\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": 20,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_126\"},\"spend_usd\":45.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_126\"},\"spend_usd\":60.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_35\",\"detail\":\"Allocate $70 to West Midlands Renault dealer campaign based on two signed ad limits.\"},{\"source_id\":\"scope_126\",\"detail\":\"West Midlands scope eligible for $70 max spend.\"},{\"source_id\":\"ad_75\",\"detail\":\"Ad 75 cost per attended drive is $3.00 with 10.0% no-show rate.\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 cost per attended drive is $5.00 with 10.0% no-show rate.\"},{\"source_id\":\"ad-limit_07\",\"detail\":\"Ad limit 07 sets spend to $0 because the dealer on this route has no remaining eligible appointments.\"},{\"source_id\":\"ad-limit_08\",\"detail\":\"Ad limit 08 caps ad 76 at $50.\"},{\"source_id\":\"delivery_521\",\"detail\":\"ad_75 ran in West Midlands on 2026-04-05: $45 spent, 6,000 impressions, 150 clicks.\"},{\"source_id\":\"outcome-report_1042\",\"detail\":\"ad_75 in West Midlands: 15 attended_eligible_kangoo_e_tech_test_drive on $45 spend.\"},{\"source_id\":\"secondary-report_582\",\"detail\":\"ad_75 in West Midlands: dealer_no_show_rate 2 of 20 (10.0%) over 4 days, meets the <= 18% limit.\"},{\"source_id\":\"delivery_522\",\"detail\":\"ad_76 ran in West Midlands on 2026-04-05: $60 spent, 6,000 impressions, 150 clicks.\"},{\"source_id\":\"outcome-report_1044\",\"detail\":\"ad_76 in West Midlands: 12 attended_eligible_kangoo_e_tech_test_drive on $60 spend.\"},{\"source_id\":\"secondary-report_583\",\"detail\":\"ad_76 in West Midlands: dealer_no_show_rate 2 of 20 (10.0%) over 4 days, meets the <= 18% limit.\"}]",
+  "rationale": "Place $50 on ad_76 in West Midlands, limited by ad limit ad-limit_08 ($50). This ranks first because ad_75 is currently stopped with an ad limit of $0 due to no remaining eligible appointments on its route. To absorb the remaining $20 of the $70 budget, ask to reopen the route for ad_75, supported by its lower historical cost per attended drive of $3.00 compared to ad_76's $5.00 cost per attended drive."
+ },
+ "trace": {
+  "case_id": "case_35",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_35",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_35"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_126"
+     ],
+     "as_of": "2026-04-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_521",
+      "delivery_522"
+     ],
+     "as_of": "2026-04-15"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_521",
+      "delivery_522"
+     ],
+     "as_of": "2026-04-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_126"
+     ],
+     "as_of": "2026-04-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_521",
+      "delivery_522"
+     ],
+     "as_of": "2026-04-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_521",
+      "delivery_522"
+     ],
+     "as_of": "2026-04-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17",
+     "as_of": "2026-04-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate $70 based on existing ad limits and then identify which ad limit should be increased (reopened) to absorb unused funds, justified by the historical cost per outcome for both ads."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1441,
+    "output_tokens": 135,
+    "thinking_tokens": 920
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.59,
+    "skipped_models": [],
+    "prompt_tokens": 3647,
+    "output_tokens": 449,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.06,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.76,
+   "total_s": 1.82
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1248,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 3647,
+    "output_tokens": 449,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1441,
+    "output_tokens": 135,
+    "thinking_tokens": 920
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.82
+ }
+}

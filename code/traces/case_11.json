@@ -1,0 +1,271 @@
+{
+ "row": {
+  "case_id": "case_11",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_17\"},\"allocation_usd\":78},{\"ad_variant_id\":\"ad_48\",\"scope\":{\"scope_id\":\"scope_96\"},\"allocation_usd\":66}]",
+  "unallocated_budget_usd": 56,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":56.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\">=\",\"limit\":92,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":56.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"value\":93.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_48\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":81.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"value\":80.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_49\",\"scope\":{\"scope_id\":\"scope_17\"},\"spend_usd\":68.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"value\":90.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":61.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\">=\",\"limit\":92,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":81.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"value\":82.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_48\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":74.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"value\":94.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_49\",\"scope\":{\"scope_id\":\"scope_96\"},\"spend_usd\":77.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"ai_factory_guide_delivery_success_rate\",\"value\":90.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":92,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_11\",\"detail\":\"NVIDIA's Northeast lead brief cites confirmed guide downloads and delivery-success floor\"},{\"source_id\":\"scope_17\",\"detail\":\"Northeast scope eligibility and max spend of $78.0\"},{\"source_id\":\"scope_96\",\"detail\":\"West Coast scope eligibility and max spend of $66.0\"},{\"source_id\":\"outcome-report_340\",\"detail\":\"Northeast ad_47 cost per outcome of $3.73 and 15 outcomes\"},{\"source_id\":\"secondary-report_189\",\"detail\":\"Northeast ad_47 secondary success rate of 93.75%\"},{\"source_id\":\"outcome-report_356\",\"detail\":\"West Coast ad_48 cost per outcome of $4.62 and 16 outcomes\"},{\"source_id\":\"secondary-report_198\",\"detail\":\"West Coast ad_48 secondary success rate of 94.12%\"},{\"source_id\":\"ad_47\",\"detail\":\"NVIDIA ad copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"ad_48\",\"detail\":\"NVIDIA ad copy “GPU-driven NVIDIA DGX™ systems with Intel® Xeon® CPUs deliver predictable costs and unmatc…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_182\",\"detail\":\"ad_46 ran in Frankfurt on 2026-07-25: $69 spent, 6,645 impressions, 157 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_184\",\"detail\":\"ad_47 ran in Frankfurt on 2026-07-25: $59 spent, 3,669 impressions, 100 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_183\",\"detail\":\"ad_48 ran in Frankfurt on 2026-07-25: $58 spent, 3,434 impressions, 102 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_181\",\"detail\":\"ad_49 ran in Frankfurt on 2026-07-26: $77 spent, 8,909 impressions, 143 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_176\",\"detail\":\"ad_46 ran in Tokyo on 2026-07-25: $52 spent, 7,145 impressions, 176 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_174\",\"detail\":\"ad_47 ran in Tokyo on 2026-07-27: $52 spent, 6,152 impressions, 165 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_175\",\"detail\":\"ad_48 ran in Tokyo on 2026-07-27: $82 spent, 3,427 impressions, 192 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_173\",\"detail\":\"ad_49 ran in Tokyo on 2026-07-26: $77 spent, 3,399 impressions, 180 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_171\",\"detail\":\"ad_46 ran in Northeast on 2026-07-26: $56 spent, 5,017 impressions, 131 clicks.\"},{\"source_id\":\"outcome-report_342\",\"detail\":\"ad_46 in Northeast: 13 unique_confirmed_ai_factory_guide_download on $56 spend.\"},{\"source_id\":\"secondary-report_190\",\"detail\":\"ad_46 in Northeast: ai_factory_guide_delivery_success_rate pending at the cutoff, settles 2026-08-08.\"},{\"source_id\":\"delivery_170\",\"detail\":\"ad_47 ran in Northeast on 2026-07-25: $56 spent, 6,888 impressions, 152 clicks.\"},{\"source_id\":\"delivery_169\",\"detail\":\"ad_48 ran in Northeast on 2026-07-27: $81 spent, 5,867 impressions, 123 clicks.\"},{\"source_id\":\"outcome-report_338\",\"detail\":\"ad_48 in Northeast: 20 unique_confirmed_ai_factory_guide_download on $81 spend.\"},{\"source_id\":\"secondary-report_188\",\"detail\":\"ad_48 in Northeast: ai_factory_guide_delivery_success_rate 20 of 25 (80.0%) over 3 days, misses the >= 92% limit.\"},{\"source_id\":\"delivery_172\",\"detail\":\"ad_49 ran in Northeast on 2026-07-25: $68 spent, 5,551 impressions, 73 clicks.\"},{\"source_id\":\"outcome-report_344\",\"detail\":\"ad_49 in Northeast: 10 unique_confirmed_ai_factory_guide_download on $68 spend.\"},{\"source_id\":\"secondary-report_192\",\"detail\":\"ad_49 in Northeast: ai_factory_guide_delivery_success_rate 10 of 11 (90.91%) over 3 days, misses the >= 92% limit.\"},{\"source_id\":\"delivery_179\",\"detail\":\"ad_46 ran in West Coast on 2026-07-27: $61 spent, 3,245 impressions, 135 clicks.\"},{\"source_id\":\"outcome-report_358\",\"detail\":\"ad_46 in West Coast: 14 unique_confirmed_ai_factory_guide_download on $61 spend.\"},{\"source_id\":\"secondary-report_199\",\"detail\":\"ad_46 in West Coast: ai_factory_guide_delivery_success_rate pending at the cutoff, settles 2026-08-08.\"},{\"source_id\":\"delivery_177\",\"detail\":\"ad_47 ran in West Coast on 2026-07-27: $81 spent, 4,758 impressions, 136 clicks.\"},{\"source_id\":\"outcome-report_354\",\"detail\":\"ad_47 in West Coast: 19 unique_confirmed_ai_factory_guide_download on $81 spend.\"},{\"source_id\":\"secondary-report_197\",\"detail\":\"ad_47 in West Coast: ai_factory_guide_delivery_success_rate 19 of 23 (82.61%) over 3 days, misses the >= 92% limit.\"},{\"source_id\":\"delivery_178\",\"detail\":\"ad_48 ran in West Coast on 2026-07-25: $74 spent, 5,717 impressions, 58 clicks.\"},{\"source_id\":\"delivery_180\",\"detail\":\"ad_49 ran in West Coast on 2026-07-25: $77 spent, 4,719 impressions, 101 clicks.\"},{\"source_id\":\"outcome-report_360\",\"detail\":\"ad_49 in West Coast: 10 unique_confirmed_ai_factory_guide_download on $77 spend.\"},{\"source_id\":\"secondary-report_201\",\"detail\":\"ad_49 in West Coast: ai_factory_guide_delivery_success_rate 10 of 11 (90.91%) over 3 days, misses the >= 92% limit.\"}]",
+  "rationale": "The Northeast volume leader is ad_47 with a confirmed ai_factory_guide_delivery_success_rate of 93.75%, which yields a 1.75 percentage-point gap above the 92.0% delivery-success floor. Following the baseline allocation order, book ad_47 in the Northeast for $78, then ad_48 in the West Coast for $66, based on their qualifying cost efficiency and successful secondary compliance."
+ },
+ "trace": {
+  "case_id": "case_11",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_11",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_11"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_17",
+      "scope_21",
+      "scope_44",
+      "scope_96"
+     ],
+     "as_of": "2026-08-07"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_170",
+      "delivery_172",
+      "delivery_176",
+      "delivery_178",
+      "delivery_180",
+      "delivery_182",
+      "delivery_183",
+      "delivery_184",
+      "delivery_171",
+      "delivery_173",
+      "delivery_181",
+      "delivery_169",
+      "delivery_174",
+      "delivery_175",
+      "delivery_177",
+      "delivery_179"
+     ],
+     "as_of": "2026-08-07"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_170",
+      "delivery_172",
+      "delivery_176",
+      "delivery_178",
+      "delivery_180",
+      "delivery_182",
+      "delivery_183",
+      "delivery_184",
+      "delivery_171",
+      "delivery_173",
+      "delivery_181",
+      "delivery_169",
+      "delivery_174",
+      "delivery_175",
+      "delivery_177",
+      "delivery_179"
+     ],
+     "as_of": "2026-08-07"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_17",
+      "scope_21",
+      "scope_44",
+      "scope_96"
+     ],
+     "as_of": "2026-08-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_170",
+      "delivery_172",
+      "delivery_176",
+      "delivery_178",
+      "delivery_180",
+      "delivery_182",
+      "delivery_183",
+      "delivery_184",
+      "delivery_171",
+      "delivery_173",
+      "delivery_181",
+      "delivery_169",
+      "delivery_174",
+      "delivery_175",
+      "delivery_177",
+      "delivery_179"
+     ],
+     "as_of": "2026-08-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_170",
+      "delivery_172",
+      "delivery_176",
+      "delivery_178",
+      "delivery_180",
+      "delivery_182",
+      "delivery_183",
+      "delivery_184",
+      "delivery_171",
+      "delivery_173",
+      "delivery_181",
+      "delivery_169",
+      "delivery_174",
+      "delivery_175",
+      "delivery_177",
+      "delivery_179"
+     ],
+     "as_of": "2026-08-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_48"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_49"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to calculate the percentage-point gap between the success rate of the Northeast volume leader and the success floor, and then allocate the budget to the most cost-effective qualifying placements in the Northeast and West Coast."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2104,
+    "output_tokens": 137,
+    "thinking_tokens": 917
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.61,
+    "skipped_models": [],
+    "prompt_tokens": 7404,
+    "output_tokens": 398,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.63,
+   "total_s": 1.65
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1626,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7404,
+    "output_tokens": 398,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2104,
+    "output_tokens": 137,
+    "thinking_tokens": 917
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.65
+ }
+}

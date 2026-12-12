@@ -1,0 +1,296 @@
+{
+ "row": {
+  "case_id": "case_13",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 200,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_105\"},\"spend_usd\":60.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":25.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_105\"},\"spend_usd\":77.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":28.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_56\",\"scope\":{\"scope_id\":\"scope_105\"},\"spend_usd\":65.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_57\",\"scope\":{\"scope_id\":\"scope_105\"},\"spend_usd\":75.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":25.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":15,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_25\"},\"spend_usd\":79.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_25\"},\"spend_usd\":79.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_56\",\"scope\":{\"scope_id\":\"scope_25\"},\"spend_usd\":72.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_57\",\"scope\":{\"scope_id\":\"scope_25\"},\"spend_usd\":55.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":15,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_13\",\"detail\":\"Ramp needs a signed media plan by 2026-01-22 with a $200.0 budget and 15.0% secondary limit.\"},{\"source_id\":\"scope_105\",\"detail\":\"Northeast scope_105 is eligible with max spend $69.0.\"},{\"source_id\":\"scope_112\",\"detail\":\"West Coast scope_112 is not eligible.\"},{\"source_id\":\"scope_25\",\"detail\":\"West Coast scope_25 is eligible with max spend $85.0.\"},{\"source_id\":\"scope_60\",\"detail\":\"Northeast scope_60 is not eligible.\"},{\"source_id\":\"secondary-report_226\",\"detail\":\"Ad 56 in Northeast scope_105 secondary report pending status.\"},{\"source_id\":\"delivery_213\",\"detail\":\"ad_54 ran in West Coast on 2026-01-07: $59 spent, 6,594 impressions, 156 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_215\",\"detail\":\"ad_55 ran in West Coast on 2026-01-07: $82 spent, 7,882 impressions, 192 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_214\",\"detail\":\"ad_56 ran in West Coast on 2026-01-08: $65 spent, 7,528 impressions, 189 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_216\",\"detail\":\"ad_57 ran in West Coast on 2026-01-06: $82 spent, 4,501 impressions, 124 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_206\",\"detail\":\"ad_54 ran in Northeast on 2026-01-08: $77 spent, 6,308 impressions, 107 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_208\",\"detail\":\"ad_55 ran in Northeast on 2026-01-08: $60 spent, 3,318 impressions, 171 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_205\",\"detail\":\"ad_56 ran in Northeast on 2026-01-08: $60 spent, 7,710 impressions, 100 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_207\",\"detail\":\"ad_57 ran in Northeast on 2026-01-07: $76 spent, 8,608 impressions, 187 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_204\",\"detail\":\"ad_54 ran in Northeast on 2026-01-08: $60 spent, 5,387 impressions, 64 clicks.\"},{\"source_id\":\"outcome-report_408\",\"detail\":\"ad_54 in Northeast: 7 attended_qualified_token_spend_demo on $60 spend.\"},{\"source_id\":\"secondary-report_228\",\"detail\":\"ad_54 in Northeast: qualified_demo_no_show_rate 2 of 8 (25.0%) over 3 days, misses the <= 15% limit.\"},{\"source_id\":\"delivery_202\",\"detail\":\"ad_55 ran in Northeast on 2026-01-08: $77 spent, 7,203 impressions, 62 clicks.\"},{\"source_id\":\"outcome-report_404\",\"detail\":\"ad_55 in Northeast: 13 attended_qualified_token_spend_demo on $77 spend.\"},{\"source_id\":\"secondary-report_225\",\"detail\":\"ad_55 in Northeast: qualified_demo_no_show_rate 4 of 14 (28.57%) over 3 days, misses the <= 15% limit.\"},{\"source_id\":\"delivery_203\",\"detail\":\"ad_56 ran in Northeast on 2026-01-07: $65 spent, 8,654 impressions, 110 clicks.\"},{\"source_id\":\"outcome-report_406\",\"detail\":\"ad_56 in Northeast: 8 attended_qualified_token_spend_demo on $65 spend.\"},{\"source_id\":\"delivery_201\",\"detail\":\"ad_57 ran in Northeast on 2026-01-06: $75 spent, 4,572 impressions, 140 clicks.\"},{\"source_id\":\"outcome-report_402\",\"detail\":\"ad_57 in Northeast: 16 attended_qualified_token_spend_demo on $75 spend.\"},{\"source_id\":\"secondary-report_224\",\"detail\":\"ad_57 in Northeast: qualified_demo_no_show_rate 5 of 20 (25.0%) over 3 days, misses the <= 15% limit.\"},{\"source_id\":\"delivery_209\",\"detail\":\"ad_54 ran in West Coast on 2026-01-07: $79 spent, 4,696 impressions, 135 clicks.\"},{\"source_id\":\"outcome-report_418\",\"detail\":\"ad_54 in West Coast: 14 attended_qualified_token_spend_demo on $79 spend.\"},{\"source_id\":\"secondary-report_233\",\"detail\":\"ad_54 in West Coast: qualified_demo_no_show_rate pending at the cutoff, settles 2026-01-23.\"},{\"source_id\":\"delivery_210\",\"detail\":\"ad_55 ran in West Coast on 2026-01-08: $79 spent, 8,704 impressions, 129 clicks.\"},{\"source_id\":\"outcome-report_420\",\"detail\":\"ad_55 in West Coast: 12 attended_qualified_token_spend_demo on $79 spend.\"},{\"source_id\":\"secondary-report_234\",\"detail\":\"ad_55 in West Coast: qualified_demo_no_show_rate pending at the cutoff, settles 2026-01-23.\"},{\"source_id\":\"delivery_211\",\"detail\":\"ad_56 ran in West Coast on 2026-01-07: $72 spent, 3,583 impressions, 66 clicks.\"},{\"source_id\":\"outcome-report_422\",\"detail\":\"ad_56 in West Coast: 9 attended_qualified_token_spend_demo on $72 spend.\"},{\"source_id\":\"secondary-report_235\",\"detail\":\"ad_56 in West Coast: qualified_demo_no_show_rate pending at the cutoff, settles 2026-01-23.\"},{\"source_id\":\"delivery_212\",\"detail\":\"ad_57 ran in West Coast on 2026-01-07: $55 spent, 6,624 impressions, 108 clicks.\"},{\"source_id\":\"outcome-report_424\",\"detail\":\"ad_57 in West Coast: 7 attended_qualified_token_spend_demo on $55 spend.\"},{\"source_id\":\"secondary-report_237\",\"detail\":\"ad_57 in West Coast: qualified_demo_no_show_rate pending at the cutoff, settles 2026-01-23.\"}]",
+  "rationale": "The Northeast is blocked because confirmed options fail the secondary no-show rate limit (25.0% or 28.57% vs <= 15.0%) or are pending settlement. The West Coast is blocked because the active placement (instagram_reels) is on an ineligible scope (scope_112), while the eligible scope (scope_25) has all options pending secondary settlement until 2026-01-23, past the demo-buy deadline. The pending Northeast candidate to revisit is ad_56 in scope_105, which needs its secondary qualified demo no-show rate report to settle on 2026-01-20 and meet the <= 15.0% limit to clear. The amount that can be committed today is $0.0, as all eligible options are currently blocked or pending."
+ },
+ "trace": {
+  "case_id": "case_13",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_13",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_13"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_105",
+      "scope_112",
+      "scope_25",
+      "scope_60"
+     ],
+     "as_of": "2026-01-19"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_201",
+      "delivery_216",
+      "delivery_203",
+      "delivery_207",
+      "delivery_209",
+      "delivery_211",
+      "delivery_212",
+      "delivery_213",
+      "delivery_215",
+      "delivery_202",
+      "delivery_204",
+      "delivery_205",
+      "delivery_206",
+      "delivery_208",
+      "delivery_210",
+      "delivery_214"
+     ],
+     "as_of": "2026-01-19"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_201",
+      "delivery_216",
+      "delivery_203",
+      "delivery_207",
+      "delivery_209",
+      "delivery_211",
+      "delivery_212",
+      "delivery_213",
+      "delivery_215",
+      "delivery_202",
+      "delivery_204",
+      "delivery_205",
+      "delivery_206",
+      "delivery_208",
+      "delivery_210",
+      "delivery_214"
+     ],
+     "as_of": "2026-01-19"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_105",
+      "scope_112",
+      "scope_25",
+      "scope_60"
+     ],
+     "as_of": "2026-01-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_201",
+      "delivery_216",
+      "delivery_203",
+      "delivery_207",
+      "delivery_209",
+      "delivery_211",
+      "delivery_212",
+      "delivery_213",
+      "delivery_215",
+      "delivery_202",
+      "delivery_204",
+      "delivery_205",
+      "delivery_206",
+      "delivery_208",
+      "delivery_210",
+      "delivery_214"
+     ],
+     "as_of": "2026-01-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_201",
+      "delivery_216",
+      "delivery_203",
+      "delivery_207",
+      "delivery_209",
+      "delivery_211",
+      "delivery_212",
+      "delivery_213",
+      "delivery_215",
+      "delivery_202",
+      "delivery_204",
+      "delivery_205",
+      "delivery_206",
+      "delivery_208",
+      "delivery_210",
+      "delivery_214"
+     ],
+     "as_of": "2026-01-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_56"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_57"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to understand why the Northeast and West Coast regions are blocked from funding, identify a specific pending option in the Northeast and what it needs to clear, and determine the total amount that can be committed today."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2098,
+    "output_tokens": 143,
+    "thinking_tokens": 907
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.7,
+    "skipped_models": [],
+    "prompt_tokens": 7429,
+    "output_tokens": 511,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.01,
+    "skipped_models": [],
+    "prompt_tokens": 7483,
+    "output_tokens": 492,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [
+   "option_ad_56_scope_105"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 25.35,
+   "total_s": 51.2
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1636,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $0.0. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "after": [
+    "These dollar figures match no value in the facts: $0.0. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "kept": "original",
+   "latency_s": 25.82
+  },
+  "unverified_amounts": [
+   "$0.0"
+  ],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 14912,
+    "output_tokens": 1003,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2098,
+    "output_tokens": 143,
+    "thinking_tokens": 907
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 51.2
+ }
+}

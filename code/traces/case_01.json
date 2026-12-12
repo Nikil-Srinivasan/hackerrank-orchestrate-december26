@@ -1,0 +1,596 @@
+{
+ "row": {
+  "case_id": "case_01",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"allocation_usd\":110},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"allocation_usd\":55}]",
+  "unallocated_budget_usd": 15,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_110\"},\"spend_usd\":72.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_110\"},\"spend_usd\":72.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_29\"},\"spend_usd\":90.0,\"qualifying_outcomes\":9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_29\"},\"spend_usd\":90.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"opening shot / video segment\",\"proposed_change\":\"Move the high-converting scheduled pickup and app interface scene (00:03 to 00:04) to the opening shot (00:00 to 00:03) to test earlier engagement.\",\"reference\":\"00:03–00:04\",\"reason\":\"Segment video-segment_02 achieved the highest engagement with 5.22 CTA clicks per 100 playbacks and an 84.06% retention rate compared to 1.19 clicks in the initial 00:00–00:03 segment.\",\"source_id\":\"video-segment_02\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_01\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"attachment changed from video (ad_13) to text only (ad_12)\"],\"held_fixed\":[\"copy\",\"CTA label\",\"offer\",\"audience\",\"placement\",\"delivery dates\",\"total arm spend\"],\"finding\":\"Arm A (ad_13 video) achieved a cost per outcome of $6.00 with a 12.0% secondary uninstall rate (3 of 25), failing the <= 10.0% limit. Arm B (ad_12 text) achieved a cost per outcome of $9.00 with a 4.0% secondary uninstall rate (1 of 25), meeting the secondary limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original video opening\",\"shifted opening shot\"],\"varied\":[\"opening shot sequence moving the 00:03–00:04 app interface scene to 00:00\"],\"held_fixed\":[\"rest of video\",\"audio\",\"copy\",\"CTA\",\"placement\",\"budget\"],\"decision_rule\":\"The proposed opening-shot test will be evaluated after both arms settle by comparing the resulting cost per qualifying outcome and ensuring the seven-day uninstall rate remains at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_01\",\"detail\":\"Divide the $180 budget using Boston comparison and Seattle reports visible at cutoff, explain the pending Seattle text result, and propose an opening-shot test with a timestamp.\"},{\"source_id\":\"scope_29\",\"detail\":\"Seattle eligible scope with a max spend of $110.0.\"},{\"source_id\":\"scope_110\",\"detail\":\"Boston eligible scope with a max spend of $70.0.\"},{\"source_id\":\"ad-limit_01\",\"detail\":\"Ad limit ad-limit_01 caps ad_12 in Boston at $55.0.\"},{\"source_id\":\"outcome-report_06\",\"detail\":\"Seattle ad_13 outcome report showing $6.00 cost per outcome.\"},{\"source_id\":\"secondary-report_03\",\"detail\":\"Seattle ad_13 secondary report showing a 3.33% seven-day uninstall rate.\"},{\"source_id\":\"outcome-report_04\",\"detail\":\"Boston ad_12 outcome report showing $9.00 cost per outcome.\"},{\"source_id\":\"secondary-report_02\",\"detail\":\"Boston ad_12 secondary report showing a 4.0% seven-day uninstall rate.\"},{\"source_id\":\"secondary-report_04\",\"detail\":\"Seattle ad_12 secondary report showing status as pending, settling on 2026-06-08.\"},{\"source_id\":\"ab-test_01\",\"detail\":\"Completed Boston A/B comparison between ad_13 and ad_12.\"},{\"source_id\":\"video-segment_02\",\"detail\":\"Video segment from 00:03 to 00:04 with 5.22 CTA clicks per 100 playbacks.\"},{\"source_id\":\"outcome-report_02\",\"detail\":\"ab-test_01 arm_01 (ad_13) outcomes: 12 outcomes on $72 spend.\"},{\"source_id\":\"secondary-report_01\",\"detail\":\"ab-test_01 arm_01 (ad_13) secondary metric: 3 of 25 (12.0%), confirmed.\"},{\"source_id\":\"ad_13\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"ad_12\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”.\"},{\"source_id\":\"delivery_02\",\"detail\":\"ad_12 ran in Boston on 2026-05-26: $72 spent, 6,400 impressions, 132 clicks.\"},{\"source_id\":\"delivery_01\",\"detail\":\"ad_13 ran in Boston on 2026-05-26: $72 spent, 6,400 impressions, 168 clicks.\"},{\"source_id\":\"delivery_04\",\"detail\":\"ad_12 ran in Seattle on 2026-05-31: $90 spent, 7,430 impressions, 151 clicks.\"},{\"source_id\":\"outcome-report_08\",\"detail\":\"ad_12 in Seattle: 9 first_fulfilled_attributed_app_order on $90 spend.\"},{\"source_id\":\"delivery_03\",\"detail\":\"ad_13 ran in Seattle on 2026-05-27: $90 spent, 7,550 impressions, 193 clicks.\"}]",
+  "rationale": "Allocate $110 to ad_13 in Seattle (limited by scope cap $110) because it ranks first with a cost per outcome of $6.00 and a 3.33% secondary uninstall rate. Allocate the remaining $55 to ad_12 in Boston (limited by ad limit ad-limit_01 ($55)), which ranks second with a cost per outcome of $9.00 and a 4.0% secondary rate, leaving $15.0 unallocated. The pending Seattle text result for ad_12 (settling on 2026-06-08) cannot change today's booking because its secondary uninstall rate data is unconfirmed as of the 2026-06-05 cutoff."
+ },
+ "trace": {
+  "case_id": "case_01",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_01",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_02",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_03",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_02"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_35",
+      "scope_40",
+      "scope_54",
+      "scope_64"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_08",
+      "delivery_12",
+      "delivery_13",
+      "delivery_18",
+      "delivery_19",
+      "delivery_17",
+      "delivery_20",
+      "delivery_22",
+      "delivery_23",
+      "delivery_24",
+      "delivery_05",
+      "delivery_06",
+      "delivery_07",
+      "delivery_09",
+      "delivery_10",
+      "delivery_11",
+      "delivery_14",
+      "delivery_15",
+      "delivery_16",
+      "delivery_21"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 40
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_01"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_03"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_110",
+      "scope_29"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_08",
+      "delivery_12",
+      "delivery_13",
+      "delivery_18",
+      "delivery_19",
+      "delivery_17",
+      "delivery_20",
+      "delivery_22",
+      "delivery_23",
+      "delivery_24",
+      "delivery_05",
+      "delivery_06",
+      "delivery_07",
+      "delivery_09",
+      "delivery_10",
+      "delivery_11",
+      "delivery_14",
+      "delivery_15",
+      "delivery_16",
+      "delivery_21"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_111",
+      "scope_115",
+      "scope_50",
+      "scope_76"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_35",
+      "scope_40",
+      "scope_54",
+      "scope_64"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_08",
+      "delivery_12",
+      "delivery_13",
+      "delivery_18",
+      "delivery_19",
+      "delivery_17",
+      "delivery_20",
+      "delivery_22",
+      "delivery_23",
+      "delivery_24",
+      "delivery_05",
+      "delivery_06",
+      "delivery_07",
+      "delivery_09",
+      "delivery_10",
+      "delivery_11",
+      "delivery_14",
+      "delivery_15",
+      "delivery_16",
+      "delivery_21"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_25",
+      "delivery_26",
+      "delivery_28",
+      "delivery_29",
+      "delivery_39",
+      "delivery_41",
+      "delivery_43",
+      "delivery_27",
+      "delivery_34",
+      "delivery_36",
+      "delivery_38",
+      "delivery_40",
+      "delivery_42",
+      "delivery_30",
+      "delivery_31",
+      "delivery_32",
+      "delivery_33",
+      "delivery_35",
+      "delivery_37",
+      "delivery_44"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 40
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_110",
+      "scope_29"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_08",
+      "delivery_12",
+      "delivery_13",
+      "delivery_18",
+      "delivery_19",
+      "delivery_17",
+      "delivery_20",
+      "delivery_22",
+      "delivery_23",
+      "delivery_24",
+      "delivery_05",
+      "delivery_06",
+      "delivery_07",
+      "delivery_09",
+      "delivery_10",
+      "delivery_11",
+      "delivery_14",
+      "delivery_15",
+      "delivery_16",
+      "delivery_21"
+     ],
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_25",
+      "delivery_26",
+      "delivery_28",
+      "delivery_29",
+      "delivery_39",
+      "delivery_41",
+      "delivery_43",
+      "delivery_27",
+      "delivery_34",
+      "delivery_36",
+      "delivery_38",
+      "delivery_40",
+      "delivery_42",
+      "delivery_30",
+      "delivery_31",
+      "delivery_32",
+      "delivery_33",
+      "delivery_35",
+      "delivery_37",
+      "delivery_44"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01",
+     "as_of": "2026-01-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_111",
+      "scope_115",
+      "scope_50",
+      "scope_76"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_01",
+      "delivery_02",
+      "delivery_03",
+      "delivery_04"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_25",
+      "delivery_26",
+      "delivery_28",
+      "delivery_29",
+      "delivery_39",
+      "delivery_41",
+      "delivery_43",
+      "delivery_27",
+      "delivery_34",
+      "delivery_36",
+      "delivery_38",
+      "delivery_40",
+      "delivery_42",
+      "delivery_30",
+      "delivery_31",
+      "delivery_32",
+      "delivery_33",
+      "delivery_35",
+      "delivery_37",
+      "delivery_44"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_25",
+      "delivery_26",
+      "delivery_28",
+      "delivery_29",
+      "delivery_39",
+      "delivery_41",
+      "delivery_43",
+      "delivery_27",
+      "delivery_34",
+      "delivery_36",
+      "delivery_38",
+      "delivery_40",
+      "delivery_42",
+      "delivery_30",
+      "delivery_31",
+      "delivery_32",
+      "delivery_33",
+      "delivery_35",
+      "delivery_37",
+      "delivery_44"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_02",
+     "as_of": "2026-12-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_13"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_13"
+    }
+   ],
+   "reasoning": "The user wants to allocate the budget based on current reports, explain the impact of pending results, and propose a creative test for the video ad involving a specific timestamp."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1531,
+    "output_tokens": 209,
+    "thinking_tokens": 632
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 6.02,
+    "skipped_models": [],
+    "prompt_tokens": 5564,
+    "output_tokens": 1287,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.11,
+   "plan_s": 0.58,
+   "tools_s": 0.01,
+   "write_s": 6.1,
+   "total_s": 6.79
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1322,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 5564,
+    "output_tokens": 1287,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1531,
+    "output_tokens": 209,
+    "thinking_tokens": 632
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 6.79
+ }
+}

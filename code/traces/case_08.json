@@ -1,0 +1,295 @@
+{
+ "row": {
+  "case_id": "case_08",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_36\",\"scope\":{\"scope_id\":\"scope_119\"},\"allocation_usd\":82}]",
+  "unallocated_budget_usd": 49,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_32\",\"scope\":{\"scope_id\":\"scope_119\"},\"spend_usd\":77.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_119\"},\"spend_usd\":61.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_119\"},\"spend_usd\":70.0,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":11.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_35\",\"scope\":{\"scope_id\":\"scope_119\"},\"spend_usd\":64.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_36\",\"scope\":{\"scope_id\":\"scope_119\"},\"spend_usd\":51.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_32\",\"scope\":{\"scope_id\":\"scope_24\"},\"spend_usd\":70.0,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_24\"},\"spend_usd\":59.0,\"qualifying_outcomes\":7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":12.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_24\"},\"spend_usd\":64.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_35\",\"scope\":{\"scope_id\":\"scope_24\"},\"spend_usd\":70.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_36\",\"scope\":{\"scope_id\":\"scope_24\"},\"spend_usd\":50.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"compatible_case_return_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":9,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_08\",\"detail\":\"Mumbai has one Stack Leatherette buy left before the stock refresh with a budget of $131.0 and success event retained_eligible_stack_case_order.\"},{\"source_id\":\"scope_119\",\"detail\":\"Mumbai facebook_feed scope is eligible with a max spend of $82.0.\"},{\"source_id\":\"ad_36\",\"detail\":\"Ad ad_36 in Mumbai facebook_feed is fundable with cost per outcome of $3.4 and secondary return rate of 6.25% (1 return out of 16 denominator).\"},{\"source_id\":\"secondary-report_131\",\"detail\":\"Secondary report for ad_36 in scope_119 shows 1 return out of 16 reviewed orders, resulting in a 6.25% return rate.\"},{\"source_id\":\"outcome-report_236\",\"detail\":\"Outcome report for ad_36 in scope_119 shows 15 outcomes.\"},{\"source_id\":\"scope_24\",\"detail\":\"Eligible placement in Delhi NCR. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"delivery_122\",\"detail\":\"ad_32 ran in Mumbai on 2026-04-25: $65 spent, 6,259 impressions, 193 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_123\",\"detail\":\"ad_33 ran in Mumbai on 2026-04-24: $66 spent, 4,236 impressions, 187 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_124\",\"detail\":\"ad_34 ran in Mumbai on 2026-04-26: $82 spent, 7,445 impressions, 113 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_126\",\"detail\":\"ad_35 ran in Mumbai on 2026-04-26: $67 spent, 8,666 impressions, 153 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_125\",\"detail\":\"ad_36 ran in Mumbai on 2026-04-25: $78 spent, 6,540 impressions, 136 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_135\",\"detail\":\"ad_32 ran in Delhi NCR on 2026-04-24: $69 spent, 2,938 impressions, 173 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_133\",\"detail\":\"ad_33 ran in Delhi NCR on 2026-04-24: $73 spent, 6,536 impressions, 171 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_136\",\"detail\":\"ad_34 ran in Delhi NCR on 2026-04-26: $66 spent, 8,755 impressions, 168 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_132\",\"detail\":\"ad_35 ran in Delhi NCR on 2026-04-25: $71 spent, 7,800 impressions, 106 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_134\",\"detail\":\"ad_36 ran in Delhi NCR on 2026-04-25: $52 spent, 5,497 impressions, 143 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_119\",\"detail\":\"ad_32 ran in Mumbai on 2026-04-24: $77 spent, 7,957 impressions, 149 clicks.\"},{\"source_id\":\"outcome-report_238\",\"detail\":\"ad_32 in Mumbai: 12 retained_eligible_stack_case_order on $77 spend.\"},{\"source_id\":\"secondary-report_132\",\"detail\":\"ad_32 in Mumbai: compatible_case_return_rate pending at the cutoff, settles 2026-05-08.\"},{\"source_id\":\"delivery_120\",\"detail\":\"ad_33 ran in Mumbai on 2026-04-26: $61 spent, 5,502 impressions, 144 clicks.\"},{\"source_id\":\"outcome-report_240\",\"detail\":\"ad_33 in Mumbai: 10 retained_eligible_stack_case_order on $61 spend.\"},{\"source_id\":\"secondary-report_134\",\"detail\":\"ad_33 in Mumbai: compatible_case_return_rate 1 of 11 (9.09%) over 7 days, misses the <= 9% limit.\"},{\"source_id\":\"delivery_121\",\"detail\":\"ad_34 ran in Mumbai on 2026-04-26: $70 spent, 8,526 impressions, 133 clicks.\"},{\"source_id\":\"outcome-report_242\",\"detail\":\"ad_34 in Mumbai: 8 retained_eligible_stack_case_order on $70 spend.\"},{\"source_id\":\"secondary-report_135\",\"detail\":\"ad_34 in Mumbai: compatible_case_return_rate 1 of 9 (11.11%) over 7 days, misses the <= 9% limit.\"},{\"source_id\":\"delivery_117\",\"detail\":\"ad_35 ran in Mumbai on 2026-04-25: $64 spent, 3,554 impressions, 70 clicks.\"},{\"source_id\":\"outcome-report_234\",\"detail\":\"ad_35 in Mumbai: 20 retained_eligible_stack_case_order on $64 spend.\"},{\"source_id\":\"secondary-report_130\",\"detail\":\"ad_35 in Mumbai: compatible_case_return_rate 5 of 25 (20.0%) over 7 days, misses the <= 9% limit.\"},{\"source_id\":\"delivery_118\",\"detail\":\"ad_36 ran in Mumbai on 2026-04-26: $51 spent, 5,623 impressions, 121 clicks.\"},{\"source_id\":\"delivery_130\",\"detail\":\"ad_32 ran in Delhi NCR on 2026-04-25: $70 spent, 8,000 impressions, 119 clicks.\"},{\"source_id\":\"outcome-report_260\",\"detail\":\"ad_32 in Delhi NCR: 10 retained_eligible_stack_case_order on $70 spend.\"},{\"source_id\":\"secondary-report_145\",\"detail\":\"ad_32 in Delhi NCR: compatible_case_return_rate 1 of 11 (9.09%) over 7 days, misses the <= 9% limit.\"},{\"source_id\":\"delivery_131\",\"detail\":\"ad_33 ran in Delhi NCR on 2026-04-24: $59 spent, 7,614 impressions, 60 clicks.\"},{\"source_id\":\"outcome-report_262\",\"detail\":\"ad_33 in Delhi NCR: 7 retained_eligible_stack_case_order on $59 spend.\"},{\"source_id\":\"secondary-report_146\",\"detail\":\"ad_33 in Delhi NCR: compatible_case_return_rate 1 of 8 (12.5%) over 7 days, misses the <= 9% limit.\"},{\"source_id\":\"delivery_129\",\"detail\":\"ad_34 ran in Delhi NCR on 2026-04-25: $64 spent, 3,236 impressions, 85 clicks.\"},{\"source_id\":\"outcome-report_258\",\"detail\":\"ad_34 in Delhi NCR: 12 retained_eligible_stack_case_order on $64 spend.\"},{\"source_id\":\"secondary-report_143\",\"detail\":\"ad_34 in Delhi NCR: compatible_case_return_rate pending at the cutoff, settles 2026-05-08.\"},{\"source_id\":\"delivery_128\",\"detail\":\"ad_35 ran in Delhi NCR on 2026-04-25: $70 spent, 3,813 impressions, 87 clicks.\"},{\"source_id\":\"outcome-report_256\",\"detail\":\"ad_35 in Delhi NCR: 15 retained_eligible_stack_case_order on $70 spend.\"},{\"source_id\":\"secondary-report_142\",\"detail\":\"ad_35 in Delhi NCR: compatible_case_return_rate 1 of 16 (6.25%) over 7 days, meets the <= 9% limit.\"},{\"source_id\":\"delivery_127\",\"detail\":\"ad_36 ran in Delhi NCR on 2026-04-26: $50 spent, 7,662 impressions, 110 clicks.\"},{\"source_id\":\"outcome-report_254\",\"detail\":\"ad_36 in Delhi NCR: 20 retained_eligible_stack_case_order on $50 spend.\"},{\"source_id\":\"secondary-report_141\",\"detail\":\"ad_36 in Delhi NCR: compatible_case_return_rate 5 of 25 (20.0%) over 7 days, misses the <= 9% limit.\"}]",
+  "rationale": "The funded variant in Mumbai is ad_36 on Facebook Feed (scope_119), which ranks first with a cost per outcome of $3.40 and a return rate of 6.25% (1 return out of 16 reviewed orders). Stress-testing this reviewed return rate by counting one additional return in the same cohort changes the return count to 2 out of 16, resulting in a new return rate of 12.50% (2/16), which exceeds the 9.0% secondary limit. This means release approval would be revoked if that additional return occurred within the window. Today, $82.0 of the $131.0 budget is allocated to ad_36 (limited by the scope cap), leaving $49.0 of unallocated budget sitting unused. There are 15 eligible Stack Leatherette orders that were paid for, fulfilled, and kept after the return window."
+ },
+ "trace": {
+  "case_id": "case_08",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_08",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_08"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_05",
+      "scope_119",
+      "scope_24",
+      "scope_51"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_119",
+      "delivery_123",
+      "delivery_131",
+      "delivery_133",
+      "delivery_135",
+      "delivery_117",
+      "delivery_122",
+      "delivery_125",
+      "delivery_128",
+      "delivery_129",
+      "delivery_130",
+      "delivery_132",
+      "delivery_134",
+      "delivery_118",
+      "delivery_120",
+      "delivery_121",
+      "delivery_124",
+      "delivery_126",
+      "delivery_127",
+      "delivery_136"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 40
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_119",
+      "delivery_123",
+      "delivery_131",
+      "delivery_133",
+      "delivery_135",
+      "delivery_117",
+      "delivery_122",
+      "delivery_125",
+      "delivery_128",
+      "delivery_129",
+      "delivery_130",
+      "delivery_132",
+      "delivery_134",
+      "delivery_118",
+      "delivery_120",
+      "delivery_121",
+      "delivery_124",
+      "delivery_126",
+      "delivery_127",
+      "delivery_136"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 20
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_05",
+      "scope_119",
+      "scope_24",
+      "scope_51"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_119",
+      "delivery_123",
+      "delivery_131",
+      "delivery_133",
+      "delivery_135",
+      "delivery_117",
+      "delivery_122",
+      "delivery_125",
+      "delivery_128",
+      "delivery_129",
+      "delivery_130",
+      "delivery_132",
+      "delivery_134",
+      "delivery_118",
+      "delivery_120",
+      "delivery_121",
+      "delivery_124",
+      "delivery_126",
+      "delivery_127",
+      "delivery_136"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_119",
+      "delivery_123",
+      "delivery_131",
+      "delivery_133",
+      "delivery_135",
+      "delivery_117",
+      "delivery_122",
+      "delivery_125",
+      "delivery_128",
+      "delivery_129",
+      "delivery_130",
+      "delivery_132",
+      "delivery_134",
+      "delivery_118",
+      "delivery_120",
+      "delivery_121",
+      "delivery_124",
+      "delivery_126",
+      "delivery_127",
+      "delivery_136"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_32"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_35"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_36"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the funded variant in Mumbai, simulate the impact of one additional return on the return rate to determine if it still meets the approval limit, and identify where the remaining budget is located."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2252,
+    "output_tokens": 139,
+    "thinking_tokens": 967
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.7,
+    "skipped_models": [],
+    "prompt_tokens": 8793,
+    "output_tokens": 464,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 0.01,
+   "tools_s": 0.0,
+   "write_s": 1.72,
+   "total_s": 1.77
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1668,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 8793,
+    "output_tokens": 464,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2252,
+    "output_tokens": 139,
+    "thinking_tokens": 967
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.77
+ }
+}

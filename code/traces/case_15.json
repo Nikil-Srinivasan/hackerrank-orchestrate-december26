@@ -1,0 +1,272 @@
+{
+ "row": {
+  "case_id": "case_15",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_99\"},\"allocation_usd\":70}]",
+  "unallocated_budget_usd": 101,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_73\"},\"spend_usd\":74.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_73\"},\"spend_usd\":54.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"value\":19.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_65\",\"scope\":{\"scope_id\":\"scope_73\"},\"spend_usd\":68.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_66\",\"scope\":{\"scope_id\":\"scope_73\"},\"spend_usd\":80.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_99\"},\"spend_usd\":62.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_99\"},\"spend_usd\":82.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_65\",\"scope\":{\"scope_id\":\"scope_99\"},\"spend_usd\":64.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_66\",\"scope\":{\"scope_id\":\"scope_99\"},\"spend_usd\":79.0,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_session_eligibility_rejection_rate\",\"value\":18.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_15\",\"detail\":\"Kickoff is tomorrow, September 20, 2026, with a $171.0 budget.\"},{\"source_id\":\"scope_99\",\"detail\":\"Designated area B / US / facebook_feed / Android / en-US is eligible with a $70.0 scope cap.\"},{\"source_id\":\"scope_39\",\"detail\":\"Designated area A is not eligible.\"},{\"source_id\":\"scope_58\",\"detail\":\"Designated area B Spanish audience is not eligible.\"},{\"source_id\":\"delivery_246\",\"detail\":\"ad_63 in scope_99 delivery record.\"},{\"source_id\":\"outcome-report_492\",\"detail\":\"ad_63 cost per outcome in scope_99 was $3.44.\"},{\"source_id\":\"secondary-report_274\",\"detail\":\"ad_63 first session eligibility rejection rate was 4.0% (1/25), meeting the <= 5.0% limit.\"},{\"source_id\":\"scope_73\",\"detail\":\"Eligible placement in designated area A. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_63\",\"detail\":\"DraftKings ad copy “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app a…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_243\",\"detail\":\"ad_63 ran in designated area A on 2026-09-09: $78 spent, 5,599 impressions, 196 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_242\",\"detail\":\"ad_64 ran in designated area A on 2026-09-08: $51 spent, 5,456 impressions, 172 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_244\",\"detail\":\"ad_65 ran in designated area A on 2026-09-07: $82 spent, 7,712 impressions, 169 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_241\",\"detail\":\"ad_66 ran in designated area A on 2026-09-08: $77 spent, 5,033 impressions, 175 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_250\",\"detail\":\"ad_63 ran in designated area B on 2026-09-08: $57 spent, 5,015 impressions, 155 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_249\",\"detail\":\"ad_64 ran in designated area B on 2026-09-08: $61 spent, 9,225 impressions, 177 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_252\",\"detail\":\"ad_65 ran in designated area B on 2026-09-08: $67 spent, 5,153 impressions, 151 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_251\",\"detail\":\"ad_66 ran in designated area B on 2026-09-08: $52 spent, 7,248 impressions, 145 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_240\",\"detail\":\"ad_63 ran in designated area A on 2026-09-09: $74 spent, 6,912 impressions, 132 clicks.\"},{\"source_id\":\"outcome-report_480\",\"detail\":\"ad_63 in designated area A: 12 eligible_attributed_first_app_open on $74 spend.\"},{\"source_id\":\"secondary-report_268\",\"detail\":\"ad_63 in designated area A: first_session_eligibility_rejection_rate 1 of 13 (7.69%) over 3 days, misses the <= 5% limit.\"},{\"source_id\":\"delivery_237\",\"detail\":\"ad_64 ran in designated area A on 2026-09-09: $54 spent, 6,022 impressions, 139 clicks.\"},{\"source_id\":\"outcome-report_474\",\"detail\":\"ad_64 in designated area A: 21 eligible_attributed_first_app_open on $54 spend.\"},{\"source_id\":\"secondary-report_264\",\"detail\":\"ad_64 in designated area A: first_session_eligibility_rejection_rate 5 of 26 (19.23%) over 3 days, misses the <= 5% limit.\"},{\"source_id\":\"delivery_238\",\"detail\":\"ad_65 ran in designated area A on 2026-09-08: $68 spent, 3,456 impressions, 113 clicks.\"},{\"source_id\":\"outcome-report_476\",\"detail\":\"ad_65 in designated area A: 19 eligible_attributed_first_app_open on $68 spend.\"},{\"source_id\":\"secondary-report_265\",\"detail\":\"ad_65 in designated area A: first_session_eligibility_rejection_rate 1 of 20 (5.0%) over 3 days, meets the <= 5% limit.\"},{\"source_id\":\"delivery_239\",\"detail\":\"ad_66 ran in designated area A on 2026-09-09: $80 spent, 8,831 impressions, 143 clicks.\"},{\"source_id\":\"outcome-report_478\",\"detail\":\"ad_66 in designated area A: 16 eligible_attributed_first_app_open on $80 spend.\"},{\"source_id\":\"secondary-report_266\",\"detail\":\"ad_66 in designated area A: first_session_eligibility_rejection_rate pending at the cutoff, settles 2026-09-21.\"},{\"source_id\":\"delivery_248\",\"detail\":\"ad_64 ran in designated area B on 2026-09-08: $82 spent, 4,781 impressions, 66 clicks.\"},{\"source_id\":\"outcome-report_496\",\"detail\":\"ad_64 in designated area B: 12 eligible_attributed_first_app_open on $82 spend.\"},{\"source_id\":\"secondary-report_277\",\"detail\":\"ad_64 in designated area B: first_session_eligibility_rejection_rate 1 of 13 (7.69%) over 3 days, misses the <= 5% limit.\"},{\"source_id\":\"delivery_247\",\"detail\":\"ad_65 ran in designated area B on 2026-09-07: $64 spent, 3,551 impressions, 96 clicks.\"},{\"source_id\":\"outcome-report_494\",\"detail\":\"ad_65 in designated area B: 16 eligible_attributed_first_app_open on $64 spend.\"},{\"source_id\":\"secondary-report_275\",\"detail\":\"ad_65 in designated area B: first_session_eligibility_rejection_rate pending at the cutoff, settles 2026-09-21.\"},{\"source_id\":\"delivery_245\",\"detail\":\"ad_66 ran in designated area B on 2026-09-07: $79 spent, 3,811 impressions, 132 clicks.\"},{\"source_id\":\"outcome-report_490\",\"detail\":\"ad_66 in designated area B: 22 eligible_attributed_first_app_open on $79 spend.\"},{\"source_id\":\"secondary-report_273\",\"detail\":\"ad_66 in designated area B: first_session_eligibility_rejection_rate 5 of 27 (18.52%) over 3 days, misses the <= 5% limit.\"}]",
+  "rationale": "Book ad_63 in designated area B (scope_99, en-US) for $70.0, as it is the only fully eligible and confirmed bookable audience in area B that meets the secondary limit and scope cap. Area A is excluded because those scopes are not eligible (scope_39 and scope_73 options fail secondary limits or have pending metrics). The historic archive and area A inventory are excluded because those scopes lack eligibility or fail the secondary first session eligibility rejection rate limit. One eligible first app open following a new install attributed to the ad is counted per outcome."
+ },
+ "trace": {
+  "case_id": "case_15",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_15",
+     "requests_file": "sample_marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_15"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_39",
+      "scope_58",
+      "scope_73",
+      "scope_99"
+     ],
+     "as_of": "2026-09-20"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_244",
+      "delivery_245",
+      "delivery_247",
+      "delivery_238",
+      "delivery_241",
+      "delivery_242",
+      "delivery_248",
+      "delivery_249",
+      "delivery_250",
+      "delivery_251",
+      "delivery_252",
+      "delivery_237",
+      "delivery_239",
+      "delivery_240",
+      "delivery_243",
+      "delivery_246"
+     ],
+     "as_of": "2026-09-20"
+    },
+    "n_results": 32
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_244",
+      "delivery_245",
+      "delivery_247",
+      "delivery_238",
+      "delivery_241",
+      "delivery_242",
+      "delivery_248",
+      "delivery_249",
+      "delivery_250",
+      "delivery_251",
+      "delivery_252",
+      "delivery_237",
+      "delivery_239",
+      "delivery_240",
+      "delivery_243",
+      "delivery_246"
+     ],
+     "as_of": "2026-09-20"
+    },
+    "n_results": 16
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_39",
+      "scope_58",
+      "scope_73",
+      "scope_99"
+     ],
+     "as_of": "2026-09-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_244",
+      "delivery_245",
+      "delivery_247",
+      "delivery_238",
+      "delivery_241",
+      "delivery_242",
+      "delivery_248",
+      "delivery_249",
+      "delivery_250",
+      "delivery_251",
+      "delivery_252",
+      "delivery_237",
+      "delivery_239",
+      "delivery_240",
+      "delivery_243",
+      "delivery_246"
+     ],
+     "as_of": "2026-09-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_244",
+      "delivery_245",
+      "delivery_247",
+      "delivery_238",
+      "delivery_241",
+      "delivery_242",
+      "delivery_248",
+      "delivery_249",
+      "delivery_250",
+      "delivery_251",
+      "delivery_252",
+      "delivery_237",
+      "delivery_239",
+      "delivery_240",
+      "delivery_243",
+      "delivery_246"
+     ],
+     "as_of": "2026-09-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_65"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_66"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify which audience in Area B is bookable and requires an explanation for why Area A and the archive are excluded from funding."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2086,
+    "output_tokens": 129,
+    "thinking_tokens": 650
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.52,
+    "skipped_models": [],
+    "prompt_tokens": 7304,
+    "output_tokens": 398,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 3.98,
+   "total_s": 4.02
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1601,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 7304,
+    "output_tokens": 398,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2086,
+    "output_tokens": 129,
+    "thinking_tokens": 650
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 4.02
+ }
+}

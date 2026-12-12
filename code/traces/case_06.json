@@ -1,0 +1,112 @@
+{
+ "row": {
+  "case_id": "case_06",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_02\"},\"allocation_usd\":74},{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_104\"},\"allocation_usd\":86}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_02\"},\"spend_usd\":56.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_02\"},\"spend_usd\":63.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_26\",\"scope\":{\"scope_id\":\"scope_02\"},\"spend_usd\":76.0,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_02\"},\"spend_usd\":51.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_104\"},\"spend_usd\":71.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_104\"},\"spend_usd\":69.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_26\",\"scope\":{\"scope_id\":\"scope_104\"},\"spend_usd\":52.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"value\":20.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_104\"},\"spend_usd\":54.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"guide_delivery_failure_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":7,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_06\",\"detail\":\"Postman's account lead wants cost-per-download for the ad renewed across US and Canada using $160 budget.\"},{\"source_id\":\"scope_02\",\"detail\":\"United States scope with max spend $74.0\"},{\"source_id\":\"scope_104\",\"detail\":\"Canada scope with max spend $95.0\"},{\"source_id\":\"delivery_86\",\"detail\":\"Approved delivery for ad_27 in United States\"},{\"source_id\":\"delivery_94\",\"detail\":\"Approved delivery for ad_27 in Canada\"},{\"source_id\":\"outcome-report_172\",\"detail\":\"United States qualifying outcome report for ad_27 showing 18 outcomes at $51.0 spend ($2.83 cost per outcome)\"},{\"source_id\":\"secondary-report_95\",\"detail\":\"United States secondary failure rate report for ad_27 showing 5.26%\"},{\"source_id\":\"outcome-report_188\",\"detail\":\"Canada qualifying outcome report for ad_27 showing 19 outcomes at $54.0 spend ($2.84 cost per outcome)\"},{\"source_id\":\"secondary-report_104\",\"detail\":\"Canada secondary failure rate report for ad_27 showing 5.0%\"},{\"source_id\":\"ad_27\",\"detail\":\"Postman ad copy “Platform engineering leaders! This playbook demonstrates how short-term efficiency creates…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_90\",\"detail\":\"ad_24 ran in Singapore on 2026-01-22: $72 spent, 5,398 impressions, 154 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_92\",\"detail\":\"ad_25 ran in Singapore on 2026-01-24: $59 spent, 4,599 impressions, 175 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_89\",\"detail\":\"ad_26 ran in Singapore on 2026-01-22: $73 spent, 5,929 impressions, 180 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_91\",\"detail\":\"ad_27 ran in Singapore on 2026-01-22: $64 spent, 7,778 impressions, 166 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_97\",\"detail\":\"ad_24 ran in Berlin on 2026-01-24: $55 spent, 6,276 impressions, 166 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_98\",\"detail\":\"ad_25 ran in Berlin on 2026-01-24: $80 spent, 5,705 impressions, 169 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_100\",\"detail\":\"ad_26 ran in Berlin on 2026-01-23: $54 spent, 8,332 impressions, 123 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_99\",\"detail\":\"ad_27 ran in Berlin on 2026-01-24: $74 spent, 4,312 impressions, 124 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_85\",\"detail\":\"ad_24 ran in United States on 2026-01-24: $56 spent, 6,360 impressions, 140 clicks.\"},{\"source_id\":\"outcome-report_170\",\"detail\":\"ad_24 in United States: 20 unique_confirmed_intended_guide_download on $56 spend.\"},{\"source_id\":\"secondary-report_94\",\"detail\":\"ad_24 in United States: guide_delivery_failure_rate 5 of 25 (20.0%) over 3 days, misses the <= 7% limit.\"},{\"source_id\":\"delivery_87\",\"detail\":\"ad_25 ran in United States on 2026-01-24: $63 spent, 8,488 impressions, 75 clicks.\"},{\"source_id\":\"outcome-report_174\",\"detail\":\"ad_25 in United States: 14 unique_confirmed_intended_guide_download on $63 spend.\"},{\"source_id\":\"secondary-report_96\",\"detail\":\"ad_25 in United States: guide_delivery_failure_rate pending at the cutoff, settles 2026-02-05.\"},{\"source_id\":\"delivery_88\",\"detail\":\"ad_26 ran in United States on 2026-01-24: $76 spent, 7,050 impressions, 108 clicks.\"},{\"source_id\":\"outcome-report_176\",\"detail\":\"ad_26 in United States: 13 unique_confirmed_intended_guide_download on $76 spend.\"},{\"source_id\":\"secondary-report_98\",\"detail\":\"ad_26 in United States: guide_delivery_failure_rate 1 of 14 (7.14%) over 3 days, misses the <= 7% limit.\"},{\"source_id\":\"delivery_95\",\"detail\":\"ad_24 ran in Canada on 2026-01-22: $71 spent, 3,227 impressions, 120 clicks.\"},{\"source_id\":\"outcome-report_190\",\"detail\":\"ad_24 in Canada: 15 unique_confirmed_intended_guide_download on $71 spend.\"},{\"source_id\":\"secondary-report_105\",\"detail\":\"ad_24 in Canada: guide_delivery_failure_rate pending at the cutoff, settles 2026-02-05.\"},{\"source_id\":\"delivery_96\",\"detail\":\"ad_25 ran in Canada on 2026-01-22: $69 spent, 3,265 impressions, 58 clicks.\"},{\"source_id\":\"outcome-report_192\",\"detail\":\"ad_25 in Canada: 12 unique_confirmed_intended_guide_download on $69 spend.\"},{\"source_id\":\"secondary-report_107\",\"detail\":\"ad_25 in Canada: guide_delivery_failure_rate 1 of 13 (7.69%) over 3 days, misses the <= 7% limit.\"},{\"source_id\":\"delivery_93\",\"detail\":\"ad_26 ran in Canada on 2026-01-23: $52 spent, 8,416 impressions, 140 clicks.\"},{\"source_id\":\"outcome-report_186\",\"detail\":\"ad_26 in Canada: 20 unique_confirmed_intended_guide_download on $52 spend.\"},{\"source_id\":\"secondary-report_103\",\"detail\":\"ad_26 in Canada: guide_delivery_failure_rate 5 of 25 (20.0%) over 3 days, misses the <= 7% limit.\"}]",
+  "rationale": "Renew ad_27 across the United States and Canada. Building the figure from the two approved deliveries, ad_27 achieved 18 outcomes for $51.0 in the United States ($2.83 per download) and 19 outcomes for $54.0 in Canada ($2.84 per download); this differs from the form-submission story by strictly crediting one download per eligible person upon confirmed delivery of the advertised guide. Split the $160 budget by booking ad_27 in the United States for $74, limited by the scope cap $74, and allocating the remaining $86 to ad_27 in Canada, limited by remaining budget $86, both respecting their failed-delivery checks and caps."
+ },
+ "trace": {
+  "case_id": "case_06",
+  "requests_file": "sample_marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_27"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the best ad to renew in the US and Canada, calculate a combined cost-per-download for it, and allocate the $160 budget across those markets while respecting their specific caps and failure rate limits."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 2116,
+    "output_tokens": 141,
+    "thinking_tokens": 791
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.86,
+    "skipped_models": [],
+    "prompt_tokens": 7316,
+    "output_tokens": 508,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.85,
+    "skipped_models": [],
+    "prompt_tokens": 7379,
+    "output_tokens": 606,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 0.01,
+   "tools_s": 0.0,
+   "write_s": 1.88,
+   "total_s": 3.8
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1660,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $105.0, $105.0. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.86
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 14695,
+    "output_tokens": 1114,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 2116,
+    "output_tokens": 141,
+    "thinking_tokens": 791
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 3.8
+ }
+}
