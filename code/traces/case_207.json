@@ -1,0 +1,224 @@
+{
+ "row": {
+  "case_id": "case_207",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1394\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1395\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1394\"},\"spend_usd\":733.8,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1395\"},\"spend_usd\":733.8,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_131\",\"element\":\"copy\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"proposed_change\":\"Place the draft-to-publish step before the high-level benefit.\",\"reason\":\"Tests whether leading with the workflow step improves cost per verified first sandbox campaign published.\",\"source_id\":\"ad_131\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"draft-to-publish step first\"],\"varied\":[\"position of the draft-to-publish step in the copy\"],\"held_fixed\":[\"Texas audience\",\"CTA\",\"media\",\"placement\",\"spend\"],\"decision_rule\":\"Switch if the variant lowers cost per verified first sandbox campaign published and first sandbox publish failure rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_207\",\"detail\":\"$120 remaining budget and 10.0% maximum first sandbox publish failure rate\"},{\"source_id\":\"scope_1394\",\"detail\":\"Texas scope eligible with max spend $105.0\"},{\"source_id\":\"scope_1395\",\"detail\":\"New York scope eligible with max spend $85.0\"},{\"source_id\":\"ad_131\",\"detail\":\"Ad 131 in Texas ranked first by cost per outcome\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad 132 in New York ranked second by cost per outcome\"},{\"source_id\":\"ad-limit_514\",\"detail\":\"Ad limit capping ad_131 at $70.0\"},{\"source_id\":\"ad-limit_515\",\"detail\":\"Ad limit capping ad_132 at $50.0\"},{\"source_id\":\"delivery_2393\",\"detail\":\"ad_131 ran in Texas on 2026-01-22: $733.80 spent, 38,708 impressions, 1,106 clicks.\"},{\"source_id\":\"outcome-report_5022\",\"detail\":\"ad_131 in Texas: 126 verified_first_sandbox_campaign_published on $733.80 spend.\"},{\"source_id\":\"secondary-report_2404\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 30 of 360 (8.33%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2394\",\"detail\":\"ad_132 ran in New York on 2026-01-22: $733.80 spent, 59,586 impressions, 1,833 clicks.\"},{\"source_id\":\"outcome-report_5024\",\"detail\":\"ad_132 in New York: 90 verified_first_sandbox_campaign_published on $733.80 spend.\"},{\"source_id\":\"secondary-report_2405\",\"detail\":\"ad_132 in New York: first_sandbox_publish_failure_rate 30 of 432 (6.94%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate $70 to ad_131 in Texas (limited by ad limit ad-limit_514 ($70)) because it has the lowest cost per outcome at $5.82, and allocate the remaining $50 to ad_132 in New York (limited by ad limit ad-limit_515 ($50)) at $8.15. Both options meet the secondary limit of 10.0% for first sandbox publish failure rate. Since every bookable option is at a cap, no extra budget can be added today, leaving $0 unallocated. Test the second variant by placing the draft-to-publish step before the high-level benefit in ad_131 once the test receives approval."
+ },
+ "trace": {
+  "case_id": "case_207",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_207",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_207"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1394",
+      "scope_1395"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2393",
+      "delivery_2394"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2393",
+      "delivery_2394"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1394",
+      "scope_1395"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2393",
+      "delivery_2394"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2393",
+      "delivery_2394"
+     ],
+     "as_of": "2026-08-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_131"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_132"
+    }
+   ],
+   "reasoning": "The user wants to determine the budget allocation for next week based on a shared cap and is seeking a recommendation for a future A/B test regarding the ordering of elements in the creative."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 68.12,
+    "skipped_models": [],
+    "prompt_tokens": 1601,
+    "output_tokens": 208,
+    "thinking_tokens": 998
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.42,
+    "skipped_models": [],
+    "prompt_tokens": 4922,
+    "output_tokens": 768,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 68.12,
+   "tools_s": 0.0,
+   "write_s": 2.43,
+   "total_s": 70.57
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1355,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6523,
+    "output_tokens": 976,
+    "thinking_tokens": 998
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 70.57
+ }
+}

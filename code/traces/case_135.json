@@ -148,8 +148,8 @@
    {
     "phase": "plan",
     "model": "gemma-4-31b-it",
-    "cached": false,
-    "latency_s": 45.52,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 1399,
     "output_tokens": 129,
@@ -158,8 +158,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 1.97,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 3522,
     "output_tokens": 505,
@@ -171,32 +171,37 @@
   "errors": [],
   "timings": {
    "facts_s": 0.03,
-   "plan_s": 45.53,
+   "plan_s": 0.01,
    "tools_s": 0.0,
-   "write_s": 1.98,
-   "total_s": 47.53
+   "write_s": 0.02,
+   "total_s": 0.06
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1205,
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 2,
-    "prompt_tokens": 4921,
-    "output_tokens": 634,
-    "thinking_tokens": 856
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
     "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 2,
+    "prompt_tokens": 4921,
+    "output_tokens": 634,
+    "thinking_tokens": 856
    }
   },
   "models_used": [
    "gemini-3.5-flash-lite",
    "gemma-4-31b-it"
   ],
-  "wall_s": 47.53
+  "wall_s": 0.06,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

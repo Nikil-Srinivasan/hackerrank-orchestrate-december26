@@ -1,0 +1,207 @@
+{
+ "row": {
+  "case_id": "case_400",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_902\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_902\"},\"spend_usd\":631.86,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_903\"},\"spend_usd\":631.86,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_400\",\"detail\":\"Budget of $120.00 for unique confirmed AI factory guide downloads.\"},{\"source_id\":\"ad-limit_325\",\"detail\":\"ad_46 in scope_902 is capped at $120.00.\"},{\"source_id\":\"ad-limit_327\",\"detail\":\"ad_47 in scope_903 is capped at $60.00.\"},{\"source_id\":\"scope_903\",\"detail\":\"Scope_903 has a total capacity of $95.00.\"},{\"source_id\":\"scope_902\",\"detail\":\"Eligible Northeast placement, no scope cap.\"},{\"source_id\":\"ad_46\",\"detail\":\"NVIDIA ad copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infra…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_1698\",\"detail\":\"ad_46 ran in Northeast on 2025-12-06: $631.86 spent, 44,384 impressions, 1,184 clicks.\"},{\"source_id\":\"outcome-report_3569\",\"detail\":\"ad_46 in Northeast: 108 unique_confirmed_ai_factory_guide_download on $631.86 spend.\"},{\"source_id\":\"secondary-report_1767\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 24 of 432 (5.56%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1699\",\"detail\":\"ad_47 ran in West Coast on 2025-12-06: $631.86 spent, 50,558 impressions, 1,584 clicks.\"},{\"source_id\":\"outcome-report_3571\",\"detail\":\"ad_47 in West Coast: 72 unique_confirmed_ai_factory_guide_download on $631.86 spend.\"},{\"source_id\":\"secondary-report_1768\",\"detail\":\"ad_47 in West Coast: failed_guide_delivery_rate 33 of 576 (5.73%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation fully utilizes the $120.00 budget on ad_46 in scope_902, which is currently at its $120.00 ad limit. There is no remaining budget to allocate. While ad_47 in scope_903 has $60.00 of available ad-level capacity and $95.00 of scope-level capacity, the total budget is exhausted."
+ },
+ "trace": {
+  "case_id": "case_400",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_400",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_400"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_902",
+      "scope_903"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1698",
+      "delivery_1699"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1698",
+      "delivery_1699"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_902",
+      "scope_903"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1698",
+      "delivery_1699"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1698",
+      "delivery_1699"
+     ],
+     "as_of": "2026-08-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-08-23",
+   "question_asks": [
+    "allocation",
+    "timestamp"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the remaining fundable budget for specific ad outcomes before the upcoming operating cutoff date."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.51,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1470,
+    "output_tokens": 129,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.37,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4134,
+    "output_tokens": 321,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 116.26,
+   "tools_s": 0.0,
+   "write_s": 1.38,
+   "total_s": 117.67
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1253,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5604,
+    "output_tokens": 450,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 117.67
+ }
+}

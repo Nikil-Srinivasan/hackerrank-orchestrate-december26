@@ -1,0 +1,243 @@
+{
+ "row": {
+  "case_id": "case_460",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_935\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_935\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":286,\"primary\":{\"name\":\"net_value\",\"value\":10758.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_935\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"net_value\",\"value\":6390.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_936\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":169,\"primary\":{\"name\":\"net_value\",\"value\":5844.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_936\"},\"spend_usd\":1253.98,\"qualifying_outcomes\":338,\"primary\":{\"name\":\"net_value\",\"value\":12942.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_123\",\"element\":\"copy\",\"reference\":\"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\"proposed_change\":\"Experience the Coastal Collection: Bose Sport Open Earbuds. Shop now for limited-edition comfort.\",\"reason\":\"The current ad is the most efficient in the only available scope (New York iOS), but testing a more direct value proposition could further improve the net value per dollar.\",\"source_id\":\"ad_123\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"direct value copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"New York iOS audience\",\"ad_123\",\"placement\"],\"decision_rule\":\"Switch if the new copy increases net value per dollar and the coastal collection return rate remains at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_460\",\"detail\":\"Maximize net value from retained Coastal Collection orders with a return rate limit of 8.0%.\"},{\"source_id\":\"scope_935\",\"detail\":\"New York iOS scope is the only eligible and fundable location with $155.00 available.\"},{\"source_id\":\"delivery_1745\",\"detail\":\"ad_123 in scope_935 achieved 8.5791 net value per dollar.\"},{\"source_id\":\"secondary-report_1814\",\"detail\":\"ad_123 in scope_935 return rate is 5.77%, meeting the 8.0% limit.\"},{\"source_id\":\"scope_936\",\"detail\":\"Eligible placement in New York. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_123\",\"detail\":\"Bose ad copy “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coa…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1749\",\"detail\":\"ad_123 ran in Massachusetts on 2026-06-03: $3,344.25 spent, 157,736 impressions, 4,679 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1750\",\"detail\":\"ad_124 ran in Massachusetts on 2026-06-03: $2,368.73 spent, 121,438 impressions, 2,503 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"outcome-report_3668\",\"detail\":\"ad_123 in New York: 286 retained_eligible_coastal_collection_order on $1,253.98 spend.\"},{\"source_id\":\"delivery_1746\",\"detail\":\"ad_124 ran in New York on 2026-06-03: $1,253.98 spent, 87,461 impressions, 3,475 clicks.\"},{\"source_id\":\"outcome-report_3670\",\"detail\":\"ad_124 in New York: 182 retained_eligible_coastal_collection_order on $1,253.98 spend.\"},{\"source_id\":\"secondary-report_1815\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 36 of 816 (4.41%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1747\",\"detail\":\"ad_123 ran in New York on 2026-06-03: $1,253.98 spent, 86,824 impressions, 3,984 clicks.\"},{\"source_id\":\"outcome-report_3672\",\"detail\":\"ad_123 in New York: 169 retained_eligible_coastal_collection_order on $1,253.98 spend.\"},{\"source_id\":\"secondary-report_1816\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 48 of 834 (5.76%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1748\",\"detail\":\"ad_124 ran in New York on 2026-06-03: $1,253.98 spent, 82,790 impressions, 1,920 clicks.\"},{\"source_id\":\"outcome-report_3674\",\"detail\":\"ad_124 in New York: 338 retained_eligible_coastal_collection_order on $1,253.98 spend.\"},{\"source_id\":\"secondary-report_1817\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 24 of 480 (5.0%) over 7 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocates the full $155.00 budget to ad_123 in the New York iOS scope (scope_935) because it is the only fundable option with remaining capacity. While ad_124 in scope_936 shows a higher net value per dollar, that scope is at its cap and cannot receive additional funding. The current allocation is optimal given the constraints."
+ },
+ "trace": {
+  "case_id": "case_460",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_460",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_460"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_935",
+      "scope_936",
+      "scope_937"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1745",
+      "delivery_1746",
+      "delivery_1747",
+      "delivery_1748",
+      "delivery_1749",
+      "delivery_1750"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1745",
+      "delivery_1746",
+      "delivery_1747",
+      "delivery_1748",
+      "delivery_1749",
+      "delivery_1750"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_935",
+      "scope_936",
+      "scope_937"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1745",
+      "delivery_1746",
+      "delivery_1747",
+      "delivery_1748",
+      "delivery_1749",
+      "delivery_1750"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1745",
+      "delivery_1746",
+      "delivery_1747",
+      "delivery_1748",
+      "delivery_1749",
+      "delivery_1750"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend to maximize net contribution from retained Coastal Collection orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 35.22,
+    "skipped_models": [],
+    "prompt_tokens": 1616,
+    "output_tokens": 116,
+    "thinking_tokens": 752
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 14.01,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4898,
+    "output_tokens": 516,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 11.86,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4968,
+    "output_tokens": 607,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 35.22,
+   "tools_s": 0.0,
+   "write_s": 14.02,
+   "total_s": 61.13
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1324,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 11.86
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 11482,
+    "output_tokens": 1239,
+    "thinking_tokens": 752
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 61.13
+ }
+}

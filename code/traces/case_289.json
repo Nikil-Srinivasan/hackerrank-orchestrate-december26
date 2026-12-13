@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_289",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_822\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_821\"},\"spend_usd\":298.44,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.34,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_821\"},\"spend_usd\":298.44,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_822\"},\"spend_usd\":298.44,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_822\"},\"spend_usd\":298.44,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_289\",\"detail\":\"Budget is $125.0 and objective is cost_per_outcome for first_submitted_review_of_passing_agent_change.\"},{\"source_id\":\"scope_822\",\"detail\":\"Northeast / US / facebook_feed / web / en-US is eligible with max spend $125.0.\"},{\"source_id\":\"outcome-report_3323\",\"detail\":\"ad_136 in scope_822 produced outcomes at $3.11 cost per outcome.\"},{\"source_id\":\"secondary-report_1648\",\"detail\":\"ad_136 in scope_822 met secondary limit with 9.41% failure rate.\"},{\"source_id\":\"scope_821\",\"detail\":\"Eligible placement in Northeast. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_136\",\"detail\":\"Cursor ad copy “Try Cursor on the starter repository. Check that the assigned change passes the exercise t…”, CTA “Sign Up”, with linked creative.\"},{\"source_id\":\"delivery_1580\",\"detail\":\"ad_135 ran in West Coast on 2026-03-29: $795.84 spent, 41,086 impressions, 1,036 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1581\",\"detail\":\"ad_136 ran in West Coast on 2026-03-29: $563.72 spent, 29,735 impressions, 936 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1576\",\"detail\":\"ad_135 ran in Northeast on 2026-03-29: $298.44 spent, 22,091 impressions, 364 clicks.\"},{\"source_id\":\"outcome-report_3317\",\"detail\":\"ad_135 in Northeast: 80 first_submitted_review_of_passing_agent_change on $298.44 spend.\"},{\"source_id\":\"secondary-report_1645\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 12 of 116 (10.34%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_1577\",\"detail\":\"ad_136 ran in Northeast on 2026-03-29: $298.44 spent, 32,064 impressions, 848 clicks.\"},{\"source_id\":\"outcome-report_3319\",\"detail\":\"ad_136 in Northeast: 48 first_submitted_review_of_passing_agent_change on $298.44 spend.\"},{\"source_id\":\"secondary-report_1646\",\"detail\":\"ad_136 in Northeast: first_exercise_test_failure_rate 32 of 336 (9.52%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_1578\",\"detail\":\"ad_135 ran in Northeast on 2026-03-29: $298.44 spent, 23,404 impressions, 876 clicks.\"},{\"source_id\":\"outcome-report_3321\",\"detail\":\"ad_135 in Northeast: 44 first_submitted_review_of_passing_agent_change on $298.44 spend.\"},{\"source_id\":\"secondary-report_1647\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 24 of 244 (9.84%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_1579\",\"detail\":\"ad_136 ran in Northeast on 2026-03-29: $298.44 spent, 24,800 impressions, 936 clicks.\"}]",
+  "rationale": "Book ad_136 in scope_822 (Northeast) for $125, limited by scope cap $125. It ranks first with a cost per outcome of $3.11 and a secondary test failure rate of 9.41%. Every bookable option is at a cap, so extra budget cannot be allocated elsewhere."
+ },
+ "trace": {
+  "case_id": "case_289",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_289",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_289"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_821",
+      "scope_822",
+      "scope_823"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1576",
+      "delivery_1577",
+      "delivery_1578",
+      "delivery_1579",
+      "delivery_1580",
+      "delivery_1581"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1576",
+      "delivery_1577",
+      "delivery_1578",
+      "delivery_1579",
+      "delivery_1580",
+      "delivery_1581"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_821",
+      "scope_822",
+      "scope_823"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1576",
+      "delivery_1577",
+      "delivery_1578",
+      "delivery_1579",
+      "delivery_1580",
+      "delivery_1581"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1576",
+      "delivery_1577",
+      "delivery_1578",
+      "delivery_1579",
+      "delivery_1580",
+      "delivery_1581"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend based on the cost per outcome and wants to know which breakdown (e.g., ad or scope) is the most significant factor."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 34.95,
+    "skipped_models": [],
+    "prompt_tokens": 1594,
+    "output_tokens": 133,
+    "thinking_tokens": 651
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.37,
+    "skipped_models": [],
+    "prompt_tokens": 4768,
+    "output_tokens": 303,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 34.96,
+   "tools_s": 0.0,
+   "write_s": 1.38,
+   "total_s": 36.35
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1323,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6362,
+    "output_tokens": 436,
+    "thinking_tokens": 651
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 36.35
+ }
+}

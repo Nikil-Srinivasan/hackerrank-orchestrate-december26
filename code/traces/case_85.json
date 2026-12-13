@@ -135,44 +135,12 @@
     "n_results": 1
    },
    {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_174"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_174"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 1321,
-    "output_tokens": 314,
-    "thinking_tokens": 0
-   },
-   {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_174"
     },
-    "n_results": 1
+    "n_results": 1,
+    "cached": true
    }
   ],
   "plan": {
@@ -200,14 +168,9 @@
    {
     "phase": "plan",
     "model": "gemini-3.1-flash-lite",
-    "cached": false,
-    "latency_s": 1.16,
-    "skipped_models": [
-     {
-      "model": "gemma-4-31b-it",
-      "reason": "overloaded (503) 2x in a row"
-     }
-    ],
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
     "prompt_tokens": 1465,
     "output_tokens": 186,
     "thinking_tokens": 0
@@ -215,8 +178,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 1.94,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 4685,
     "output_tokens": 741,
@@ -225,8 +188,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.83,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 4755,
     "output_tokens": 1049,
@@ -237,11 +200,11 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.04,
-   "plan_s": 113.79,
-   "tools_s": 1.24,
-   "write_s": 1.97,
-   "total_s": 119.89
+   "facts_s": 0.05,
+   "plan_s": 0.01,
+   "tools_s": 0.01,
+   "write_s": 0.01,
+   "total_s": 0.1
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1258,
@@ -251,20 +214,20 @@
    ],
    "after": [],
    "kept": "retry",
-   "latency_s": 2.84
+   "latency_s": 0.02
   },
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 4,
-    "prompt_tokens": 12226,
-    "output_tokens": 2290,
-    "thinking_tokens": 0
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 3,
+    "prompt_tokens": 10905,
+    "output_tokens": 1976,
     "thinking_tokens": 0
    }
   },
@@ -272,6 +235,11 @@
    "gemini-3.1-flash-lite",
    "gemini-3.5-flash-lite"
   ],
-  "wall_s": 119.89
+  "wall_s": 0.1,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

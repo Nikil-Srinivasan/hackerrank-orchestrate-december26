@@ -1,0 +1,289 @@
+{
+ "row": {
+  "case_id": "case_250",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"spend_usd\":291.06,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_175\"},\"spend_usd\":291.06,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_161\",\"element\":\"opening line and CTA\",\"reference\":\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\"proposed_change\":\"Open the caption with “See which team owns a charge before your next AI-spend review.” and change the button CTA to “See Details”.\",\"reason\":\"The account team credits this single creative edit for improving attended qualified demos, lowering the cost per outcome from $8.82 to $3.88 in the Northeast.\",\"source_id\":\"ab-test_250\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_250\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (“See which team owns a charge before your next AI-spend review.”)\",\"Changed CTA from “Learn More” to “See Details”\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"Arm A (ad_54) achieved a cost per outcome of $8.82 with a secondary no-show rate of 18.75% (39/208), meeting the <= 20.0% limit. Arm B (ad_161) improved the cost per outcome to $3.88 with a secondary no-show rate of 19.09% (21/110), also meeting the limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current control\",\"new treatment with headline and CTA edit\"],\"varied\":[\"opening copy line and CTA button\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"media asset\",\"offer\",\"total spend\"],\"decision_rule\":\"Switch if the edit lowers cost per attended qualified token spend demo and the qualified demo no-show rate stays at or below 20.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_250\",\"detail\":\"Campaign question regarding creative edit and Token Spend Management demo count with $130.0 budget and success event attended_qualified_token_spend_demo.\"},{\"source_id\":\"scope_175\",\"detail\":\"Northeast US scope eligible for $130.0 max spend.\"},{\"source_id\":\"ab-test_250\",\"detail\":\"Completed A/B comparison testing ad_54 against ad_161 in Northeast.\"},{\"source_id\":\"outcome-report_1250\",\"detail\":\"Ad_161 outcome report showing 75 outcomes at $3.88 cost per outcome.\"},{\"source_id\":\"secondary-report_689\",\"detail\":\"Ad_161 secondary report showing 19.09% no-show rate.\"},{\"source_id\":\"outcome-report_1248\",\"detail\":\"ab-test_250 arm_01 (ad_54) outcomes: 33 outcomes on $291.06 spend.\"},{\"source_id\":\"secondary-report_688\",\"detail\":\"ab-test_250 arm_01 (ad_54) secondary metric: 39 of 208 (18.75%), confirmed.\"},{\"source_id\":\"ad_161\",\"detail\":\"Ramp ad copy “See which team owns a charge before your next AI-spend review.\\nNeed to know which teams ow…”, CTA “See Details”, with linked creative.\"},{\"source_id\":\"delivery_598\",\"detail\":\"ad_55 ran in West Coast on 2025-10-03: $247.41 spent, 17,533 impressions, 894 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_597\",\"detail\":\"ad_161 ran in Northeast on 2025-10-03: $291.06 spent, 19,584 impressions, 958 clicks.\"},{\"source_id\":\"delivery_596\",\"detail\":\"ad_54 ran in Northeast on 2025-10-03: $291.06 spent, 19,584 impressions, 751 clicks.\"}]",
+  "rationale": "Book ad_161 in Northeast (scope_175) for $130.0, ranked first by lowest cost per outcome ($3.88). We can claim that adding the opening line “See which team owns a charge before your next AI-spend review.” and changing the CTA to “See Details” successfully improved attended qualified token spend demos. This can be repeated across eligible scopes where these targeting parameters apply, noting that every bookable option is at a cap and extra budget can go nowhere."
+ },
+ "trace": {
+  "case_id": "case_250",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_250",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_250"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_175",
+      "scope_176"
+     ],
+     "as_of": "2026-01-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_596",
+      "delivery_597",
+      "delivery_598"
+     ],
+     "as_of": "2026-01-16"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_596",
+      "delivery_597",
+      "delivery_598"
+     ],
+     "as_of": "2026-01-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_175",
+      "scope_176"
+     ],
+     "as_of": "2026-01-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_596",
+      "delivery_597",
+      "delivery_598"
+     ],
+     "as_of": "2026-01-16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_596",
+      "delivery_597",
+      "delivery_598"
+     ],
+     "as_of": "2026-01-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_161"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_161"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_161"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1295,
+    "output_tokens": 364,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_161"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_54"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_161"
+    }
+   ],
+   "reasoning": "The user wants to identify which specific creative edit drove the improvement in demo attendance and determine if this successful element can be replicated in other scopes."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 0.88,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1476,
+    "output_tokens": 192,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 3.04,
+    "skipped_models": [],
+    "prompt_tokens": 5305,
+    "output_tokens": 976,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.81,
+    "skipped_models": [],
+    "prompt_tokens": 5397,
+    "output_tokens": 953,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 10.72,
+   "tools_s": 1.21,
+   "write_s": 3.05,
+   "total_s": 17.83
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1286,
+  "repair_retry": {
+   "before": [
+    "The rationale says \"leaving no remaining room since Northeast is at its $130.0 scope cap.\", but after this booking Northeast (scope_175) has $0 of room (cap $130, booked $130). Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.82
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 13473,
+    "output_tokens": 2485,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 17.83
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "row": {
+  "case_id": "case_639",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 150,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1455\"},\"spend_usd\":115.62,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1455\"},\"spend_usd\":115.62,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_639\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"copy language (English vs Marathi)\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"finding\":\"Marathi copy (arm_02) was more efficient with a cost per outcome of $4.28 compared to $7.23 for English copy (arm_01); both arms met the secondary limit of 10% (8.41% and 9.17% respectively).\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_639\",\"detail\":\"Rollout rules requiring the creative to show the correct location or no other store address.\"},{\"source_id\":\"ab-test_639\",\"detail\":\"A/B test isolating the effect of English vs Marathi copy in Nashik.\"},{\"source_id\":\"scope_1455\",\"detail\":\"Eligible scope for Nashik.\"},{\"source_id\":\"outcome-report_5180\",\"detail\":\"ab-test_639 arm_01 (ad_71) outcomes: 16 outcomes on $115.62 spend.\"},{\"source_id\":\"secondary-report_2483\",\"detail\":\"ab-test_639 arm_01 (ad_71) secondary metric: 10 of 109 (9.17%), confirmed.\"},{\"source_id\":\"outcome-report_5182\",\"detail\":\"ab-test_639 arm_02 (ad_188) outcomes: 27 outcomes on $115.62 spend.\"},{\"source_id\":\"outcome-report_5186\",\"detail\":\"ab-test_639 arm_02 (ad_188) outcomes: 27 outcomes on $115.62 spend.\"},{\"source_id\":\"secondary-report_2484\",\"detail\":\"ab-test_639 arm_02 (ad_188) secondary metric: 9 of 107 (8.41%), confirmed.\"},{\"source_id\":\"secondary-report_2486\",\"detail\":\"ab-test_639 arm_02 (ad_188) secondary metric: 9 of 107 (8.41%), confirmed.\"},{\"source_id\":\"delivery_2474\",\"detail\":\"ad_72 ran in Parbhani on 2026-05-11: $98.27 spent, 15,785 impressions, 812 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2473\",\"detail\":\"ad_188 ran in Nashik on 2026-05-11: $69.37 spent, 8,874 impressions, 488 clicks.\"},{\"source_id\":\"delivery_2475\",\"detail\":\"ad_188 ran in Nashik on 2026-05-11: $46.25 spent, 5,916 impressions, 407 clicks.\"},{\"source_id\":\"delivery_2472\",\"detail\":\"ad_71 ran in Nashik on 2026-05-11: $115.62 spent, 14,790 impressions, 689 clicks.\"}]",
+  "rationale": "Nothing can go live because the locked storefront image displays a Sambhajinagar address, violating the rule that rollout ads must show the correct location or no other address. Therefore, the baseline allocation of $150 for ad_188 in Nashik is removed. The historical test isolated copy language, finding that Marathi copy outperformed English copy ($4.28 vs $7.23 cost per outcome)."
+ },
+ "trace": {
+  "case_id": "case_639",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_639",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_639"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1455",
+      "scope_1456",
+      "scope_1457"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2472",
+      "delivery_2473",
+      "delivery_2474",
+      "delivery_2475"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2472",
+      "delivery_2473",
+      "delivery_2474",
+      "delivery_2475"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1455",
+      "scope_1456",
+      "scope_1457"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2472",
+      "delivery_2473",
+      "delivery_2474",
+      "delivery_2475"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2472",
+      "delivery_2473",
+      "delivery_2474",
+      "delivery_2475"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_188"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_188"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_188"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_71"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_188"
+    }
+   ],
+   "reasoning": "The user wants to determine which ad is eligible for rollout based on a visual check of the address in the creative and wants to understand the findings from the historical A/B test."
+  },
+  "overrides": {},
+  "guard": [
+   {
+    "change": {
+     "action": "remove",
+     "ad_variant_id": "ad_188",
+     "scope_id": "scope_1455",
+     "allocation_usd": 0,
+     "reason": "The storefront image contains a Sambhajinagar address, which violates the requirement that rollout ads must show the correct Panchvati, Nashik location or no other store address."
+    },
+    "accepted": true,
+    "reason": "within all limits"
+   }
+  ],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 49.56,
+    "skipped_models": [],
+    "prompt_tokens": 1570,
+    "output_tokens": 198,
+    "thinking_tokens": 902
+   },
+   {
+    "phase": "write",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 98.9,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.1-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5503,
+    "output_tokens": 645,
+    "thinking_tokens": 2314
+   }
+  ],
+  "evidence_dropped": [
+   "inspect_creative:ad_71"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 49.57,
+   "tools_s": 0.01,
+   "write_s": 98.91,
+   "total_s": 148.51
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1359,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7073,
+    "output_tokens": 843,
+    "thinking_tokens": 3216
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 148.51
+ }
+}

@@ -1,0 +1,333 @@
+{
+ "row": {
+  "case_id": "case_390",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"allocation_usd\":75}]",
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"copy\",\"reference\":\"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\"proposed_change\":\"See how JBL Soundgear Clips sit on the ear in an everyday setting. Perfect for your next walk or workout.\",\"reason\":\"Ad 117 is currently unfundable due to pending results and insufficient outcomes. Aligning the copy with the high-performing messaging of ad 118 may improve conversion once the pending results settle.\",\"source_id\":\"ad_117\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"everyday setting copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"California audience\",\"instagram_feed\",\"iOS\",\"CTA\"],\"decision_rule\":\"Switch to the new copy if it achieves a lower cost per retained eligible Soundgear Clips order while maintaining an eligible return rate of 10% or less after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_390\",\"detail\":\"Budget $150, objective cost_per_outcome, secondary limit 10% return rate.\"},{\"source_id\":\"ad_118\",\"detail\":\"Ad 118 is the only fundable option, currently capped at $75.\"},{\"source_id\":\"ad_117\",\"detail\":\"Ad 117 is excluded due to pending results and 0 outcomes.\"},{\"source_id\":\"scope_529\",\"detail\":\"Eligible California placement, spend cap $150.\"},{\"source_id\":\"ad-limit_107\",\"detail\":\"ad_118 in California capped at $75.\"},{\"source_id\":\"delivery_1119\",\"detail\":\"ad_117 ran in California on 2026-07-03: $82.11 spent, 6,368 impressions, 148 clicks.\"},{\"source_id\":\"outcome-report_2333\",\"detail\":\"ad_117 in California: retained_eligible_soundgear_clips_order pending at the cutoff, settles 2026-07-18.\"},{\"source_id\":\"secondary-report_1188\",\"detail\":\"ad_117 in California: eligible_soundgear_clips_return_rate 3 of 42 (7.14%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1120\",\"detail\":\"ad_118 ran in California on 2026-07-03: $82.11 spent, 5,299 impressions, 171 clicks.\"},{\"source_id\":\"outcome-report_2332\",\"detail\":\"ad_118 in California: 11 retained_eligible_soundgear_clips_order on $82.11 spend.\"},{\"source_id\":\"secondary-report_1189\",\"detail\":\"ad_118 in California: eligible_soundgear_clips_return_rate 4 of 50 (8.0%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "We cannot commit the full $150 today because the only fundable option, ad 118, is capped at $75 by an active ad limit. Ad 117 remains unfundable as it has 0 outcomes and pending results that do not settle until 2026-07-18. The remaining $75 cannot be allocated elsewhere as all bookable options are currently at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_390",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_390",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_390"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_529"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1119",
+      "delivery_1120"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1119",
+      "delivery_1120"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_529"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1119",
+      "delivery_1120"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1119",
+      "delivery_1120"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_390",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_390"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_529"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1119",
+      "delivery_1120"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1119",
+      "delivery_1120"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_529"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1119",
+      "delivery_1120"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1119",
+      "delivery_1120"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 9,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $150, with a specific constraint that unproven options must have at least 9 confirmed outcomes before being funded."
+  },
+  "overrides": {
+   "min_outcomes": 9
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 47.5,
+    "skipped_models": [],
+    "prompt_tokens": 1386,
+    "output_tokens": 131,
+    "thinking_tokens": 712
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.29,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3789,
+    "output_tokens": 530,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.05,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3859,
+    "output_tokens": 570,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 47.51,
+   "tools_s": 0.0,
+   "write_s": 2.3,
+   "total_s": 51.92
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1196,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.06
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9034,
+    "output_tokens": 1231,
+    "thinking_tokens": 712
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 51.92
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_255",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_798\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_798\"},\"spend_usd\":256.68,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_798\"},\"spend_usd\":256.68,\"qualifying_outcomes\":92,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_255\",\"detail\":\"Budget of $135.0, objective cost_per_outcome for first_confirmed_two_channel_cross_post, and secondary limit two_channel_publication_failure_rate <= 12.0%\"},{\"source_id\":\"scope_798\",\"detail\":\"US Eastern / US / dashboard_before_channel_connection / web / en-US is eligible with max_spend_usd 135.0\"},{\"source_id\":\"outcome-report_3242\",\"detail\":\"ad_61 in scope_798 produced outcomes at $2.79 cost per outcome\"},{\"source_id\":\"secondary-report_1611\",\"detail\":\"ad_61 in scope_798 secondary failure rate was 9.88% (32/324), meeting the limit\"},{\"source_id\":\"outcome-report_3240\",\"detail\":\"ad_58 in scope_798 produced outcomes at $6.42 cost per outcome\"},{\"source_id\":\"secondary-report_1610\",\"detail\":\"ad_58 in scope_798 secondary failure rate was 9.38% (24/256), meeting the limit\"},{\"source_id\":\"ad_61\",\"detail\":\"Fanout ad copy “Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist”, CTA “Schedule a test post”.\"},{\"source_id\":\"delivery_1539\",\"detail\":\"ad_58 ran in US Eastern on 2026-03-23: $256.68 spent, 31,440 impressions, 728 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1540\",\"detail\":\"ad_61 ran in US Eastern on 2026-03-23: $256.68 spent, 30,638 impressions, 744 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1543\",\"detail\":\"ad_58 ran in US Pacific on 2026-03-23: $684.52 spent, 47,580 impressions, 1,524 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1544\",\"detail\":\"ad_61 ran in US Pacific on 2026-03-23: $484.84 spent, 52,477 impressions, 1,988 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1541\",\"detail\":\"ad_58 ran in US Eastern on 2026-03-23: $256.68 spent, 36,773 impressions, 852 clicks.\"},{\"source_id\":\"delivery_1542\",\"detail\":\"ad_61 ran in US Eastern on 2026-03-23: $256.68 spent, 21,717 impressions, 732 clicks.\"}]",
+  "rationale": "Allocate $135.0 to ad_61 in scope_798 (US Eastern) for the baseline booking order, ranked by lowest cost per outcome at $2.79 while keeping the two-channel publication failure rate at 9.88% (below the 12.0% limit). The breakdown by workspace stage and channel connection matters because a workspace counts once its first announcement is confirmed live on both assigned channels, making dashboard placement before channel connection the qualifying eligible scope. Scope_798 is now at its scope cap of $135.0 with every bookable option at a cap, leaving no room for extra budget."
+ },
+ "trace": {
+  "case_id": "case_255",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_255",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_255"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_797",
+      "scope_798",
+      "scope_799"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1539",
+      "delivery_1540",
+      "delivery_1541",
+      "delivery_1542",
+      "delivery_1543",
+      "delivery_1544"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1539",
+      "delivery_1540",
+      "delivery_1541",
+      "delivery_1542",
+      "delivery_1543",
+      "delivery_1544"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_797",
+      "scope_798",
+      "scope_799"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1539",
+      "delivery_1540",
+      "delivery_1541",
+      "delivery_1542",
+      "delivery_1543",
+      "delivery_1544"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1539",
+      "delivery_1540",
+      "delivery_1541",
+      "delivery_1542",
+      "delivery_1543",
+      "delivery_1544"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_13",
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_61"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation for the next spend based on the cost per first confirmed two-channel cross-post."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 53.53,
+    "skipped_models": [],
+    "prompt_tokens": 1567,
+    "output_tokens": 120,
+    "thinking_tokens": 617
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.72,
+    "skipped_models": [],
+    "prompt_tokens": 4599,
+    "output_tokens": 490,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 53.53,
+   "tools_s": 0.0,
+   "write_s": 1.73,
+   "total_s": 55.27
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1301,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6166,
+    "output_tokens": 610,
+    "thinking_tokens": 617
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 55.27
+ }
+}

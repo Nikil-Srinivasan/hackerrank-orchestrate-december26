@@ -1,0 +1,202 @@
+{
+ "row": {
+  "case_id": "case_370",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_884\"},\"allocation_usd\":80}]",
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_883\"},\"spend_usd\":679.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_884\"},\"spend_usd\":679.84,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_370\",\"detail\":\"Objective is to maximize retained Fold8 switcher orders within a $160 budget and 10% return rate limit.\"},{\"source_id\":\"ad-limit_309\",\"detail\":\"Ad_41 in California is restricted by a $0 cap due to local inventory constraints.\"},{\"source_id\":\"ad-limit_311\",\"detail\":\"Ad_42 in Texas is capped at $80.\"},{\"source_id\":\"ad-limit_310\",\"detail\":\"Upcoming capacity for ad_41 in California is not effective until 2026-03-29.\"},{\"source_id\":\"scope_884\",\"detail\":\"Eligible Texas placement, no scope cap.\"},{\"source_id\":\"scope_883\",\"detail\":\"Eligible placement in California. No scope spend cap.\"},{\"source_id\":\"ad_42\",\"detail\":\"Samsung ad copy “Share photos with your friends on different phones. See how Quick Share works on the Galax…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1668\",\"detail\":\"ad_41 ran in California on 2026-02-19: $679.84 spent, 38,339 impressions, 1,678 clicks.\"},{\"source_id\":\"outcome-report_3507\",\"detail\":\"ad_41 in California: 168 retained_eligible_fold8_switcher_order on $679.84 spend.\"},{\"source_id\":\"secondary-report_1737\",\"detail\":\"ad_41 in California: eligible_fold8_return_rate 25 of 315 (7.94%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1669\",\"detail\":\"ad_42 ran in Texas on 2026-02-19: $679.84 spent, 50,046 impressions, 1,506 clicks.\"},{\"source_id\":\"outcome-report_3509\",\"detail\":\"ad_42 in Texas: 120 retained_eligible_fold8_switcher_order on $679.84 spend.\"},{\"source_id\":\"secondary-report_1738\",\"detail\":\"ad_42 in Texas: eligible_fold8_return_rate 16 of 328 (4.88%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocation books $80 to ad_42 in Texas, which is the only fundable option currently available. Ad_41 in California is currently restricted by a $0 ad limit, and no additional spend can be allocated there until the next inventory release on 2026-03-29. Consequently, there is no additional spend that can be utilized for retained Fold8 switcher orders before the current operating cutoff."
+ },
+ "trace": {
+  "case_id": "case_370",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_370",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_370"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_883",
+      "scope_884"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1668",
+      "delivery_1669"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1668",
+      "delivery_1669"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_883",
+      "scope_884"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1668",
+      "delivery_1669"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1668",
+      "delivery_1669"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09",
+     "as_of": "2026-03-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to the campaign for retained Fold8 switcher orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 28.81,
+    "skipped_models": [],
+    "prompt_tokens": 1478,
+    "output_tokens": 117,
+    "thinking_tokens": 524
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 4.96,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4131,
+    "output_tokens": 327,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 28.81,
+   "tools_s": 0.0,
+   "write_s": 4.97,
+   "total_s": 33.82
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1263,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5609,
+    "output_tokens": 444,
+    "thinking_tokens": 524
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 33.82
+ }
+}

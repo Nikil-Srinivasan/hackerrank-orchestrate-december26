@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_258",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_802\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_803\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 35,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":483.2,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_802\"},\"spend_usd\":483.2,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_803\"},\"spend_usd\":513.4,\"qualifying_outcomes\":35,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_258\",\"detail\":\"Targeting first completed assigned test-mode checkouts with a $140.0 budget and live mode misrouting rate <= 2.0%\"},{\"source_id\":\"scope_802\",\"detail\":\"US Eastern scope eligible for $70.0 max spend\"},{\"source_id\":\"scope_803\",\"detail\":\"US Pacific scope eligible for $35.0 max spend\"},{\"source_id\":\"ad-limit_233\",\"detail\":\"Ad limit setting max spend to $70.0 for ad_108 in scope_802\"},{\"source_id\":\"outcome-report_3257\",\"detail\":\"ad_108 outcome report for US Eastern\"},{\"source_id\":\"secondary-report_1618\",\"detail\":\"ad_108 secondary report for US Eastern showing 0.0% misrouting rate\"},{\"source_id\":\"outcome-report_3259\",\"detail\":\"ad_108 outcome report for US Pacific\"},{\"source_id\":\"secondary-report_1619\",\"detail\":\"ad_108 secondary report for US Pacific showing 0.0% misrouting rate\"},{\"source_id\":\"ad-limit_232\",\"detail\":\"ad_107 in US Eastern capped at $70 from 2026-10-21: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_108\",\"detail\":\"Stripe ad copy “Start with a Payment Link instead of building a checkout page. Create a link and try a pay…”, CTA “Sign Up”, with linked creative.\"},{\"source_id\":\"delivery_1548\",\"detail\":\"ad_107 ran in US Eastern on 2026-08-10: $483.20 spent, 46,294 impressions, 1,302 clicks.\"},{\"source_id\":\"outcome-report_3255\",\"detail\":\"ad_107 in US Eastern: 50 first_completed_assigned_test_mode_checkout on $483.20 spend.\"},{\"source_id\":\"secondary-report_1617\",\"detail\":\"ad_107 in US Eastern: live_mode_misrouting_rate 0 of 360 (0.0%) over 3 days, meets the <= 2% limit.\"},{\"source_id\":\"delivery_1549\",\"detail\":\"ad_108 ran in US Eastern on 2026-08-10: $483.20 spent, 36,532 impressions, 1,271 clicks.\"},{\"source_id\":\"delivery_1550\",\"detail\":\"ad_108 ran in US Pacific on 2026-08-10: $513.40 spent, 58,421 impressions, 1,130 clicks.\"}]",
+  "rationale": "Fund ad_108 in US Eastern with $70, limited by ad limit ad-limit_233 ($70), achieving a cost per outcome of $6.04 and 0.0% secondary metric. Then fund ad_108 in US Pacific with $35, limited by scope cap $35, achieving a cost per outcome of $14.67 and 0.0% secondary metric, following lowest cost per outcome first. Both scopes are at capacity with $35.0 remaining unallocated budget since every bookable option is at a cap."
+ },
+ "trace": {
+  "case_id": "case_258",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_258",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_258"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_802",
+      "scope_803"
+     ],
+     "as_of": "2026-10-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1548",
+      "delivery_1549",
+      "delivery_1550"
+     ],
+     "as_of": "2026-10-22"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1548",
+      "delivery_1549",
+      "delivery_1550"
+     ],
+     "as_of": "2026-10-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_802",
+      "scope_803"
+     ],
+     "as_of": "2026-10-22"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1548",
+      "delivery_1549",
+      "delivery_1550"
+     ],
+     "as_of": "2026-10-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1548",
+      "delivery_1549",
+      "delivery_1550"
+     ],
+     "as_of": "2026-10-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_23",
+     "as_of": "2026-10-22"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_107"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_108"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation decision (which creative, where, and how much) based on the performance of the primary metric 'first completed assigned test-mode checkout'."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 40.6,
+    "skipped_models": [],
+    "prompt_tokens": 1519,
+    "output_tokens": 129,
+    "thinking_tokens": 599
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.67,
+    "skipped_models": [],
+    "prompt_tokens": 4405,
+    "output_tokens": 471,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 40.6,
+   "tools_s": 0.0,
+   "write_s": 1.67,
+   "total_s": 42.32
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1282,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5924,
+    "output_tokens": 600,
+    "thinking_tokens": 599
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 42.32
+ }
+}

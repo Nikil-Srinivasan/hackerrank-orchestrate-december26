@@ -135,117 +135,20 @@
     "n_results": 1
    },
    {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_208"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_208"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 1516,
-    "output_tokens": 725,
-    "thinking_tokens": 0
-   },
-   {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_208"
     },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_209"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_178"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 4404,
-    "output_tokens": 1648,
-    "thinking_tokens": 0
-   },
-   {
-    "tool": "inspect_creative",
-    "args": {
-     "ad_id": "ad_178"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_209"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 724,
-    "output_tokens": 444,
-    "thinking_tokens": 0
+    "n_results": 1,
+    "cached": true
    },
    {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_209"
     },
-    "n_results": 1
+    "n_results": 1,
+    "cached": true
    },
    {
     "tool": "get_video_segments",
@@ -290,8 +193,8 @@
    {
     "phase": "plan",
     "model": "gemma-4-31b-it",
-    "cached": false,
-    "latency_s": 68.37,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 1636,
     "output_tokens": 246,
@@ -300,8 +203,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 3.34,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 6264,
     "output_tokens": 1193,
@@ -312,33 +215,38 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.05,
-   "plan_s": 71.81,
-   "tools_s": 3.97,
-   "write_s": 3.36,
-   "total_s": 79.2
+   "facts_s": 0.04,
+   "plan_s": 0.0,
+   "tools_s": 0.02,
+   "write_s": 0.02,
+   "total_s": 0.09
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1391,
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 5,
-    "prompt_tokens": 14544,
-    "output_tokens": 4256,
-    "thinking_tokens": 1475
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
     "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 2,
+    "prompt_tokens": 7900,
+    "output_tokens": 1439,
+    "thinking_tokens": 1475
    }
   },
   "models_used": [
    "gemini-3.5-flash-lite",
    "gemma-4-31b-it"
   ],
-  "wall_s": 79.2
+  "wall_s": 0.09,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

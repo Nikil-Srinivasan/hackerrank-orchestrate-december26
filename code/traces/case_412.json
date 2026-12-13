@@ -1,0 +1,244 @@
+{
+ "row": {
+  "case_id": "case_412",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_146\",\"element\":\"video opening\",\"reference\":\"00:02–00:03\",\"proposed_change\":\"Open with the smartphone and car keys shot and the on-screen text “Order ahead in the app.”\",\"reason\":\"The current ad (ad_146) is the top performer; moving the app-ordering visual to the opening may further improve the cost per fulfilled order.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_412\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening\"],\"held_fixed\":[\"offer\",\"CTA\",\"media\",\"body copy\",\"market\",\"channel\",\"dates\"],\"finding\":\"Arm 02 (ad_146) achieved a lower cost per outcome of $4.58 compared to $8.46 for Arm 01 (ad_13). Both arms met the secondary uninstall limit of 10.0%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_146\",\"ad_146 with new opening\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch to the new opening if it lowers the cost per fulfilled attributed app order while maintaining a seven-day uninstall rate of 10.0% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_412\",\"detail\":\"Seattle budget of $130 for first fulfilled attributed app order.\"},{\"source_id\":\"scope_135\",\"detail\":\"Seattle scope is eligible with a $130 cap.\"},{\"source_id\":\"outcome-report_1128\",\"detail\":\"ad_146 cost per outcome $4.58.\"},{\"source_id\":\"secondary-report_626\",\"detail\":\"ad_146 uninstall rate 8.89%.\"},{\"source_id\":\"ab-test_412\",\"detail\":\"Completed comparison reported 2026-06-05: arm_01 = ad_13 in scope_135; arm_02 = ad_146 in scope_135.\"},{\"source_id\":\"outcome-report_1126\",\"detail\":\"ab-test_412 arm_01 (ad_13) outcomes: 104 outcomes on $880.16 spend.\"},{\"source_id\":\"secondary-report_625\",\"detail\":\"ab-test_412 arm_01 (ad_13) secondary metric: 88 of 1008 (8.73%), confirmed.\"},{\"source_id\":\"outcome-report_1130\",\"detail\":\"ab-test_412 arm_02 (ad_146) outcomes: 192 outcomes on $880.16 spend.\"},{\"source_id\":\"secondary-report_627\",\"detail\":\"ab-test_412 arm_02 (ad_146) secondary metric: 64 of 720 (8.89%), confirmed.\"},{\"source_id\":\"ad_146\",\"detail\":\"Starbucks ad copy “Choose a pickup time in the Starbucks app before you leave.\\nOn a tight break? Order in the…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_538\",\"detail\":\"ad_12 ran in Boston on 2025-11-24: $792.56 spent, 58,047 impressions, 2,928 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_535\",\"detail\":\"ad_13 ran in Seattle on 2025-11-24: $880.16 spent, 65,041 impressions, 3,190 clicks.\"},{\"source_id\":\"delivery_536\",\"detail\":\"ad_146 ran in Seattle on 2025-11-24: $528.08 spent, 39,023 impressions, 2,222 clicks.\"},{\"source_id\":\"delivery_537\",\"detail\":\"ad_146 ran in Seattle on 2025-11-24: $352.08 spent, 26,018 impressions, 1,935 clicks.\"}]",
+  "rationale": "Ad 146 is the clear winner in Seattle with a cost per outcome of $4.58, well below ad 13's $8.46. Both ads meet the 10% uninstall limit. The Seattle scope is at its $130 cap, so no additional budget can be allocated. We recommend testing a new opening for ad 146 to further optimize performance."
+ },
+ "trace": {
+  "case_id": "case_412",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_412",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_412"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_135",
+      "scope_136"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_535",
+      "delivery_536",
+      "delivery_537",
+      "delivery_538"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_535",
+      "delivery_536",
+      "delivery_537",
+      "delivery_538"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_135",
+      "scope_136"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_535",
+      "delivery_536",
+      "delivery_537",
+      "delivery_538"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_535",
+      "delivery_536",
+      "delivery_537",
+      "delivery_538"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_146"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_146"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_13"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_146"
+    }
+   ],
+   "reasoning": "The user wants to analyze the impact of creative elements (caption lift, new opening) on performance in Seattle to decide which ad to allocate budget to and whether to propose a new test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 55.5,
+    "skipped_models": [],
+    "prompt_tokens": 1490,
+    "output_tokens": 207,
+    "thinking_tokens": 1114
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.61,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5576,
+    "output_tokens": 764,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 114.78,
+   "tools_s": 0.02,
+   "write_s": 2.63,
+   "total_s": 117.46
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1309,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7066,
+    "output_tokens": 971,
+    "thinking_tokens": 1114
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 117.46
+ }
+}

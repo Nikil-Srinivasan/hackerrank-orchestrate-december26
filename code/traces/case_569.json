@@ -1,0 +1,316 @@
+{
+ "row": {
+  "case_id": "case_569",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":260,\"primary\":{\"name\":\"net_value\",\"value\":3758.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"value\":4278.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_569\",\"detail\":\"Maximize net value from retained eligible playset orders with a $125 budget.\"},{\"source_id\":\"scope_1444\",\"detail\":\"Northeast scope has a $125 cap and is currently at capacity.\"},{\"source_id\":\"outcome-report_5144\",\"detail\":\"ad_50 net value per dollar is 4.0812.\"},{\"source_id\":\"outcome-report_5146\",\"detail\":\"ad_51 net value per dollar is 4.6457.\"},{\"source_id\":\"ad_51\",\"detail\":\"Barnes & Noble ad copy “Set the scene for a new story with the Calico Critters Country Home playset. See what come…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2454\",\"detail\":\"ad_50 ran in Northeast on 2026-12-03: $921.05 spent, 81,841 impressions, 2,457 clicks.\"},{\"source_id\":\"secondary-report_2465\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 36 of 840 (4.29%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2455\",\"detail\":\"ad_51 ran in Northeast on 2026-12-03: $921.05 spent, 80,201 impressions, 2,496 clicks.\"},{\"source_id\":\"secondary-report_2466\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 39 of 806 (4.84%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation correctly prioritizes ad_51 for the $125 budget because it delivers a higher net value per dollar ($4.65) compared to ad_50 ($4.08). The scope is currently at its $125 cap, meaning no additional budget can be allocated to either ad. Therefore, no changes to the allocation are possible."
+ },
+ "trace": {
+  "case_id": "case_569",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_569",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_569"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1444"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2454",
+      "delivery_2455"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2454",
+      "delivery_2455"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1444"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2454",
+      "delivery_2455"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2454",
+      "delivery_2455"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_569",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_569"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1444"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2454",
+      "delivery_2455"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2454",
+      "delivery_2455"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1444"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2454",
+      "delivery_2455"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2454",
+      "delivery_2455"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {
+    "ad_50": 18.0,
+    "ad_51": 25.0
+   },
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which ad should receive an additional $125 budget allocation to maximize the net contribution based on the provided unit values for ad_50 and ad_51."
+  },
+  "overrides": {
+   "unit_values": {
+    "ad_50": 18.0,
+    "ad_51": 25.0
+   }
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 45.91,
+    "skipped_models": [],
+    "prompt_tokens": 1438,
+    "output_tokens": 158,
+    "thinking_tokens": 735
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.39,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3678,
+    "output_tokens": 300,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 45.91,
+   "tools_s": 0.0,
+   "write_s": 3.4,
+   "total_s": 49.35
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1289,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5116,
+    "output_tokens": 458,
+    "thinking_tokens": 735
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 49.35
+ }
+}

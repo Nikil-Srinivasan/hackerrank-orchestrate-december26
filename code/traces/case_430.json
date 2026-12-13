@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_430",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_913\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_914\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 38,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_913\"},\"spend_usd\":1076.18,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_913\"},\"spend_usd\":1076.18,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_914\"},\"spend_usd\":1143.38,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_68\",\"element\":\"copy\",\"reference\":\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\",\"proposed_change\":\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\"reason\":\"ad_67 is currently outperforming ad_68 in Greater London with a cost per outcome of $4.80 versus $7.69. Aligning the copy of ad_68 with the higher-performing messaging of ad_67 may improve conversion efficiency.\",\"source_id\":\"ad_67\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"holiday-themed copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Greater London audience\",\"CTA\",\"placement\",\"budget\"],\"decision_rule\":\"Switch to the holiday-themed copy if it lowers the cost per fulfilled featured multipack order while maintaining a stock-related cancellation rate of 8.0% or lower.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_430\",\"detail\":\"Budget of $145.00 with a secondary limit of 8.0% stock-related cancellation rate.\"},{\"source_id\":\"scope_913\",\"detail\":\"Greater London scope with $72.00 cap.\"},{\"source_id\":\"scope_914\",\"detail\":\"West Midlands scope with $35.00 cap.\"},{\"source_id\":\"ad_67\",\"detail\":\"Performance in scope_913: $4.80 cost per outcome, 4.65% cancellation rate.\"},{\"source_id\":\"ad_68\",\"detail\":\"Performance in scope_913: $7.69 cost per outcome, 5.45% cancellation rate.\"},{\"source_id\":\"ad-limit_338\",\"detail\":\"ad_67 in Greater London capped at $72.\"},{\"source_id\":\"ad-limit_339\",\"detail\":\"ad_68 in Greater London capped at $72 from 2026-12-16: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1713\",\"detail\":\"ad_67 ran in Greater London on 2026-11-27: $1,076.18 spent, 82,973 impressions, 2,629 clicks.\"},{\"source_id\":\"outcome-report_3600\",\"detail\":\"ad_67 in Greater London: 224 fulfilled_featured_multipack_order on $1,076.18 spend.\"},{\"source_id\":\"secondary-report_1782\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 28 of 602 (4.65%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1714\",\"detail\":\"ad_68 ran in Greater London on 2026-11-27: $1,076.18 spent, 116,767 impressions, 2,212 clicks.\"},{\"source_id\":\"outcome-report_3602\",\"detail\":\"ad_68 in Greater London: 140 fulfilled_featured_multipack_order on $1,076.18 spend.\"},{\"source_id\":\"secondary-report_1783\",\"detail\":\"ad_68 in Greater London: stock_related_cancellation_rate 30 of 550 (5.45%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1715\",\"detail\":\"ad_68 ran in West Midlands on 2026-11-27: $1,143.38 spent, 105,217 impressions, 2,704 clicks.\"},{\"source_id\":\"outcome-report_3604\",\"detail\":\"ad_68 in West Midlands: 98 fulfilled_featured_multipack_order on $1,143.38 spend.\"},{\"source_id\":\"secondary-report_1784\",\"detail\":\"ad_68 in West Midlands: stock_related_cancellation_rate 39 of 663 (5.88%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation prioritizes the most efficient options: ad_67 in Greater London ($72) and ad_68 in West Midlands ($35), totaling $107. Both scopes are at their respective caps, leaving no room for additional spend. Since ad_67 is significantly more efficient than ad_68 in the same market, I recommend testing the copy from ad_67 on ad_68 to improve its performance."
+ },
+ "trace": {
+  "case_id": "case_430",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_430",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_430"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_913",
+      "scope_914"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1713",
+      "delivery_1714",
+      "delivery_1715"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1713",
+      "delivery_1714",
+      "delivery_1715"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_913",
+      "scope_914"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1713",
+      "delivery_1714",
+      "delivery_1715"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1713",
+      "delivery_1714",
+      "delivery_1715"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation (which creative, where, and how much) based on the performance of fulfilled featured multipack orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 42.6,
+    "skipped_models": [],
+    "prompt_tokens": 1492,
+    "output_tokens": 123,
+    "thinking_tokens": 496
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.38,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4352,
+    "output_tokens": 534,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 4.37,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4422,
+    "output_tokens": 670,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 42.61,
+   "tools_s": 0.0,
+   "write_s": 2.39,
+   "total_s": 49.41
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1266,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 4.38
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10266,
+    "output_tokens": 1327,
+    "thinking_tokens": 496
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 49.41
+ }
+}

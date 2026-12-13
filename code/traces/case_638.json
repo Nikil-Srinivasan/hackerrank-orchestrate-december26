@@ -1,0 +1,256 @@
+{
+ "row": {
+  "case_id": "case_638",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_188\",\"element\":\"media\",\"reference\":\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136\",\"proposed_change\":\"Display only the top 76% of the image to remove the incorrect store address.\",\"reason\":\"The current image displays a Sambhajinagar address, which violates the production rule for a Panchvati, Nashik rollout. The approved crop removes the address while keeping the copy and CTA unchanged.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_638\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary ad copy language (English vs Marathi)\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"CTA label\",\"total arm spend\"],\"finding\":\"Marathi copy (arm_02) was more efficient with a cost per outcome of $4.28 and a secondary rate of 8.41%, compared to English copy (arm_01) at $7.23 and 9.17%. Both arms met the 10.0% secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_638\",\"detail\":\"Budget of $150.0 and secondary limit of 10.0% for invalid_campaign_code_rate.\"},{\"source_id\":\"ab-test_638\",\"detail\":\"Comparison between English (ad_71) and Marathi (ad_188) copy in Nashik.\"},{\"source_id\":\"scope_1453\",\"detail\":\"Eligible scope for Nashik with a max spend of $150.0.\"},{\"source_id\":\"ad_188\",\"detail\":\"Marathi ad with cost per outcome of $4.28 and secondary rate of 8.41%.\"},{\"source_id\":\"outcome-report_5172\",\"detail\":\"ab-test_638 arm_01 (ad_71) outcomes: 16 outcomes on $115.62 spend.\"},{\"source_id\":\"secondary-report_2479\",\"detail\":\"ab-test_638 arm_01 (ad_71) secondary metric: 10 of 109 (9.17%), confirmed.\"},{\"source_id\":\"outcome-report_5174\",\"detail\":\"ab-test_638 arm_02 (ad_188) outcomes: 27 outcomes on $115.62 spend.\"},{\"source_id\":\"outcome-report_5176\",\"detail\":\"ab-test_638 arm_02 (ad_188) outcomes: 27 outcomes on $115.62 spend.\"},{\"source_id\":\"secondary-report_2480\",\"detail\":\"ab-test_638 arm_02 (ad_188) secondary metric: 9 of 107 (8.41%), confirmed.\"},{\"source_id\":\"secondary-report_2481\",\"detail\":\"ab-test_638 arm_02 (ad_188) secondary metric: 9 of 107 (8.41%), confirmed.\"},{\"source_id\":\"delivery_2471\",\"detail\":\"ad_72 ran in Parbhani on 2026-05-11: $98.27 spent, 15,785 impressions, 812 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2469\",\"detail\":\"ad_188 ran in Nashik on 2026-05-11: $69.37 spent, 8,874 impressions, 488 clicks.\"},{\"source_id\":\"delivery_2470\",\"detail\":\"ad_188 ran in Nashik on 2026-05-11: $46.25 spent, 5,916 impressions, 407 clicks.\"},{\"source_id\":\"delivery_2468\",\"detail\":\"ad_71 ran in Nashik on 2026-05-11: $115.62 spent, 14,790 impressions, 689 clicks.\"}]",
+  "rationale": "Book ad_188 in Nashik for $150 as it has the lowest cost per outcome ($4.28) and meets the secondary limit (8.41%). The historical test isolated that Marathi copy outperformed English copy. To go live, the creative must be cropped to the top 76% to remove the incorrect Sambhajinagar address."
+ },
+ "trace": {
+  "case_id": "case_638",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_638",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_638"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1453",
+      "scope_1454"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2468",
+      "delivery_2469",
+      "delivery_2470",
+      "delivery_2471"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2468",
+      "delivery_2469",
+      "delivery_2470",
+      "delivery_2471"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1453",
+      "scope_1454"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2468",
+      "delivery_2469",
+      "delivery_2470",
+      "delivery_2471"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2468",
+      "delivery_2469",
+      "delivery_2470",
+      "delivery_2471"
+     ],
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_188"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_188"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_188"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_71"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_188"
+    }
+   ],
+   "reasoning": "The user needs to determine which ad can be rolled out based on the address visible in the creative and a specific cropping rule, and wants to know the results of the historical A/B test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 45.5,
+    "skipped_models": [],
+    "prompt_tokens": 1552,
+    "output_tokens": 208,
+    "thinking_tokens": 963
+   },
+   {
+    "phase": "write",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 71.8,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.1-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5420,
+    "output_tokens": 760,
+    "thinking_tokens": 1623
+   }
+  ],
+  "evidence_dropped": [
+   "inspect_creative:ad_71"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 49.94,
+   "tools_s": 0.01,
+   "write_s": 173.78,
+   "total_s": 223.75
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1346,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6972,
+    "output_tokens": 968,
+    "thinking_tokens": 2586
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 223.75
+ }
+}

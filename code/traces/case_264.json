@@ -1,0 +1,223 @@
+{
+ "row": {
+  "case_id": "case_264",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1400\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1401\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1400\"},\"spend_usd\":336.12,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1401\"},\"spend_usd\":336.12,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_24\",\"element\":\"copy and examples\",\"reference\":\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\"proposed_change\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\"reason\":\"Test whether finance-specific examples make the right guide easier to recognize for the audience.\",\"source_id\":\"ad_25\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_24 standard guide\",\"ad_25 finance-specific guide\"],\"varied\":[\"creative copy and media featuring finance-specific examples\"],\"held_fixed\":[\"audience\",\"placement\",\"CTA\",\"objective\"],\"decision_rule\":\"Switch to the finance-specific variant if it achieves a lower or equal cost per unique confirmed intended guide download and maintains the failed guide delivery rate at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_264\",\"detail\":\"Client has $140 left for next week's budget to support unique intended PDF downloads, testing ad_24 and ad_25\"},{\"source_id\":\"scope_1400\",\"detail\":\"United States scope eligible with max spend $115\"},{\"source_id\":\"scope_1401\",\"detail\":\"Canada scope eligible with max spend $140\"},{\"source_id\":\"ad_24\",\"detail\":\"Ad 24 general platform engineering guide\"},{\"source_id\":\"ad_25\",\"detail\":\"Ad 25 FinServ edition guide\"},{\"source_id\":\"ad-limit_526\",\"detail\":\"ad_24 in United States capped at $80.\"},{\"source_id\":\"ad-limit_527\",\"detail\":\"ad_25 in Canada capped at $60.\"},{\"source_id\":\"delivery_2400\",\"detail\":\"ad_24 ran in United States on 2025-09-06: $336.12 spent, 20,306 impressions, 436 clicks.\"},{\"source_id\":\"outcome-report_5036\",\"detail\":\"ad_24 in United States: 60 unique_confirmed_intended_guide_download on $336.12 spend.\"},{\"source_id\":\"secondary-report_2411\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 12 of 261 (4.6%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2401\",\"detail\":\"ad_25 ran in Canada on 2025-09-06: $336.12 spent, 20,563 impressions, 752 clicks.\"},{\"source_id\":\"outcome-report_5038\",\"detail\":\"ad_25 in Canada: 42 unique_confirmed_intended_guide_download on $336.12 spend.\"},{\"source_id\":\"secondary-report_2412\",\"detail\":\"ad_25 in Canada: failed_guide_delivery_rate 15 of 264 (5.68%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "With $140 left, allocate $80 to ad_24 in the United States (limited by ad limit ad-limit_526 at $80) and $60 to ad_25 in Canada (limited by ad limit ad-limit_527 at $60), ranked by lowest cost per outcome first. Every bookable option is at a cap so no extra budget can be allocated elsewhere. To test the second variant later, run an A/B comparison varying the copy and media to include finance-specific examples while holding audience and placement fixed."
+ },
+ "trace": {
+  "case_id": "case_264",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_264",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_264"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1400",
+      "scope_1401"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2400",
+      "delivery_2401"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2400",
+      "delivery_2401"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1400",
+      "scope_1401"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2400",
+      "delivery_2401"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2400",
+      "delivery_2401"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_05",
+     "as_of": "2026-02-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_24"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_25"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_24"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_25"
+    }
+   ],
+   "reasoning": "The client is asking for the budget allocation for the upcoming week and a recommendation on how to test the second variant to see if finance-specific examples improve recognition."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 39.2,
+    "skipped_models": [],
+    "prompt_tokens": 1612,
+    "output_tokens": 195,
+    "thinking_tokens": 1074
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.63,
+    "skipped_models": [],
+    "prompt_tokens": 5093,
+    "output_tokens": 662,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 39.2,
+   "tools_s": 0.0,
+   "write_s": 2.64,
+   "total_s": 41.87
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1393,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6705,
+    "output_tokens": 857,
+    "thinking_tokens": 1074
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 41.87
+ }
+}

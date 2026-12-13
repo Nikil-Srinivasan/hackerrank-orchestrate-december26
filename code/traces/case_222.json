@@ -1,0 +1,284 @@
+{
+ "row": {
+  "case_id": "case_222",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_171\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_159\",\"scope\":{\"scope_id\":\"scope_171\"},\"spend_usd\":742.62,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"net_value\",\"value\":2845.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_171\"},\"spend_usd\":742.62,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"value\":1441.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_50\",\"element\":\"caption opening line\",\"reference\":\"Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and check delivery before you order.\",\"proposed_change\":\"Change the opening line to “Check when the Cozy Cottage playset can arrive before ordering.”\",\"reason\":\"Test whether this creative edit can be applied in Northeast before the next flight by comparing net contribution and late delivery rates once both arms settle.\",\"source_id\":\"ad_50\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_222\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line of the ad caption (“Shopping for a Calico Critters fan?...” versus “Check when the Cozy Cottage playset can arrive before ordering.”)\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (ad_50, control) achieved 84 outcomes with a confirmed late gift delivery rate of 7.14%, meeting the <= 8.0% limit. Arm B (ad_159, treatment) achieved 138 outcomes with its secondary rate currently pending settlement on 2026-12-23.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line of the ad caption\"],\"held_fixed\":[\"Northeast audience\",\"platform and placement\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"spend\"],\"decision_rule\":\"Switch if the creative edit yields higher net value per dollar and the late gift delivery rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_222\",\"detail\":\"Review A/B report for net contribution from retained eligible playsets in Northeast before next flight, with $125 budget and late_gift_delivery_rate <= 8.0%.\"},{\"source_id\":\"ab-test_222\",\"detail\":\"A/B test comparing ad_50 control and ad_159 treatment in Northeast.\"},{\"source_id\":\"ad_50\",\"detail\":\"Control ad in Northeast with confirmed secondary rate of 7.14%.\"},{\"source_id\":\"ad_159\",\"detail\":\"Treatment ad in Northeast with pending secondary rate settling on 2026-12-23.\"},{\"source_id\":\"scope_171\",\"detail\":\"Northeast scope with max spend $125.0.\"},{\"source_id\":\"outcome-report_1236\",\"detail\":\"Northeast qualifying outcome report for ad_50.\"},{\"source_id\":\"secondary-report_681\",\"detail\":\"Northeast secondary report for ad_50 showing meets_limit is true.\"},{\"source_id\":\"outcome-report_1238\",\"detail\":\"Northeast qualifying outcome report for ad_159.\"},{\"source_id\":\"secondary-report_682\",\"detail\":\"Northeast secondary report for ad_159 showing status is pending.\"},{\"source_id\":\"delivery_592\",\"detail\":\"ad_51 ran in Midwest on 2026-12-05: $631.26 spent, 53,519 impressions, 2,958 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_591\",\"detail\":\"ad_159 ran in Northeast on 2026-12-05: $742.62 spent, 41,467 impressions, 1,615 clicks.\"},{\"source_id\":\"delivery_590\",\"detail\":\"ad_50 ran in Northeast on 2026-12-05: $742.62 spent, 41,467 impressions, 1,472 clicks.\"}]",
+  "rationale": "Allocate $125 to ad_50 in Northeast as the sole booked option, limited by the scope cap of $125. The team cannot apply the proposed creative edit (ad_159) in Northeast before the next flight because its secondary late gift delivery rate is pending and settles on 2026-12-23, past the decision deadline of 2026-12-22. Scope 171 is at its $125 cap, with nowhere else to allocate extra budget."
+ },
+ "trace": {
+  "case_id": "case_222",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_222",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_222"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_171",
+      "scope_172"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_590",
+      "delivery_591",
+      "delivery_592"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_590",
+      "delivery_591",
+      "delivery_592"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_171",
+      "scope_172"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_590",
+      "delivery_591",
+      "delivery_592"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_590",
+      "delivery_591",
+      "delivery_592"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_159"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_159"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_159"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1583,
+    "output_tokens": 818,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_159"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_159"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_50"
+    }
+   ],
+   "reasoning": "The user wants to review the results of an A/B test to determine if a proposed creative edit should be implemented for the ads running in the Northeast region."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 63.06,
+    "skipped_models": [],
+    "prompt_tokens": 1512,
+    "output_tokens": 196,
+    "thinking_tokens": 1171
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.52,
+    "skipped_models": [],
+    "prompt_tokens": 6142,
+    "output_tokens": 799,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.96,
+    "skipped_models": [],
+    "prompt_tokens": 6212,
+    "output_tokens": 884,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 69.44,
+   "tools_s": 2.31,
+   "write_s": 2.53,
+   "total_s": 77.27
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1305,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.97
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 15449,
+    "output_tokens": 2697,
+    "thinking_tokens": 1171
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 77.27
+ }
+}

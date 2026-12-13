@@ -1,0 +1,225 @@
+{
+ "row": {
+  "case_id": "case_480",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_955\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_955\"},\"spend_usd\":392.72,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_956\"},\"spend_usd\":392.72,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_480\",\"detail\":\"Budget of $135.00 for first confirmed two-channel cross-posts.\"},{\"source_id\":\"scope_955\",\"detail\":\"US Eastern scope cap is $135.00.\"},{\"source_id\":\"scope_956\",\"detail\":\"US Pacific scope cap is $135.00.\"},{\"source_id\":\"ad-limit_379\",\"detail\":\"ad_58 in US Eastern is capped at $135.00.\"},{\"source_id\":\"ad-limit_381\",\"detail\":\"ad_61 in US Pacific is capped at $67.00.\"},{\"source_id\":\"ad_58\",\"detail\":\"Fanout ad copy “Schedule a test post\\nOpen on the calendar”, CTA “Schedule a test post”.\"},{\"source_id\":\"delivery_1773\",\"detail\":\"ad_58 ran in US Eastern on 2025-07-31: $392.72 spent, 32,536 impressions, 1,113 clicks.\"},{\"source_id\":\"outcome-report_3726\",\"detail\":\"ad_58 in US Eastern: 76 first_confirmed_two_channel_cross_post on $392.72 spend.\"},{\"source_id\":\"secondary-report_1842\",\"detail\":\"ad_58 in US Eastern: two_channel_publication_failure_rate 28 of 320 (8.75%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_1774\",\"detail\":\"ad_61 ran in US Pacific on 2025-07-31: $392.72 spent, 38,986 impressions, 1,030 clicks.\"},{\"source_id\":\"outcome-report_3728\",\"detail\":\"ad_61 in US Pacific: 52 first_confirmed_two_channel_cross_post on $392.72 spend.\"},{\"source_id\":\"secondary-report_1843\",\"detail\":\"ad_61 in US Pacific: two_channel_publication_failure_rate 28 of 304 (9.21%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "The baseline allocates the full $135.00 budget to ad_58 in US Eastern, which is the most efficient option at a cost per outcome of $5.17. US Eastern is now at its $135.00 scope cap. While US Pacific (scope_956) has $135.00 of total scope capacity, ad_61 is restricted by a $67.00 ad limit, meaning $67.00 of additional spend could be utilized there if the budget were increased."
+ },
+ "trace": {
+  "case_id": "case_480",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_480",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_480"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_955",
+      "scope_956"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1773",
+      "delivery_1774"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1773",
+      "delivery_1774"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_955",
+      "scope_956"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1773",
+      "delivery_1774"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1773",
+      "delivery_1774"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_13",
+     "as_of": "2026-04-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_61"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to achieve the primary objective before the next operating cutoff."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 33.08,
+    "skipped_models": [],
+    "prompt_tokens": 1473,
+    "output_tokens": 118,
+    "thinking_tokens": 564
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.31,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4086,
+    "output_tokens": 281,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.68,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4180,
+    "output_tokens": 375,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 33.09,
+   "tools_s": 0.0,
+   "write_s": 2.32,
+   "total_s": 37.1
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1237,
+  "repair_retry": {
+   "before": [
+    "The rationale says \"While ad_61 in US Pacific has $67.00 of remaining room\", but after this booking US Pacific (scope_956) has $135 of room (cap $135, booked $0). Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.68
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9739,
+    "output_tokens": 774,
+    "thinking_tokens": 564
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 37.1
+ }
+}

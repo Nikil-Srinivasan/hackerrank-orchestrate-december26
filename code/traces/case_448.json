@@ -1,0 +1,228 @@
+{
+ "row": {
+  "case_id": "case_448",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1292\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1292\"},\"spend_usd\":822.9,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1292\"},\"spend_usd\":822.9,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"copy\",\"reference\":\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\"proposed_change\":\"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\",\"reason\":\"Ad_98's copy is more direct regarding the objective of placing a first app order, which may improve conversion efficiency compared to the current ad_97 copy.\",\"source_id\":\"ad_98\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_97\",\"ad_98\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Colorado / US / facebook_feed / iOS / en-US\",\"budget\"],\"decision_rule\":\"Switch to ad_98 if it lowers the cost per fulfilled first app order while maintaining a seven-day uninstall rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_448\",\"detail\":\"Objective is fulfilled first app order with a 10% max uninstall rate. Budget is $130.\"},{\"source_id\":\"scope_1292\",\"detail\":\"Eligible scope in Colorado with a $130 cap.\"},{\"source_id\":\"outcome-report_4733\",\"detail\":\"ad_97 cost per outcome is $5.88.\"},{\"source_id\":\"secondary-report_2278\",\"detail\":\"ad_97 seven-day uninstall rate is 8.51%.\"},{\"source_id\":\"outcome-report_4735\",\"detail\":\"ad_98 cost per outcome is $8.23.\"},{\"source_id\":\"secondary-report_2279\",\"detail\":\"ad_98 seven-day uninstall rate is 7.84%.\"},{\"source_id\":\"ad_97\",\"detail\":\"PUMA ad copy “Looking for early-access drops? Check what’s available in the PUMA app before placing your…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_2255\",\"detail\":\"ad_97 ran in Colorado on 2026-09-16: $777.20 spent, 79,390 impressions, 2,980 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2254\",\"detail\":\"ad_98 ran in Texas on 2026-09-09: $969.20 spent, 85,343 impressions, 1,868 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2252\",\"detail\":\"ad_97 ran in Colorado on 2026-10-07: $822.90 spent, 71,260 impressions, 1,550 clicks.\"},{\"source_id\":\"delivery_2253\",\"detail\":\"ad_98 ran in Colorado on 2026-10-07: $822.90 spent, 47,917 impressions, 931 clicks.\"},{\"source_id\":\"ad_98\",\"detail\":\"ad_97 copy at Looking for early-access drops? Check what’s available in the PUMA app before placing your first order. supports the creative recommendation.\"}]",
+  "rationale": "The baseline allocates the full $130 budget to ad_97 in Colorado because it currently has a lower cost per outcome ($5.88) compared to ad_98 ($8.23). Both ads meet the secondary uninstall limit of 10%. Delivery_2255 does not provide a usable benchmark as it yielded no outcomes. Since the scope is at its $130 cap, no additional budget can be allocated."
+ },
+ "trace": {
+  "case_id": "case_448",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_448",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_448"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1291",
+      "scope_1292",
+      "scope_1293"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2254",
+      "delivery_2255",
+      "delivery_2252",
+      "delivery_2253"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2254",
+      "delivery_2255",
+      "delivery_2252",
+      "delivery_2253"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1291",
+      "scope_1292",
+      "scope_1293"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2254",
+      "delivery_2255",
+      "delivery_2252",
+      "delivery_2253"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2254",
+      "delivery_2255",
+      "delivery_2252",
+      "delivery_2253"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-10-22",
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking to evaluate if a past campaign (delivery_2255) serves as a valid benchmark for current performance and requests an allocation strategy for the fulfilled first app order objective."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.22,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1494,
+    "output_tokens": 171,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.47,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4227,
+    "output_tokens": 693,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 32.95,
+   "tools_s": 0.0,
+   "write_s": 2.49,
+   "total_s": 35.46
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1267,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5721,
+    "output_tokens": 864,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 35.46
+ }
+}

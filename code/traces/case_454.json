@@ -1,0 +1,241 @@
+{
+ "row": {
+  "case_id": "case_454",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1299\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1299\"},\"spend_usd\":703.52,\"qualifying_outcomes\":74,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1299\"},\"spend_usd\":703.52,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_215\",\"element\":\"image\",\"reference\":\"A white smartphone shown from the back with a triple-camera module and Apple logo\",\"proposed_change\":\"Replace the white smartphone hero with a light silver finish device to match the trafficking handoff requirement.\",\"reason\":\"The current white device does not match the approved light silver finish requirement specified in the trafficking handoff.\",\"source_id\":\"ad-limit_910\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_454\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad creative\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\",\"CTA\"],\"finding\":\"ad_215 (arm_01) achieved a lower cost per outcome of $7.04 compared to $9.51 for ad_214 (arm_02). Both arms met the secondary invalid estimate rate limit of 8.0%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current light silver hero\",\"lifestyle-focused hero\"],\"varied\":[\"image hero\"],\"held_fixed\":[\"California audience\",\"copy\",\"CTA\",\"offer\",\"destination\"],\"decision_rule\":\"Switch to the lifestyle-focused hero if it lowers the cost per first completed eligible trade-in estimate while maintaining an invalid estimate rate of 8.0% or lower after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_454\",\"detail\":\"California trade-in placement requires one iPhone render matching the light silver finish.\"},{\"source_id\":\"ad-limit_910\",\"detail\":\"Effective 2026-11-05, requires matching the light silver device hero.\"},{\"source_id\":\"outcome-report_5265\",\"detail\":\"ad_215 cost per outcome $7.04.\"},{\"source_id\":\"secondary-report_2288\",\"detail\":\"ad_215 invalid estimate rate 5.97%.\"},{\"source_id\":\"ab-test_454\",\"detail\":\"Completed comparison reported 2026-11-05: arm_01 = ad_215 in scope_1299; arm_02 = ad_214 in scope_1299.\"},{\"source_id\":\"outcome-report_5264\",\"detail\":\"ab-test_454 arm_02 (ad_214) outcomes: 74 outcomes on $703.52 spend.\"},{\"source_id\":\"secondary-report_2287\",\"detail\":\"ab-test_454 arm_02 (ad_214) secondary metric: 24 of 504 (4.76%), confirmed.\"},{\"source_id\":\"scope_1299\",\"detail\":\"Eligible California placement, spend cap $155.\"},{\"source_id\":\"ad-limit_909\",\"detail\":\"ad_214 in California capped at $155 from 2026-11-05: Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared f\"},{\"source_id\":\"ad_215\",\"detail\":\"Apple ad copy “Check your current phone model and condition for an eligible trade-in estimate.”, CTA “Check trade-in value”, with linked creative.\"},{\"source_id\":\"delivery_2264\",\"detail\":\"ad_40 ran in New York on 2026-10-10: $982.08 spent, 71,646 impressions, 2,826 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2262\",\"detail\":\"ad_214 ran in California on 2026-10-16: $703.52 spent, 42,016 impressions, 1,372 clicks.\"},{\"source_id\":\"delivery_2263\",\"detail\":\"ad_215 ran in California on 2026-10-16: $703.52 spent, 55,334 impressions, 1,615 clicks.\"}]",
+  "rationale": "Book ad_215 in California for $155 as it is the top-performing ad with a cost per outcome of $7.04 and meets the secondary limit. The scope is at its $155 cap, leaving no room for additional budget. The creative must be updated to a light silver device hero to comply with the trafficking handoff effective 2026-11-05."
+ },
+ "trace": {
+  "case_id": "case_454",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_454",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_454"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1299",
+      "scope_1300"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2264",
+      "delivery_2262",
+      "delivery_2263"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2264",
+      "delivery_2262",
+      "delivery_2263"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1299",
+      "scope_1300"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2264",
+      "delivery_2262",
+      "delivery_2263"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2264",
+      "delivery_2262",
+      "delivery_2263"
+     ],
+     "as_of": "2026-11-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_40"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_214"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_215"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_214"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_215"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_214"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_215"
+    }
+   ],
+   "reasoning": "The user wants to audit the visual assets for the California trade-in ads, analyze previous A/B test results, and propose a new A/B test for the creative."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 51.91,
+    "skipped_models": [],
+    "prompt_tokens": 1615,
+    "output_tokens": 214,
+    "thinking_tokens": 1082
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.49,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5580,
+    "output_tokens": 757,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 51.91,
+   "tools_s": 0.0,
+   "write_s": 2.5,
+   "total_s": 54.44
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1379,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7195,
+    "output_tokens": 971,
+    "thinking_tokens": 1082
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 54.44
+ }
+}

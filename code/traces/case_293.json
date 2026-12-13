@@ -1,0 +1,211 @@
+{
+ "row": {
+  "case_id": "case_293",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_291\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_292\"},\"allocation_usd\":58}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_291\"},\"spend_usd\":105.0,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":30,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_291\"},\"spend_usd\":105.0,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":23,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_292\"},\"spend_usd\":105.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":18,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_293\",\"detail\":\"Starbucks rollout with $120 budget, max confirmed outcomes objective, and 10% secondary uninstall rate limit.\"},{\"source_id\":\"scope_291\",\"detail\":\"Seattle scope eligible with max spend $80.\"},{\"source_id\":\"scope_292\",\"detail\":\"Boston scope eligible with max spend $64.\"},{\"source_id\":\"ad-limit_16\",\"detail\":\"Signed placement clearance capping ad_13 in scope_291 at $62.\"},{\"source_id\":\"outcome-report_1511\",\"detail\":\"Seattle ad_13 produced 23 confirmed outcomes.\"},{\"source_id\":\"secondary-report_825\",\"detail\":\"Seattle ad_13 met secondary limit with 8.0% uninstall rate.\"},{\"source_id\":\"outcome-report_1513\",\"detail\":\"Boston ad_12 produced 18 confirmed outcomes.\"},{\"source_id\":\"secondary-report_826\",\"detail\":\"Boston ad_12 met secondary limit with 8.33% uninstall rate.\"},{\"source_id\":\"secondary-report_827\",\"detail\":\"Seattle ad_12 failed secondary limit with 12.07% uninstall rate.\"},{\"source_id\":\"ad_13\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"ad_12\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”.\"},{\"source_id\":\"delivery_758\",\"detail\":\"ad_12 ran in Seattle on 2026-05-22: $105 spent, 6,615 impressions, 260 clicks.\"},{\"source_id\":\"outcome-report_1515\",\"detail\":\"ad_12 in Seattle: 30 first_fulfilled_attributed_app_order on $105 spend.\"},{\"source_id\":\"delivery_756\",\"detail\":\"ad_13 ran in Seattle on 2026-05-22: $105 spent, 5,795 impressions, 182 clicks.\"},{\"source_id\":\"delivery_757\",\"detail\":\"ad_12 ran in Boston on 2026-05-22: $105 spent, 6,205 impressions, 221 clicks.\"}]",
+  "rationale": "Book Seattle ad_13 for $62 first (limited by ad limit ad-limit_16) and Boston ad_12 for $58 second (limited by remaining budget $58), totaling $120. Seattle ad_12 is excluded for failing the 10% secondary uninstall rate limit at 12.07%. Extra budget could go to ad_12 in scope_292."
+ },
+ "trace": {
+  "case_id": "case_293",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_293",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_293"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_291",
+      "scope_292"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_756",
+      "delivery_757",
+      "delivery_758"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_756",
+      "delivery_757",
+      "delivery_758"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_291",
+      "scope_292"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_756",
+      "delivery_757",
+      "delivery_758"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_756",
+      "delivery_757",
+      "delivery_758"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-06-04",
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to determine the optimal combination of three mutually exclusive booking options (Seattle, Boston, or a bundle) to maximize fulfilled app orders within a $120 budget, while adhering to a 10% secondary uninstall rate limit."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 0.97,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1659,
+    "output_tokens": 179,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.66,
+    "skipped_models": [],
+    "prompt_tokens": 4359,
+    "output_tokens": 525,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 29.57,
+   "tools_s": 0.0,
+   "write_s": 1.67,
+   "total_s": 31.27
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1469,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6018,
+    "output_tokens": 704,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 31.27
+ }
+}

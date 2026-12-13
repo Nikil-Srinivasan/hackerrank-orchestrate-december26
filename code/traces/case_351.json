@@ -1,0 +1,220 @@
+{
+ "row": {
+  "case_id": "case_351",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_865\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_865\"},\"spend_usd\":743.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_865\"},\"spend_usd\":743.3,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_351\",\"detail\":\"Objective is cost per first completed eligible trade-in estimate with a secondary invalid estimate rate limit of 8.0%.\"},{\"source_id\":\"scope_865\",\"detail\":\"Only scope eligible for funding with a $155.00 cap.\"},{\"source_id\":\"outcome-report_3454\",\"detail\":\"ad_38 in scope_865 achieved a cost per outcome of $3.91.\"},{\"source_id\":\"outcome-report_3452\",\"detail\":\"ad_37 in scope_865 achieved a cost per outcome of $12.39.\"},{\"source_id\":\"ad_38\",\"detail\":\"Apple ad copy “Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on it…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1639\",\"detail\":\"ad_37 ran in California on 2026-10-19: $743.30 spent, 57,690 impressions, 2,606 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1640\",\"detail\":\"ad_38 ran in California on 2026-10-19: $743.30 spent, 68,024 impressions, 2,529 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1643\",\"detail\":\"ad_37 ran in New York on 2026-10-19: $1,982.20 spent, 87,640 impressions, 1,237 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1644\",\"detail\":\"ad_38 ran in New York on 2026-10-19: $1,404.10 spent, 64,614 impressions, 2,476 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1641\",\"detail\":\"ad_37 ran in California on 2026-10-19: $743.30 spent, 57,910 impressions, 2,814 clicks.\"},{\"source_id\":\"secondary-report_1710\",\"detail\":\"ad_37 in California: invalid_estimate_rate 49 of 924 (5.3%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1642\",\"detail\":\"ad_38 ran in California on 2026-10-19: $743.30 spent, 67,811 impressions, 1,516 clicks.\"},{\"source_id\":\"secondary-report_1711\",\"detail\":\"ad_38 in California: invalid_estimate_rate 28 of 462 (6.06%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation correctly prioritizes ad_38 in California (scope_865) because it delivers the most efficient cost per first completed eligible trade-in estimate at $3.91, compared to $12.39 for ad_37. The breakdown that matters is the ad variant performance within the eligible web-based California audience. Since the $155.00 budget is fully exhausted by ad_38 at its scope cap, no further allocation changes are possible."
+ },
+ "trace": {
+  "case_id": "case_351",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_351",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_351"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_864",
+      "scope_865",
+      "scope_866"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1639",
+      "delivery_1640",
+      "delivery_1641",
+      "delivery_1642",
+      "delivery_1643",
+      "delivery_1644"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1639",
+      "delivery_1640",
+      "delivery_1641",
+      "delivery_1642",
+      "delivery_1643",
+      "delivery_1644"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_864",
+      "scope_865",
+      "scope_866"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1639",
+      "delivery_1640",
+      "delivery_1641",
+      "delivery_1642",
+      "delivery_1643",
+      "delivery_1644"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1639",
+      "delivery_1640",
+      "delivery_1641",
+      "delivery_1642",
+      "delivery_1643",
+      "delivery_1644"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_37"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_38"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend based on the primary metric (cost per first completed eligible trade-in estimate) and wants to know which breakdown is the driver."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 44.36,
+    "skipped_models": [],
+    "prompt_tokens": 1563,
+    "output_tokens": 132,
+    "thinking_tokens": 685
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.88,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4622,
+    "output_tokens": 344,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 76.53,
+   "tools_s": 0.0,
+   "write_s": 1.89,
+   "total_s": 78.44
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1291,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6185,
+    "output_tokens": 476,
+    "thinking_tokens": 685
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 78.44
+ }
+}

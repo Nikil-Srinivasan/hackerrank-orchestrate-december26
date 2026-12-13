@@ -135,124 +135,20 @@
     "n_results": 1
    },
    {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_198"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_09"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 1315,
-    "output_tokens": 478,
-    "thinking_tokens": 0
-   },
-   {
-    "tool": "inspect_creative",
-    "args": {
-     "ad_id": "ad_09"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_145"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_198"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 1515,
-    "output_tokens": 775,
-    "thinking_tokens": 0
-   },
-   {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_198"
     },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_199"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_199"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": true,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 1515,
-    "output_tokens": 775,
-    "thinking_tokens": 0
+    "n_results": 1,
+    "cached": true
    },
    {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_199"
     },
-    "n_results": 1
+    "n_results": 1,
+    "cached": true
    },
    {
     "tool": "get_video_segments",
@@ -298,8 +194,8 @@
    {
     "phase": "plan",
     "model": "gemma-4-31b-it",
-    "cached": false,
-    "latency_s": 64.9,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 1603,
     "output_tokens": 248,
@@ -308,8 +204,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.97,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 6576,
     "output_tokens": 1123,
@@ -320,33 +216,38 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.03,
-   "plan_s": 64.91,
-   "tools_s": 2.34,
-   "write_s": 3.0,
-   "total_s": 70.28
+   "facts_s": 0.07,
+   "plan_s": 0.01,
+   "tools_s": 0.01,
+   "write_s": 0.01,
+   "total_s": 0.11
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1370,
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 4,
-    "prompt_tokens": 11009,
-    "output_tokens": 2624,
-    "thinking_tokens": 1447
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
    },
    "cached": {
-    "calls": 1,
-    "prompt_tokens": 1515,
-    "output_tokens": 775,
-    "thinking_tokens": 0
+    "calls": 2,
+    "prompt_tokens": 8179,
+    "output_tokens": 1371,
+    "thinking_tokens": 1447
    }
   },
   "models_used": [
    "gemini-3.5-flash-lite",
    "gemma-4-31b-it"
   ],
-  "wall_s": 70.28
+  "wall_s": 0.11,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

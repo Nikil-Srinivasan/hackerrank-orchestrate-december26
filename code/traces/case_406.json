@@ -1,0 +1,221 @@
+{
+ "row": {
+  "case_id": "case_406",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":352.45,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":418.5,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"video opening\",\"reference\":\"00:00–00:01\",\"proposed_change\":\"Replace the group chat notification with a direct screen recording of the Lovable project dashboard.\",\"reason\":\"The current opening focuses on the problem (group chats) rather than the solution; testing a product-first hook may improve conversion for the verified project objective.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_113\",\"product-first ad_113\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"copy\",\"media\",\"audience\",\"placement\"],\"decision_rule\":\"Switch to the product-first opening if it results in a lower cost per verified first published working project while maintaining a post-publish verification failure rate of 10% or less after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_406\",\"detail\":\"Client requested a follow-up test for ad_113 given the zero outcome count.\"},{\"source_id\":\"scope_534\",\"detail\":\"Northeast scope is eligible with a $145 budget cap.\"},{\"source_id\":\"ad_113\",\"detail\":\"Current outcomes for ad_113 in scope_534 is 0, pending settlement on 2026-02-08.\"},{\"source_id\":\"ad_114\",\"detail\":\"ad_114 is currently booked at $72 in scope_534, limited by ad-limit_108.\"},{\"source_id\":\"ad-limit_108\",\"detail\":\"ad_114 in Northeast capped at $72.\"},{\"source_id\":\"delivery_1129\",\"detail\":\"ad_113 ran in West Coast on 2026-01-11: $176.25 spent, 11,520 impressions, 354 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1127\",\"detail\":\"ad_113 ran in Northeast on 2026-01-20: $352.45 spent, 20,809 impressions, 719 clicks.\"},{\"source_id\":\"outcome-report_2350\",\"detail\":\"ad_113 in Northeast: verified_first_published_working_project pending at the cutoff, settles 2026-02-08.\"},{\"source_id\":\"secondary-report_1196\",\"detail\":\"ad_113 in Northeast: post_publish_verification_failure_rate 34 of 459 (7.41%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1128\",\"detail\":\"ad_114 ran in Northeast on 2026-01-20: $418.50 spent, 24,891 impressions, 571 clicks.\"},{\"source_id\":\"outcome-report_2349\",\"detail\":\"ad_114 in Northeast: 50 verified_first_published_working_project on $418.50 spend.\"},{\"source_id\":\"secondary-report_1197\",\"detail\":\"ad_114 in Northeast: post_publish_verification_failure_rate 24 of 321 (7.48%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "We commit $72 to ad_114 in the Northeast, which is the only currently fundable option. Ad_113 is excluded from funding due to zero outcomes and a pending settlement date. Since the current cohort for ad_113 has a settled count of zero, we recommend proceeding with the proposed creative test to improve performance."
+ },
+ "trace": {
+  "case_id": "case_406",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_406",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_406"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_534",
+      "scope_535"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1129",
+      "delivery_1127",
+      "delivery_1128"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1129",
+      "delivery_1127",
+      "delivery_1128"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_534",
+      "scope_535"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1129",
+      "delivery_1127",
+      "delivery_1128"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1129",
+      "delivery_1127",
+      "delivery_1128"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24",
+     "as_of": "2026-02-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_113"
+    }
+   ],
+   "reasoning": "The client is asking for the current budget commitment and whether to propose a follow-up creative test for ad_113, conditional on its current outcome count being zero."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 52.29,
+    "skipped_models": [],
+    "prompt_tokens": 1474,
+    "output_tokens": 176,
+    "thinking_tokens": 857
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.04,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4656,
+    "output_tokens": 601,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 52.29,
+   "tools_s": 0.0,
+   "write_s": 2.05,
+   "total_s": 54.36
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1272,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6130,
+    "output_tokens": 777,
+    "thinking_tokens": 857
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 54.36
+ }
+}

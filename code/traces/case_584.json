@@ -1,0 +1,236 @@
+{
+ "row": {
+  "case_id": "case_584",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 45,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1033\"},\"spend_usd\":948.09,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1034\"},\"spend_usd\":1007.38,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_42\",\"element\":\"video opening\",\"reference\":\"00:07–00:09\",\"proposed_change\":\"Open with the person holding the Galaxy Z Fold8 and the Quick Share feature interaction.\",\"reason\":\"Ad 42 is the top performer; moving the product-first visual to the opening may further improve conversion efficiency.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"product-first opening\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"California audience\",\"copy\",\"CTA\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per retained eligible Fold8 switcher order and the eligible Fold8 return rate remains at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_584\",\"detail\":\"Objective is cost_per_outcome for retained_eligible_fold8_switcher_order with a 10.0% return rate limit.\"},{\"source_id\":\"scope_1033\",\"detail\":\"California scope cap is $80.0.\"},{\"source_id\":\"scope_1034\",\"detail\":\"Texas scope cap is $35.0.\"},{\"source_id\":\"outcome-report_3959\",\"detail\":\"Ad 42 in California achieved a cost_per_outcome of $6.16.\"},{\"source_id\":\"outcome-report_3961\",\"detail\":\"Ad 42 in Texas achieved a cost_per_outcome of $18.32.\"},{\"source_id\":\"ad-limit_457\",\"detail\":\"ad_42 in California capped at $80.\"},{\"source_id\":\"ad-limit_456\",\"detail\":\"ad_41 in California capped at $80 from 2026-03-24: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_42\",\"detail\":\"Samsung ad copy “Share photos with your friends on different phones. See how Quick Share works on the Galax…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1882\",\"detail\":\"ad_41 ran in California on 2026-03-08: $948.09 spent, 70,131 impressions, 3,058 clicks.\"},{\"source_id\":\"outcome-report_3957\",\"detail\":\"ad_41 in California: 88 retained_eligible_fold8_switcher_order on $948.09 spend.\"},{\"source_id\":\"secondary-report_1951\",\"detail\":\"ad_41 in California: eligible_fold8_return_rate 42 of 595 (7.06%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1883\",\"detail\":\"ad_42 ran in California on 2026-03-08: $948.09 spent, 66,311 impressions, 3,091 clicks.\"},{\"source_id\":\"secondary-report_1952\",\"detail\":\"ad_42 in California: eligible_fold8_return_rate 43 of 688 (6.25%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1884\",\"detail\":\"ad_42 ran in Texas on 2026-03-08: $1,007.38 spent, 71,946 impressions, 2,321 clicks.\"},{\"source_id\":\"secondary-report_1953\",\"detail\":\"ad_42 in Texas: eligible_fold8_return_rate 35 of 483 (7.25%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocation prioritizes ad_42 in California ($80) and Texas ($35) due to its lower cost per outcome compared to ad_41. Both markets are currently at their respective scope caps, leaving no room for additional budget allocation. Ad 42 is the recommended creative to fund as it is the top performer; the proposed test aims to optimize its opening scene to further improve performance."
+ },
+ "trace": {
+  "case_id": "case_584",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_584",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_584"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1033",
+      "scope_1034"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1882",
+      "delivery_1883",
+      "delivery_1884"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1882",
+      "delivery_1883",
+      "delivery_1884"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1033",
+      "scope_1034"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1882",
+      "delivery_1883",
+      "delivery_1884"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1882",
+      "delivery_1883",
+      "delivery_1884"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09",
+     "as_of": "2026-03-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_41"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_42"
+    }
+   ],
+   "reasoning": "The user wants to identify the best-performing creative based on the provided performance deck and allocate the remaining budget to those specific ads in eligible markets."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.39,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1530,
+    "output_tokens": 190,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.92,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5990,
+    "output_tokens": 621,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 45.79,
+   "tools_s": 0.0,
+   "write_s": 2.93,
+   "total_s": 48.74
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1301,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7520,
+    "output_tokens": 811,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 48.74
+ }
+}

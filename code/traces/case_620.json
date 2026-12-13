@@ -1,0 +1,209 @@
+{
+ "row": {
+  "case_id": "case_620",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1068\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1069\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 35,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1068\"},\"spend_usd\":700.8,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1068\"},\"spend_usd\":700.8,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1069\"},\"spend_usd\":744.56,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_620\",\"detail\":\"Budget of $140.0, objective cost_per_outcome, and secondary limit of 5.0% for install_eligibility_rejection_rate.\"},{\"source_id\":\"scope_1068\",\"detail\":\"Designated area A max spend $70.0.\"},{\"source_id\":\"scope_1069\",\"detail\":\"Designated area B max spend $35.0.\"},{\"source_id\":\"outcome-report_4084\",\"detail\":\"ad_64 in designated area A cost per outcome of $5.84.\"},{\"source_id\":\"outcome-report_4086\",\"detail\":\"ad_64 in designated area B cost per outcome of $15.51.\"},{\"source_id\":\"secondary-report_2012\",\"detail\":\"ad_64 in designated area A rejection rate of 2.61%.\"},{\"source_id\":\"secondary-report_2013\",\"detail\":\"ad_64 in designated area B rejection rate of 1.89%.\"},{\"source_id\":\"ad-limit_474\",\"detail\":\"ad_64 in designated area A capped at $70.0.\"},{\"source_id\":\"ad-limit_473\",\"detail\":\"ad_63 in designated area A capped at $70 from 2026-09-15: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_64\",\"detail\":\"DraftKings ad copy “New to the DraftKings fantasy app? Eligible adults can download it and see what the first …”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1942\",\"detail\":\"ad_63 ran in designated area A on 2026-05-18: $700.80 spent, 45,886 impressions, 1,777 clicks.\"},{\"source_id\":\"outcome-report_4082\",\"detail\":\"ad_63 in designated area A: 72 eligible_attributed_first_app_open on $700.80 spend.\"},{\"source_id\":\"secondary-report_2011\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 8 of 312 (2.56%) over 3 days, meets the <= 5% limit.\"},{\"source_id\":\"delivery_1943\",\"detail\":\"ad_64 ran in designated area A on 2026-05-18: $700.80 spent, 70,531 impressions, 1,949 clicks.\"},{\"source_id\":\"delivery_1944\",\"detail\":\"ad_64 ran in designated area B on 2026-05-18: $744.56 spent, 59,752 impressions, 1,570 clicks.\"}]",
+  "rationale": "Fund ad_64 in designated area A for $70 and in designated area B for $35. ad_64 in designated area A ranks first with the lowest cost per outcome of $5.84, followed by ad_64 in designated area B at $15.51. Both options meet the 5% rejection rate limit. No further budget can be allocated as all approved markets are at their caps."
+ },
+ "trace": {
+  "case_id": "case_620",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_620",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_620"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1068",
+      "scope_1069"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1942",
+      "delivery_1943",
+      "delivery_1944"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1942",
+      "delivery_1943",
+      "delivery_1944"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1068",
+      "scope_1069"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1942",
+      "delivery_1943",
+      "delivery_1944"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1942",
+      "delivery_1943",
+      "delivery_1944"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation (which creative, where, and how much) based on the performance of eligible attributed first app opens."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 37.53,
+    "skipped_models": [],
+    "prompt_tokens": 1511,
+    "output_tokens": 123,
+    "thinking_tokens": 508
+   },
+   {
+    "phase": "write",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 79.16,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.1-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4371,
+    "output_tokens": 508,
+    "thinking_tokens": 1672
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 43.25,
+   "tools_s": 0.0,
+   "write_s": 84.3,
+   "total_s": 127.56
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1274,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5882,
+    "output_tokens": 631,
+    "thinking_tokens": 2180
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 127.56
+ }
+}

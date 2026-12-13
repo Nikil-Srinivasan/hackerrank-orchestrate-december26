@@ -1,0 +1,225 @@
+{
+ "row": {
+  "case_id": "case_214",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_778\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_778\"},\"spend_usd\":956.3,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_778\"},\"spend_usd\":956.3,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_214\",\"detail\":\"Budget $120.0, objective cost_per_outcome, success event first_paid_delivered_eligible_app_order, secondary metric first_order_delivery_failure_rate <= 10.0%\"},{\"source_id\":\"scope_778\",\"detail\":\"Hyderabad / IN / app_acquisition / Android / en-IN is eligible with max spend $120.0\"},{\"source_id\":\"delivery_1508\",\"detail\":\"ad_86 delivery record in scope_778 with 230 outcomes and $4.16 cost per outcome\"},{\"source_id\":\"outcome-report_3172\",\"detail\":\"ad_86 outcome report in scope_778 confirming cost per outcome of $4.16\"},{\"source_id\":\"secondary-report_1577\",\"detail\":\"ad_86 secondary report in scope_778 confirming delivery failure rate of 7.73% (150/1940), meeting the <= 10% limit\"},{\"source_id\":\"ad_86\",\"detail\":\"Flipkart ad copy “Start with something for your home. Check delivery to your PIN code and review the first-o…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1505\",\"detail\":\"ad_85 ran in Hyderabad on 2026-04-19: $956.30 spent, 226,914 impressions, 6,384 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1506\",\"detail\":\"ad_86 ran in Hyderabad on 2026-04-19: $956.30 spent, 151,076 impressions, 5,137 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1509\",\"detail\":\"ad_85 ran in Pune on 2026-04-19: $2,549.90 spent, 496,802 impressions, 19,011 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1510\",\"detail\":\"ad_86 ran in Pune on 2026-04-19: $1,806.20 spent, 230,459 impressions, 5,449 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1507\",\"detail\":\"ad_85 ran in Hyderabad on 2026-04-19: $956.30 spent, 136,699 impressions, 4,079 clicks.\"},{\"source_id\":\"outcome-report_3170\",\"detail\":\"ad_85 in Hyderabad: 100 first_paid_delivered_eligible_app_order on $956.30 spend.\"},{\"source_id\":\"secondary-report_1576\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 40 of 580 (6.9%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate the full $120.00 budget to ad_86 in Hyderabad (scope_778) because it yields the most efficient qualified delivery for first paid delivered eligible app orders at a cost of $4.16 per outcome and a delivery failure rate of 7.73%. The OS breakdown (Android vs iOS) and scope eligibility matter most, as eligible delivery is restricted to Android in Hyderabad. Every bookable option is now at its cap, leaving $0.00 unallocated."
+ },
+ "trace": {
+  "case_id": "case_214",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_214",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_214"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_777",
+      "scope_778",
+      "scope_779"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1505",
+      "delivery_1506",
+      "delivery_1507",
+      "delivery_1508",
+      "delivery_1509",
+      "delivery_1510"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1505",
+      "delivery_1506",
+      "delivery_1507",
+      "delivery_1508",
+      "delivery_1509",
+      "delivery_1510"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_777",
+      "scope_778",
+      "scope_779"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1505",
+      "delivery_1506",
+      "delivery_1507",
+      "delivery_1508",
+      "delivery_1509",
+      "delivery_1510"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1505",
+      "delivery_1506",
+      "delivery_1507",
+      "delivery_1508",
+      "delivery_1509",
+      "delivery_1510"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-20"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for an optimal budget allocation strategy to maximize efficient delivery of first-order outcomes, while requesting an explanation of which breakdown (e.g., region, ad, or OS) is most significant for performance."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.3,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1570,
+    "output_tokens": 167,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.6,
+    "skipped_models": [],
+    "prompt_tokens": 4673,
+    "output_tokens": 413,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 72.55,
+   "tools_s": 0.0,
+   "write_s": 1.61,
+   "total_s": 74.19
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1298,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6243,
+    "output_tokens": 580,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 74.19
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "row": {
+  "case_id": "case_312",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_838\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_838\"},\"spend_usd\":941.05,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_839\"},\"spend_usd\":941.05,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_312\",\"detail\":\"Budget of $145.00 for fulfilled featured multipack orders.\"},{\"source_id\":\"ad-limit_269\",\"detail\":\"Ad_67 in Greater London is capped at $145.00.\"},{\"source_id\":\"ad-limit_271\",\"detail\":\"Ad_68 in West Midlands is capped at $72.00.\"},{\"source_id\":\"scope_838\",\"detail\":\"Eligible Greater London placement, no scope cap.\"},{\"source_id\":\"scope_839\",\"detail\":\"Eligible placement in West Midlands. No scope spend cap.\"},{\"source_id\":\"ad_67\",\"detail\":\"Red Bull ad copy “Getting together over the holidays? Look for the featured Red Bull multipack at a particip…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_1602\",\"detail\":\"ad_67 ran in Greater London on 2026-11-14: $941.05 spent, 126,585 impressions, 2,272 clicks.\"},{\"source_id\":\"outcome-report_3369\",\"detail\":\"ad_67 in Greater London: 198 fulfilled_featured_multipack_order on $941.05 spend.\"},{\"source_id\":\"secondary-report_1671\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 44 of 792 (5.56%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1603\",\"detail\":\"ad_68 ran in West Midlands on 2026-11-14: $941.05 spent, 84,236 impressions, 2,431 clicks.\"},{\"source_id\":\"outcome-report_3371\",\"detail\":\"ad_68 in West Midlands: 132 fulfilled_featured_multipack_order on $941.05 spend.\"},{\"source_id\":\"secondary-report_1672\",\"detail\":\"ad_68 in West Midlands: stock_related_cancellation_rate 44 of 693 (6.35%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation fully utilizes the $145.00 budget on ad_67 in Greater London, which is the only option currently booked. There is no remaining budget to allocate. While ad_68 in the West Midlands has $72.00 of available room, the total campaign budget is exhausted."
+ },
+ "trace": {
+  "case_id": "case_312",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_312",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_312"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_838",
+      "scope_839"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1602",
+      "delivery_1603"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1602",
+      "delivery_1603"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_838",
+      "scope_839"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1602",
+      "delivery_1603"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1602",
+      "delivery_1603"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend available for the campaign based on the budget and caps before the next operating cutoff."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 25.37,
+    "skipped_models": [],
+    "prompt_tokens": 1454,
+    "output_tokens": 119,
+    "thinking_tokens": 566
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.29,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4105,
+    "output_tokens": 244,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 25.38,
+   "tools_s": 0.0,
+   "write_s": 3.3,
+   "total_s": 28.7
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1229,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5559,
+    "output_tokens": 363,
+    "thinking_tokens": 566
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 28.7
+ }
+}

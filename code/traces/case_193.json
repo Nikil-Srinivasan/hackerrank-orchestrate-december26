@@ -1,0 +1,221 @@
+{
+ "row": {
+  "case_id": "case_193",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1164\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1164\"},\"spend_usd\":596.32,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1164\"},\"spend_usd\":596.32,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"copy\",\"reference\":\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"proposed_change\":\"Incorporate a mint series flavor rotation or limited-time mint drink focus inspired by Gong cha Vietnam's Mint Series campaign.\",\"reason\":\"Gong cha Vietnam successfully engaged users with its Mint Series campaign (delivery_741 generated 216 fulfilled orders in Hanoi), inspiring a similar limited-series flavor rotation in our creative test.\",\"source_id\":\"delivery_741\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current tiramisu copy\",\"mint series inspired copy\"],\"varied\":[\"copy focusing on a mint series rotation versus standard tiramisu options\"],\"held_fixed\":[\"Los Angeles audience\",\"placement\",\"budget\"],\"decision_rule\":\"Switch if the new creative lowers cost per fulfilled paid featured tiramisu drink order and the paid pickup cancellation rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_193\",\"detail\":\"Review with delivery_2078 as reference extract, $135.0 budget, and secondary limit paid_pickup_cancellation_rate <= 8.0%\"},{\"source_id\":\"delivery_2078\",\"detail\":\"Reference delivery extract for ad_102 in scope_1163\"},{\"source_id\":\"delivery_741\",\"detail\":\"Gong cha Vietnam Hanoi delivery generating 216 fulfilled mint drink pickup orders\"},{\"source_id\":\"scope_1164\",\"detail\":\"Los Angeles scope eligible with a max spend of $135.0\"},{\"source_id\":\"outcome-report_4360\",\"detail\":\"ad_102 outcome report showing 152 outcomes at $3.92 cost per outcome\"},{\"source_id\":\"secondary-report_2128\",\"detail\":\"ad_102 secondary report showing 4.35% paid pickup cancellation rate\"},{\"source_id\":\"ad_102\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"delivery_2077\",\"detail\":\"ad_101 ran in Orange County on 2026-06-17: $702.32 spent, 53,654 impressions, 1,248 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_105\",\"detail\":\"Peer ad from Gong cha Vietnam, used as a benchmark only.\"},{\"source_id\":\"delivery_740\",\"detail\":\"Peer Gong cha Vietnam delivery in Ho Chi Minh City (instagram_reels) on 2026-07-15: $749.52 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2076\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-15: $596.32 spent, 48,939 impressions, 1,495 clicks.\"},{\"source_id\":\"outcome-report_4362\",\"detail\":\"ad_101 in Los Angeles: 120 fulfilled_paid_featured_tiramisu_drink_order on $596.32 spend.\"},{\"source_id\":\"secondary-report_2129\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 24 of 432 (5.56%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2075\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-15: $596.32 spent, 34,952 impressions, 560 clicks.\"}]",
+  "rationale": "Gong cha Vietnam can be used to set an engagement target for the next creative test by adopting their successful limited-series flavor rotation structure. For fulfilled paid featured-drink orders, ad_102 in Los Angeles (scope_1164) continues to make sense with a spend of $135, achieving a cost per outcome of $3.92 and a paid pickup cancellation rate of 4.35%. Book ad_102 in Los Angeles for $135, hitting the scope cap of $135 with no remaining unallocated budget."
+ },
+ "trace": {
+  "case_id": "case_193",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_193",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_193"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1163",
+      "scope_1164",
+      "scope_1165"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2077",
+      "delivery_2078",
+      "delivery_2075",
+      "delivery_2076"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2077",
+      "delivery_2078",
+      "delivery_2075",
+      "delivery_2076"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1163",
+      "scope_1164",
+      "scope_1165"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2077",
+      "delivery_2078",
+      "delivery_2075",
+      "delivery_2076"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2077",
+      "delivery_2078",
+      "delivery_2075",
+      "delivery_2076"
+     ],
+     "as_of": "2026-07-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "peer_benchmark",
+    "propose_test",
+    "new_creative"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for budget allocation guidance, whether a competitor (Gong cha Vietnam) can be used to set targets for a future test, and a creative suggestion based on peer benchmarks."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 54.6,
+    "skipped_models": [],
+    "prompt_tokens": 1540,
+    "output_tokens": 175,
+    "thinking_tokens": 1003
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.32,
+    "skipped_models": [],
+    "prompt_tokens": 4824,
+    "output_tokens": 769,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 54.61,
+   "tools_s": 0.0,
+   "write_s": 2.33,
+   "total_s": 56.95
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1302,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6364,
+    "output_tokens": 944,
+    "thinking_tokens": 1003
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 56.95
+ }
+}

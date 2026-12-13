@@ -1,0 +1,218 @@
+{
+ "row": {
+  "case_id": "case_641",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_190\",\"scope\":{\"scope_id\":\"scope_1460\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_190\",\"scope\":{\"scope_id\":\"scope_1460\"},\"spend_usd\":723.84,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1460\"},\"spend_usd\":723.84,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_641\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"language\",\"CTA\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"destination\",\"total arm spend\"],\"finding\":\"The Telugu version with 'Learn More' CTA (arm_02) performed better, with a cost per outcome of $3.23 and an 8.85% delivery failure rate. The English version with 'Shop Now' CTA (arm_01) cost $6.46 per outcome with a 9.09% delivery failure rate. Both arms met the 10.0% secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_641\",\"detail\":\"Budget of $120.0 and secondary limit of 10.0% for first_order_delivery_failure_rate.\"},{\"source_id\":\"ab-test_641\",\"detail\":\"A/B test comparing English (ad_85) and Telugu (ad_190) versions in Hyderabad.\"},{\"source_id\":\"outcome-report_5196\",\"detail\":\"Ad 190 cost per outcome was $3.23.\"},{\"source_id\":\"secondary-report_2491\",\"detail\":\"Ad 190 delivery failure rate was 8.85%.\"},{\"source_id\":\"outcome-report_5194\",\"detail\":\"Ad 85 cost per outcome was $6.46.\"},{\"source_id\":\"secondary-report_2490\",\"detail\":\"Ad 85 delivery failure rate was 9.09%.\"},{\"source_id\":\"scope_1460\",\"detail\":\"Eligible Hyderabad placement, spend cap $120.\"},{\"source_id\":\"ad_190\",\"detail\":\"Flipkart ad copy “ఫ్లిప్‌కార్ట్‌లో కొత్తవారా? యాప్‌లో మొదటి ఆర్డర్ ఆఫర్ చూసి, మీ పిన్‌కోడ్‌కు డెలివరీ అయ్యే …”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_2481\",\"detail\":\"ad_86 ran in Pune on 2026-10-26: $615.20 spent, 100,636 impressions, 4,006 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2480\",\"detail\":\"ad_190 ran in Hyderabad on 2026-10-26: $723.84 spent, 117,773 impressions, 3,607 clicks.\"},{\"source_id\":\"delivery_2479\",\"detail\":\"ad_85 ran in Hyderabad on 2026-10-26: $723.84 spent, 117,773 impressions, 3,176 clicks.\"}]",
+  "rationale": "The Telugu version earned better results in Hyderabad, costing $3.23 per outcome compared to $6.46 for the English version. The baseline booking allocates $120 to ad_190 in Hyderabad because it has the lowest cost per outcome and meets the secondary limit. The budget is fully exhausted by the scope cap for Hyderabad. Because the test varied both the language and the CTA, the improvement cannot be credited solely to the translation."
+ },
+ "trace": {
+  "case_id": "case_641",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_641",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_641"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1460",
+      "scope_1461"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2479",
+      "delivery_2480",
+      "delivery_2481"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2479",
+      "delivery_2480",
+      "delivery_2481"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1460",
+      "scope_1461"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2479",
+      "delivery_2480",
+      "delivery_2481"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2479",
+      "delivery_2480",
+      "delivery_2481"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-20"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_190"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "allocation",
+    "language"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to compare the performance of the Telugu translation against other versions in Hyderabad to determine the impact of the language and decide on future budget allocation."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 44.06,
+    "skipped_models": [],
+    "prompt_tokens": 1496,
+    "output_tokens": 135,
+    "thinking_tokens": 472
+   },
+   {
+    "phase": "write",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 73.81,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.1-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4645,
+    "output_tokens": 651,
+    "thinking_tokens": 1224
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 53.26,
+   "tools_s": 0.0,
+   "write_s": 89.8,
+   "total_s": 143.1
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1267,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6141,
+    "output_tokens": 786,
+    "thinking_tokens": 1696
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 143.1
+ }
+}

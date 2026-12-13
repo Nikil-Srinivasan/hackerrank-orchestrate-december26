@@ -1,0 +1,298 @@
+{
+ "row": {
+  "case_id": "case_304",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1227\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1227\"},\"spend_usd\":395.22,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"value\":3132.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1227\"},\"spend_usd\":395.22,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"value\":3132.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_124\",\"element\":\"video opening\",\"reference\":\"00:00–00:01\",\"proposed_change\":\"Put actual SKU availability before the collection message, starting with the display of the light blue QuietComfort headphones and earbuds cases with on-screen text 'QuietComfort Headphones (2nd Gen)' before showing 'COASTAL LIMITED-EDITION COLLECTION'.\",\"reason\":\"Putting actual SKU availability before the collection message directly addresses the placement review requirement to feature the QuietComfort Coastal Collection headphones creative.\",\"source_id\":\"delivery_2164\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current video order\",\"SKU availability first\"],\"varied\":[\"order of scenes in the opening\"],\"held_fixed\":[\"New York audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit maintains or improves net value per dollar and keeps the coastal collection return rate at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_304\",\"detail\":\"Campaign budget $155.0, objective net_value, secondary metric coastal_collection_return_rate <= 8.0%\"},{\"source_id\":\"scope_1227\",\"detail\":\"New York scope eligible with max spend $155.0\"},{\"source_id\":\"scope_1228\",\"detail\":\"Massachusetts scope is not eligible\"},{\"source_id\":\"ad_123\",\"detail\":\"Ad featuring Bose Sport Open Earbuds\"},{\"source_id\":\"ad_124\",\"detail\":\"Ad featuring QuietComfort Headphones (2nd Gen) Coastal Collection\"},{\"source_id\":\"ad_126\",\"detail\":\"Ad in ineligible Massachusetts scope\"},{\"source_id\":\"outcome-report_4544\",\"detail\":\"Outcome report for ad_123 in scope_1227\"},{\"source_id\":\"secondary-report_2203\",\"detail\":\"Secondary report for ad_123 showing 5.0% return rate\"},{\"source_id\":\"outcome-report_4546\",\"detail\":\"Outcome report for ad_124 in scope_1227\"},{\"source_id\":\"secondary-report_2204\",\"detail\":\"Secondary report for ad_124 showing 4.84% return rate\"},{\"source_id\":\"delivery_2165\",\"detail\":\"ad_126 ran in Massachusetts on 2026-05-24: $426.72 spent, 37,642 impressions, 3,011 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2163\",\"detail\":\"ad_123 ran in New York on 2026-06-07: $395.22 spent, 30,776 impressions, 1,570 clicks.\"},{\"source_id\":\"delivery_2164\",\"detail\":\"ad_124 ran in New York on 2026-06-07: $395.22 spent, 35,884 impressions, 1,036 clicks.\"}]",
+  "rationale": "Fund ad_123 (or ad_124) in New York (scope_1227) for $155, limited by the scope cap of $155. Ad_124 meets the placement review for QuietComfort Coastal Collection headphones and should keep the product visibility clear by putting SKU availability before the collection message. No extra budget can be allocated as every bookable option is at a cap."
+ },
+ "trace": {
+  "case_id": "case_304",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_304",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_304"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1227",
+      "scope_1228"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2165",
+      "delivery_2163",
+      "delivery_2164"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2165",
+      "delivery_2163",
+      "delivery_2164"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1227",
+      "scope_1228"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2165",
+      "delivery_2163",
+      "delivery_2164"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2165",
+      "delivery_2163",
+      "delivery_2164"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_126"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_123"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1273,
+    "output_tokens": 238,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_124"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1343,
+    "output_tokens": 696,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_123"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_124"
+    }
+   ],
+   "reasoning": "The user wants to identify which fundable ad meets the placement review requirement for QuietComfort Coastal Collection headphones and is asking for creative guidance on the visibility of SKU availability."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 67.0,
+    "skipped_models": [],
+    "prompt_tokens": 1485,
+    "output_tokens": 196,
+    "thinking_tokens": 1441
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.55,
+    "skipped_models": [],
+    "prompt_tokens": 4918,
+    "output_tokens": 853,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 67.01,
+   "tools_s": 3.25,
+   "write_s": 2.56,
+   "total_s": 72.84
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1305,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 9019,
+    "output_tokens": 1983,
+    "thinking_tokens": 1441
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 72.84
+ }
+}

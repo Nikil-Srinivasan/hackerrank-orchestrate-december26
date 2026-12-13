@@ -1,0 +1,197 @@
+{
+ "row": {
+  "case_id": "case_290",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"allocation_usd\":80}]",
+  "unallocated_budget_usd": 80,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_824\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_825\"},\"spend_usd\":1167.48,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_290\",\"detail\":\"Budget $160.0, objective cost_per_outcome for retained_order_with_featured_creme_bar, secondary metric featured_bar_substitution_rate <= 10.0%\"},{\"source_id\":\"scope_825\",\"detail\":\"Midwest scope cap is $160.0\"},{\"source_id\":\"ad-limit_255\",\"detail\":\"ad_128 in scope_825 is capped at $80 by ad limit ad-limit_255\"},{\"source_id\":\"ad-limit_253\",\"detail\":\"ad_127 in scope_824 is excluded due to active ad limit ad-limit_253 at $0\"},{\"source_id\":\"scope_824\",\"detail\":\"Eligible placement in Northeast. Spend cap $160.\"},{\"source_id\":\"ad_128\",\"detail\":\"Hershey’s ad copy “Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a part…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1582\",\"detail\":\"ad_127 ran in Northeast on 2026-04-20: $1,167.48 spent, 77,409 impressions, 1,627 clicks.\"},{\"source_id\":\"outcome-report_3329\",\"detail\":\"ad_127 in Northeast: 216 retained_order_with_featured_creme_bar on $1,167.48 spend.\"},{\"source_id\":\"secondary-report_1651\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 27 of 423 (6.38%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1583\",\"detail\":\"ad_128 ran in Midwest on 2026-04-20: $1,167.48 spent, 92,634 impressions, 2,629 clicks.\"},{\"source_id\":\"outcome-report_3331\",\"detail\":\"ad_128 in Midwest: 162 retained_order_with_featured_creme_bar on $1,167.48 spend.\"},{\"source_id\":\"secondary-report_1652\",\"detail\":\"ad_128 in Midwest: featured_bar_substitution_rate 88 of 1160 (7.59%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book ad_128 in the Midwest for $80, ranked first by lowest cost per outcome of $7.21. Ad limit ad-limit_255 caps this option at $80, leaving an unallocated budget of $80.0. No additional spend can be used because every other bookable option is either at its cap or restricted by active zero-dollar limits."
+ },
+ "trace": {
+  "case_id": "case_290",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_290",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_290"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_824",
+      "scope_825"
+     ],
+     "as_of": "2026-05-06"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1582",
+      "delivery_1583"
+     ],
+     "as_of": "2026-05-06"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1582",
+      "delivery_1583"
+     ],
+     "as_of": "2026-05-06"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_824",
+      "scope_825"
+     ],
+     "as_of": "2026-05-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1582",
+      "delivery_1583"
+     ],
+     "as_of": "2026-05-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1582",
+      "delivery_1583"
+     ],
+     "as_of": "2026-05-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to achieve the primary objective of retained orders containing a featured Creme Bar."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 42.35,
+    "skipped_models": [],
+    "prompt_tokens": 1501,
+    "output_tokens": 121,
+    "thinking_tokens": 538
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.43,
+    "skipped_models": [],
+    "prompt_tokens": 4191,
+    "output_tokens": 294,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 42.36,
+   "tools_s": 0.0,
+   "write_s": 1.44,
+   "total_s": 43.83
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1254,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5692,
+    "output_tokens": 415,
+    "thinking_tokens": 538
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 43.83
+ }
+}

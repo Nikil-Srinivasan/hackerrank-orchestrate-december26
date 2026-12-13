@@ -1,0 +1,210 @@
+{
+ "row": {
+  "case_id": "case_590",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_640\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_640\"},\"spend_usd\":397.12,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_640\"},\"spend_usd\":397.12,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_590\",\"detail\":\"Client objective is cost_per_outcome for verified_first_sandbox_campaign_published with a 10% failure rate limit.\"},{\"source_id\":\"scope_640\",\"detail\":\"Scope 640 in Texas is the only eligible scope with a $120 cap.\"},{\"source_id\":\"ad_131\",\"detail\":\"Ad 131 has a cost_per_outcome of $4.96 and a failure rate of 10.0%.\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad 132 has a cost_per_outcome of $6.62 and a failure rate of 8.0%.\"},{\"source_id\":\"delivery_1292\",\"detail\":\"ad_131 ran in New York on 2026-08-04: $496.40 spent, 22,261 impressions, 617 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1290\",\"detail\":\"ad_131 ran in Texas on 2026-08-16: $397.12 spent, 22,575 impressions, 457 clicks.\"},{\"source_id\":\"outcome-report_2712\",\"detail\":\"ad_131 in Texas: 80 verified_first_sandbox_campaign_published on $397.12 spend.\"},{\"source_id\":\"secondary-report_1359\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 21 of 210 (10.0%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1291\",\"detail\":\"ad_132 ran in Texas on 2026-08-16: $397.12 spent, 26,412 impressions, 827 clicks.\"},{\"source_id\":\"outcome-report_2714\",\"detail\":\"ad_132 in Texas: 60 verified_first_sandbox_campaign_published on $397.12 spend.\"},{\"source_id\":\"secondary-report_1360\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 32 of 400 (8.0%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Ad 131 is the optimal choice for the $120 budget because it has the lowest cost per outcome ($4.96) while meeting the 10% failure rate limit. Ad 132 is also eligible and meets the failure rate limit, but its higher cost per outcome ($6.62) ranks it lower. The entire $120 budget is allocated to ad 131 in scope 640, which reaches the scope cap."
+ },
+ "trace": {
+  "case_id": "case_590",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_590",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_590"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_640",
+      "scope_641"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1292",
+      "delivery_1290",
+      "delivery_1291"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1292",
+      "delivery_1290",
+      "delivery_1291"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_640",
+      "scope_641"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1292",
+      "delivery_1290",
+      "delivery_1291"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1292",
+      "delivery_1290",
+      "delivery_1291"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-29"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking to identify which creative should receive the next $120 of budget based on performance metrics and constraints provided in the prompt."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.12,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1407,
+    "output_tokens": 122,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.51,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3846,
+    "output_tokens": 356,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 46.85,
+   "tools_s": 0.0,
+   "write_s": 1.52,
+   "total_s": 48.4
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1222,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5253,
+    "output_tokens": 478,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 48.4
+ }
+}

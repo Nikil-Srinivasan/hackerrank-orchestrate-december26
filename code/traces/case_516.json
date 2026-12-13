@@ -1,0 +1,247 @@
+{
+ "row": {
+  "case_id": "case_516",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1325\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1325\"},\"spend_usd\":721.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":170,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1325\"},\"spend_usd\":721.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":170,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"copy and headline\",\"reference\":\"Apple Watch Series 12. Buy now & save 5% with Target Circle Card. Restrictions apply. See Target.com/CircleCard for details. Available at Target\",\"proposed_change\":\"Update the shipped creative to use AirPods Max 2 creative and place holiday pickup availability leading the ad.\",\"reason\":\"Placement approval requires the shipped creative to use AirPods Max 2 creative, and the user asked if holiday pickup availability should lead the ad.\",\"source_id\":\"ad_09\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current Apple Watch creative\",\"AirPods Max 2 creative with holiday pickup leading\"],\"varied\":[\"creative product and opening line\"],\"held_fixed\":[\"Twin Cities audience\",\"google_display channel\",\"iOS platform\",\"18-24 age band\",\"budget of $125\"],\"decision_rule\":\"Switch if the AirPods Max 2 creative with holiday pickup leading maximizes confirmed net fulfilled featured Apple units and keeps the late gift fulfillment rate at or below 6.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_516\",\"detail\":\"Budget $125, objective max_confirmed_outcomes, success event net_fulfilled_featured_apple_unit, secondary metric late_gift_fulfillment_rate <= 6.0%, decision deadline 2026-12-21\"},{\"source_id\":\"scope_1325\",\"detail\":\"Twin Cities scope is eligible with a max spend of $125.0\"},{\"source_id\":\"ad_09\",\"detail\":\"Ad 09 baseline booking in Twin Cities\"},{\"source_id\":\"ad_11\",\"detail\":\"Ad 11 fundable option in Twin Cities\"},{\"source_id\":\"outcome-report_4827\",\"detail\":\"Ad 09 outcomes in Twin Cities\"},{\"source_id\":\"secondary-report_2317\",\"detail\":\"Ad 09 secondary report showing 4.17% late gift fulfillment rate\"},{\"source_id\":\"outcome-report_4829\",\"detail\":\"Ad 11 outcomes in Twin Cities\"},{\"source_id\":\"secondary-report_2318\",\"detail\":\"Ad 11 secondary report showing 2.94% late gift fulfillment rate\"},{\"source_id\":\"delivery_2300\",\"detail\":\"ad_145 ran in Chicago on 2026-11-23: $836.20 spent, 71,313 impressions, 2,377 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2298\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-07: $721.80 spent, 94,821 impressions, 2,130 clicks.\"},{\"source_id\":\"delivery_2299\",\"detail\":\"ad_11 ran in Twin Cities on 2026-12-07: $721.80 spent, 70,587 impressions, 1,661 clicks.\"}]",
+  "rationale": "Under the baseline allocation, ad_09 is booked in Twin Cities with $125, reaching the $125.0 scope cap and producing 170 confirmed outcomes with a 4.17% late gift fulfillment rate. Ad_11 is fundable but not booked because its scope cap is already used by higher-ranked bookings, and every bookable option is at a cap with no extra budget possible. Under the placement review, to fund and keep visible the ad, we must update the shipped creative to use AirPods Max 2 creative and lead with holiday pickup availability as requested."
+ },
+ "trace": {
+  "case_id": "case_516",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_516",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_516"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1325",
+      "scope_1326"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2300",
+      "delivery_2298",
+      "delivery_2299"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2300",
+      "delivery_2298",
+      "delivery_2299"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1325",
+      "scope_1326"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2300",
+      "delivery_2298",
+      "delivery_2299"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2300",
+      "delivery_2298",
+      "delivery_2299"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_02",
+     "as_of": "2026-12-18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_145"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_11"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_145"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_09"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_11"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_145"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_09"
+    }
+   ],
+   "reasoning": "The user is asking for a funding decision based on a specific creative requirement (AirPods Max 2) and seeking guidance on creative edits regarding the visibility and placement of holiday pickup availability."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 66.57,
+    "skipped_models": [],
+    "prompt_tokens": 1647,
+    "output_tokens": 238,
+    "thinking_tokens": 1898
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.26,
+    "skipped_models": [],
+    "prompt_tokens": 5353,
+    "output_tokens": 696,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 66.57,
+   "tools_s": 0.0,
+   "write_s": 2.27,
+   "total_s": 68.87
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1465,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7000,
+    "output_tokens": 934,
+    "thinking_tokens": 1898
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 68.87
+ }
+}

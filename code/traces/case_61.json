@@ -135,143 +135,20 @@
     "n_results": 1
    },
    {
-    "tool": "get_request",
+    "tool": "inspect_creative",
     "args": {
-     "case_id": "case_68",
-     "requests_file": "marketing_requests.csv"
+     "ad_id": "ad_63"
     },
-    "n_results": 1
-   },
-   {
-    "tool": "get_brief",
-    "args": {
-     "campaign_id": "campaign_20"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_scopes",
-    "args": {
-     "case_id": "case_68"
-    },
-    "n_results": 2
-   },
-   {
-    "tool": "get_deliveries",
-    "args": {
-     "scope_ids": [
-      "scope_1092",
-      "scope_1093"
-     ],
-     "as_of": "2026-09-27"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_outcomes",
-    "args": {
-     "delivery_ids": [
-      "delivery_1976",
-      "delivery_1974",
-      "delivery_1975"
-     ],
-     "as_of": "2026-09-27"
-    },
-    "n_results": 7
-   },
-   {
-    "tool": "get_secondary",
-    "args": {
-     "delivery_ids": [
-      "delivery_1976",
-      "delivery_1974",
-      "delivery_1975"
-     ],
-     "as_of": "2026-09-27"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_ad_limits",
-    "args": {
-     "scope_ids": [
-      "scope_1092",
-      "scope_1093"
-     ],
-     "as_of": "2026-09-27"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ab_tests",
-    "args": {
-     "delivery_ids": [
-      "delivery_1976",
-      "delivery_1974",
-      "delivery_1975"
-     ],
-     "as_of": "2026-09-27"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_video_segments",
-    "args": {
-     "delivery_ids": [
-      "delivery_1976",
-      "delivery_1974",
-      "delivery_1975"
-     ],
-     "as_of": "2026-09-27"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_peer_benchmarks",
-    "args": {
-     "campaign_id": "campaign_20",
-     "as_of": "2026-09-27"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_92"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_93"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_64"
-    },
-    "model": "gemini-3.6-flash",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 1301,
-    "output_tokens": 758,
-    "thinking_tokens": 1138
+    "n_results": 1,
+    "cached": true
    },
    {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_64"
     },
-    "n_results": 1
+    "n_results": 1,
+    "cached": true
    }
   ],
   "plan": {
@@ -304,8 +181,8 @@
    {
     "phase": "plan",
     "model": "gemma-4-31b-it",
-    "cached": false,
-    "latency_s": 65.87,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 1478,
     "output_tokens": 214,
@@ -314,8 +191,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.02,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 4996,
     "output_tokens": 511,
@@ -326,34 +203,38 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.05,
-   "plan_s": 69.19,
-   "tools_s": 94.04,
-   "write_s": 2.04,
-   "total_s": 165.33
+   "facts_s": 0.04,
+   "plan_s": 0.02,
+   "tools_s": 0.01,
+   "write_s": 0.01,
+   "total_s": 0.09
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1292,
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 3,
-    "prompt_tokens": 7775,
-    "output_tokens": 1483,
-    "thinking_tokens": 1986
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
     "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 2,
+    "prompt_tokens": 6474,
+    "output_tokens": 725,
+    "thinking_tokens": 848
    }
   },
   "models_used": [
    "gemini-3.5-flash-lite",
-   "gemini-3.6-flash",
    "gemma-4-31b-it"
   ],
-  "wall_s": 165.34
+  "wall_s": 0.09,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

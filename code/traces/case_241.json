@@ -1,0 +1,300 @@
+{
+ "row": {
+  "case_id": "case_241",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_210\",\"scope\":{\"scope_id\":\"scope_1186\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_210\",\"scope\":{\"scope_id\":\"scope_1186\"},\"spend_usd\":558.46,\"qualifying_outcomes\":92,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_211\",\"scope\":{\"scope_id\":\"scope_1186\"},\"spend_usd\":558.46,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_210\",\"element\":\"cover image and PDF edition\",\"reference\":\"Platform Engineering for Financial Services: From API Sprawl to Governed by Default\",\"proposed_change\":\"Use the general engineering edition titled 'API Platform Engineering: From API Sprawl to Governed by Default' with no 'for Financial Services' label.\",\"reason\":\"The signed trafficking handoff specifies using the general engineering PDF this flight, ensuring the visible cover matches the general edition.\",\"source_id\":\"ad-limit_880\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_241\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"different advertised PDF edition and destination\"],\"held_fixed\":[\"same eligible randomized audience, placement, delivery dates and qualifying cohort\"],\"finding\":\"Arm 01 (ad_211) achieved a cost per outcome of $8.21 and a secondary failed guide delivery rate of 5.56% (20/360), meeting the limit. Arm 02 (ad_210) achieved a cost per outcome of $6.07 and a secondary failed guide delivery rate of 5.88% (17/289), also meeting the limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"general guide cover\",\"slightly modified headline layout\"],\"varied\":[\"headline layout on the thumbnail\"],\"held_fixed\":[\"US engineering audience\",\"linkedin_feed placement\",\"iOS\",\"en-US\",\"general engineering PDF offer\",\"Download CTA\"],\"decision_rule\":\"Switch if the new headline layout lowers cost per unique confirmed intended guide download and the failed guide delivery rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_241\",\"detail\":\"Postman US engineering audience guide placement with $140 budget and 8% failed delivery rate limit.\"},{\"source_id\":\"scope_1186\",\"detail\":\"Eligible US scope for linkedin_feed on iOS with $140.0 max spend.\"},{\"source_id\":\"ad-limit_880\",\"detail\":\"ad_210 capped at $140 by ad limit effective 2026-02-19 requiring the general engineering PDF.\"},{\"source_id\":\"ad-limit_879\",\"detail\":\"ad_211 capped at $140 by ad limit effective 2026-02-19 requiring the general engineering PDF.\"},{\"source_id\":\"ab-test_241\",\"detail\":\"Completed A/B comparison for ad_210 and ad_211.\"},{\"source_id\":\"outcome-report_5255\",\"detail\":\"ad_210 outcome report showing 92 outcomes at $6.07 per outcome.\"},{\"source_id\":\"secondary-report_2156\",\"detail\":\"ad_210 secondary report showing 5.88% failed guide delivery rate.\"},{\"source_id\":\"outcome-report_5254\",\"detail\":\"ab-test_241 arm_01 (ad_211) outcomes: 68 outcomes on $558.46 spend.\"},{\"source_id\":\"secondary-report_2155\",\"detail\":\"ab-test_241 arm_01 (ad_211) secondary metric: 20 of 360 (5.56%), confirmed.\"},{\"source_id\":\"ad_210\",\"detail\":\"Postman ad copy “Download the assigned Postman guide to managing API sprawl.”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_2109\",\"detail\":\"ad_26 ran in Canada on 2025-11-17: $602.98 spent, 43,124 impressions, 1,947 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2108\",\"detail\":\"ad_210 ran in United States on 2025-11-21: $558.46 spent, 25,901 impressions, 638 clicks.\"},{\"source_id\":\"delivery_2107\",\"detail\":\"ad_211 ran in United States on 2025-11-21: $558.46 spent, 31,402 impressions, 821 clicks.\"}]",
+  "rationale": "Allocate $140 to ad_210 in the United States, as it achieved the lowest cost per outcome at $6.07 while maintaining a 5.88% secondary failed guide delivery rate below the 8.0% limit. Both bookable options in scope_1186 are at their $140 caps, leaving $0.0 unallocated and no extra room. The completed comparison tested two similar thumbnails where ad_210 outperformed ad_211 on cost per outcome while both satisfied the secondary limit."
+ },
+ "trace": {
+  "case_id": "case_241",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_241",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_241"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1186",
+      "scope_1187"
+     ],
+     "as_of": "2026-02-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2109",
+      "delivery_2107",
+      "delivery_2108"
+     ],
+     "as_of": "2026-02-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2109",
+      "delivery_2107",
+      "delivery_2108"
+     ],
+     "as_of": "2026-02-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1186",
+      "scope_1187"
+     ],
+     "as_of": "2026-02-20"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2109",
+      "delivery_2107",
+      "delivery_2108"
+     ],
+     "as_of": "2026-02-20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2109",
+      "delivery_2107",
+      "delivery_2108"
+     ],
+     "as_of": "2026-02-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_05",
+     "as_of": "2026-02-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_210"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_211"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_210"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_210"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1278,
+    "output_tokens": 339,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_210"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_211"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_211"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1278,
+    "output_tokens": 356,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_211"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_210"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_211"
+    }
+   ],
+   "reasoning": "The user wants to compare the creative elements of two ads for the US audience, determine which one should be funded, and propose a follow-up A/B test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 95.28,
+    "skipped_models": [],
+    "prompt_tokens": 1623,
+    "output_tokens": 210,
+    "thinking_tokens": 936
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 3.26,
+    "skipped_models": [],
+    "prompt_tokens": 5796,
+    "output_tokens": 1030,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 98.47,
+   "tools_s": 2.39,
+   "write_s": 3.27,
+   "total_s": 104.16
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1411,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 9975,
+    "output_tokens": 1935,
+    "thinking_tokens": 936
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 104.16
+ }
+}

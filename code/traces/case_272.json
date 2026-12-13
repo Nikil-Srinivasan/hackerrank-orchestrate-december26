@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_272",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_463\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_463\"},\"spend_usd\":1718.73,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":143,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_463\"},\"spend_usd\":1718.73,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":195,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_272\",\"detail\":\"Question about checkout starts, gross orders, net fulfilled units, and where the next $125 should go with a $125 budget.\"},{\"source_id\":\"scope_463\",\"detail\":\"Twin Cities scope is eligible with a max spend of $125.0.\"},{\"source_id\":\"outcome-report_2104\",\"detail\":\"ad_11 produced 195 confirmed outcomes in scope_463.\"},{\"source_id\":\"secondary-report_1089\",\"detail\":\"ad_11 late gift fulfillment rate was 4.17% (39 of 936), meeting the <= 6.0% limit.\"},{\"source_id\":\"outcome-report_2105\",\"detail\":\"ad_09 produced 143 confirmed outcomes in scope_463.\"},{\"source_id\":\"secondary-report_1088\",\"detail\":\"ad_09 late gift fulfillment rate was 3.85% (24 of 624), meeting the <= 6.0% limit.\"},{\"source_id\":\"ad_11\",\"detail\":\"Target ad copy “Listening. Remastered. Shop AirPods Max 2 and save 5% with Target Circle Card. Restriction…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1021\",\"detail\":\"ad_09 ran in Monterrey on 2026-12-04: $1,718.73 spent, 146,770 impressions, 3,761 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1019\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-04: $1,718.73 spent, 108,180 impressions, 2,552 clicks.\"},{\"source_id\":\"delivery_1020\",\"detail\":\"ad_11 ran in Twin Cities on 2026-12-04: $1,718.73 spent, 111,066 impressions, 3,755 clicks.\"}]",
+  "rationale": "Checkout starts and gross orders measure initial user intent and raw transaction volume, whereas the final result (net fulfilled units) accounts for canceled or returned units, providing the true confirmed outcome count. For the $125 budget, allocate all $125 to ad_11 in Twin Cities (scope_463) because it ranks first by delivering 195 confirmed outcomes while keeping the late gift fulfillment rate at a compliant 4.17%. No extra budget can be allocated elsewhere because every bookable option is at its scope cap of $125."
+ },
+ "trace": {
+  "case_id": "case_272",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_272",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_272"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_463",
+      "scope_464"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1019",
+      "delivery_1020",
+      "delivery_1021"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1019",
+      "delivery_1020",
+      "delivery_1021"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_463",
+      "scope_464"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1019",
+      "delivery_1020",
+      "delivery_1021"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1019",
+      "delivery_1020",
+      "delivery_1021"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_02",
+     "as_of": "2026-12-18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_11"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The client wants to understand the discrepancy between checkout starts, gross orders, and the final net fulfilled units, and asks for the optimal allocation of the remaining $125 budget."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 39.12,
+    "skipped_models": [],
+    "prompt_tokens": 1450,
+    "output_tokens": 129,
+    "thinking_tokens": 1023
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.64,
+    "skipped_models": [],
+    "prompt_tokens": 3892,
+    "output_tokens": 434,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 42.16,
+   "tools_s": 0.0,
+   "write_s": 1.65,
+   "total_s": 43.84
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1260,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5342,
+    "output_tokens": 563,
+    "thinking_tokens": 1023
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 43.84
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "row": {
+  "case_id": "case_384",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1271\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1271\"},\"spend_usd\":1061.7,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1271\"},\"spend_usd\":1061.7,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"CTA\",\"proposed_change\":\"Get Directions\",\"reference\":\"Shop Now\",\"reason\":\"New Balance ad_95 successfully drove in-store traffic using 'Get Directions', which can be tested to see if it improves engagement for the Air Monarch IV.\",\"source_id\":\"delivery_2225\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Shop Now\",\"Get Directions\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"California audience\",\"ad_92 copy\",\"placement\"],\"decision_rule\":\"Switch to 'Get Directions' if it lowers the cost per retained eligible Air Monarch IV order while keeping the return rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_384\",\"detail\":\"Budget $125.0, objective cost_per_outcome, secondary limit 10.0%.\"},{\"source_id\":\"delivery_2225\",\"detail\":\"New Balance ad_95 used 'Get Directions' to drive 705 outbound clicks.\"},{\"source_id\":\"scope_1271\",\"detail\":\"California scope is eligible with a $125.0 max spend.\"},{\"source_id\":\"outcome-report_4670\",\"detail\":\"ad_92 in California achieved a cost per outcome of $4.72.\"},{\"source_id\":\"ad_92\",\"detail\":\"Nike ad copy “A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2224\",\"detail\":\"ad_93 ran in New York on 2026-08-19: $1,250.55 spent, 107,999 impressions, 2,619 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_95\",\"detail\":\"Peer ad from New Balance, used as a benchmark only.\"},{\"source_id\":\"delivery_1977\",\"detail\":\"Peer New Balance delivery in California (facebook_feed) on 2026-09-16: $603.54 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_738\",\"detail\":\"Peer New Balance delivery in California (facebook_feed) on 2026-09-17: $355.10 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_739\",\"detail\":\"Peer New Balance delivery in New York (instagram_feed) on 2026-09-17: $309.56 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2222\",\"detail\":\"ad_92 ran in California on 2026-09-16: $1,061.70 spent, 76,185 impressions, 1,425 clicks.\"},{\"source_id\":\"secondary-report_2251\",\"detail\":\"ad_92 in California: eligible_air_monarch_iv_return_rate 30 of 480 (6.25%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2223\",\"detail\":\"ad_93 ran in California on 2026-09-16: $1,061.70 spent, 70,473 impressions, 1,784 clicks.\"},{\"source_id\":\"outcome-report_4672\",\"detail\":\"ad_93 in California: 165 retained_eligible_air_monarch_iv_order on $1,061.70 spend.\"},{\"source_id\":\"secondary-report_2252\",\"detail\":\"ad_93 in California: eligible_air_monarch_iv_return_rate 55 of 748 (7.35%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates the full $125.0 budget to ad_92 in California, as it is the most efficient option at $4.72 per outcome and meets the 10.0% return rate limit. No further budget is available as the scope is at its $125.0 cap. To improve engagement, we propose testing the 'Get Directions' CTA inspired by New Balance's ad_95, which successfully drove 705 outbound clicks in the same region."
+ },
+ "trace": {
+  "case_id": "case_384",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_384",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_384"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1271",
+      "scope_1272"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2224",
+      "delivery_2222",
+      "delivery_2223"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2224",
+      "delivery_2222",
+      "delivery_2223"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1271",
+      "scope_1272"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2224",
+      "delivery_2222",
+      "delivery_2223"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2224",
+      "delivery_2222",
+      "delivery_2223"
+     ],
+     "as_of": "2026-09-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "creative_edit",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_92"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_93"
+    }
+   ],
+   "reasoning": "The user wants to set an engagement target based on New Balance benchmarks, determine optimal spend for retained Air Monarch IV orders using delivery_2225 as a reference, and generate a creative improvement idea based on peer ad details."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.45,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1445,
+    "output_tokens": 233,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.29,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5266,
+    "output_tokens": 576,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 5.34,
+   "tools_s": 0.0,
+   "write_s": 2.3,
+   "total_s": 7.69
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1242,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6711,
+    "output_tokens": 809,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 7.69
+ }
+}

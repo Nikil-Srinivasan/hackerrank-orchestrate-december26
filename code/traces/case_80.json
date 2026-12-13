@@ -135,84 +135,20 @@
     "n_results": 1
    },
    {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_208"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_208"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 1516,
-    "output_tokens": 725,
-    "thinking_tokens": 0
-   },
-   {
     "tool": "inspect_creative",
     "args": {
-     "ad_id": "ad_208"
+     "ad_id": "ad_107"
     },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_209"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_178"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 4404,
-    "output_tokens": 1648,
-    "thinking_tokens": 0
+    "n_results": 1,
+    "cached": true
    },
    {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_178"
     },
-    "n_results": 1
+    "n_results": 1,
+    "cached": true
    }
   ],
   "plan": {
@@ -244,8 +180,8 @@
    {
     "phase": "plan",
     "model": "gemma-4-31b-it",
-    "cached": false,
-    "latency_s": 93.87,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 1467,
     "output_tokens": 189,
@@ -254,8 +190,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.49,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 7023,
     "output_tokens": 748,
@@ -264,8 +200,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.6,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 7093,
     "output_tokens": 836,
@@ -276,11 +212,11 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.07,
-   "plan_s": 149.91,
-   "tools_s": 7.77,
-   "write_s": 2.5,
-   "total_s": 162.88
+   "facts_s": 0.08,
+   "plan_s": 0.0,
+   "tools_s": 0.01,
+   "write_s": 0.02,
+   "total_s": 0.12
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1271,
@@ -290,27 +226,32 @@
    ],
    "after": [],
    "kept": "retry",
-   "latency_s": 2.61
+   "latency_s": 0.01
   },
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 5,
-    "prompt_tokens": 21503,
-    "output_tokens": 4146,
-    "thinking_tokens": 930
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
     "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 3,
+    "prompt_tokens": 15583,
+    "output_tokens": 1773,
+    "thinking_tokens": 930
    }
   },
   "models_used": [
    "gemini-3.5-flash-lite",
    "gemma-4-31b-it"
   ],
-  "wall_s": 162.88
+  "wall_s": 0.13,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

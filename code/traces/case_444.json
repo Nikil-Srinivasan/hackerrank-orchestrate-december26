@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_444",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_925\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_926\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_925\"},\"spend_usd\":562.73,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_925\"},\"spend_usd\":562.73,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_926\"},\"spend_usd\":597.94,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_86\",\"element\":\"copy\",\"reference\":\"Start with something for your home. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\",\"proposed_change\":\"Start with something for your wardrobe. Check delivery to your PIN code and review the first-order offer in the Flipkart app.\",\"reason\":\"Ad_85 (apparel) is outperforming ad_86 (home) in Hyderabad with a $3.83 cost per outcome versus $5.36. Testing apparel-focused copy in ad_86 may improve its performance.\",\"source_id\":\"ad_86\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current home copy\",\"apparel-focused copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"decision_rule\":\"Switch to the apparel-focused copy if it lowers the cost per first paid delivered eligible app order while maintaining a first-order delivery failure rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_444\",\"detail\":\"Budget $120.00, objective cost per first paid delivered eligible app order, secondary limit 10% failure rate.\"},{\"source_id\":\"outcome-report_3632\",\"detail\":\"Ad_85 cost per outcome $3.83 in Hyderabad.\"},{\"source_id\":\"outcome-report_3630\",\"detail\":\"Ad_86 cost per outcome $5.36 in Hyderabad.\"},{\"source_id\":\"scope_925\",\"detail\":\"Eligible Hyderabad placement, spend cap $60.\"},{\"source_id\":\"ad-limit_351\",\"detail\":\"ad_85 in Hyderabad capped at $60.\"},{\"source_id\":\"scope_926\",\"detail\":\"Eligible Pune placement, spend cap $35.\"},{\"source_id\":\"ad-limit_350\",\"detail\":\"ad_86 in Hyderabad capped at $60 from 2026-11-17: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_85\",\"detail\":\"Flipkart ad copy “New to Flipkart? Check the first-order offer in the app and shop styles that can be delive…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_86\",\"detail\":\"Flipkart ad copy “Start with something for your home. Check delivery to your PIN code and review the first-o…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1728\",\"detail\":\"ad_85 ran in Hyderabad on 2026-02-06: $562.73 spent, 136,308 impressions, 4,408 clicks.\"},{\"source_id\":\"secondary-report_1797\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 91 of 1190 (7.65%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1727\",\"detail\":\"ad_86 ran in Hyderabad on 2026-02-06: $562.73 spent, 87,493 impressions, 2,167 clicks.\"},{\"source_id\":\"secondary-report_1796\",\"detail\":\"ad_86 in Hyderabad: first_order_delivery_failure_rate 54 of 756 (7.14%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1729\",\"detail\":\"ad_86 ran in Pune on 2026-02-06: $597.94 spent, 139,144 impressions, 4,192 clicks.\"},{\"source_id\":\"outcome-report_3634\",\"detail\":\"ad_86 in Pune: 84 first_paid_delivered_eligible_app_order on $597.94 spend.\"},{\"source_id\":\"secondary-report_1798\",\"detail\":\"ad_86 in Pune: first_order_delivery_failure_rate 42 of 567 (7.41%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates $60 to ad_85 in Hyderabad and $35 to ad_86 in Pune, totaling $95 and leaving $25 unallocated. All bookable options are currently at their respective caps, so no further budget can be deployed. I recommend testing apparel-focused copy in ad_86 to bridge the performance gap between it and the higher-performing ad_85."
+ },
+ "trace": {
+  "case_id": "case_444",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_444",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_444"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_925",
+      "scope_926"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1727",
+      "delivery_1728",
+      "delivery_1729"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1727",
+      "delivery_1728",
+      "delivery_1729"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_925",
+      "scope_926"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1727",
+      "delivery_1728",
+      "delivery_1729"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1727",
+      "delivery_1728",
+      "delivery_1729"
+     ],
+     "as_of": "2026-11-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation (which creative, where, and how much) based on the performance of the ads in the approved markets."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 27.04,
+    "skipped_models": [],
+    "prompt_tokens": 1515,
+    "output_tokens": 124,
+    "thinking_tokens": 571
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.87,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4378,
+    "output_tokens": 523,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.17,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4448,
+    "output_tokens": 580,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 46.79,
+   "tools_s": 0.0,
+   "write_s": 2.87,
+   "total_s": 52.88
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1275,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 3.18
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10341,
+    "output_tokens": 1227,
+    "thinking_tokens": 571
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 52.88
+ }
+}

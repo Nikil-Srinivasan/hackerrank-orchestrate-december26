@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_212",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"allocation_usd\":77},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 43,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6158.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_772\"},\"spend_usd\":1233.76,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"value\":3386.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_773\"},\"spend_usd\":1310.87,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"net_value\",\"value\":1923.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_212\",\"detail\":\"The latest performance deck credits one creative for net contribution from retained Coastal Collection orders. The budget is $155.0 and the evidence cutoff is 2026-06-18.\"},{\"source_id\":\"scope_772\",\"detail\":\"New York / US / facebook_feed / iOS / en-US eligible scope with max spend $77.0.\"},{\"source_id\":\"scope_773\",\"detail\":\"Massachusetts / US / facebook_feed / Android / en-US eligible scope with max spend $35.0.\"},{\"source_id\":\"ad-limit_217\",\"detail\":\"Ad limit for ad_123 in New York capping spend at $77.0.\"},{\"source_id\":\"outcome-report_3149\",\"detail\":\"Confirmed net value report for ad_123 in scope_772.\"},{\"source_id\":\"secondary-report_1566\",\"detail\":\"Confirmed return rate report for ad_123 in scope_772.\"},{\"source_id\":\"outcome-report_3151\",\"detail\":\"Confirmed net value report for ad_124 in scope_773.\"},{\"source_id\":\"secondary-report_1567\",\"detail\":\"Confirmed return rate report for ad_124 in scope_773.\"},{\"source_id\":\"ad-limit_216\",\"detail\":\"ad_124 in New York capped at $77 from 2026-06-17: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_123\",\"detail\":\"Bose ad copy “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coa…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_124\",\"detail\":\"Bose ad copy “QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coa…”, CTA “Check availability”, with linked creative.\"},{\"source_id\":\"delivery_1497\",\"detail\":\"ad_123 ran in New York on 2026-06-03: $1,233.76 spent, 85,315 impressions, 3,800 clicks.\"},{\"source_id\":\"delivery_1496\",\"detail\":\"ad_124 ran in New York on 2026-06-03: $1,233.76 spent, 102,856 impressions, 2,714 clicks.\"},{\"source_id\":\"outcome-report_3147\",\"detail\":\"ad_124 in New York: 110 retained_eligible_coastal_collection_order on $1,233.76 spend.\"},{\"source_id\":\"secondary-report_1565\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 42 of 756 (5.56%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1498\",\"detail\":\"ad_124 ran in Massachusetts on 2026-06-03: $1,310.87 spent, 96,425 impressions, 2,931 clicks.\"}]",
+  "rationale": "The baseline booking order allocates $77 to ad_123 in New York (limited by ad limit ad-limit_217 ($77)) and $35 to ad_124 in Massachusetts (limited by scope cap $35), ranked by highest net value per dollar first ($4.99 and $1.47 respectively). Both booked options meet the secondary return rate limit of <= 8.0%. Every bookable option is at a cap in New York, leaving no room for extra budget."
+ },
+ "trace": {
+  "case_id": "case_212",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_212",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_212"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_772",
+      "scope_773"
+     ],
+     "as_of": "2026-06-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1496",
+      "delivery_1497",
+      "delivery_1498"
+     ],
+     "as_of": "2026-06-18"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1496",
+      "delivery_1497",
+      "delivery_1498"
+     ],
+     "as_of": "2026-06-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_772",
+      "scope_773"
+     ],
+     "as_of": "2026-06-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1496",
+      "delivery_1497",
+      "delivery_1498"
+     ],
+     "as_of": "2026-06-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1496",
+      "delivery_1497",
+      "delivery_1498"
+     ],
+     "as_of": "2026-06-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation (which creative, which market, and how much) based on net contribution and available budget caps."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 64.31,
+    "skipped_models": [],
+    "prompt_tokens": 1535,
+    "output_tokens": 122,
+    "thinking_tokens": 719
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.59,
+    "skipped_models": [],
+    "prompt_tokens": 4467,
+    "output_tokens": 493,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 67.37,
+   "tools_s": 0.0,
+   "write_s": 1.6,
+   "total_s": 68.99
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1299,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6002,
+    "output_tokens": 615,
+    "thinking_tokens": 719
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 68.99
+ }
+}

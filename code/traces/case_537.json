@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_537",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_996\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_997\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_996\"},\"spend_usd\":480.15,\"qualifying_outcomes\":35,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_996\"},\"spend_usd\":480.15,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_997\"},\"spend_usd\":510.15,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":25.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_55\",\"element\":\"copy\",\"reference\":\"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\",\"proposed_change\":\"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Request a demo today.\",\"reason\":\"The current ad is the top performer for qualified demos. Testing a more direct CTA may further improve the cost per outcome while maintaining the secondary metric.\",\"source_id\":\"ad_55\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current CTA\",\"Request a demo today\"],\"varied\":[\"CTA copy\"],\"held_fixed\":[\"ad_55 creative\",\"Northeast audience\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per attended qualified token spend demo and the qualified demo no-show rate remains at or below 20.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_537\",\"detail\":\"Objective is cost per attended qualified token spend demo with a 20% no-show limit.\"},{\"source_id\":\"ad_55\",\"detail\":\"Ad 55 is the top performer in Northeast ($7.39 cost per outcome) and West Coast ($25.51 cost per outcome).\"},{\"source_id\":\"ad-limit_415\",\"detail\":\"Ad 55 in Northeast is capped at $65.\"},{\"source_id\":\"scope_997\",\"detail\":\"Scope 997 (West Coast) is capped at $35.\"},{\"source_id\":\"scope_996\",\"detail\":\"Eligible Northeast placement, spend cap $65.\"},{\"source_id\":\"ad-limit_414\",\"detail\":\"ad_54 in Northeast capped at $65 from 2026-01-13: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1829\",\"detail\":\"ad_54 ran in Northeast on 2026-01-02: $480.15 spent, 28,595 impressions, 1,189 clicks.\"},{\"source_id\":\"outcome-report_3844\",\"detail\":\"ad_54 in Northeast: 35 attended_qualified_token_spend_demo on $480.15 spend.\"},{\"source_id\":\"secondary-report_1898\",\"detail\":\"ad_54 in Northeast: qualified_demo_no_show_rate 46 of 256 (17.97%) over 3 days, meets the <= 20% limit.\"},{\"source_id\":\"delivery_1830\",\"detail\":\"ad_55 ran in Northeast on 2026-01-02: $480.15 spent, 22,079 impressions, 581 clicks.\"},{\"source_id\":\"outcome-report_3846\",\"detail\":\"ad_55 in Northeast: 65 attended_qualified_token_spend_demo on $480.15 spend.\"},{\"source_id\":\"secondary-report_1899\",\"detail\":\"ad_55 in Northeast: qualified_demo_no_show_rate 21 of 135 (15.56%) over 3 days, meets the <= 20% limit.\"},{\"source_id\":\"delivery_1831\",\"detail\":\"ad_55 ran in West Coast on 2026-01-02: $510.15 spent, 34,856 impressions, 1,044 clicks.\"},{\"source_id\":\"outcome-report_3848\",\"detail\":\"ad_55 in West Coast: 20 attended_qualified_token_spend_demo on $510.15 spend.\"},{\"source_id\":\"secondary-report_1900\",\"detail\":\"ad_55 in West Coast: qualified_demo_no_show_rate 51 of 288 (17.71%) over 3 days, meets the <= 20% limit.\"}]",
+  "rationale": "We fund ad_55 in the Northeast ($65) and West Coast ($35) as it is the most efficient creative for qualified demos. The Northeast allocation is limited by ad-limit_415, and the West Coast allocation is limited by the scope cap. No further budget can be allocated as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_537",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_537",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_537"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_996",
+      "scope_997"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1829",
+      "delivery_1830",
+      "delivery_1831"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1829",
+      "delivery_1830",
+      "delivery_1831"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_996",
+      "scope_997"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1829",
+      "delivery_1830",
+      "delivery_1831"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1829",
+      "delivery_1830",
+      "delivery_1831"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation (which creative, where, and how much) based on the performance of attended qualified demos."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 47.0,
+    "skipped_models": [],
+    "prompt_tokens": 1518,
+    "output_tokens": 121,
+    "thinking_tokens": 710
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.86,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4364,
+    "output_tokens": 537,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.55,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4434,
+    "output_tokens": 586,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 79.32,
+   "tools_s": 0.0,
+   "write_s": 2.87,
+   "total_s": 84.78
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1296,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.56
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10316,
+    "output_tokens": 1244,
+    "thinking_tokens": 710
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 84.78
+ }
+}

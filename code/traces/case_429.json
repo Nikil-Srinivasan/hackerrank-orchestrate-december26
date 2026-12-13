@@ -1,0 +1,222 @@
+{
+ "row": {
+  "case_id": "case_429",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 140,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_548\"},\"spend_usd\":479.85,\"qualifying_outcomes\":115,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"value\":93.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":94,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_548\"},\"spend_usd\":479.85,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"value\":92.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":94,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"copy\",\"reference\":\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\"proposed_change\":\"Focus copy on the specific steps to ensure the first checkout attempt uses the assigned test-mode link to improve the audited rate.\",\"reason\":\"The current ad failed the 94% secondary limit with a 93% audited rate.\",\"source_id\":\"ad_107\"},{\"ad_variant_id\":\"ad_108\",\"element\":\"copy\",\"reference\":\"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\",\"proposed_change\":\"Emphasize the requirement to use the assigned test-mode link for the first checkout attempt to meet the 94% audited rate threshold.\",\"reason\":\"The current ad failed the 94% secondary limit with a 92% audited rate.\",\"source_id\":\"ad_108\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_107\",\"ad_108\"],\"varied\":[\"copy focus on test-mode link usage\"],\"held_fixed\":[\"US Eastern scope\",\"budget\",\"CTA\"],\"decision_rule\":\"Switch to the ad that achieves a first-attempt assigned test-link share of at least 94% while maintaining the lowest cost per first completed assigned test-mode checkout.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_429\",\"detail\":\"Budget $140.00. Requirement: first_attempt_assigned_test_link_share >= 94.0%.\"},{\"source_id\":\"scope_548\",\"detail\":\"US Eastern scope eligible for $140.00 spend.\"},{\"source_id\":\"ad_107\",\"detail\":\"Audited rate 93.0%, failed secondary limit.\"},{\"source_id\":\"ad_108\",\"detail\":\"Audited rate 92.0%, failed secondary limit.\"},{\"source_id\":\"delivery_1150\",\"detail\":\"ad_107 ran in São Paulo on 2026-10-07: $479.85 spent, 57,971 impressions, 1,909 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_109\",\"detail\":\"Peer ad from Square, used as a benchmark only.\"},{\"source_id\":\"delivery_743\",\"detail\":\"Peer Square delivery in US Pacific (instagram_feed) on 2026-10-13: $427.56 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_742\",\"detail\":\"Peer Square delivery in US Eastern (facebook_feed) on 2026-10-15: $684.27 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"ad_110\",\"detail\":\"Peer ad from Square, used as a benchmark only.\"},{\"source_id\":\"delivery_745\",\"detail\":\"Peer Square delivery in US Pacific (instagram_feed) on 2026-10-12: $703.68 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2057\",\"detail\":\"Peer Square delivery in US Eastern (facebook_feed) on 2026-10-14: $675.50 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2159\",\"detail\":\"Peer Square delivery in US Eastern (facebook_feed) on 2026-10-14: $831.60 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_744\",\"detail\":\"Peer Square delivery in US Eastern (facebook_feed) on 2026-10-14: $766.08 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_1148\",\"detail\":\"ad_107 ran in US Eastern on 2026-10-07: $479.85 spent, 26,842 impressions, 855 clicks.\"},{\"source_id\":\"outcome-report_2395\",\"detail\":\"ad_107 in US Eastern: 115 first_completed_assigned_test_mode_checkout on $479.85 spend.\"},{\"source_id\":\"secondary-report_2524\",\"detail\":\"ad_107 in US Eastern: first_attempt_assigned_test_link_share 93 of 100 (93.0%) over 7 days, misses the >= 94% limit.\"},{\"source_id\":\"delivery_1149\",\"detail\":\"ad_108 ran in US Eastern on 2026-10-07: $479.85 spent, 37,940 impressions, 2,158 clicks.\"},{\"source_id\":\"outcome-report_2397\",\"detail\":\"ad_108 in US Eastern: 85 first_completed_assigned_test_mode_checkout on $479.85 spend.\"},{\"source_id\":\"secondary-report_2525\",\"detail\":\"ad_108 in US Eastern: first_attempt_assigned_test_link_share 92 of 100 (92.0%) over 7 days, misses the >= 94% limit.\"}]",
+  "rationale": "Neither ad currently qualifies for budget allocation because both failed the 94% first-attempt routing requirement. No budget is allocated in the baseline. I have proposed creative updates to both ads to emphasize the required test-mode link usage, which will be evaluated against the primary objective of cost per first completed checkout once the audited rates improve."
+ },
+ "trace": {
+  "case_id": "case_429",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_429",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_429"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_548",
+      "scope_549"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1148",
+      "delivery_1149",
+      "delivery_1150"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1148",
+      "delivery_1149",
+      "delivery_1150"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 5
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_548",
+      "scope_549"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1148",
+      "delivery_1149",
+      "delivery_1150"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1148",
+      "delivery_1149",
+      "delivery_1150"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_23",
+     "as_of": "2026-10-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_107"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_108"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_23"
+    },
+    "n_results": 2
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-10-26",
+   "question_asks": [
+    "allocation",
+    "peer_benchmark"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to determine if ads meet specific routing and audited rate requirements before allocating the budget, while also comparing performance against peer benchmarks."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.4,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1512,
+    "output_tokens": 160,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.58,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5305,
+    "output_tokens": 684,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 28.39,
+   "tools_s": 0.0,
+   "write_s": 2.6,
+   "total_s": 31.02
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1346,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6817,
+    "output_tokens": 844,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 31.02
+ }
+}

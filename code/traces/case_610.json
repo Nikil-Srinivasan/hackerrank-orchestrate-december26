@@ -1,0 +1,258 @@
+{
+ "row": {
+  "case_id": "case_610",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1369\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1369\"},\"spend_usd\":518.72,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4185.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1369\"},\"spend_usd\":518.72,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4185.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_123\",\"element\":\"copy and opening scene\",\"reference\":\"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\"proposed_change\":\"Lead with actual SKU availability and product specs before introducing the Coastal Collection messaging.\",\"reason\":\"Putting actual SKU availability before the collection message helps clarify product specifics right away.\",\"source_id\":\"ad_123\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_123 copy\",\"sku availability first\"],\"varied\":[\"copy ordering\"],\"held_fixed\":[\"New York audience\",\"placement\",\"CTA\",\"budget\"],\"decision_rule\":\"Switch if the edit increases net value per dollar and the coastal collection return rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_610\",\"detail\":\"Case ID case_610 for campaign 26 with a budget of $155.0\"},{\"source_id\":\"scope_1369\",\"detail\":\"Scope 1369 in New York with a max spend of $155.0\"},{\"source_id\":\"ad_123\",\"detail\":\"Ad 123 featuring Bose Sport Open Earbuds in the Coastal Collection\"},{\"source_id\":\"outcome-report_4950\",\"detail\":\"Outcome report 4950 confirming net value for ad_123 in scope_1369\"},{\"source_id\":\"secondary-report_2368\",\"detail\":\"Secondary report 2368 confirming return rate of 5.0% for ad_123\"},{\"source_id\":\"delivery_2359\",\"detail\":\"ad_126 ran in Massachusetts on 2026-05-23: $560 spent, 49,759 impressions, 2,281 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2357\",\"detail\":\"ad_123 ran in New York on 2026-06-06: $518.72 spent, 49,398 impressions, 1,629 clicks.\"},{\"source_id\":\"delivery_2358\",\"detail\":\"ad_124 ran in New York on 2026-06-06: $518.72 spent, 39,644 impressions, 1,166 clicks.\"},{\"source_id\":\"outcome-report_4952\",\"detail\":\"ad_124 in New York: 112 retained_eligible_coastal_collection_order on $518.72 spend.\"},{\"source_id\":\"secondary-report_2369\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 12 of 248 (4.84%) over 7 days, meets the <= 8% limit.\"}]",
+  "rationale": "Under the placement review, ad_123 can be funded in New York (scope_1369) for $155.00, reaching its scope cap with a net value of $4185.28 and a return rate of 5.0%. Ad_124 is fundable but not booked because its scope cap is already used by higher-ranked bookings. Putting actual SKU availability before the collection message can be tested to see if it improves performance while keeping the shipped creative using Coastal Collection open-ear earbuds."
+ },
+ "trace": {
+  "case_id": "case_610",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_610",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_610"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1369",
+      "scope_1370"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2359",
+      "delivery_2357",
+      "delivery_2358"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2359",
+      "delivery_2357",
+      "delivery_2358"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1369",
+      "scope_1370"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2359",
+      "delivery_2357",
+      "delivery_2358"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2359",
+      "delivery_2357",
+      "delivery_2358"
+     ],
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_126"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "creative_edit",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_123"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_124"
+    }
+   ],
+   "reasoning": "The user is asking which existing ad meets placement requirements and whether modifying the copy to include SKU availability would improve performance, while ensuring the creative features the Coastal Collection."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.56,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1622,
+    "output_tokens": 205,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.51,
+    "skipped_models": [],
+    "prompt_tokens": 5042,
+    "output_tokens": 407,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.41,
+    "skipped_models": [],
+    "prompt_tokens": 5112,
+    "output_tokens": 530,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 15.99,
+   "tools_s": 0.0,
+   "write_s": 1.52,
+   "total_s": 19.95
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1439,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.42
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 11776,
+    "output_tokens": 1142,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 19.95
+ }
+}

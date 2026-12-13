@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_226",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_433\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_433\"},\"spend_usd\":485.05,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":19.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_433\"},\"spend_usd\":485.05,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_226\",\"detail\":\"Campaign 17 budget $155.0 to optimize for attended eligible Kangoo E-Tech test drives with dealer no-show rate <= 18.0%\"},{\"source_id\":\"scope_433\",\"detail\":\"Greater London scope eligible with max spend $155.0\"},{\"source_id\":\"outcome-report_1994\",\"detail\":\"ad_76 achieved confirmed outcome cost of $5.71 in Greater London\"},{\"source_id\":\"secondary-report_1042\",\"detail\":\"ad_76 met secondary limit with dealer no-show rate of 16.0%\"},{\"source_id\":\"outcome-report_1992\",\"detail\":\"ad_75 outcome report in Greater London\"},{\"source_id\":\"secondary-report_1041\",\"detail\":\"ad_75 failed secondary limit with dealer no-show rate of 19.0%\"},{\"source_id\":\"ad_76\",\"detail\":\"Renault ad copy “Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault d…”, CTA “Book Now”, with linked creative.\"},{\"source_id\":\"delivery_974\",\"detail\":\"ad_75 ran in West Midlands on 2026-03-26: $606.30 spent, 83,970 impressions, 2,384 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_972\",\"detail\":\"ad_75 ran in Greater London on 2026-04-07: $485.05 spent, 49,040 impressions, 2,309 clicks.\"},{\"source_id\":\"delivery_973\",\"detail\":\"ad_76 ran in Greater London on 2026-04-07: $485.05 spent, 62,802 impressions, 2,166 clicks.\"}]",
+  "rationale": "Ad 76 earns the next $155. The baseline booking order allocates $155 to ad_76 in Greater London based on the lowest cost per outcome first rule, meeting the secondary limit at 16.0%. Ad 75 in Greater London is excluded for failing the secondary limit at 19.0%. Every bookable option is at a scope cap of $155.0, leaving no room for extra budget."
+ },
+ "trace": {
+  "case_id": "case_226",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_226",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_226"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_433",
+      "scope_434"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_974",
+      "delivery_972",
+      "delivery_973"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_974",
+      "delivery_972",
+      "delivery_973"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_433",
+      "scope_434"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_974",
+      "delivery_972",
+      "delivery_973"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_974",
+      "delivery_972",
+      "delivery_973"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17",
+     "as_of": "2026-04-26"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should be allocated the next $155 of budget based on the primary objective of cost per attended eligible test drive, while respecting the 18% cap on the dealer no-show rate."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 43.73,
+    "skipped_models": [],
+    "prompt_tokens": 1433,
+    "output_tokens": 140,
+    "thinking_tokens": 682
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.46,
+    "skipped_models": [],
+    "prompt_tokens": 3922,
+    "output_tokens": 379,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 70.9,
+   "tools_s": 0.0,
+   "write_s": 1.48,
+   "total_s": 72.41
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1225,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5355,
+    "output_tokens": 519,
+    "thinking_tokens": 682
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 72.41
+ }
+}

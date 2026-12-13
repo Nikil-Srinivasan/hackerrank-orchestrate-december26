@@ -1,0 +1,262 @@
+{
+ "row": {
+  "case_id": "case_376",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1263\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1263\"},\"spend_usd\":362.2,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1263\"},\"spend_usd\":362.2,\"qualifying_outcomes\":46,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_205\",\"element\":\"video segment\",\"reference\":\"00:24.433–00:25.8\",\"proposed_change\":\"Move the segment showing the completed test-mode checkout to the beginning of the video.\",\"reason\":\"This segment achieved the highest engagement with 0.52 CTA clicks per 100 playbacks, suggesting it is the most effective driver for the qualifying event.\",\"source_id\":\"video-segment_584\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_376\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"Ad_205 (arm_02) outperformed ad_204 (arm_01) with a cost per outcome of $7.87 versus $10.65. Both arms met the secondary misrouting limit of 2.0% with 0.0% rates.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current video\",\"checkout-first video\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"audience\",\"placement\",\"copy\",\"CTA\",\"offer\",\"destination\"],\"decision_rule\":\"Switch to the checkout-first edit if it lowers the cost per first completed test-mode checkout while maintaining a live-mode misrouting rate of <= 2.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_376\",\"detail\":\"Objective is cost_per_outcome for first_completed_assigned_test_mode_checkout with $140 budget.\"},{\"source_id\":\"scope_1263\",\"detail\":\"US Eastern placement is eligible and capped at $140.\"},{\"source_id\":\"video-segment_584\",\"detail\":\"Ad_205 segment 00:24.433–00:25.8 had 0.52 CTA clicks per 100 playbacks.\"},{\"source_id\":\"ab-test_376\",\"detail\":\"Ad_205 cost $7.87 per outcome; ad_204 cost $10.65 per outcome.\"},{\"source_id\":\"outcome-report_5243\",\"detail\":\"ab-test_376 arm_01 (ad_204) outcomes: 34 outcomes on $362.20 spend.\"},{\"source_id\":\"secondary-report_2243\",\"detail\":\"ab-test_376 arm_01 (ad_204) secondary metric: 0 of 275 (0.0%), confirmed.\"},{\"source_id\":\"outcome-report_5242\",\"detail\":\"ab-test_376 arm_02 (ad_205) outcomes: 46 outcomes on $362.20 spend.\"},{\"source_id\":\"secondary-report_2242\",\"detail\":\"ab-test_376 arm_02 (ad_205) secondary metric: 0 of 220 (0.0%), confirmed.\"},{\"source_id\":\"ad-limit_843\",\"detail\":\"ad_205 in US Eastern capped at $140.\"},{\"source_id\":\"ad-limit_844\",\"detail\":\"ad_204 in US Eastern capped at $140 from 2026-10-22: Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot n\"},{\"source_id\":\"ad_205\",\"detail\":\"Stripe ad copy “Use the assigned Stripe Payment Link to complete a test-mode checkout.”, CTA “Sign Up”, with linked creative.\"},{\"source_id\":\"delivery_2214\",\"detail\":\"ad_178 ran in US Pacific on 2026-09-25: $419.70 spent, 21,550 impressions, 1,025 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2213\",\"detail\":\"ad_204 ran in US Eastern on 2026-10-09: $362.20 spent, 23,628 impressions, 520 clicks.\"},{\"source_id\":\"delivery_2212\",\"detail\":\"ad_205 ran in US Eastern on 2026-10-09: $362.20 spent, 28,350 impressions, 525 clicks.\"}]",
+  "rationale": "Ad_205 is the approved version as it achieved a lower cost per outcome of $7.87 compared to $10.65 for ad_204. The baseline allocation books $140 to ad_205 in US Eastern, which exhausts the scope cap. No further budget is available for reallocation as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_376",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_376",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_376"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1263",
+      "scope_1264"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2214",
+      "delivery_2212",
+      "delivery_2213"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2214",
+      "delivery_2212",
+      "delivery_2213"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1263",
+      "scope_1264"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2214",
+      "delivery_2212",
+      "delivery_2213"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2214",
+      "delivery_2212",
+      "delivery_2213"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_23",
+     "as_of": "2026-10-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_178"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_204"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_205"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_204"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_205"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_204"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_204"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-10-26",
+   "question_asks": [
+    "ab_finding",
+    "propose_test",
+    "creative_edit",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_204"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_205"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_204"
+    }
+   ],
+   "reasoning": "The user wants to compare video performance for existing ads, identify specific creative elements to justify a rollout decision, and propose a follow-up A/B test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.09,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1620,
+    "output_tokens": 254,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.82,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 6095,
+    "output_tokens": 822,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 80.94,
+   "tools_s": 0.01,
+   "write_s": 3.83,
+   "total_s": 84.82
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1390,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7715,
+    "output_tokens": 1076,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 84.82
+ }
+}

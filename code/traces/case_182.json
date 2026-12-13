@@ -1,0 +1,208 @@
+{
+ "row": {
+  "case_id": "case_182",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_307\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_308\"},\"allocation_usd\":73}]",
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_307\"},\"spend_usd\":102.0,\"qualifying_outcomes\":25,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_307\"},\"spend_usd\":102.0,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":23.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_308\"},\"spend_usd\":102.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"copy\",\"reference\":\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\"proposed_change\":\"Introduce a concrete cost-ownership example to make the offer clearer for finance teams.\",\"reason\":\"Tests whether a concrete cost-ownership example improves clarity and qualified demo attendance.\",\"source_id\":\"ad_54\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"concrete cost-ownership example copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Northeast audience\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the concrete cost-ownership example lowers cost per attended qualified token spend demo and the qualified demo no-show rate stays at or below 20.0% after both arms settle.\",\"estimated_cost_usd\":60,\"available_for_test_usd\":63,\"fits_budget\":true}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_182\",\"detail\":\"Ramp wants more qualified demo attendees from finance teams with a $196.0 budget\"},{\"source_id\":\"scope_307\",\"detail\":\"Northeast scope eligible with $98.0 max spend\"},{\"source_id\":\"scope_308\",\"detail\":\"West Coast scope eligible with $73.0 max spend\"},{\"source_id\":\"ad_54\",\"detail\":\"ad_54 in Northeast\"},{\"source_id\":\"ad_55\",\"detail\":\"ad_55 in West Coast\"},{\"source_id\":\"ad-limit_40\",\"detail\":\"ad_54 in Northeast capped at $60.\"},{\"source_id\":\"delivery_780\",\"detail\":\"ad_54 ran in Northeast on 2026-01-02: $102 spent, 7,730 impressions, 218 clicks.\"},{\"source_id\":\"outcome-report_1559\",\"detail\":\"ad_54 in Northeast: 25 attended_qualified_token_spend_demo on $102 spend.\"},{\"source_id\":\"secondary-report_849\",\"detail\":\"ad_54 in Northeast: qualified_demo_no_show_rate 9 of 52 (17.31%) over 5 days, meets the <= 20% limit.\"},{\"source_id\":\"delivery_782\",\"detail\":\"ad_55 ran in Northeast on 2026-01-02: $102 spent, 8,550 impressions, 296 clicks.\"},{\"source_id\":\"outcome-report_1563\",\"detail\":\"ad_55 in Northeast: 32 attended_qualified_token_spend_demo on $102 spend.\"},{\"source_id\":\"secondary-report_851\",\"detail\":\"ad_55 in Northeast: qualified_demo_no_show_rate 14 of 60 (23.33%) over 5 days, misses the <= 20% limit.\"},{\"source_id\":\"delivery_781\",\"detail\":\"ad_55 ran in West Coast on 2026-01-02: $102 spent, 8,140 impressions, 257 clicks.\"},{\"source_id\":\"outcome-report_1561\",\"detail\":\"ad_55 in West Coast: 20 attended_qualified_token_spend_demo on $102 spend.\"},{\"source_id\":\"secondary-report_850\",\"detail\":\"ad_55 in West Coast: qualified_demo_no_show_rate 9 of 50 (18.0%) over 5 days, meets the <= 20% limit.\"}]",
+  "rationale": "Allocate $60 to ad_54 in Northeast (limited by ad limit ad-limit_40) and $73 to ad_55 in West Coast (limited by scope cap $73), ranked by lowest cost per outcome first. Unallocated budget is $63.0, and every bookable option is at a cap so extra budget cannot go anywhere. The $63.0 balance supports the proposed test slot in Northeast since it exceeds the required $24 media per arm plus $12 setup fee."
+ },
+ "trace": {
+  "case_id": "case_182",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_182",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_182"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_307",
+      "scope_308"
+     ],
+     "as_of": "2026-01-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_780",
+      "delivery_781",
+      "delivery_782"
+     ],
+     "as_of": "2026-01-13"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_780",
+      "delivery_781",
+      "delivery_782"
+     ],
+     "as_of": "2026-01-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_307",
+      "scope_308"
+     ],
+     "as_of": "2026-01-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_780",
+      "delivery_781",
+      "delivery_782"
+     ],
+     "as_of": "2026-01-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_780",
+      "delivery_781",
+      "delivery_782"
+     ],
+     "as_of": "2026-01-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 24.0,
+    "total_usd": null,
+    "n_arms": null,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": 12.0,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate budget to existing rollout placements in the Northeast and West Coast and propose a new A/B test in the Northeast to determine if a concrete cost-ownership example improves the offer's clarity and demo attendance."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 50.9,
+    "skipped_models": [],
+    "prompt_tokens": 1537,
+    "output_tokens": 199,
+    "thinking_tokens": 1057
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.77,
+    "skipped_models": [],
+    "prompt_tokens": 4314,
+    "output_tokens": 481,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 50.91,
+   "tools_s": 0.0,
+   "write_s": 1.78,
+   "total_s": 52.73
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1362,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5851,
+    "output_tokens": 680,
+    "thinking_tokens": 1057
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 52.73
+ }
+}

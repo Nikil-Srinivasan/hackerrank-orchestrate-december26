@@ -1,0 +1,247 @@
+{
+ "row": {
+  "case_id": "case_350",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1249\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1249\"},\"spend_usd\":960.57,\"qualifying_outcomes\":273,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1249\"},\"spend_usd\":960.57,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_82\",\"element\":\"copy\",\"reference\":\"Restock the pantry with your first Amazon Grocery order. See which grocery staples are available for delivery where you live.\",\"proposed_change\":\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\"reason\":\"Ad_81 is currently outperforming ad_82 in cost per outcome ($3.52 vs $4.35). We should test the copy from the higher-performing ad on ad_82 to see if it improves efficiency.\",\"source_id\":\"ad_81\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original ad_82 copy\",\"ad_81 copy on ad_82\"],\"varied\":[\"copy\"],\"held_fixed\":[\"scope_1249\",\"CTA\",\"media\"],\"decision_rule\":\"Switch to the new copy if it lowers the cost per fulfilled first grocery order while maintaining a substitution rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_350\",\"detail\":\"Budget of $160 for fulfilled first grocery orders with a 10% substitution rate limit.\"},{\"source_id\":\"delivery_2195\",\"detail\":\"Reference extract for benchmarking.\"},{\"source_id\":\"scope_1249\",\"detail\":\"Eligible scope in Atlanta with a $160 cap.\"},{\"source_id\":\"outcome-report_4606\",\"detail\":\"Ad_81 cost per outcome $3.52.\"},{\"source_id\":\"outcome-report_4608\",\"detail\":\"Ad_82 cost per outcome $4.35.\"},{\"source_id\":\"ad_81\",\"detail\":\"Amazon ad copy “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery f…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_82\",\"detail\":\"Amazon ad copy “Restock the pantry with your first Amazon Grocery order. See which grocery staples are ava…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2194\",\"detail\":\"ad_82 ran in Chicago on 2026-05-27: $1,131.26 spent, 105,460 impressions, 4,433 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2192\",\"detail\":\"ad_81 ran in Atlanta on 2026-06-24: $960.57 spent, 88,153 impressions, 2,093 clicks.\"},{\"source_id\":\"secondary-report_2227\",\"detail\":\"ad_81 in Atlanta: substitution_rate 26 of 416 (6.25%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2193\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-24: $960.57 spent, 65,677 impressions, 2,126 clicks.\"},{\"source_id\":\"secondary-report_2228\",\"detail\":\"ad_82 in Atlanta: substitution_rate 65 of 819 (7.94%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The past campaign report (delivery_2195) serves as a useful benchmark, but current performance in scope_1249 shows ad_81 is more efficient than ad_82. We have allocated the full $160 budget to ad_81 in Atlanta, as it is the lowest-cost option and the scope is at its cap. No further budget is available for other options."
+ },
+ "trace": {
+  "case_id": "case_350",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_350",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_350"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1248",
+      "scope_1249",
+      "scope_1250"
+     ],
+     "as_of": "2026-07-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2194",
+      "delivery_2195",
+      "delivery_2192",
+      "delivery_2193"
+     ],
+     "as_of": "2026-07-05"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2194",
+      "delivery_2195",
+      "delivery_2192",
+      "delivery_2193"
+     ],
+     "as_of": "2026-07-05"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1248",
+      "scope_1249",
+      "scope_1250"
+     ],
+     "as_of": "2026-07-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2194",
+      "delivery_2195",
+      "delivery_2192",
+      "delivery_2193"
+     ],
+     "as_of": "2026-07-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2194",
+      "delivery_2195",
+      "delivery_2192",
+      "delivery_2193"
+     ],
+     "as_of": "2026-07-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_18",
+     "as_of": "2026-07-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_81"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_82"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_18"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to determine if a past campaign report (delivery_2195) provides a usable benchmark and is asking for a budget allocation recommendation for fulfilled first grocery orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 51.73,
+    "skipped_models": [],
+    "prompt_tokens": 1473,
+    "output_tokens": 158,
+    "thinking_tokens": 1101
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.0,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4192,
+    "output_tokens": 459,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.72,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4262,
+    "output_tokens": 633,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 59.95,
+   "tools_s": 0.0,
+   "write_s": 2.01,
+   "total_s": 64.71
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1260,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.73
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9927,
+    "output_tokens": 1250,
+    "thinking_tokens": 1101
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 64.71
+ }
+}

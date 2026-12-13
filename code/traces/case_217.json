@@ -1,0 +1,224 @@
+{
+ "row": {
+  "case_id": "case_217",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"spend_usd\":516.88,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1172\"},\"spend_usd\":516.88,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_217\",\"detail\":\"Evaluate benchmark from delivery_2089 and allocate $120 budget for verified first sandbox campaign publications.\"},{\"source_id\":\"scope_1172\",\"detail\":\"Eligible scope in Texas with a $120.0 max spend USD cap.\"},{\"source_id\":\"outcome-report_4383\",\"detail\":\"Texas qualifying outcome report for ad_131 showing cost per outcome of $7.18.\"},{\"source_id\":\"secondary-report_2137\",\"detail\":\"Texas secondary failure rate report for ad_131 showing 8.33% over 3 days.\"},{\"source_id\":\"delivery_2089\",\"detail\":\"Reference extract delivery_2089 for past campaign review.\"},{\"source_id\":\"ad_131\",\"detail\":\"LinkedIn ad copy “New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign fro…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_2088\",\"detail\":\"ad_132 ran in New York on 2026-07-21: $608.76 spent, 43,215 impressions, 998 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2086\",\"detail\":\"ad_131 ran in Texas on 2026-08-18: $516.88 spent, 41,460 impressions, 576 clicks.\"},{\"source_id\":\"delivery_2087\",\"detail\":\"ad_132 ran in Texas on 2026-08-18: $516.88 spent, 31,623 impressions, 743 clicks.\"},{\"source_id\":\"outcome-report_4385\",\"detail\":\"ad_132 in Texas: 56 verified_first_sandbox_campaign_published on $516.88 spend.\"},{\"source_id\":\"secondary-report_2138\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 16 of 208 (7.69%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Past campaign reports like delivery_2089 do not provide a directly usable cost benchmark because they lack verified outcome data under the current scope eligibility rules. Book ad_131 in scope_1172 (Texas) for $120, capped by the $120 scope cap, ranking lowest cost per outcome first at $7.18 with an 8.33% failure rate. Every bookable option is at its cap, so extra budget cannot be allocated elsewhere."
+ },
+ "trace": {
+  "case_id": "case_217",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_217",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_217"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1171",
+      "scope_1172",
+      "scope_1173"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2088",
+      "delivery_2089",
+      "delivery_2086",
+      "delivery_2087"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2088",
+      "delivery_2089",
+      "delivery_2086",
+      "delivery_2087"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1171",
+      "scope_1172",
+      "scope_1173"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2088",
+      "delivery_2089",
+      "delivery_2086",
+      "delivery_2087"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2088",
+      "delivery_2089",
+      "delivery_2086",
+      "delivery_2087"
+     ],
+     "as_of": "2026-08-29"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-29"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking to evaluate if a past campaign report serves as a valid benchmark and to determine the optimal spending allocation for verified first sandbox campaign publications based on the provided reference delivery data."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.34,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1488,
+    "output_tokens": 160,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.56,
+    "skipped_models": [],
+    "prompt_tokens": 4225,
+    "output_tokens": 319,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 37.15,
+   "tools_s": 0.0,
+   "write_s": 1.57,
+   "total_s": 38.73
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1273,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5713,
+    "output_tokens": 479,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 38.73
+ }
+}

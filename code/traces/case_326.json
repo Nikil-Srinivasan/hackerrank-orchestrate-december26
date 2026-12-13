@@ -1,0 +1,214 @@
+{
+ "row": {
+  "case_id": "case_326",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1240\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"copy\",\"reference\":\"Schedule a test post\\nOpen on the calendar\",\"proposed_change\":\"Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist\",\"reason\":\"To meet the placement review requirement, the creative must include both the scheduled-post preview wording and the scheduling checklist.\",\"source_id\":\"ad_61\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_326\",\"detail\":\"Placement approval requires the shipped creative to use scheduled-post preview wording with checklist.\"},{\"source_id\":\"scope_1240\",\"detail\":\"Eligible scope for US Eastern with $135.0 budget cap.\"},{\"source_id\":\"ad_61\",\"detail\":\"Existing ad containing the required preview wording and checklist.\"},{\"source_id\":\"ad_58\",\"detail\":\"Fanout ad copy “Schedule a test post\\nOpen on the calendar”, CTA “Schedule a test post”.\"},{\"source_id\":\"delivery_2183\",\"detail\":\"ad_59 ran in US Pacific on 2026-01-28: $228.54 spent, 26,205 impressions, 1,074 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2181\",\"detail\":\"ad_58 ran in US Eastern on 2026-02-11: $216.54 spent, 20,925 impressions, 419 clicks.\"},{\"source_id\":\"outcome-report_4582\",\"detail\":\"ad_58 in US Eastern: 45 first_confirmed_two_channel_cross_post on $216.54 spend.\"},{\"source_id\":\"secondary-report_2218\",\"detail\":\"ad_58 in US Eastern: two_channel_publication_failure_rate 18 of 186 (9.68%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_2182\",\"detail\":\"ad_61 ran in US Eastern on 2026-02-11: $216.54 spent, 23,223 impressions, 351 clicks.\"},{\"source_id\":\"outcome-report_4584\",\"detail\":\"ad_61 in US Eastern: 45 first_confirmed_two_channel_cross_post on $216.54 spend.\"},{\"source_id\":\"secondary-report_2219\",\"detail\":\"ad_61 in US Eastern: two_channel_publication_failure_rate 15 of 183 (8.2%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "Ad 58 is currently booked for $135 in the US Eastern scope, but it lacks the required preview wording and checklist. Ad 61 already contains the necessary elements and is fundable within the same scope. I recommend updating the copy of ad 58 to match the structure of ad 61 to ensure compliance with placement review standards. The scope is currently at its $135 cap, so no additional budget can be allocated."
+ },
+ "trace": {
+  "case_id": "case_326",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_326",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_326"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1240",
+      "scope_1241"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2183",
+      "delivery_2181",
+      "delivery_2182"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2183",
+      "delivery_2181",
+      "delivery_2182"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1240",
+      "scope_1241"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2183",
+      "delivery_2181",
+      "delivery_2182"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2183",
+      "delivery_2181",
+      "delivery_2182"
+     ],
+     "as_of": "2026-04-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_13",
+     "as_of": "2026-04-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_59"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_61"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify which fundable ad meets the placement review criteria (scheduled-post preview wording with checklist) and asks for guidance on the specific visible instructions for the creative."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 46.61,
+    "skipped_models": [],
+    "prompt_tokens": 1456,
+    "output_tokens": 136,
+    "thinking_tokens": 956
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.84,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3878,
+    "output_tokens": 374,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 65.93,
+   "tools_s": 0.0,
+   "write_s": 2.85,
+   "total_s": 68.81
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1273,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5334,
+    "output_tokens": 510,
+    "thinking_tokens": 956
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 68.81
+ }
+}

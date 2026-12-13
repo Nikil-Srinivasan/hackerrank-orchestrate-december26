@@ -1,0 +1,256 @@
+{
+ "row": {
+  "case_id": "case_541",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_250\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_250\"},\"spend_usd\":425.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_250\"},\"spend_usd\":255.5,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":11.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_252\"},\"spend_usd\":170.35,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":1.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_139\",\"element\":\"opening line\",\"proposed_change\":\"Verify the assigned workflow result before finishing the exercise. Try the release-notes workflow in the GitHub Copilot app.\",\"reference\":\"Try the release-notes workflow in the GitHub Copilot app.\",\"reason\":\"The experiment shows that adding the verification instruction to the opening line (as seen in ad_187) improved the cost per outcome to $3.55 compared to $6.55 for the incumbent, while maintaining a secondary failure rate of 10.48% which is within the 12% limit.\",\"source_id\":\"ab-test_541\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_541\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"offer\",\"CTA\",\"media\",\"body copy\",\"market\",\"channel\"],\"finding\":\"The new opening line (arm_02) improved cost per outcome to $3.55 (vs $6.55 for arm_01). Both arms met the secondary verification failure limit of 12.0% (10.48% for arm_02 vs 10.87% for arm_01).\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_541\",\"detail\":\"Northeast GitHub exercise cohort analysis.\"},{\"source_id\":\"ab-test_541\",\"detail\":\"Comparison of ad_139 and ad_187 performance.\"},{\"source_id\":\"outcome-report_1478\",\"detail\":\"Primary metric for ad_139: $6.55 cost per outcome.\"},{\"source_id\":\"outcome-report_1480\",\"detail\":\"Primary metric for ad_187: $8.52 cost per outcome (scope_250).\"},{\"source_id\":\"secondary-report_809\",\"detail\":\"ab-test_541 arm_01 (ad_139) secondary metric: 30 of 276 (10.87%), confirmed.\"},{\"source_id\":\"outcome-report_1482\",\"detail\":\"ab-test_541 arm_02 (ad_187) outcomes: 120 outcomes on $425.85 spend.\"},{\"source_id\":\"secondary-report_810\",\"detail\":\"ab-test_541 arm_02 (ad_187) secondary metric: 55 of 525 (10.48%), confirmed.\"},{\"source_id\":\"secondary-report_811\",\"detail\":\"ab-test_541 arm_02 (ad_187) secondary metric: 55 of 525 (10.48%), confirmed.\"},{\"source_id\":\"scope_250\",\"detail\":\"Eligible Northeast placement, spend cap $130.\"},{\"source_id\":\"ad_139\",\"detail\":\"GitHub ad copy “Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_714\",\"detail\":\"ad_140 ran in West Coast on 2026-10-27: $362.05 spent, 40,761 impressions, 1,704 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_713\",\"detail\":\"ad_187 ran in Northeast on 2026-10-27: $170.35 spent, 12,852 impressions, 726 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_711\",\"detail\":\"ad_139 ran in Northeast on 2026-10-27: $425.85 spent, 32,123 impressions, 1,000 clicks.\"},{\"source_id\":\"delivery_712\",\"detail\":\"ad_187 ran in Northeast on 2026-10-27: $255.50 spent, 19,271 impressions, 954 clicks.\"}]",
+  "rationale": "The opening-line experiment is conclusive: adding the verification instruction improves performance. We book ad_139 for $130 in the Northeast (scope_250) as it is the current baseline, but we recommend updating its copy to include the verification instruction tested in ad_187. The Northeast scope is at its $130 cap, so no further budget can be allocated."
+ },
+ "trace": {
+  "case_id": "case_541",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_541",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_30"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_541"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_250",
+      "scope_251",
+      "scope_252"
+     ],
+     "as_of": "2026-11-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_711",
+      "delivery_712",
+      "delivery_713",
+      "delivery_714"
+     ],
+     "as_of": "2026-11-14"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_711",
+      "delivery_712",
+      "delivery_713",
+      "delivery_714"
+     ],
+     "as_of": "2026-11-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_250",
+      "scope_251",
+      "scope_252"
+     ],
+     "as_of": "2026-11-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_711",
+      "delivery_712",
+      "delivery_713",
+      "delivery_714"
+     ],
+     "as_of": "2026-11-14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_711",
+      "delivery_712",
+      "delivery_713",
+      "delivery_714"
+     ],
+     "as_of": "2026-11-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_30",
+     "as_of": "2026-11-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_140"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_187"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_187"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_187"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_139"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_187"
+    }
+   ],
+   "reasoning": "The user wants to evaluate the performance of a previous opening-line experiment for the Northeast cohort and requires recommendations for creative adjustments based on the findings."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.85,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1557,
+    "output_tokens": 195,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.92,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5669,
+    "output_tokens": 675,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 30.04,
+   "tools_s": 0.01,
+   "write_s": 2.93,
+   "total_s": 33.0
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1351,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7226,
+    "output_tokens": 870,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 33.0
+ }
+}

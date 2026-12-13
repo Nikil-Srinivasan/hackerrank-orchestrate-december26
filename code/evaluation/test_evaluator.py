@@ -100,7 +100,15 @@ def fake_comparison():
     return "case_32", edit("case_32", "comparisons_json", f), "analyzed_comparisons"
 
 
-MUTATIONS = [overspend, ineligible_scope, future_evidence, wrong_cost_per_outcome, fake_comparison]
+def test_budget_contradiction():
+    """case_637: the test costs $50 with $30 available (fits_budget false); the rationale claims it fits."""
+    row = copy.deepcopy(ROWS["case_637"])
+    row["rationale"] += " The remaining budget fully supports the proposed test."
+    return "case_637", row, "test_budget_claims"
+
+
+MUTATIONS = [overspend, ineligible_scope, future_evidence, wrong_cost_per_outcome, fake_comparison,
+             test_budget_contradiction]
 
 
 def test_untouched_rows_do_not_fail():

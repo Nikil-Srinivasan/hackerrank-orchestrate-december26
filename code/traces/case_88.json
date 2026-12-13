@@ -148,8 +148,8 @@
    {
     "phase": "plan",
     "model": "gemma-4-31b-it",
-    "cached": false,
-    "latency_s": 37.74,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 1462,
     "output_tokens": 156,
@@ -158,8 +158,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 1.98,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 4104,
     "output_tokens": 609,
@@ -168,8 +168,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 1.82,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 4215,
     "output_tokens": 644,
@@ -181,10 +181,10 @@
   "errors": [],
   "timings": {
    "facts_s": 0.05,
-   "plan_s": 37.75,
+   "plan_s": 0.0,
    "tools_s": 0.0,
-   "write_s": 1.99,
-   "total_s": 41.61
+   "write_s": 0.01,
+   "total_s": 0.07
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1251,
@@ -195,27 +195,32 @@
    ],
    "after": [],
    "kept": "retry",
-   "latency_s": 1.83
+   "latency_s": 0.01
   },
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 3,
-    "prompt_tokens": 9781,
-    "output_tokens": 1409,
-    "thinking_tokens": 826
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
     "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 3,
+    "prompt_tokens": 9781,
+    "output_tokens": 1409,
+    "thinking_tokens": 826
    }
   },
   "models_used": [
    "gemini-3.5-flash-lite",
    "gemma-4-31b-it"
   ],
-  "wall_s": 41.61
+  "wall_s": 0.07,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

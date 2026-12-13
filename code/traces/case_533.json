@@ -1,0 +1,263 @@
+{
+ "row": {
+  "case_id": "case_533",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1442\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1443\"},\"allocation_usd\":90}]",
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1442\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":242,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_45\",\"scope\":{\"scope_id\":\"scope_1442\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":330,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":15.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1443\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"video opening\",\"reference\":\"00:12–00:13\",\"proposed_change\":\"Move the Galaxy Z Fold8 product display and 'Upgrade to a better phone, keep the group chats' audio to the 00:00–00:01 mark.\",\"reason\":\"The current opening focuses on the problem; moving the product and workflow benefit earlier tests if showing the solution immediately improves qualified order conversion.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_41\",\"ad_41 with workflow shown first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"California audience\",\"copy\",\"CTA\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per retained eligible Fold8 switcher order and the eligible Fold8 return rate remains at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_533\",\"detail\":\"Budget of $160 for retained eligible Fold8 switcher orders.\"},{\"source_id\":\"scope_1442\",\"detail\":\"California scope with ad_41 capped at $60.\"},{\"source_id\":\"scope_1443\",\"detail\":\"Texas scope with ad_42 capped at $90.\"},{\"source_id\":\"ad-limit_606\",\"detail\":\"Ad limit restricting ad_41 to $60.\"},{\"source_id\":\"ad-limit_607\",\"detail\":\"Ad limit restricting ad_42 to $90.\"},{\"source_id\":\"ad_41\",\"detail\":\"Samsung ad copy “Curious what happens to your group chats when you switch? See how conversations carry over…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_42\",\"detail\":\"Samsung ad copy “Share photos with your friends on different phones. See how Quick Share works on the Galax…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_2451\",\"detail\":\"ad_41 ran in California on 2026-03-13: $1,121.01 spent, 68,633 impressions, 1,185 clicks.\"},{\"source_id\":\"outcome-report_5138\",\"detail\":\"ad_41 in California: 242 retained_eligible_fold8_switcher_order on $1,121.01 spend.\"},{\"source_id\":\"secondary-report_2462\",\"detail\":\"ad_41 in California: eligible_fold8_return_rate 20 of 360 (5.56%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2453\",\"detail\":\"ad_45 ran in California on 2026-03-13: $1,121.01 spent, 92,332 impressions, 2,719 clicks.\"},{\"source_id\":\"outcome-report_5142\",\"detail\":\"ad_45 in California: 330 retained_eligible_fold8_switcher_order on $1,121.01 spend.\"},{\"source_id\":\"secondary-report_2464\",\"detail\":\"ad_45 in California: eligible_fold8_return_rate 105 of 700 (15.0%) over 7 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_2452\",\"detail\":\"ad_42 ran in Texas on 2026-03-13: $1,121.01 spent, 77,714 impressions, 1,950 clicks.\"},{\"source_id\":\"outcome-report_5140\",\"detail\":\"ad_42 in Texas: 165 retained_eligible_fold8_switcher_order on $1,121.01 spend.\"},{\"source_id\":\"secondary-report_2463\",\"detail\":\"ad_42 in Texas: eligible_fold8_return_rate 39 of 585 (6.67%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates $60 to ad_41 in California and $90 to ad_42 in Texas, totaling $150, based on the lowest cost per outcome. Both options are currently at their respective ad limits, leaving $10 unallocated with no further room for spend. The proposed creative comparison for ad_41 should not affect today's spend as the test is awaiting approval and the current booking is constrained by existing limits."
+ },
+ "trace": {
+  "case_id": "case_533",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_533",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_533"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1442",
+      "scope_1443"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2451",
+      "delivery_2452",
+      "delivery_2453"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2451",
+      "delivery_2452",
+      "delivery_2453"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1442",
+      "scope_1443"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2451",
+      "delivery_2452",
+      "delivery_2453"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2451",
+      "delivery_2452",
+      "delivery_2453"
+     ],
+     "as_of": "2026-03-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09",
+     "as_of": "2026-03-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_45"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_45"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_45"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_41"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_42"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_45"
+    }
+   ],
+   "reasoning": "The user wants to allocate $160 across two markets while evaluating if a creative change regarding workflow timing should be tested to improve switcher orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.0,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1638,
+    "output_tokens": 227,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.38,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 6428,
+    "output_tokens": 632,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 56.4,
+   "tools_s": 0.03,
+   "write_s": 2.39,
+   "total_s": 58.85
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1400,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 8066,
+    "output_tokens": 859,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 58.85
+ }
+}

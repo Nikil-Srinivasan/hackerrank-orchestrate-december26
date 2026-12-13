@@ -1,0 +1,220 @@
+{
+ "row": {
+  "case_id": "case_331",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1243\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1243\"},\"spend_usd\":778.61,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1243\"},\"spend_usd\":778.61,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"copy\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"proposed_change\":\"Get up to 35% off on your first order! Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\",\"reason\":\"Inspired by Meesho's ad_91, which highlights specific benefits like free delivery and easy returns to drive first-time app orders.\",\"source_id\":\"ad_91\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"benefit-focused copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Hyderabad audience\",\"CTA\",\"placement\",\"offer\"],\"decision_rule\":\"Switch if the new copy lowers cost per first paid delivered eligible app order while maintaining a first-order delivery failure rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_331\",\"detail\":\"Objective is cost per first paid delivered eligible app order with a 10% secondary limit on delivery failure rate.\"},{\"source_id\":\"scope_1243\",\"detail\":\"Hyderabad scope is eligible with a $120 max spend.\"},{\"source_id\":\"ad_91\",\"detail\":\"Meesho ad_91 copy highlights specific benefits that drove 44 orders in delivery_2187.\"},{\"source_id\":\"delivery_2184\",\"detail\":\"ad_85 in Hyderabad achieved a $5.30 cost per outcome.\"},{\"source_id\":\"ad_85\",\"detail\":\"Flipkart ad copy “New to Flipkart? Check the first-order offer in the app and shop styles that can be delive…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2186\",\"detail\":\"ad_86 ran in Pune on 2026-10-13: $917 spent, 159,549 impressions, 3,132 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_88\",\"detail\":\"Peer ad from Meesho, used as a benchmark only.\"},{\"source_id\":\"delivery_735\",\"detail\":\"Peer Meesho delivery in Pune (instagram_feed) on 2026-11-11: $424.88 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_734\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-12: $353.96 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_1984\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-10: $1,387.82 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2187\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-10: $438.52 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_737\",\"detail\":\"Peer Meesho delivery in Pune (instagram_feed) on 2026-11-10: $913.95 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_736\",\"detail\":\"Peer Meesho delivery in Hyderabad (facebook_feed) on 2026-11-12: $68 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"outcome-report_4588\",\"detail\":\"ad_85 in Hyderabad: 147 first_paid_delivered_eligible_app_order on $778.61 spend.\"},{\"source_id\":\"secondary-report_2221\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 14 of 224 (6.25%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2185\",\"detail\":\"ad_86 ran in Hyderabad on 2026-11-10: $778.61 spent, 98,899 impressions, 1,855 clicks.\"},{\"source_id\":\"outcome-report_4590\",\"detail\":\"ad_86 in Hyderabad: 119 first_paid_delivered_eligible_app_order on $778.61 spend.\"},{\"source_id\":\"secondary-report_2222\",\"detail\":\"ad_86 in Hyderabad: first_order_delivery_failure_rate 28 of 406 (6.9%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates the full $120 budget to ad_85 in Hyderabad, which is the most efficient option at $5.30 per outcome. No further budget is available as the scope is at its $120 cap. Meesho's ad_91 provides a strong benchmark for engagement; we recommend testing its benefit-focused copy structure in ad_85 to improve conversion."
+ },
+ "trace": {
+  "case_id": "case_331",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_331",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_331"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1243",
+      "scope_1244"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2186",
+      "delivery_2184",
+      "delivery_2185"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2186",
+      "delivery_2184",
+      "delivery_2185"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1243",
+      "scope_1244"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2186",
+      "delivery_2184",
+      "delivery_2185"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2186",
+      "delivery_2184",
+      "delivery_2185"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-21"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 2
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "peer_benchmark",
+    "new_creative"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for budget allocation advice, whether to use a competitor (Meesho) for a future test target, and a creative suggestion based on peer benchmarks."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 56.87,
+    "skipped_models": [],
+    "prompt_tokens": 1451,
+    "output_tokens": 169,
+    "thinking_tokens": 1107
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.21,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5298,
+    "output_tokens": 593,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 56.87,
+   "tools_s": 0.0,
+   "write_s": 2.21,
+   "total_s": 59.12
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1255,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6749,
+    "output_tokens": 762,
+    "thinking_tokens": 1107
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 59.12
+ }
+}

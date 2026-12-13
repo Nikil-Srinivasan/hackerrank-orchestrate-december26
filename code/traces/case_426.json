@@ -1,0 +1,232 @@
+{
+ "row": {
+  "case_id": "case_426",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_297\"},\"allocation_usd\":58},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_298\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": 46,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_297\"},\"spend_usd\":112.0,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_297\"},\"spend_usd\":112.0,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":10.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_298\"},\"spend_usd\":112.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"video opening\",\"reference\":\"00:01–00:05\",\"proposed_change\":\"Move the poster instructions to the start of the booth cut.\",\"reason\":\"The user requested moving instructions earlier to potentially improve results by the December 13 review.\",\"source_id\":\"ad_21\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current booth cut\",\"poster instructions first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Greater London audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per confirmed eligible gift claim and the rejected eligible area claim rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_426\",\"detail\":\"Review date is December 13. Current date is December 9.\"},{\"source_id\":\"ad-limit_25\",\"detail\":\"Allow two days after delivery for claims review. London talent clearance for new overlay begins 2026-12-11.\"},{\"source_id\":\"scope_297\",\"detail\":\"Greater London scope cap $76.0, ad_21 booked at $58.0.\"},{\"source_id\":\"scope_298\",\"detail\":\"Eligible West Midlands placement, spend cap $77.\"},{\"source_id\":\"ad_21\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_23\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_765\",\"detail\":\"ad_21 ran in Greater London on 2026-11-28: $112 spent, 6,010 impressions, 186 clicks.\"},{\"source_id\":\"outcome-report_1529\",\"detail\":\"ad_21 in Greater London: 24 confirmed_eligible_gift_claim on $112 spend.\"},{\"source_id\":\"secondary-report_834\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 3 of 51 (5.88%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_767\",\"detail\":\"ad_23 ran in Greater London on 2026-11-28: $112 spent, 6,830 impressions, 264 clicks.\"},{\"source_id\":\"outcome-report_1533\",\"detail\":\"ad_23 in Greater London: 31 confirmed_eligible_gift_claim on $112 spend.\"},{\"source_id\":\"secondary-report_836\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 6 of 59 (10.17%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_766\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-28: $112 spent, 6,420 impressions, 225 clicks.\"},{\"source_id\":\"outcome-report_1531\",\"detail\":\"ad_23 in West Midlands: 18 confirmed_eligible_gift_claim on $112 spend.\"},{\"source_id\":\"secondary-report_835\",\"detail\":\"ad_23 in West Midlands: rejected_eligible_area_claim_rate 3 of 48 (6.25%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The review date of December 13 is not feasible for a new result. With a start date of December 11 for the new overlay, adding full delivery days plus two days for the claims review pushes the result date beyond December 13. The baseline books ad_21 in Greater London for $58 and ad_23 in West Midlands for $77, ranking by lowest cost per outcome. No extra budget can be allocated as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_426",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_426",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_426"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_297",
+      "scope_298"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_765",
+      "delivery_766",
+      "delivery_767"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_765",
+      "delivery_766",
+      "delivery_767"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_297",
+      "scope_298"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_765",
+      "delivery_766",
+      "delivery_767"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_765",
+      "delivery_766",
+      "delivery_767"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-12-13",
+   "question_asks": [
+    "creative_edit",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_21"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_23"
+    }
+   ],
+   "reasoning": "The user is asking to move instructions earlier in the video creative (booth cut) and wants to know if the results of this change can be available by the review date of December 13."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 55.14,
+    "skipped_models": [],
+    "prompt_tokens": 1491,
+    "output_tokens": 211,
+    "thinking_tokens": 1033
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.63,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5246,
+    "output_tokens": 542,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 55.15,
+   "tools_s": 0.0,
+   "write_s": 2.64,
+   "total_s": 57.83
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1276,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6737,
+    "output_tokens": 753,
+    "thinking_tokens": 1033
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 57.83
+ }
+}

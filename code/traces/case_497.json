@@ -1,0 +1,233 @@
+{
+ "row": {
+  "case_id": "case_497",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_581\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_581\"},\"spend_usd\":680.48,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_581\"},\"spend_usd\":680.48,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_114\",\"element\":\"copy\",\"reference\":\"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\"proposed_change\":\"Start with the example brief and build a working version in Lovable. Verify your workflow and publish to get your project counted.\",\"reason\":\"The current copy for ad_114 is less direct about the verification requirement. Updating the copy to emphasize the verification step may improve the conversion rate to a verified first published working project.\",\"source_id\":\"ad_114\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"updated verification copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"scope_581\",\"ad_114\",\"media\"],\"decision_rule\":\"Switch to the updated copy if it lowers the cost per verified first published working project while maintaining a post-publish verification failure rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_497\",\"detail\":\"Budget of $145 to be allocated to the best performing creative for verified first published working projects.\"},{\"source_id\":\"scope_581\",\"detail\":\"Eligible scope in Northeast / US / linkedin_feed / iOS / en-US.\"},{\"source_id\":\"ad_113\",\"detail\":\"Current performance: $4.48 cost per outcome, 10.0% failure rate.\"},{\"source_id\":\"ad_114\",\"detail\":\"Current performance: $6.08 cost per outcome, 8.0% failure rate.\"},{\"source_id\":\"delivery_1200\",\"detail\":\"ad_113 ran in West Coast on 2025-09-13: $850.56 spent, 40,085 impressions, 1,025 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1198\",\"detail\":\"ad_113 ran in Northeast on 2025-09-25: $680.48 spent, 49,519 impressions, 1,382 clicks.\"},{\"source_id\":\"outcome-report_2506\",\"detail\":\"ad_113 in Northeast: 152 verified_first_published_working_project on $680.48 spend.\"},{\"source_id\":\"secondary-report_1267\",\"detail\":\"ad_113 in Northeast: post_publish_verification_failure_rate 80 of 800 (10.0%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1199\",\"detail\":\"ad_114 ran in Northeast on 2025-09-25: $680.48 spent, 41,851 impressions, 832 clicks.\"},{\"source_id\":\"outcome-report_2508\",\"detail\":\"ad_114 in Northeast: 112 verified_first_published_working_project on $680.48 spend.\"},{\"source_id\":\"secondary-report_1268\",\"detail\":\"ad_114 in Northeast: post_publish_verification_failure_rate 40 of 500 (8.0%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Ad_113 is currently the most efficient option with a cost per outcome of $4.48, meeting the 10% failure rate limit. It is allocated the full $145 budget. Ad_114 is also fundable but has a higher cost per outcome of $6.08; therefore, I am proposing a copy edit to ad_114 to improve its performance and test it against the original version."
+ },
+ "trace": {
+  "case_id": "case_497",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_497",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_497"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_581",
+      "scope_582"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1200",
+      "delivery_1198",
+      "delivery_1199"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1200",
+      "delivery_1198",
+      "delivery_1199"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_581",
+      "scope_582"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1200",
+      "delivery_1198",
+      "delivery_1199"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1200",
+      "delivery_1198",
+      "delivery_1199"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24",
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking to identify which creative should receive the next $145 of budget based on the current performance metrics and the specified constraints for verified project outcomes."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.25,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1402,
+    "output_tokens": 126,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.12,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3845,
+    "output_tokens": 528,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 7.08,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3915,
+    "output_tokens": 612,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 23.15,
+   "tools_s": 0.0,
+   "write_s": 2.14,
+   "total_s": 32.41
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1223,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 7.09
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9162,
+    "output_tokens": 1266,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 32.41
+ }
+}

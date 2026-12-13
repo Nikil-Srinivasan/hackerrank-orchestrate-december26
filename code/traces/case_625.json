@@ -1,0 +1,235 @@
+{
+ "row": {
+  "case_id": "case_625",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1375\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1375\"},\"spend_usd\":376.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1375\"},\"spend_usd\":376.3,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"artwork\",\"reference\":\"discover-kangoo-28046608111677272.jpg\",\"proposed_change\":\"Update artwork to display the exact E-Tech Electric trim in the image itself, ensuring the vehicle clearly shows electric badging or trim details rather than relying on a caption alone.\",\"reason\":\"Ad limit ad-limit_695 requires that this direct-booking flight using Book Now must show the exact E-Tech Electric trim in the artwork itself.\",\"source_id\":\"ad-limit_695\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_625\",\"detail\":\"Renault dealer-calendar placement in Greater London with $155 budget targeting attended eligible Kangoo E-Tech test drives.\"},{\"source_id\":\"scope_1375\",\"detail\":\"Greater London scope eligible with $155.0 max spend.\"},{\"source_id\":\"ad_75\",\"detail\":\"Eligible ad variant ad_75 with Learn More CTA and base copy.\"},{\"source_id\":\"ad_76\",\"detail\":\"Eligible ad variant ad_76 with Book Now CTA.\"},{\"source_id\":\"ad-limit_695\",\"detail\":\"Ad limit capping ad_75 at $155.0 with instructions on E-Tech Electric trim in artwork.\"},{\"source_id\":\"ad-limit_692\",\"detail\":\"Ad limit capping ad_76 at $128.0.\"},{\"source_id\":\"delivery_2368\",\"detail\":\"ad_169 ran in West Midlands on 2026-02-12: $425.55 spent, 45,290 impressions, 2,321 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2366\",\"detail\":\"ad_75 ran in Greater London on 2026-02-26: $376.30 spent, 41,323 impressions, 1,359 clicks.\"},{\"source_id\":\"outcome-report_4968\",\"detail\":\"ad_75 in Greater London: 60 attended_eligible_kangoo_e_tech_test_drive on $376.30 spend.\"},{\"source_id\":\"secondary-report_2377\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 35 of 250 (14.0%) over 3 days, meets the <= 18% limit.\"},{\"source_id\":\"delivery_2367\",\"detail\":\"ad_76 ran in Greater London on 2026-02-26: $376.30 spent, 45,207 impressions, 869 clicks.\"},{\"source_id\":\"outcome-report_4970\",\"detail\":\"ad_76 in Greater London: 60 attended_eligible_kangoo_e_tech_test_drive on $376.30 spend.\"},{\"source_id\":\"secondary-report_2378\",\"detail\":\"ad_76 in Greater London: dealer_no_show_rate 29 of 203 (14.29%) over 3 days, meets the <= 18% limit.\"}]",
+  "rationale": "Book ad_75 in Greater London for $155, ranked lowest cost per outcome first, hitting the scope cap of $155.0. Between the eligible units, ad_76 can be reserved because its artwork correctly features the Renault Kangoo E-Tech Electric van, whereas ad_75 requires an artwork update to show the exact E-Tech Electric trim in the image. Future dealer-calendar artwork must show the exact E-Tech Electric trim in the image itself while keeping the participating-dealer invitation."
+ },
+ "trace": {
+  "case_id": "case_625",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_625",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_625"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1375",
+      "scope_1376"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2368",
+      "delivery_2366",
+      "delivery_2367"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2368",
+      "delivery_2366",
+      "delivery_2367"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1375",
+      "scope_1376"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2368",
+      "delivery_2366",
+      "delivery_2367"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2368",
+      "delivery_2366",
+      "delivery_2367"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17",
+     "as_of": "2026-04-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_169"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_75"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_76"
+    }
+   ],
+   "reasoning": "The user wants to determine which of the two eligible ads in Greater London complies with the signed artwork conditions (specifically regarding the E-Tech Electric trim) to decide which one to reserve, and wants a recommendation for future artwork cues."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 50.86,
+    "skipped_models": [],
+    "prompt_tokens": 1795,
+    "output_tokens": 217,
+    "thinking_tokens": 1345
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.01,
+    "skipped_models": [],
+    "prompt_tokens": 5118,
+    "output_tokens": 581,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 57.9,
+   "tools_s": 0.0,
+   "write_s": 2.02,
+   "total_s": 59.95
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1567,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6913,
+    "output_tokens": 798,
+    "thinking_tokens": 1345
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 59.95
+ }
+}

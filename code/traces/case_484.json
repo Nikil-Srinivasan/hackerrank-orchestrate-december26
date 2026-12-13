@@ -1,0 +1,219 @@
+{
+ "row": {
+  "case_id": "case_484",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_957\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_957\"},\"spend_usd\":796.86,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_959\"},\"spend_usd\":796.86,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":3.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_484\",\"detail\":\"Objective is cost per eligible attributed first app open with a 5% rejection rate limit.\"},{\"source_id\":\"scope_957\",\"detail\":\"Scope 957 (designated area A, iOS) has a cost per outcome of $5.21 and is at its $140 cap.\"},{\"source_id\":\"scope_959\",\"detail\":\"Scope 959 (designated area B, Android) has a cost per outcome of $7.38 and $140 of remaining room.\"},{\"source_id\":\"ad_63\",\"detail\":\"DraftKings ad copy “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app a…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1776\",\"detail\":\"ad_63 ran in designated area A on 2026-08-31: $796.86 spent, 71,168 impressions, 1,601 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1778\",\"detail\":\"ad_64 ran in designated area B on 2026-08-31: $796.86 spent, 51,088 impressions, 1,394 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1775\",\"detail\":\"ad_63 ran in designated area A on 2026-08-31: $796.86 spent, 79,465 impressions, 3,284 clicks.\"},{\"source_id\":\"outcome-report_3730\",\"detail\":\"ad_63 in designated area A: 153 eligible_attributed_first_app_open on $796.86 spend.\"},{\"source_id\":\"secondary-report_1844\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 36 of 1350 (2.67%) over 3 days, meets the <= 5% limit.\"},{\"source_id\":\"delivery_1777\",\"detail\":\"ad_64 ran in designated area B on 2026-08-31: $796.86 spent, 64,209 impressions, 2,422 clicks.\"},{\"source_id\":\"outcome-report_3734\",\"detail\":\"ad_64 in designated area B: 108 eligible_attributed_first_app_open on $796.86 spend.\"},{\"source_id\":\"secondary-report_1846\",\"detail\":\"ad_64 in designated area B: install_eligibility_rejection_rate 35 of 1141 (3.07%) over 3 days, meets the <= 5% limit.\"}]",
+  "rationale": "The next spend should be allocated to ad_64 in scope_959 (designated area B, Android), as it is the only remaining fundable option with room. The most relevant breakdown is the OS (iOS vs. Android) and region, as these define the eligibility and efficiency of the delivery. Scope 957 is currently at its $140 cap, preventing further investment there despite its lower cost per outcome of $5.21 compared to $7.38 in scope 959."
+ },
+ "trace": {
+  "case_id": "case_484",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_484",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_484"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_957",
+      "scope_958",
+      "scope_959",
+      "scope_960"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1775",
+      "delivery_1776",
+      "delivery_1777",
+      "delivery_1778"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1775",
+      "delivery_1776",
+      "delivery_1777",
+      "delivery_1778"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_957",
+      "scope_958",
+      "scope_959",
+      "scope_960"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1775",
+      "delivery_1776",
+      "delivery_1777",
+      "delivery_1778"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1775",
+      "delivery_1776",
+      "delivery_1777",
+      "delivery_1778"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for an allocation recommendation for the next spend based on efficiency metrics for eligible first app opens and requires an explanation of which breakdown (e.g., region, OS) is most relevant."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.23,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1504,
+    "output_tokens": 141,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.97,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4313,
+    "output_tokens": 314,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 16.8,
+   "tools_s": 0.0,
+   "write_s": 1.98,
+   "total_s": 18.8
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1274,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5817,
+    "output_tokens": 455,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 18.8
+ }
+}

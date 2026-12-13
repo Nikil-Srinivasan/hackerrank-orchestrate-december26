@@ -1,0 +1,218 @@
+{
+ "row": {
+  "case_id": "case_210",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_427\"},\"allocation_usd\":62}]",
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_427\"},\"spend_usd\":587.85,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_427\"},\"spend_usd\":698.05,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"spoken opening\",\"reference\":\"00:00–00:27\",\"proposed_change\":\"Revise the video opening to lead directly with reviewing agent demos rather than diffs.\",\"reason\":\"The current cohort for ad_135 in scope_427 has a settled count of zero outcomes, so recommend a follow-up creative test for ad_135 only if the current cohort has a settled count of zero.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_135\",\"revised ad_135 opening\"],\"varied\":[\"opening scene focusing on demo reviews\"],\"held_fixed\":[\"Northeast audience\",\"CTA\",\"media format\",\"placement\"],\"decision_rule\":\"Commit to ad_136 for now and keep ad_135 pending until outcome report_1975 settles on 2026-10-10. Switch to the revised ad_135 creative if it lowers cost per outcome and the first exercise test failure rate stays at or below 12.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_210\",\"detail\":\"Client asks whether to revise the next creative after a disappointing launch for first submitted reviews of passing agent changes.\"},{\"source_id\":\"scope_427\",\"detail\":\"Northeast / US / youtube_in_feed / Windows / en-US eligible scope.\"},{\"source_id\":\"ad-limit_90\",\"detail\":\"Ad limit ad-limit_90 capping ad_136 at $62.\"},{\"source_id\":\"ad_136\",\"detail\":\"Cursor ad copy “Try Cursor on the starter repository. Check that the assigned change passes the exercise t…”, CTA “Sign Up”, with linked creative.\"},{\"source_id\":\"ad_135\",\"detail\":\"Cursor ad copy “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’…”, CTA “Open the starter exercise”, with linked creative.\"},{\"source_id\":\"delivery_966\",\"detail\":\"ad_135 ran in West Coast on 2026-09-15: $293.90 spent, 30,772 impressions, 727 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_964\",\"detail\":\"ad_135 ran in Northeast on 2026-09-24: $587.85 spent, 43,184 impressions, 1,337 clicks.\"},{\"source_id\":\"outcome-report_1975\",\"detail\":\"ad_135 in Northeast: first_submitted_review_of_passing_agent_change pending at the cutoff, settles 2026-10-10.\"},{\"source_id\":\"secondary-report_1033\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 65 of 640 (10.16%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_965\",\"detail\":\"ad_136 ran in Northeast on 2026-09-24: $698.05 spent, 41,566 impressions, 1,361 clicks.\"},{\"source_id\":\"outcome-report_1974\",\"detail\":\"ad_136 in Northeast: 55 first_submitted_review_of_passing_agent_change on $698.05 spend.\"},{\"source_id\":\"secondary-report_1034\",\"detail\":\"ad_136 in Northeast: first_exercise_test_failure_rate 45 of 430 (10.47%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "Book ad_136 in the Northeast for $62, limited by ad limit ad-limit_90 ($62). We can commit $62 to ad_136 now, leaving $63 unallocated with no further room since every bookable option is at a cap. Ad_135 is currently pending (settling 2026-10-10) with 0 outcomes, so we recommend a follow-up creative test for ad_135 since the current cohort has a settled count of zero."
+ },
+ "trace": {
+  "case_id": "case_210",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_210",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_210"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_427",
+      "scope_428"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_966",
+      "delivery_964",
+      "delivery_965"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_966",
+      "delivery_964",
+      "delivery_965"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_427",
+      "scope_428"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_966",
+      "delivery_964",
+      "delivery_965"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_966",
+      "delivery_964",
+      "delivery_965"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_135"
+    }
+   ],
+   "reasoning": "The client is asking for the current budget commitment and whether to revise the creative or initiate a follow-up test for ad_135 based on the outcome count."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 47.28,
+    "skipped_models": [],
+    "prompt_tokens": 1497,
+    "output_tokens": 175,
+    "thinking_tokens": 684
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.12,
+    "skipped_models": [],
+    "prompt_tokens": 4345,
+    "output_tokens": 689,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [
+   "inspect_creative:ad_135"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 59.16,
+   "tools_s": 0.0,
+   "write_s": 2.13,
+   "total_s": 61.31
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1302,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5842,
+    "output_tokens": 864,
+    "thinking_tokens": 684
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 61.31
+ }
+}

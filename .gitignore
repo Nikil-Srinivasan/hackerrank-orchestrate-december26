@@ -7,3 +7,4 @@ agent-trace/
 /output.csv
 code/cache/
 /agent_v1_snapshot/
+/submission-stage/

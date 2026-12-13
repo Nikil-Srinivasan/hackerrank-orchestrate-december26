@@ -1,0 +1,326 @@
+{
+ "row": {
+  "case_id": "case_282",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_471\"},\"allocation_usd\":150.0}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_471\"},\"spend_usd\":904.12,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"net_value\",\"value\":21.2,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_471\"},\"spend_usd\":904.12,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"net_value\",\"value\":68.75,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_282\",\"detail\":\"Mumbai asks which DailyObjects ad supports the stronger net contribution after offer credits and media, comparing two signed reservations with the return ceiling.\"},{\"source_id\":\"scope_471\",\"detail\":\"Mumbai eligible scope with max spend $150.0.\"},{\"source_id\":\"ad-limit_746\",\"detail\":\"Signed account finance terms for ad_33 full $150 booking with $6.00 contribution per qualifying order.\"},{\"source_id\":\"ad-limit_748\",\"detail\":\"Signed account finance terms for ad_34 full $150 booking with $9.40 contribution per qualifying order.\"},{\"source_id\":\"outcome-report_2130\",\"detail\":\"Projected net value of $21.20 for ad_33 in Mumbai.\"},{\"source_id\":\"outcome-report_2132\",\"detail\":\"Projected net value of $68.75 for ad_34 in Mumbai.\"},{\"source_id\":\"secondary-report_1100\",\"detail\":\"ad_33 secondary eligible case return rate of 7.63% meets the limit.\"},{\"source_id\":\"secondary-report_1101\",\"detail\":\"ad_34 secondary eligible case return rate of 7.25% meets the limit.\"},{\"source_id\":\"ad_34\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"delivery_1033\",\"detail\":\"ad_33 ran in Dubai on 2026-05-04: $904.12 spent, 79,102 impressions, 3,337 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1031\",\"detail\":\"ad_33 ran in Mumbai on 2026-05-04: $904.12 spent, 119,743 impressions, 2,400 clicks.\"},{\"source_id\":\"delivery_1032\",\"detail\":\"ad_34 ran in Mumbai on 2026-05-04: $904.12 spent, 128,939 impressions, 4,128 clicks.\"}]",
+  "rationale": "Ad_34 supports the stronger net contribution, yielding $68.75 in projected net value compared to $21.20 for ad_33. The baseline booking order allocates the full $150.00 budget to ad_34 in Mumbai (scope_471) under ad limit ad-limit_748, as it ranks higher in net value per dollar ($0.46 versus $0.14) while both meet the 10.0% secondary return rate limit. Every bookable option in Mumbai is at its cap."
+ },
+ "trace": {
+  "case_id": "case_282",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_282",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_282"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_471",
+      "scope_472"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1031",
+      "delivery_1032",
+      "delivery_1033"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1031",
+      "delivery_1032",
+      "delivery_1033"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_471",
+      "scope_472"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1031",
+      "delivery_1032",
+      "delivery_1033"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1031",
+      "delivery_1032",
+      "delivery_1033"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_282",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_282"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_471",
+      "scope_472"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1031",
+      "delivery_1032",
+      "delivery_1033"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1031",
+      "delivery_1032",
+      "delivery_1033"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_471",
+      "scope_472"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1031",
+      "delivery_1032",
+      "delivery_1033"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1031",
+      "delivery_1032",
+      "delivery_1033"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {
+    "ad_33": 6.0,
+    "ad_34": 9.4
+   },
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "fixed_blocks",
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to compare two full-budget reservations for Mumbai to determine which ad provides the highest positive net contribution, projecting outcomes from historical data."
+  },
+  "overrides": {
+   "unit_values": {
+    "ad_33": 6.0,
+    "ad_34": 9.4
+   },
+   "booking_mode": "fixed_blocks"
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1803,
+    "output_tokens": 167,
+    "thinking_tokens": 1010
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.0,
+    "skipped_models": [],
+    "prompt_tokens": 5188,
+    "output_tokens": 560,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 2.02,
+   "total_s": 2.08
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1641,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 5188,
+    "output_tokens": 560,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1803,
+    "output_tokens": 167,
+    "thinking_tokens": 1010
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 2.08
+ }
+}

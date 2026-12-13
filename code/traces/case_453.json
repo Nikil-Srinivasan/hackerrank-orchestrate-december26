@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_453",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_558\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_558\"},\"spend_usd\":652.8,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":11.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_558\"},\"spend_usd\":652.8,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_98\",\"element\":\"copy\",\"reference\":\"Shopping PUMA on your phone? Open the app to browse what’s available and place your first app order.\",\"proposed_change\":\"Shopping PUMA on your phone? Open the app for exclusive early-access drops and place your first order.\",\"reason\":\"The current ad is the only fundable option in Colorado, but its cost per outcome is $5.10. Testing a more benefit-driven hook may improve conversion efficiency while maintaining the 8.0% uninstall rate.\",\"source_id\":\"ad_98\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"early-access hook\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Colorado audience\",\"CTA\",\"placement\"],\"decision_rule\":\"Switch to the new copy if it lowers the cost per fulfilled first app order while keeping the seven-day uninstall rate at or below 10%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_453\",\"detail\":\"Budget of $130 for fulfilled first app orders with a 10% uninstall cap.\"},{\"source_id\":\"scope_558\",\"detail\":\"Colorado iOS scope is the only eligible and fundable location for ad_98.\"},{\"source_id\":\"outcome-report_2433\",\"detail\":\"ad_98 in Colorado has a cost per outcome of $5.10.\"},{\"source_id\":\"secondary-report_1233\",\"detail\":\"ad_98 in Colorado has an 8.0% seven-day uninstall rate.\"},{\"source_id\":\"ad_98\",\"detail\":\"PUMA ad copy “Shopping PUMA on your phone? Open the app to browse what’s available and place your first …”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1165\",\"detail\":\"ad_97 ran in Texas on 2026-06-03: $816 spent, 83,529 impressions, 2,395 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1163\",\"detail\":\"ad_97 ran in Colorado on 2026-06-15: $652.80 spent, 49,126 impressions, 1,934 clicks.\"},{\"source_id\":\"outcome-report_2431\",\"detail\":\"ad_97 in Colorado: 168 fulfilled_first_app_order_from_new_install on $652.80 spend.\"},{\"source_id\":\"secondary-report_1232\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate 66 of 600 (11.0%) over 7 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_1164\",\"detail\":\"ad_98 ran in Colorado on 2026-06-15: $652.80 spent, 62,252 impressions, 1,809 clicks.\"}]",
+  "rationale": "Ad_98 is the only fundable creative for the $130 budget in Colorado, as ad_97 fails the secondary uninstall limit of 10%. The baseline allocates the full $130 to ad_98 because it is the only option that meets both the primary objective and the secondary constraint. I have proposed a copy test for ad_98 to improve its $5.10 cost per outcome while monitoring the uninstall rate."
+ },
+ "trace": {
+  "case_id": "case_453",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_453",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_453"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_558",
+      "scope_559"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1165",
+      "delivery_1163",
+      "delivery_1164"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1165",
+      "delivery_1163",
+      "delivery_1164"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_558",
+      "scope_559"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1165",
+      "delivery_1163",
+      "delivery_1164"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1165",
+      "delivery_1163",
+      "delivery_1164"
+     ],
+     "as_of": "2026-10-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should receive the next $130 of budget based on the primary objective of fulfilled first app orders, while ensuring the seven-day uninstall rate remains at or below 10%."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 42.84,
+    "skipped_models": [],
+    "prompt_tokens": 1403,
+    "output_tokens": 138,
+    "thinking_tokens": 702
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.24,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3846,
+    "output_tokens": 456,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.44,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3916,
+    "output_tokens": 609,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 42.84,
+   "tools_s": 0.0,
+   "write_s": 2.25,
+   "total_s": 47.57
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1212,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.45
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9165,
+    "output_tokens": 1203,
+    "thinking_tokens": 702
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 47.57
+ }
+}

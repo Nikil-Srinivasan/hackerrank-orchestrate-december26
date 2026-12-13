@@ -1,0 +1,262 @@
+{
+ "row": {
+  "case_id": "case_374",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_305\"},\"allocation_usd\":88},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_306\"},\"allocation_usd\":82}]",
+  "unallocated_budget_usd": 37,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_305\"},\"spend_usd\":100.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_305\"},\"spend_usd\":100.0,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":12.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_306\"},\"spend_usd\":100.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_33\",\"element\":\"copy and opening focus\",\"reference\":\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\"proposed_change\":\"Lead explicitly with compatibility checks before colour selection to test whether foregrounding phone model matching improves qualifying case orders.\",\"reason\":\"Evaluates if prompting compatibility check first increases retained eligible Stack Leatherette orders.\",\"source_id\":\"ad_33\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Arm 1: Standard colour-first messaging\",\"Arm 2: Compatibility-first messaging\"],\"varied\":[\"Messaging angle leading with phone model compatibility verification versus colour selection\"],\"held_fixed\":[\"Mumbai and Delhi NCR audience\",\"Facebook feed\",\"iOS\",\"en-IN\",\"Stack Leatherette case offer\"],\"decision_rule\":\"Switch to compatibility-first messaging if it achieves a lower cost per retained eligible Stack Leatherette order and the eligible case return rate stays at or below 10.0% after both arms settle.\",\"estimated_cost_usd\":56,\"available_for_test_usd\":37,\"fits_budget\":false,\"fits_deadline\":null}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_374\",\"detail\":\"DailyObjects campaign objectives, $207.0 total budget, and decision deadline of 2026-05-15\"},{\"source_id\":\"scope_305\",\"detail\":\"Mumbai scope with max spend $106.0\"},{\"source_id\":\"scope_306\",\"detail\":\"Delhi NCR scope with max spend $82.0\"},{\"source_id\":\"ad-limit_37\",\"detail\":\"Ad limit ad-limit_37 capping ad_33 in Mumbai at $88.0\"},{\"source_id\":\"outcome-report_1553\",\"detail\":\"ad_33 outcome report in Mumbai showing cost per outcome of $5.0\"},{\"source_id\":\"secondary-report_846\",\"detail\":\"ad_33 secondary report in Mumbai showing eligible case return rate of 6.38%\"},{\"source_id\":\"outcome-report_1555\",\"detail\":\"ad_34 outcome report in Delhi NCR showing cost per outcome of $7.14\"},{\"source_id\":\"secondary-report_847\",\"detail\":\"ad_34 secondary report in Delhi NCR showing eligible case return rate of 6.82%\"},{\"source_id\":\"ad_33\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"ad_34\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"delivery_777\",\"detail\":\"ad_33 ran in Mumbai on 2026-05-02: $100 spent, 6,655 impressions, 198 clicks.\"},{\"source_id\":\"delivery_779\",\"detail\":\"ad_34 ran in Mumbai on 2026-05-02: $100 spent, 7,475 impressions, 276 clicks.\"},{\"source_id\":\"outcome-report_1557\",\"detail\":\"ad_34 in Mumbai: 27 retained_eligible_stack_case_order on $100 spend.\"},{\"source_id\":\"secondary-report_848\",\"detail\":\"ad_34 in Mumbai: eligible_case_return_rate 7 of 55 (12.73%) over 7 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_778\",\"detail\":\"ad_34 ran in Delhi NCR on 2026-05-02: $100 spent, 7,065 impressions, 237 clicks.\"}]",
+  "rationale": "The booking order allocates $88.0 to ad_33 in Mumbai, limited by ad limit ad-limit_37 ($88), followed by $82.0 to ad_34 in Delhi NCR, limited by scope cap $82, based on lowest cost per outcome first. This leaves an unallocated budget of $37.0. The proposed test costs $56 but only $37 is left after the booking, so it does not fit the remaining budget. Every bookable option is at a cap, so extra budget cannot be placed elsewhere."
+ },
+ "trace": {
+  "case_id": "case_374",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_374",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_374"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_305",
+      "scope_306"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_777",
+      "delivery_778",
+      "delivery_779"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_777",
+      "delivery_778",
+      "delivery_779"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_305",
+      "scope_306"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_777",
+      "delivery_778",
+      "delivery_779"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_777",
+      "delivery_778",
+      "delivery_779"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 20.0,
+    "total_usd": null,
+    "n_arms": 2,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": 16.0,
+   "result_needed_by": "2026-05-15",
+   "booking_mode": "flexible",
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "propose_test",
+    "explain_pending"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_33"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_34"
+    }
+   ],
+   "reasoning": "The user wants to fund existing rollout placements based on mature evidence and use the remaining budget to propose a new A/B test in Mumbai to validate the impact of compatibility-focused messaging."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1663,
+    "output_tokens": 290,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 5770,
+    "output_tokens": 713,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 5824,
+    "output_tokens": 702,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 0.86,
+   "tools_s": 0.0,
+   "write_s": 0.03,
+   "total_s": 0.93
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1474,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $0.0. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "after": [
+    "The rationale says \"With a per-arm test cost of $20.0 plus a one-time $16.0 setup fee, a test slot in Mumbai utilizing the $37.0 balance is fully supported by the budget and meets \", but the test costs $56 and $37 is available, so fits_budget is false. Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "kept": "retry",
+   "latency_s": 0.02
+  },
+  "test_budget_rewritten": [
+   {
+    "old": "With a per-arm test cost of $20.0 plus a one-time $16.0 setup fee, a test slot in Mumbai utilizing the $37.0 balance is fully supported by the budget and meets the minimum comparison requirement.",
+    "new": "The proposed test costs $56 but only $37 is left after the booking, so it does not fit the remaining budget."
+   }
+  ],
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 3,
+    "prompt_tokens": 13257,
+    "output_tokens": 1705,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 0.93
+ }
+}

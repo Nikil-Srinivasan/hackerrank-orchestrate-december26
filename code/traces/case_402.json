@@ -1,0 +1,265 @@
+{
+ "row": {
+  "case_id": "case_402",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1425\"},\"allocation_usd\":52},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1426\"},\"allocation_usd\":83}]",
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1425\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_1425\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":319,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":13.04,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1426\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_68\",\"element\":\"video opening\",\"reference\":\"00:03–00:05\",\"proposed_change\":\"Move the product shot of the Red Bull Zero and The Pink Edition cans in the sleigh to the start of the video (00:00).\",\"reason\":\"The current creative shows retailer availability at the end; testing it as the opening hook addresses whether retailer availability should appear before the festive montage.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"festive montage first\",\"retailer availability first\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"audience\",\"copy\",\"CTA\",\"placement\"],\"decision_rule\":\"Switch to retailer availability first if it lowers the cost per fulfilled featured multipack order while maintaining a stock-related cancellation rate of 8.0% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_402\",\"detail\":\"Budget of $145 to be split across two markets with a secondary limit of 8.0%.\"},{\"source_id\":\"scope_1425\",\"detail\":\"Greater London scope capped at $52 for ad_67.\"},{\"source_id\":\"scope_1426\",\"detail\":\"West Midlands scope capped at $83 for ad_68.\"},{\"source_id\":\"ad-limit_574\",\"detail\":\"ad_67 in Greater London capped at $52.\"},{\"source_id\":\"ad-limit_575\",\"detail\":\"ad_68 in West Midlands capped at $83.\"},{\"source_id\":\"ad_67\",\"detail\":\"Red Bull ad copy “Getting together over the holidays? Look for the featured Red Bull multipack at a particip…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"ad_68\",\"detail\":\"Red Bull ad copy “Picking up drinks for the weekend? Check whether the featured Red Bull multipack is availa…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_2430\",\"detail\":\"ad_67 ran in Greater London on 2026-12-05: $1,622.61 spent, 165,279 impressions, 4,028 clicks.\"},{\"source_id\":\"outcome-report_5096\",\"detail\":\"ad_67 in Greater London: 231 fulfilled_featured_multipack_order on $1,622.61 spend.\"},{\"source_id\":\"secondary-report_2441\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 44 of 825 (5.33%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2432\",\"detail\":\"ad_70 ran in Greater London on 2026-12-05: $1,622.61 spent, 107,103 impressions, 6,556 clicks.\"},{\"source_id\":\"outcome-report_5100\",\"detail\":\"ad_70 in Greater London: 319 fulfilled_featured_multipack_order on $1,622.61 spend.\"},{\"source_id\":\"secondary-report_2443\",\"detail\":\"ad_70 in Greater London: stock_related_cancellation_rate 165 of 1265 (13.04%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_2431\",\"detail\":\"ad_68 ran in West Midlands on 2026-12-05: $1,622.61 spent, 161,888 impressions, 3,220 clicks.\"},{\"source_id\":\"outcome-report_5098\",\"detail\":\"ad_68 in West Midlands: 154 fulfilled_featured_multipack_order on $1,622.61 spend.\"},{\"source_id\":\"secondary-report_2442\",\"detail\":\"ad_68 in West Midlands: stock_related_cancellation_rate 44 of 902 (4.88%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation books $52 to ad_67 in Greater London and $83 to ad_68 in West Midlands, totaling $135. Every bookable option is currently at its ad limit, leaving $10 unallocated with no room to increase spend in these markets. The proposed creative test should be implemented to determine if moving retailer availability to the start of the video improves performance, as the current creative structure is awaiting evaluation."
+ },
+ "trace": {
+  "case_id": "case_402",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_402",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_402"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1425",
+      "scope_1426"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2430",
+      "delivery_2431",
+      "delivery_2432"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2430",
+      "delivery_2431",
+      "delivery_2432"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1425",
+      "scope_1426"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2430",
+      "delivery_2431",
+      "delivery_2432"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2430",
+      "delivery_2431",
+      "delivery_2432"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_70"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_70"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_70"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_67"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_68"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_70"
+    }
+   ],
+   "reasoning": "The user wants to allocate the remaining $145 budget across two markets and determine if a creative sequence change (retailer availability vs. festive montage) should be tested or implemented."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.67,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1610,
+    "output_tokens": 236,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.33,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5441,
+    "output_tokens": 599,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [
+   "inspect_creative:ad_68"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 55.39,
+   "tools_s": 0.05,
+   "write_s": 2.34,
+   "total_s": 57.81
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1358,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7051,
+    "output_tokens": 835,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 57.81
+ }
+}

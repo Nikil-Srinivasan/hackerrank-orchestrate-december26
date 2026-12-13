@@ -1,0 +1,240 @@
+{
+ "row": {
+  "case_id": "case_627",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_203\",\"element\":\"video presentation\",\"reference\":\"00:03–00:05\",\"proposed_change\":\"Move the 'New automation' modal configuration view up front to showcase setup parameters immediately.\",\"reason\":\"Test whether emphasizing configuration early improves the cost per outcome while keeping the required screen and Highlights section visible.\",\"source_id\":\"ad-limit_838\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_627\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation presentation within the delivery playback window\"],\"held_fixed\":[\"same eligible randomized audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"Arm 01 (ad_202) achieved a cost per outcome of $8.92 with a secondary workflow verification failure rate of 8.20% (25/305), meeting the <=12.0% limit. Arm 02 (ad_203) achieved a lower cost per outcome of $6.55 with a secondary failure rate of 8.16% (24/294), also meeting the <=12.0% limit. Both arms are confirmed.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current rollout-ready creative\",\"modal-first creative edit\"],\"varied\":[\"opening presentation sequence\"],\"held_fixed\":[\"Northeast audience\",\"placement\",\"offer\",\"destination\",\"CTA\"],\"decision_rule\":\"Switch if the edit lowers cost per qualifying first verified assigned workflow after install and the workflow verification failure rate stays at or below 12.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_627\",\"detail\":\"Northeast GitHub Copilot exercise with a budget of $130.00 and workflow verification failure rate <= 12.0%.\"},{\"source_id\":\"scope_1377\",\"detail\":\"Northeast YouTube in-feed iOS scope eligible for booking with max spend $130.00.\"},{\"source_id\":\"ad-limit_838\",\"detail\":\"Ad limit ad-limit_838 capping ad_203 at $130.00 in scope_1377.\"},{\"source_id\":\"ab-test_627\",\"detail\":\"Completed A/B comparison between arm_01 (ad_202) and arm_02 (ad_203).\"},{\"source_id\":\"outcome-report_5241\",\"detail\":\"Ad 203 outcome report showing $6.55 cost per outcome.\"},{\"source_id\":\"outcome-report_5240\",\"detail\":\"ab-test_627 arm_01 (ad_202) outcomes: 47 outcomes on $419.46 spend.\"},{\"source_id\":\"secondary-report_2380\",\"detail\":\"ab-test_627 arm_01 (ad_202) secondary metric: 25 of 305 (8.2%), confirmed.\"},{\"source_id\":\"secondary-report_2381\",\"detail\":\"ab-test_627 arm_02 (ad_203) secondary metric: 24 of 294 (8.16%), confirmed.\"},{\"source_id\":\"ad-limit_837\",\"detail\":\"ad_202 in Northeast capped at $130 from 2026-11-12: Signed trafficking handoff for both trial variants in this placement. The output-verification slot r\"},{\"source_id\":\"ad_203\",\"detail\":\"GitHub ad copy “Run the assigned GitHub Copilot release-notes workflow and verify the result in your pract…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_2371\",\"detail\":\"ad_141 ran in West Coast on 2026-10-14: $516.30 spent, 44,653 impressions, 2,127 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2369\",\"detail\":\"ad_202 ran in Northeast on 2026-10-27: $419.46 spent, 28,952 impressions, 897 clicks.\"},{\"source_id\":\"delivery_2370\",\"detail\":\"ad_203 ran in Northeast on 2026-10-27: $419.46 spent, 32,470 impressions, 1,002 clicks.\"}]",
+  "rationale": "Book ad_203 in scope_1377 (Northeast) for $130.00, limited by ad limit ad-limit_838 ($130). It ranks first due to its lower cost per outcome of $6.55 versus ad_202's $8.92 while successfully meeting the secondary workflow verification failure rate limit of 8.16% (<=12.0%). Scope_1377 is fully utilized at its $130.00 cap, leaving $0.00 unallocated and no room for additional bookings."
+ },
+ "trace": {
+  "case_id": "case_627",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_627",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_30"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_627"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1377",
+      "scope_1378"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2371",
+      "delivery_2369",
+      "delivery_2370"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2371",
+      "delivery_2369",
+      "delivery_2370"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1377",
+      "scope_1378"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2371",
+      "delivery_2369",
+      "delivery_2370"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2371",
+      "delivery_2369",
+      "delivery_2370"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_30",
+     "as_of": "2026-11-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_141"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_202"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_203"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_202"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_203"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "creative_edit",
+    "ab_finding",
+    "propose_test",
+    "timestamp",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_202"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_203"
+    }
+   ],
+   "reasoning": "The user wants to reconcile the current creative with the brief, analyze A/B test results, propose a creative edit and a new test, and determine what to launch based on visual/textual details."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 47.16,
+    "skipped_models": [],
+    "prompt_tokens": 1845,
+    "output_tokens": 234,
+    "thinking_tokens": 1199
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.63,
+    "skipped_models": [],
+    "prompt_tokens": 6760,
+    "output_tokens": 1001,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [
+   " secondary-report_2381"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 47.17,
+   "tools_s": 0.0,
+   "write_s": 2.64,
+   "total_s": 49.84
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1663,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 8605,
+    "output_tokens": 1235,
+    "thinking_tokens": 1199
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 49.84
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "row": {
+  "case_id": "case_246",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1190\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_206\",\"scope\":{\"scope_id\":\"scope_1190\"},\"spend_usd\":473.16,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1190\"},\"spend_usd\":473.16,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_206\",\"element\":\"video opening\",\"reference\":\"00:02.071–00:02.9\",\"proposed_change\":\"Move the high-retention segment earlier to open the video at 00:02.071–00:02.9 with the dark blue sweater speaker and laptop shot, achieving 88.7% retention and 0.61 CTA clicks per 100 playbacks.\",\"reason\":\"Segment video-segment_596 earned the highest CTA clicks per 100 playbacks (0.61) and retention (88.7%), indicating content worth moving earlier.\",\"source_id\":\"video-segment_596\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_246\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\",\"CTA difference\",\"video asset\"],\"held_fixed\":[\"Same eligible randomized audience\",\"placement\",\"delivery dates and qualifying cohort\",\"Offer and destination held fixed.\"],\"finding\":\"Arm 01 (ad_207) achieved 42 outcomes at $11.27 cost per outcome with an 8.7% secondary rate (36/414), meeting the limit. Arm 02 (ad_206) achieved 31 outcomes at $15.26 cost per outcome with an 8.96% secondary rate (36/402), meeting the limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"moved opening segment\"],\"varied\":[\"opening scene timestamp 00:02.071–00:02.9\"],\"held_fixed\":[\"Northeast audience\",\"placement\",\"copy\",\"offer\",\"destination\",\"CTA\"],\"decision_rule\":\"Switch if the edit lowers cost per outcome and the first exercise test failure rate stays at or below 12.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_246\",\"detail\":\"Northeast Cursor account starter exercise promo request, budget $125, objective cost_per_outcome, success event first_submitted_review_of_passing_agent_change, secondary limit <= 12.0%.\"},{\"source_id\":\"scope_1190\",\"detail\":\"Northeast US linkedin_feed macOS en-US eligible scope with max spend $125.0.\"},{\"source_id\":\"ad-limit_856\",\"detail\":\"Ad limit for ad_207 in scope_1190 capped at $125.0.\"},{\"source_id\":\"outcome-report_5247\",\"detail\":\"Northeast qualifying outcome report for ad_207 showing cost per outcome of $11.27.\"},{\"source_id\":\"secondary-report_2162\",\"detail\":\"Northeast secondary report for ad_207 showing 8.7% failure rate.\"},{\"source_id\":\"ab-test_246\",\"detail\":\"Completed A/B comparison between ad_207 and ad_206.\"},{\"source_id\":\"video-segment_596\",\"detail\":\"Segment report for ad_206 showing 88.7% retention and 0.61 CTA clicks per 100 playbacks.\"},{\"source_id\":\"outcome-report_5246\",\"detail\":\"ab-test_246 arm_02 (ad_206) outcomes: 31 outcomes on $473.16 spend.\"},{\"source_id\":\"secondary-report_2161\",\"detail\":\"ab-test_246 arm_02 (ad_206) secondary metric: 36 of 402 (8.96%), confirmed.\"},{\"source_id\":\"ad-limit_855\",\"detail\":\"ad_206 in Northeast capped at $125 from 2026-10-07: Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requi\"},{\"source_id\":\"ad_207\",\"detail\":\"Cursor ad copy “Open the assigned starter repository, run the tests, then submit your first review.”, CTA “Sign Up”, with linked creative.\"},{\"source_id\":\"ad_206\",\"detail\":\"Cursor ad copy “Open the assigned starter repository, run the tests, then submit your first review.”, CTA “Open the starter exercise”, with linked creative.\"},{\"source_id\":\"delivery_2115\",\"detail\":\"ad_137 ran in West Coast on 2026-09-13: $561.84 spent, 32,212 impressions, 1,360 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2113\",\"detail\":\"ad_206 ran in Northeast on 2026-09-18: $473.16 spent, 32,013 impressions, 710 clicks.\"},{\"source_id\":\"delivery_2114\",\"detail\":\"ad_207 ran in Northeast on 2026-09-18: $473.16 spent, 36,415 impressions, 960 clicks.\"}]",
+  "rationale": "Book ad_207 in the Northeast (scope_1190) for $125, ranked first by lowest cost per outcome ($11.27) while meeting the secondary failure rate limit of 8.7%. Every bookable option in Northeast is at its cap ($125), leaving $0.0 unallocated budget and no room for extra spend. Therefore, keep ad_207 live today under ad limit ad-limit_856 ($125) effective 2026-10-07, and propose testing an opening edit on ad_206 based on its highest-performing video segment."
+ },
+ "trace": {
+  "case_id": "case_246",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_246",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_246"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1190",
+      "scope_1191"
+     ],
+     "as_of": "2026-10-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2115",
+      "delivery_2113",
+      "delivery_2114"
+     ],
+     "as_of": "2026-10-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2115",
+      "delivery_2113",
+      "delivery_2114"
+     ],
+     "as_of": "2026-10-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1190",
+      "scope_1191"
+     ],
+     "as_of": "2026-10-08"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2115",
+      "delivery_2113",
+      "delivery_2114"
+     ],
+     "as_of": "2026-10-08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2115",
+      "delivery_2113",
+      "delivery_2114"
+     ],
+     "as_of": "2026-10-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_137"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_206"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_207"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_206"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_206"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 2742,
+    "output_tokens": 484,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_206"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_207"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_207"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 2509,
+    "output_tokens": 588,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_207"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_206"
+    },
+    "n_results": 3
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "ab_finding",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_206"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_207"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_206"
+    }
+   ],
+   "reasoning": "The user wants to analyze the results of an existing A/B test for the Northeast account, identify the winning creative using visual and temporal evidence, and propose a follow-up test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 72.89,
+    "skipped_models": [],
+    "prompt_tokens": 1624,
+    "output_tokens": 252,
+    "thinking_tokens": 1481
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.89,
+    "skipped_models": [],
+    "prompt_tokens": 6496,
+    "output_tokens": 1148,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 92.28,
+   "tools_s": 3.56,
+   "write_s": 2.9,
+   "total_s": 98.76
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1397,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 13371,
+    "output_tokens": 2472,
+    "thinking_tokens": 1481
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 98.76
+ }
+}

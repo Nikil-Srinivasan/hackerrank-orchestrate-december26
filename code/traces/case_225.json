@@ -1,0 +1,309 @@
+{
+ "row": {
+  "case_id": "case_225",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"allocation_usd\":75}]",
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_431\"},\"spend_usd\":67.94,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"spend_usd\":67.94,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_225\",\"detail\":\"Commit the last $150 with a $150.00 budget and max 10.0% invalid campaign code rate limit.\"},{\"source_id\":\"scope_432\",\"detail\":\"Nashik scope is eligible with a $150.0$ max spend.\"},{\"source_id\":\"scope_431\",\"detail\":\"Parbhani scope is eligible with a $150.00 max spend but pending primary outcome and 0 outcomes.\"},{\"source_id\":\"ad-limit_91\",\"detail\":\"Nashik ad_71 is capped at $75 by ad limit ad-limit_91.\"},{\"source_id\":\"outcome-report_1988\",\"detail\":\"Nashik ad_71 produced 10 qualifying outcomes at $6.79 per outcome.\"},{\"source_id\":\"secondary-report_1040\",\"detail\":\"Nashik ad_71 secondary metric invalid campaign code rate is 7.96% (9/113), meeting the 10% limit.\"},{\"source_id\":\"outcome-report_1989\",\"detail\":\"Parbhani ad_72 primary result is pending and settles on 2026-05-22.\"},{\"source_id\":\"secondary-report_1039\",\"detail\":\"Parbhani ad_72 secondary metric is 7.56% (9/119).\"},{\"source_id\":\"ad_71\",\"detail\":\"Amul ad copy “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_970\",\"detail\":\"ad_72 ran in Parbhani on 2026-05-08: $67.94 spent, 14,694 impressions, 364 clicks.\"},{\"source_id\":\"delivery_971\",\"detail\":\"ad_71 ran in Nashik on 2026-05-08: $67.94 spent, 19,667 impressions, 612 clicks.\"}]",
+  "rationale": "Book ad_71 in Nashik for $75, ordered first by lowest cost per outcome ($6.79). It is limited to $75 by ad limit ad-limit_91 ($75). The remaining $75 cannot be allocated because every other option is either unfundable due to pending primary results or has too few outcomes (Parbhani ad_72 has 0 < 8 outcomes and settles 2026-05-22), leaving $75.0 unallocated with no further room."
+ },
+ "trace": {
+  "case_id": "case_225",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_225",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_225"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_431",
+      "scope_432"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_970",
+      "delivery_971"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_970",
+      "delivery_971"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_431",
+      "scope_432"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_970",
+      "delivery_971"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_970",
+      "delivery_971"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_225",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_225"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_431",
+      "scope_432"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_970",
+      "delivery_971"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_970",
+      "delivery_971"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_431",
+      "scope_432"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_970",
+      "delivery_971"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_970",
+      "delivery_971"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 8,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation of the remaining $150, with a specific requirement that unproven options must have at least 8 confirmed outcomes before they can be funded."
+  },
+  "overrides": {
+   "min_outcomes": 8
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 47.86,
+    "skipped_models": [],
+    "prompt_tokens": 1413,
+    "output_tokens": 132,
+    "thinking_tokens": 821
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.77,
+    "skipped_models": [],
+    "prompt_tokens": 3912,
+    "output_tokens": 518,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 47.87,
+   "tools_s": 0.0,
+   "write_s": 1.78,
+   "total_s": 49.68
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1214,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5325,
+    "output_tokens": 650,
+    "thinking_tokens": 821
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 49.68
+ }
+}

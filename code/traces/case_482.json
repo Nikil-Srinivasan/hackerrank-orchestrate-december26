@@ -1,0 +1,233 @@
+{
+ "row": {
+  "case_id": "case_482",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":540.0,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":454.72,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"copy\",\"reference\":\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"proposed_change\":\"Try a more direct call to action: 'Order your tea'ramisu now. Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.'\",\"reason\":\"The current creative for ad_102 has zero outcomes in the Los Angeles cohort. A more direct CTA may improve conversion.\",\"source_id\":\"ad_102\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"direct CTA copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Los Angeles audience\",\"media\",\"placement\"],\"decision_rule\":\"Switch to the new copy if it achieves a lower cost per fulfilled paid featured tiramisu drink order while maintaining a paid pickup cancellation rate of 8.0% or less after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_482\",\"detail\":\"Client requested a follow-up creative test for ad_102 because the current cohort has a settled count of zero.\"},{\"source_id\":\"ad_102\",\"detail\":\"ad_102 in scope_574 has 0 confirmed outcomes.\"},{\"source_id\":\"scope_574\",\"detail\":\"Scope 574 (Los Angeles) is eligible with a $135 budget cap.\"},{\"source_id\":\"ad-limit_113\",\"detail\":\"ad_101 in Los Angeles capped at $67.\"},{\"source_id\":\"ad_101\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"delivery_1189\",\"detail\":\"ad_102 ran in Orange County on 2026-06-28: $227.36 spent, 26,641 impressions, 699 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1188\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-07: $540 spent, 43,700 impressions, 655 clicks.\"},{\"source_id\":\"outcome-report_2482\",\"detail\":\"ad_101 in Los Angeles: 48 fulfilled_paid_featured_tiramisu_drink_order on $540 spend.\"},{\"source_id\":\"secondary-report_1257\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 18 of 303 (5.94%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1187\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-07: $454.72 spent, 28,926 impressions, 616 clicks.\"},{\"source_id\":\"outcome-report_2484\",\"detail\":\"ad_102 in Los Angeles: 0 fulfilled_paid_featured_tiramisu_drink_order on $454.72 spend.\"},{\"source_id\":\"secondary-report_1256\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 18 of 324 (5.56%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation books $67 to ad_101 in Los Angeles, which is the only fundable option currently meeting the objective. Ad_102 is currently unfundable due to zero outcomes. As requested, we are proposing a creative test for ad_102 to improve its performance. No budget changes are made as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_482",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_482",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_482"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_574",
+      "scope_575"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1189",
+      "delivery_1187",
+      "delivery_1188"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1189",
+      "delivery_1187",
+      "delivery_1188"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_574",
+      "scope_575"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1189",
+      "delivery_1187",
+      "delivery_1188"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1189",
+      "delivery_1187",
+      "delivery_1188"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_101"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_102"
+    }
+   ],
+   "reasoning": "The client is asking for the current budget allocation and whether to propose a follow-up creative test for ad_102, conditional on its current outcome count being zero."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 62.17,
+    "skipped_models": [],
+    "prompt_tokens": 1505,
+    "output_tokens": 206,
+    "thinking_tokens": 1617
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.13,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4994,
+    "output_tokens": 560,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 65.87,
+   "tools_s": 0.0,
+   "write_s": 3.15,
+   "total_s": 69.06
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1278,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6499,
+    "output_tokens": 766,
+    "thinking_tokens": 1617
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 69.06
+ }
+}

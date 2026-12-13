@@ -1,0 +1,239 @@
+{
+ "row": {
+  "case_id": "case_458",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_159\",\"scope\":{\"scope_id\":\"scope_169\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_159\",\"scope\":{\"scope_id\":\"scope_169\"},\"spend_usd\":728.28,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"net_value\",\"value\":3457.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":7.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_169\"},\"spend_usd\":728.28,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"net_value\",\"value\":1819.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_159\",\"element\":\"opening line\",\"reference\":\"Check when the Cozy Cottage playset can arrive before ordering.\",\"proposed_change\":\"Keep the current opening line as it is performing well.\",\"reason\":\"The treatment ad (ad_159) outperformed the control (ad_50) in net value per dollar (4.75 vs 2.50) while maintaining a safe late gift delivery rate of 7.08%.\",\"source_id\":\"ab-test_458\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_458\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"media\",\"CTA\",\"spend\"],\"finding\":\"The treatment (ad_159) achieved a net value per dollar of 4.75 compared to 2.50 for the control (ad_50). Both arms met the secondary limit of 8.0% late gift delivery rate.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_458\",\"detail\":\"Objective is net_value from retained eligible playset orders with a $125 budget.\"},{\"source_id\":\"ab-test_458\",\"detail\":\"A/B test comparing ad_50 and ad_159 in the Northeast.\"},{\"source_id\":\"outcome-report_1232\",\"detail\":\"ad_159 generated 161 outcomes with 4.7478 net value per dollar.\"},{\"source_id\":\"secondary-report_679\",\"detail\":\"ad_159 late gift delivery rate is 7.08%, meeting the 8.0% limit.\"},{\"source_id\":\"outcome-report_1230\",\"detail\":\"ab-test_458 arm_01 (ad_50) outcomes: 98 outcomes on $728.28 spend.\"},{\"source_id\":\"secondary-report_678\",\"detail\":\"ab-test_458 arm_01 (ad_50) secondary metric: 43 of 602 (7.14%), confirmed.\"},{\"source_id\":\"scope_169\",\"detail\":\"Eligible Northeast placement, spend cap $125.\"},{\"source_id\":\"ad_159\",\"detail\":\"Barnes & Noble ad copy “Check when the Cozy Cottage playset can arrive before ordering.\\nShopping for a Calico Crit…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_589\",\"detail\":\"ad_51 ran in Midwest on 2026-12-02: $619.08 spent, 46,567 impressions, 2,047 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_588\",\"detail\":\"ad_159 ran in Northeast on 2026-12-02: $728.28 spent, 44,026 impressions, 1,929 clicks.\"},{\"source_id\":\"delivery_587\",\"detail\":\"ad_50 ran in Northeast on 2026-12-02: $728.28 spent, 44,026 impressions, 1,759 clicks.\"}]",
+  "rationale": "The team should proceed with the creative edit in ad_159 as it is already the top-performing ad and is currently booked for the full $125 scope cap in the Northeast. The treatment arm significantly outperformed the control in net value per dollar while remaining well within the 8.0% late gift delivery limit. No further allocation changes are possible as the Northeast scope is at its $125 cap."
+ },
+ "trace": {
+  "case_id": "case_458",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_458",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_458"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_169",
+      "scope_170"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_587",
+      "delivery_588",
+      "delivery_589"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_587",
+      "delivery_588",
+      "delivery_589"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_169",
+      "scope_170"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_587",
+      "delivery_588",
+      "delivery_589"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_587",
+      "delivery_588",
+      "delivery_589"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_159"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_159"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_159"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_50"
+    }
+   ],
+   "reasoning": "The user wants to evaluate A/B test results for net contribution to decide if a proposed creative edit should be implemented for the Northeast region."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 49.01,
+    "skipped_models": [],
+    "prompt_tokens": 1515,
+    "output_tokens": 192,
+    "thinking_tokens": 874
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.67,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 6099,
+    "output_tokens": 648,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 49.02,
+   "tools_s": 0.01,
+   "write_s": 2.68,
+   "total_s": 51.73
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1305,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7614,
+    "output_tokens": 840,
+    "thinking_tokens": 874
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 51.73
+ }
+}

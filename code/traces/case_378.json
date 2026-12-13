@@ -1,0 +1,257 @@
+{
+ "row": {
+  "case_id": "case_378",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_175\",\"scope\":{\"scope_id\":\"scope_215\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_215\"},\"spend_usd\":637.14,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_175\",\"scope\":{\"scope_id\":\"scope_215\"},\"spend_usd\":637.14,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"opening line\",\"reference\":\"Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"proposed_change\":\"Picking up one tiramisu tea? Check which drinks your shop has available. Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participating CHAGEE shop.\",\"reason\":\"The treatment ad (ad_175) outperformed the control (ad_102) by adding a specific call to check drink availability, resulting in a lower cost per outcome ($3.93 vs $8.17).\",\"source_id\":\"ab-test_378\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_378\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"The treatment (ad_175) achieved a cost per outcome of $3.93 with a 7.41% cancellation rate, while the control (ad_102) cost $8.17 per outcome with a 6.6% cancellation rate. Both met the 8.0% secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_378\",\"detail\":\"Objective: cost_per_outcome, secondary limit: 8.0% paid_pickup_cancellation_rate.\"},{\"source_id\":\"ab-test_378\",\"detail\":\"Comparison of ad_102 and ad_175 in Los Angeles.\"},{\"source_id\":\"outcome-report_1372\",\"detail\":\"ad_175 produced 162 outcomes at $3.93 each.\"},{\"source_id\":\"secondary-report_753\",\"detail\":\"ad_175 cancellation rate was 7.41% (40/540).\"},{\"source_id\":\"outcome-report_1370\",\"detail\":\"ab-test_378 arm_01 (ad_102) outcomes: 78 outcomes on $637.14 spend.\"},{\"source_id\":\"secondary-report_752\",\"detail\":\"ab-test_378 arm_01 (ad_102) secondary metric: 35 of 530 (6.6%), confirmed.\"},{\"source_id\":\"scope_215\",\"detail\":\"Eligible Los Angeles placement, spend cap $135.\"},{\"source_id\":\"ad_175\",\"detail\":\"CHAGEE ad copy “Picking up one tiramisu tea? Check which drinks your shop has available.\\nWhich tiramisu te…”, with linked creative.\"},{\"source_id\":\"ad_102\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"delivery_659\",\"detail\":\"ad_101 ran in Orange County on 2026-07-12: $541.56 spent, 43,792 impressions, 2,502 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_657\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-12: $637.14 spent, 32,753 impressions, 1,532 clicks.\"},{\"source_id\":\"delivery_658\",\"detail\":\"ad_175 ran in Los Angeles on 2026-07-12: $637.14 spent, 32,753 impressions, 1,654 clicks.\"}]",
+  "rationale": "The creative edit in ad_175 successfully lowered the cost per outcome to $3.93 while maintaining a 7.41% cancellation rate, which is within the 8.0% limit. The baseline allocation books ad_175 for the full $135 budget in Los Angeles, as it is the most efficient option. No further budget is available as the scope is at its $135 cap."
+ },
+ "trace": {
+  "case_id": "case_378",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_378",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_378"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_215",
+      "scope_216"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_657",
+      "delivery_658",
+      "delivery_659"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_657",
+      "delivery_658",
+      "delivery_659"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_215",
+      "scope_216"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_657",
+      "delivery_658",
+      "delivery_659"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_657",
+      "delivery_658",
+      "delivery_659"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_175"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_175"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_175"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_101"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_102"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_175"
+    }
+   ],
+   "reasoning": "The user wants to identify the performance improvement attributed to a specific creative edit and determine where that successful approach can be repeated."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 45.57,
+    "skipped_models": [],
+    "prompt_tokens": 1495,
+    "output_tokens": 213,
+    "thinking_tokens": 899
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.41,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5638,
+    "output_tokens": 731,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 45.58,
+   "tools_s": 0.01,
+   "write_s": 2.42,
+   "total_s": 48.05
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1271,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7133,
+    "output_tokens": 944,
+    "thinking_tokens": 899
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 48.05
+ }
+}

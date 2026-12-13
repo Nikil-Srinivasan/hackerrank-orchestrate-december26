@@ -1,0 +1,235 @@
+{
+ "row": {
+  "case_id": "case_257",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1192\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1192\"},\"spend_usd\":604.38,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1192\"},\"spend_usd\":604.38,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_63\",\"element\":\"copy\",\"reference\":\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\"proposed_change\":\"Explain the first session more plainly in the copy to align with the placement review requirement for the Battle Royale first-session explainer.\",\"reason\":\"Placement approval requires the shipped creative to use a clear Battle Royale first-session explainer.\",\"source_id\":\"ad_63\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"plain first-session explainer copy\"],\"varied\":[\"copy explaining the first session\"],\"held_fixed\":[\"designated area A audience\",\"channel\",\"OS\",\"placement\",\"spend\"],\"decision_rule\":\"Switch if the plain first-session explainer lowers cost per eligible attributed first app open and the install eligibility rejection rate stays at or below 5.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_257\",\"detail\":\"Campaign 14 budget of $140.0, success event eligible_attributed_first_app_open, and secondary limit install_eligibility_rejection_rate <= 5.0%\"},{\"source_id\":\"scope_1192\",\"detail\":\"designated area A / US / facebook_feed / iOS / en-US is eligible with max spend $140.0\"},{\"source_id\":\"ad_63\",\"detail\":\"ad_63 is fundable in scope_1192 with cost per outcome of $7.75 and secondary rate of 1.67%\"},{\"source_id\":\"delivery_2118\",\"detail\":\"ad_164 ran in designated area B on 2026-07-28: $736.08 spent, 43,907 impressions, 2,025 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2116\",\"detail\":\"ad_63 ran in designated area A on 2026-08-11: $604.38 spent, 42,432 impressions, 1,067 clicks.\"},{\"source_id\":\"outcome-report_4445\",\"detail\":\"ad_63 in designated area A: 78 eligible_attributed_first_app_open on $604.38 spend.\"},{\"source_id\":\"secondary-report_2164\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 6 of 360 (1.67%) over 3 days, meets the <= 5% limit.\"},{\"source_id\":\"delivery_2117\",\"detail\":\"ad_64 ran in designated area A on 2026-08-11: $604.38 spent, 28,358 impressions, 703 clicks.\"},{\"source_id\":\"outcome-report_4447\",\"detail\":\"ad_64 in designated area A: 78 eligible_attributed_first_app_open on $604.38 spend.\"},{\"source_id\":\"secondary-report_2165\",\"detail\":\"ad_64 in designated area A: install_eligibility_rejection_rate 6 of 264 (2.27%) over 3 days, meets the <= 5% limit.\"}]",
+  "rationale": "Book ad_63 in designated area A for $140, limited by the scope cap of $140. ad_63 is the fundable ad that meets the placement review requirements under scope_1192. Explaining the first session more plainly can be tested to see if it improves verified opens while keeping the install eligibility rejection rate at or below 5.0%."
+ },
+ "trace": {
+  "case_id": "case_257",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_257",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_257"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1192",
+      "scope_1193"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2118",
+      "delivery_2116",
+      "delivery_2117"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2118",
+      "delivery_2116",
+      "delivery_2117"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1192",
+      "scope_1193"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2118",
+      "delivery_2116",
+      "delivery_2117"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2118",
+      "delivery_2116",
+      "delivery_2117"
+     ],
+     "as_of": "2026-09-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_164"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_63"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_64"
+    }
+   ],
+   "reasoning": "The user wants to identify which fundable ad meets the placement review's 'Battle Royale first-session explainer' requirement, determine necessary creative edits, and explore if a clearer explanation would improve outcomes."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 65.19,
+    "skipped_models": [],
+    "prompt_tokens": 1476,
+    "output_tokens": 210,
+    "thinking_tokens": 1104
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.88,
+    "skipped_models": [],
+    "prompt_tokens": 5251,
+    "output_tokens": 595,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 113.07,
+   "tools_s": 0.0,
+   "write_s": 1.89,
+   "total_s": 114.97
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1291,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6727,
+    "output_tokens": 805,
+    "thinking_tokens": 1104
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 114.97
+ }
+}

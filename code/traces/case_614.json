@@ -1,0 +1,235 @@
+{
+ "row": {
+  "case_id": "case_614",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"allocation_usd\":116},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1373\"},\"allocation_usd\":19}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"visual cut\",\"reference\":\"00:00–00:05\",\"proposed_change\":\"Keep both the physical Postal Service sign and the presenter's purple gift message board visible in the cut, and remove the animated-only card as specified in the production sign-off.\",\"reason\":\"The live production sign-off explicitly requires the physical Postal Service sign and the presenter's purple gift message board to be visible, while excluding the animated-only card.\",\"source_id\":\"ad-limit_680\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_614\",\"detail\":\"Secret Santa placement opened in Greater London with a $135.00 budget and cost per outcome objective.\"},{\"source_id\":\"scope_1373\",\"detail\":\"Greater London scope eligible for booking with a max spend of $135.00.\"},{\"source_id\":\"ad-limit_680\",\"detail\":\"Ad limit for ad_21 requiring visible physical Postal Service sign and presenter's purple gift message board, excluding animated-only card.\"},{\"source_id\":\"ad-limit_683\",\"detail\":\"Ad limit for ad_23 with the same production sign-off requirements.\"},{\"source_id\":\"ad_21\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_23\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_2365\",\"detail\":\"ad_18 ran in West Midlands on 2026-11-09: $850.88 spent, 70,995 impressions, 4,193 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2363\",\"detail\":\"ad_21 ran in Greater London on 2026-11-23: $770.24 spent, 63,289 impressions, 1,673 clicks.\"},{\"source_id\":\"outcome-report_4962\",\"detail\":\"ad_21 in Greater London: 144 confirmed_eligible_gift_claim on $770.24 spend.\"},{\"source_id\":\"secondary-report_2374\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 24 of 480 (5.0%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2364\",\"detail\":\"ad_23 ran in Greater London on 2026-11-23: $770.24 spent, 67,849 impressions, 1,883 clicks.\"},{\"source_id\":\"outcome-report_4964\",\"detail\":\"ad_23 in Greater London: 144 confirmed_eligible_gift_claim on $770.24 spend.\"},{\"source_id\":\"secondary-report_2375\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 16 of 352 (4.55%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Ad 21 can run as it complies with the live production sign-off requirements by featuring the physical Postal Service sign and the presenter's purple gift message board while omitting the animated-only card. In a shorter version, keep the live booth opening scene showing the presenter and the postal service sign. The baseline allocation books ad_21 for $116.00 and ad_23 for $19.00 in Greater London (scope_1373), reaching the $135.00 scope cap with zero unallocated budget remaining."
+ },
+ "trace": {
+  "case_id": "case_614",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_614",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_614"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1373",
+      "scope_1374"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2365",
+      "delivery_2363",
+      "delivery_2364"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2365",
+      "delivery_2363",
+      "delivery_2364"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1373",
+      "scope_1374"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2365",
+      "delivery_2363",
+      "delivery_2364"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2365",
+      "delivery_2363",
+      "delivery_2364"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "creative_edit",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_21"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_23"
+    }
+   ],
+   "reasoning": "The user wants to determine which ad cut complies with the production sign-off requirements (visible Postal Service sign and purple gift message board) by inspecting the footage and needs advice on editing a shorter version."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 42.61,
+    "skipped_models": [],
+    "prompt_tokens": 1797,
+    "output_tokens": 211,
+    "thinking_tokens": 1102
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.88,
+    "skipped_models": [],
+    "prompt_tokens": 5465,
+    "output_tokens": 510,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 52.19,
+   "tools_s": 0.0,
+   "write_s": 1.89,
+   "total_s": 54.1
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1567,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7262,
+    "output_tokens": 721,
+    "thinking_tokens": 1102
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 54.1
+ }
+}

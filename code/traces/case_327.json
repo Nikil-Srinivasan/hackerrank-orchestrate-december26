@@ -1,0 +1,333 @@
+{
+ "row": {
+  "case_id": "case_327",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"copy\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"proposed_change\":\"New to Flipkart? Get your first order delivered for free. Check the offer in the app and shop styles for your PIN code.\",\"reason\":\"The current ad is underperforming with 0 outcomes. This edit emphasizes the delivery benefit to drive initial conversions and meet the 11-outcome threshold.\",\"source_id\":\"ad_85\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"delivery-focused copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Hyderabad audience\",\"iOS\",\"facebook_feed\",\"CTA\"],\"decision_rule\":\"Switch to the new copy if it achieves a lower cost per first paid delivered eligible app order while maintaining a first-order delivery failure rate of <= 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_327\",\"detail\":\"Client requires 11 confirmed outcomes before funding unproven options; $120 budget available.\"},{\"source_id\":\"scope_492\",\"detail\":\"Hyderabad scope has $120 cap; ad_86 is capped at $60.\"},{\"source_id\":\"ad_85\",\"detail\":\"ad_85 is currently unfundable due to 0 outcomes and pending primary results.\"},{\"source_id\":\"ad-limit_104\",\"detail\":\"ad_86 in Hyderabad capped at $60.\"},{\"source_id\":\"ad_86\",\"detail\":\"Flipkart ad copy “Start with something for your home. Check delivery to your PIN code and review the first-o…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1064\",\"detail\":\"ad_85 ran in Hyderabad on 2026-11-06: $82.23 spent, 14,999 impressions, 406 clicks.\"},{\"source_id\":\"outcome-report_2206\",\"detail\":\"ad_85 in Hyderabad: first_paid_delivered_eligible_app_order pending at the cutoff, settles 2026-11-21.\"},{\"source_id\":\"secondary-report_1133\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 8 of 113 (7.08%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1065\",\"detail\":\"ad_86 ran in Hyderabad on 2026-11-06: $82.23 spent, 12,154 impressions, 363 clicks.\"},{\"source_id\":\"outcome-report_2205\",\"detail\":\"ad_86 in Hyderabad: 13 first_paid_delivered_eligible_app_order on $82.23 spend.\"},{\"source_id\":\"secondary-report_1134\",\"detail\":\"ad_86 in Hyderabad: first_order_delivery_failure_rate 6 of 73 (8.22%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "We cannot commit the full $120 today because ad_86 is capped at $60 by ad-limit_104 and ad_85 is currently unfundable due to 0 outcomes. The baseline allocates $60 to ad_86, which is the only option meeting the performance criteria. We recommend updating the copy for ad_85 to improve its conversion potential, as it is the only other eligible option in the Hyderabad scope."
+ },
+ "trace": {
+  "case_id": "case_327",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_327",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_327"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_492"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1064",
+      "delivery_1065"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1064",
+      "delivery_1065"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_492"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1064",
+      "delivery_1065"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1064",
+      "delivery_1065"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_327",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_327"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_492"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1064",
+      "delivery_1065"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1064",
+      "delivery_1065"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_492"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1064",
+      "delivery_1065"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1064",
+      "delivery_1065"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 11,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $120, specifying a requirement of at least 11 confirmed outcomes before funding unproven options."
+  },
+  "overrides": {
+   "min_outcomes": 11
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 50.69,
+    "skipped_models": [],
+    "prompt_tokens": 1395,
+    "output_tokens": 129,
+    "thinking_tokens": 785
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.33,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3783,
+    "output_tokens": 533,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.12,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3853,
+    "output_tokens": 570,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 71.38,
+   "tools_s": 0.0,
+   "write_s": 2.34,
+   "total_s": 75.91
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1212,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.12
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9031,
+    "output_tokens": 1232,
+    "thinking_tokens": 785
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 75.91
+ }
+}

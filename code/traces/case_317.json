@@ -1,0 +1,246 @@
+{
+ "row": {
+  "case_id": "case_317",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_151\",\"element\":\"opening copy\",\"reference\":\"Check all four devices before you start switching your household.\",\"proposed_change\":\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\",\"reason\":\"The treatment ad (ad_151) outperformed the control (ad_28) by adding a specific call to action regarding device eligibility, which likely improved the quality of the leads.\",\"source_id\":\"ab-test_317\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_317\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"finding\":\"The treatment (ad_151) achieved a cost per outcome of $4.40, significantly outperforming the control (ad_28) at $9.15. Both arms met the secondary transfer failure rate limit of 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_317\",\"detail\":\"Objective is cost per outcome with a $145 budget and 10% secondary limit.\"},{\"source_id\":\"ab-test_317\",\"detail\":\"Comparison of ad_28 and ad_151 in Dallas–Fort Worth.\"},{\"source_id\":\"outcome-report_1168\",\"detail\":\"ad_151 cost per outcome of $4.40.\"},{\"source_id\":\"secondary-report_646\",\"detail\":\"ad_151 transfer failure rate of 8.73%.\"},{\"source_id\":\"outcome-report_1166\",\"detail\":\"ab-test_317 arm_01 (ad_28) outcomes: 52 outcomes on $475.56 spend.\"},{\"source_id\":\"secondary-report_645\",\"detail\":\"ab-test_317 arm_01 (ad_28) secondary metric: 24 of 280 (8.57%), confirmed.\"},{\"source_id\":\"scope_148\",\"detail\":\"Eligible Dallas–Fort Worth placement, spend cap $145.\"},{\"source_id\":\"ad_151\",\"detail\":\"AT&T ad copy “Check all four devices before you start switching your household.\\nBring four eligible phon…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_557\",\"detail\":\"ad_29 ran in Houston on 2026-02-27: $404.24 spent, 35,743 impressions, 1,549 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_556\",\"detail\":\"ad_151 ran in Dallas–Fort Worth on 2026-02-27: $475.56 spent, 31,488 impressions, 1,346 clicks.\"},{\"source_id\":\"delivery_555\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2026-02-27: $475.56 spent, 31,488 impressions, 1,233 clicks.\"}]",
+  "rationale": "The creative edit in ad_151 successfully improved the cost per outcome to $4.40 while maintaining a transfer failure rate of 8.73%, well within the 10% limit. The baseline allocation correctly prioritizes ad_151 in Dallas–Fort Worth with the full $145 budget, as it is the most efficient option. No further budget is available as the scope is at its $145 cap."
+ },
+ "trace": {
+  "case_id": "case_317",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_317",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_317"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_148",
+      "scope_149"
+     ],
+     "as_of": "2026-03-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_555",
+      "delivery_556",
+      "delivery_557"
+     ],
+     "as_of": "2026-03-14"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_555",
+      "delivery_556",
+      "delivery_557"
+     ],
+     "as_of": "2026-03-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_148",
+      "scope_149"
+     ],
+     "as_of": "2026-03-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_555",
+      "delivery_556",
+      "delivery_557"
+     ],
+     "as_of": "2026-03-14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_555",
+      "delivery_556",
+      "delivery_557"
+     ],
+     "as_of": "2026-03-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_06",
+     "as_of": "2026-03-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_151"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_151"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_151"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_151"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_28"
+    }
+   ],
+   "reasoning": "The user wants to evaluate the performance improvement resulting from a creative edit and determine how to allocate the budget to repeat that success."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 61.93,
+    "skipped_models": [],
+    "prompt_tokens": 1486,
+    "output_tokens": 187,
+    "thinking_tokens": 958
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.74,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5124,
+    "output_tokens": 648,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 61.94,
+   "tools_s": 0.01,
+   "write_s": 2.74,
+   "total_s": 64.71
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1323,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6610,
+    "output_tokens": 835,
+    "thinking_tokens": 958
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 64.71
+ }
+}

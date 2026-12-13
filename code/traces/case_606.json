@@ -1,0 +1,227 @@
+{
+ "row": {
+  "case_id": "case_606",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"spend_usd\":1320.5,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"net_value\",\"value\":3359.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.44,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1364\"},\"spend_usd\":1320.5,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"net_value\",\"value\":2319.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_606\",\"detail\":\"Budget is $125.0 to maximize net_value with a late_gift_delivery_rate limit of 8.0%.\"},{\"source_id\":\"delivery_2352\",\"detail\":\"The report for ad_50 in scope_1363 has unavailable primary and secondary results, making it an unusable benchmark.\"},{\"source_id\":\"scope_1364\",\"detail\":\"Eligible scope in the Northeast with a spend cap of $125.0.\"},{\"source_id\":\"outcome-report_4933\",\"detail\":\"ad_50 in scope_1364 produced a net value of $3359.5 ($2.54 per dollar).\"},{\"source_id\":\"secondary-report_2362\",\"detail\":\"ad_50 in scope_1364 had a late_gift_delivery_rate of 4.44%.\"},{\"source_id\":\"ad_50\",\"detail\":\"Barnes & Noble ad copy “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and che…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_2351\",\"detail\":\"ad_51 ran in Midwest on 2026-11-11: $1,555.20 spent, 114,303 impressions, 3,806 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2349\",\"detail\":\"ad_50 ran in Northeast on 2026-12-09: $1,320.50 spent, 82,030 impressions, 1,300 clicks.\"},{\"source_id\":\"delivery_2350\",\"detail\":\"ad_51 ran in Northeast on 2026-12-09: $1,320.50 spent, 98,877 impressions, 1,879 clicks.\"},{\"source_id\":\"outcome-report_4935\",\"detail\":\"ad_51 in Northeast: 140 retained_eligible_playset_order on $1,320.50 spend.\"},{\"source_id\":\"secondary-report_2363\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 27 of 414 (6.52%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The report delivery_2352 is not a usable benchmark because its primary and secondary results are unavailable. The budget is allocated to ad_50 in the Northeast for $125, as it is the highest-ranking fundable option with a net value per dollar of $2.54 and a late gift delivery rate of 4.44%, which meets the 8.0% limit."
+ },
+ "trace": {
+  "case_id": "case_606",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_606",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_606"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1363",
+      "scope_1364",
+      "scope_1365"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2351",
+      "delivery_2352",
+      "delivery_2349",
+      "delivery_2350"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2351",
+      "delivery_2352",
+      "delivery_2349",
+      "delivery_2350"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1363",
+      "scope_1364",
+      "scope_1365"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2351",
+      "delivery_2352",
+      "delivery_2349",
+      "delivery_2350"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2351",
+      "delivery_2352",
+      "delivery_2349",
+      "delivery_2350"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to determine if a past campaign report (delivery_2352) can be used as a benchmark and how to allocate the budget to maximize net contribution."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 74.63,
+    "skipped_models": [],
+    "prompt_tokens": 1544,
+    "output_tokens": 157,
+    "thinking_tokens": 928
+   },
+   {
+    "phase": "write",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 102.47,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.1-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4314,
+    "output_tokens": 402,
+    "thinking_tokens": 1456
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 116.18,
+   "tools_s": 0.0,
+   "write_s": 102.48,
+   "total_s": 218.68
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1315,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5858,
+    "output_tokens": 559,
+    "thinking_tokens": 2384
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 218.68
+ }
+}

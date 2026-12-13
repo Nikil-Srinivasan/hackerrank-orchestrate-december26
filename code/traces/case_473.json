@@ -1,0 +1,202 @@
+{
+ "row": {
+  "case_id": "case_473",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_952\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_951\"},\"spend_usd\":789.53,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_952\"},\"spend_usd\":789.53,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_473\",\"detail\":\"Budget of $155.00 to maximize first completed eligible trade-in estimates.\"},{\"source_id\":\"ad-limit_371\",\"detail\":\"Scope 951 (California) is restricted by an active ad limit of $0.\"},{\"source_id\":\"ad-limit_373\",\"detail\":\"Scope 952 (New York) is capped at $77.00 for ad_38.\"},{\"source_id\":\"scope_952\",\"detail\":\"Eligible New York placement, no scope cap.\"},{\"source_id\":\"scope_951\",\"detail\":\"Eligible placement in California. Spend cap $70.\"},{\"source_id\":\"ad_38\",\"detail\":\"Apple ad copy “Thinking about an upgrade? Check the trade-in estimate for your current iPhone based on it…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1769\",\"detail\":\"ad_37 ran in California on 2026-10-15: $789.53 spent, 69,680 impressions, 2,677 clicks.\"},{\"source_id\":\"outcome-report_3718\",\"detail\":\"ad_37 in California: 98 first_completed_eligible_trade_in_estimate on $789.53 spend.\"},{\"source_id\":\"secondary-report_1838\",\"detail\":\"ad_37 in California: invalid_estimate_rate 28 of 609 (4.6%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1770\",\"detail\":\"ad_38 ran in New York on 2026-10-15: $789.53 spent, 62,754 impressions, 2,320 clicks.\"},{\"source_id\":\"outcome-report_3720\",\"detail\":\"ad_38 in New York: 56 first_completed_eligible_trade_in_estimate on $789.53 spend.\"},{\"source_id\":\"secondary-report_1839\",\"detail\":\"ad_38 in New York: invalid_estimate_rate 34 of 646 (5.26%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation books $77.00 to ad_38 in New York, which is the only fundable option. No additional spend can be utilized because all bookable options are currently at their respective caps, and scope 951 is restricted by a $0 limit."
+ },
+ "trace": {
+  "case_id": "case_473",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_473",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_473"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_951",
+      "scope_952"
+     ],
+     "as_of": "2026-11-05"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1769",
+      "delivery_1770"
+     ],
+     "as_of": "2026-11-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1769",
+      "delivery_1770"
+     ],
+     "as_of": "2026-11-05"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_951",
+      "scope_952"
+     ],
+     "as_of": "2026-11-05"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1769",
+      "delivery_1770"
+     ],
+     "as_of": "2026-11-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1769",
+      "delivery_1770"
+     ],
+     "as_of": "2026-11-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_37"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_38"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the allocation of the additional budget to maximize the number of first completed eligible trade-in estimates."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 33.57,
+    "skipped_models": [],
+    "prompt_tokens": 1467,
+    "output_tokens": 117,
+    "thinking_tokens": 542
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.7,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4124,
+    "output_tokens": 248,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 36.67,
+   "tools_s": 0.0,
+   "write_s": 3.45,
+   "total_s": 40.15
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1234,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5591,
+    "output_tokens": 365,
+    "thinking_tokens": 542
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 40.15
+ }
+}

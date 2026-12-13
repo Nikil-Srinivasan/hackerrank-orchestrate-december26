@@ -1,0 +1,268 @@
+{
+ "row": {
+  "case_id": "case_628",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1449\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1450\"},\"allocation_usd\":90}]",
+  "unallocated_budget_usd": 10,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1449\"},\"spend_usd\":898.9,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_1449\"},\"spend_usd\":898.9,\"qualifying_outcomes\":310,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":14.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1450\"},\"spend_usd\":898.9,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_81\",\"element\":\"copy\",\"reference\":\"Build your first Amazon Grocery basket and check delivery for your ZIP code.\",\"proposed_change\":\"Check delivery for your ZIP code and build your first Amazon Grocery basket.\",\"reason\":\"Test if prompting the ZIP availability check before the basket example improves conversion.\",\"source_id\":\"ad_81\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current order\",\"ZIP check first\"],\"varied\":[\"order of ZIP check and basket example in copy\"],\"held_fixed\":[\"Atlanta audience\",\"media\",\"CTA\",\"placement\"],\"decision_rule\":\"Switch if the ZIP-first version lowers cost per fulfilled first grocery order and the substitution rate remains <= 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_628\",\"detail\":\"Budget of $160 and secondary limit of substitution rate <= 10.0%.\"},{\"source_id\":\"ad-limit_618\",\"detail\":\"Capped ad_81 in Atlanta at $60.\"},{\"source_id\":\"ad-limit_619\",\"detail\":\"Capped ad_82 in Chicago at $90.\"},{\"source_id\":\"ad_81\",\"detail\":\"Cost per outcome $3.91 and substitution rate 6.67%.\"},{\"source_id\":\"ad_82\",\"detail\":\"Cost per outcome $5.62 and substitution rate 7.89%.\"},{\"source_id\":\"scope_1449\",\"detail\":\"Atlanta market scope.\"},{\"source_id\":\"scope_1450\",\"detail\":\"Chicago market scope.\"},{\"source_id\":\"delivery_2462\",\"detail\":\"ad_81 ran in Atlanta on 2026-06-20: $898.90 spent, 63,589 impressions, 1,411 clicks.\"},{\"source_id\":\"outcome-report_5160\",\"detail\":\"ad_81 in Atlanta: 230 fulfilled_eligible_first_grocery_order on $898.90 spend.\"},{\"source_id\":\"secondary-report_2473\",\"detail\":\"ad_81 in Atlanta: substitution_rate 35 of 525 (6.67%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2464\",\"detail\":\"ad_84 ran in Atlanta on 2026-06-20: $898.90 spent, 62,139 impressions, 1,641 clicks.\"},{\"source_id\":\"outcome-report_5164\",\"detail\":\"ad_84 in Atlanta: 310 fulfilled_eligible_first_grocery_order on $898.90 spend.\"},{\"source_id\":\"secondary-report_2475\",\"detail\":\"ad_84 in Atlanta: substitution_rate 80 of 535 (14.95%) over 3 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_2463\",\"detail\":\"ad_82 ran in Chicago on 2026-06-20: $898.90 spent, 75,812 impressions, 1,547 clicks.\"},{\"source_id\":\"outcome-report_5162\",\"detail\":\"ad_82 in Chicago: 160 fulfilled_eligible_first_grocery_order on $898.90 spend.\"},{\"source_id\":\"secondary-report_2474\",\"detail\":\"ad_82 in Chicago: substitution_rate 48 of 608 (7.89%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate $60 to ad_81 in Atlanta and $90 to ad_82 in Chicago; ad_81 ranks first due to a lower cost per outcome ($3.91 vs $5.62). Both are limited by ad limits ad-limit_618 and ad-limit_619. $10 remains unallocated as all fundable options are at their caps. The proposed creative test is awaiting approval and does not affect today's spend."
+ },
+ "trace": {
+  "case_id": "case_628",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_628",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_628"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1449",
+      "scope_1450"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2462",
+      "delivery_2463",
+      "delivery_2464"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2462",
+      "delivery_2463",
+      "delivery_2464"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1449",
+      "scope_1450"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2462",
+      "delivery_2463",
+      "delivery_2464"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2462",
+      "delivery_2463",
+      "delivery_2464"
+     ],
+     "as_of": "2026-07-01"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_18",
+     "as_of": "2026-07-01"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_81"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_82"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_84"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_81"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_82"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_82"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_84"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_84"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_81"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_82"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_84"
+    }
+   ],
+   "reasoning": "The user wants to determine the budget allocation for two markets and evaluate if a proposed creative test regarding the placement of the ZIP availability check should be implemented."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 41.3,
+    "skipped_models": [],
+    "prompt_tokens": 1607,
+    "output_tokens": 221,
+    "thinking_tokens": 904
+   },
+   {
+    "phase": "write",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 115.96,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.1-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5443,
+    "output_tokens": 672,
+    "thinking_tokens": 2022
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 41.31,
+   "tools_s": 0.02,
+   "write_s": 158.44,
+   "total_s": 199.79
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1359,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7050,
+    "output_tokens": 893,
+    "thinking_tokens": 2926
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 199.79
+ }
+}

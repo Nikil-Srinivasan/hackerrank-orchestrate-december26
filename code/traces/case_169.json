@@ -1,0 +1,221 @@
+{
+ "row": {
+  "case_id": "case_169",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_733\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_732\"},\"spend_usd\":231.81,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_732\"},\"spend_usd\":231.81,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_733\"},\"spend_usd\":231.81,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_733\"},\"spend_usd\":231.81,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_169\",\"detail\":\"Budget $120.0 and evidence cutoff Aug 22, 2026.\"},{\"source_id\":\"scope_733\",\"detail\":\"Northeast US facebook_feed web en-US scope with $120.0 max spend.\"},{\"source_id\":\"outcome-report_3013\",\"detail\":\"ad_47 in scope_733 achieved a cost per outcome of $3.68.\"},{\"source_id\":\"secondary-report_1500\",\"detail\":\"ad_47 in scope_733 had a failed guide delivery rate of 6.29%.\"},{\"source_id\":\"scope_732\",\"detail\":\"Northeast US facebook_feed iOS en-US scope at scope cap $0.0.\"},{\"source_id\":\"ad_47\",\"detail\":\"NVIDIA ad copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_1432\",\"detail\":\"ad_46 ran in West Coast on 2026-06-08: $618.21 spent, 47,300 impressions, 1,145 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1433\",\"detail\":\"ad_47 ran in West Coast on 2026-06-08: $437.88 spent, 26,936 impressions, 1,072 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1428\",\"detail\":\"ad_46 ran in Northeast on 2026-06-08: $231.81 spent, 27,886 impressions, 709 clicks.\"},{\"source_id\":\"outcome-report_3007\",\"detail\":\"ad_46 in Northeast: 51 unique_confirmed_ai_factory_guide_download on $231.81 spend.\"},{\"source_id\":\"secondary-report_1497\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 9 of 189 (4.76%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1429\",\"detail\":\"ad_47 ran in Northeast on 2026-06-08: $231.81 spent, 16,922 impressions, 582 clicks.\"},{\"source_id\":\"outcome-report_3009\",\"detail\":\"ad_47 in Northeast: 27 unique_confirmed_ai_factory_guide_download on $231.81 spend.\"},{\"source_id\":\"secondary-report_1498\",\"detail\":\"ad_47 in Northeast: failed_guide_delivery_rate 9 of 144 (6.25%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1430\",\"detail\":\"ad_46 ran in Northeast on 2026-06-08: $231.81 spent, 26,011 impressions, 1,441 clicks.\"},{\"source_id\":\"outcome-report_3011\",\"detail\":\"ad_46 in Northeast: 24 unique_confirmed_ai_factory_guide_download on $231.81 spend.\"},{\"source_id\":\"secondary-report_1499\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 24 of 426 (5.63%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1431\",\"detail\":\"ad_47 ran in Northeast on 2026-06-08: $231.81 spent, 19,404 impressions, 1,023 clicks.\"}]",
+  "rationale": "Allocate the full $120.00 budget to ad_47 in scope_733 (Northeast / US / facebook_feed / web / en-US), limited by the scope cap of $120.00, achieving the lowest cost per outcome of $3.68 with a secondary failed guide delivery rate of 6.29% (meeting the <= 8.0% limit). The scope breakdown matters most because ad performance and caps differ significantly between the iOS and web placements in the Northeast. Extra budget cannot be placed elsewhere as every bookable option is currently at its cap."
+ },
+ "trace": {
+  "case_id": "case_169",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_169",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_169"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_732",
+      "scope_733",
+      "scope_734"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1428",
+      "delivery_1429",
+      "delivery_1430",
+      "delivery_1431",
+      "delivery_1432",
+      "delivery_1433"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1428",
+      "delivery_1429",
+      "delivery_1430",
+      "delivery_1431",
+      "delivery_1432",
+      "delivery_1433"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_732",
+      "scope_733",
+      "scope_734"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1428",
+      "delivery_1429",
+      "delivery_1430",
+      "delivery_1431",
+      "delivery_1432",
+      "delivery_1433"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1428",
+      "delivery_1429",
+      "delivery_1430",
+      "delivery_1431",
+      "delivery_1432",
+      "delivery_1433"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the remaining budget based on the primary metric (cost per unique confirmed download) and wants an explanation of which breakdown (scope/ad) is most relevant for this decision."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.37,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1567,
+    "output_tokens": 144,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.32,
+    "skipped_models": [],
+    "prompt_tokens": 4736,
+    "output_tokens": 351,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 5.3,
+   "tools_s": 0.0,
+   "write_s": 1.33,
+   "total_s": 6.65
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1309,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6303,
+    "output_tokens": 495,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 6.65
+ }
+}

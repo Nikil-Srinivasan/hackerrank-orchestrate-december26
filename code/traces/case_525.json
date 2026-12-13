@@ -1,0 +1,221 @@
+{
+ "row": {
+  "case_id": "case_525",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_601\"},\"allocation_usd\":70}]",
+  "unallocated_budget_usd": 70,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":230.56,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_601\"},\"spend_usd\":273.8,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"video opening\",\"reference\":\"00:00–00:06\",\"proposed_change\":\"Replace the current opening with a direct demonstration of the Payment Link creation process, showing the 30-second workflow.\",\"reason\":\"The current launch for ad_107 has zero settled outcomes. A more direct, product-focused opening may improve engagement and conversion.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original ad_107\",\"edited ad_107\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"CTA\",\"copy\",\"audience\",\"placement\"],\"decision_rule\":\"Switch to the edited version if it achieves a lower cost per first completed test-mode checkout while maintaining a live_mode_misrouting_rate of 2.0% or less after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_525\",\"detail\":\"Client requested a follow-up test for ad_107 only if the current cohort has a settled count of zero.\"},{\"source_id\":\"ad_107\",\"detail\":\"ad_107 in scope_601 has 0 outcomes and is pending settlement until 2026-10-25.\"},{\"source_id\":\"ad_108\",\"detail\":\"ad_108 in scope_601 is the only fundable option, currently booked at $70.\"},{\"source_id\":\"scope_601\",\"detail\":\"Eligible US Eastern placement, spend cap $140.\"},{\"source_id\":\"ad-limit_117\",\"detail\":\"ad_108 in US Eastern capped at $70.\"},{\"source_id\":\"delivery_1231\",\"detail\":\"ad_107 ran in US Pacific on 2026-09-30: $115.28 spent, 19,075 impressions, 661 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1229\",\"detail\":\"ad_107 ran in US Eastern on 2026-10-09: $230.56 spent, 24,113 impressions, 1,281 clicks.\"},{\"source_id\":\"outcome-report_2575\",\"detail\":\"ad_107 in US Eastern: first_completed_assigned_test_mode_checkout pending at the cutoff, settles 2026-10-25.\"},{\"source_id\":\"secondary-report_1298\",\"detail\":\"ad_107 in US Eastern: live_mode_misrouting_rate 0 of 564 (0.0%) over 3 days, meets the <= 2% limit.\"},{\"source_id\":\"delivery_1230\",\"detail\":\"ad_108 ran in US Eastern on 2026-10-09: $273.80 spent, 29,116 impressions, 1,058 clicks.\"},{\"source_id\":\"outcome-report_2574\",\"detail\":\"ad_108 in US Eastern: 52 first_completed_assigned_test_mode_checkout on $273.80 spend.\"},{\"source_id\":\"secondary-report_1299\",\"detail\":\"ad_108 in US Eastern: live_mode_misrouting_rate 0 of 380 (0.0%) over 3 days, meets the <= 2% limit.\"}]",
+  "rationale": "We commit $70 to ad_108 in US Eastern, which is the only fundable option and is currently capped by ad-limit_117. Since ad_107 has zero settled outcomes, we recommend a follow-up creative test as requested. No additional budget can be allocated as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_525",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_525",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_525"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_601",
+      "scope_602"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1231",
+      "delivery_1229",
+      "delivery_1230"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1231",
+      "delivery_1229",
+      "delivery_1230"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_601",
+      "scope_602"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1231",
+      "delivery_1229",
+      "delivery_1230"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1231",
+      "delivery_1229",
+      "delivery_1230"
+     ],
+     "as_of": "2026-10-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_23",
+     "as_of": "2026-10-21"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_107"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_108"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_107"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_107"
+    }
+   ],
+   "reasoning": "The client wants to determine the current budget allocation and whether to initiate a follow-up creative test for ad_107, contingent on it having zero settled outcomes."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 44.39,
+    "skipped_models": [],
+    "prompt_tokens": 1489,
+    "output_tokens": 175,
+    "thinking_tokens": 1058
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.2,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5503,
+    "output_tokens": 568,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 44.39,
+   "tools_s": 0.0,
+   "write_s": 2.21,
+   "total_s": 46.64
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1279,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6992,
+    "output_tokens": 743,
+    "thinking_tokens": 1058
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 46.64
+ }
+}

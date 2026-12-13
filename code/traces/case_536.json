@@ -1,0 +1,266 @@
+{
+ "row": {
+  "case_id": "case_536",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":46,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_205\",\"element\":\"video segment\",\"reference\":\"00:23.397–00:24.5\",\"proposed_change\":\"Move the segment with the highest CTA engagement (00:23.397–00:24.5) to the opening of the video.\",\"reason\":\"This segment achieved the highest CTA clicks per 100 playbacks (0.59) in the test, suggesting it is the most effective hook for driving conversions.\",\"source_id\":\"video-segment_587\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_536\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"Ad_205 (arm_02) outperformed ad_204 (arm_01) with a cost per outcome of $7.87 versus $10.65. Both arms met the secondary misrouting limit of 2.0% with 0.0% rates.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_205\",\"ad_205 with high-engagement hook moved to start\"],\"varied\":[\"video opening sequence\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\",\"CTA\",\"copy\"],\"decision_rule\":\"Switch to the new edit if it lowers the cost per first completed test-mode checkout while maintaining a live-mode misrouting rate of <= 2.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_536\",\"detail\":\"Objective is cost_per_outcome with a $140 budget.\"},{\"source_id\":\"ab-test_536\",\"detail\":\"Comparison of ad_204 and ad_205 in US Eastern.\"},{\"source_id\":\"video-segment_587\",\"detail\":\"Segment 00:23.397–00:24.5 had 0.59 CTA clicks per 100 playbacks.\"},{\"source_id\":\"ad-limit_849\",\"detail\":\"Ad_205 is capped at $140.\"},{\"source_id\":\"outcome-report_5245\",\"detail\":\"ab-test_536 arm_01 (ad_204) outcomes: 34 outcomes on $362.20 spend.\"},{\"source_id\":\"secondary-report_2327\",\"detail\":\"ab-test_536 arm_01 (ad_204) secondary metric: 0 of 275 (0.0%), confirmed.\"},{\"source_id\":\"outcome-report_5244\",\"detail\":\"ab-test_536 arm_02 (ad_205) outcomes: 46 outcomes on $362.20 spend.\"},{\"source_id\":\"secondary-report_2326\",\"detail\":\"ab-test_536 arm_02 (ad_205) secondary metric: 0 of 220 (0.0%), confirmed.\"},{\"source_id\":\"scope_1333\",\"detail\":\"Eligible US Eastern placement, spend cap $140.\"},{\"source_id\":\"ad-limit_850\",\"detail\":\"ad_204 in US Eastern capped at $140 from 2026-10-22: Signed trafficking handoff for both trial variants in this placement. The reminder placement require\"},{\"source_id\":\"ad_205\",\"detail\":\"Stripe ad copy “Use the assigned Stripe Payment Link to complete a test-mode checkout.”, CTA “Sign Up”, with linked creative.\"},{\"source_id\":\"delivery_2311\",\"detail\":\"ad_178 ran in US Pacific on 2026-09-28: $342.36 spent, 19,864 impressions, 1,172 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2310\",\"detail\":\"ad_204 ran in US Eastern on 2026-10-09: $362.20 spent, 23,628 impressions, 520 clicks.\"},{\"source_id\":\"delivery_2309\",\"detail\":\"ad_205 ran in US Eastern on 2026-10-09: $362.20 spent, 28,350 impressions, 525 clicks.\"}]",
+  "rationale": "Ad_205 is the winner with a cost per outcome of $7.87, compared to $10.65 for ad_204. The baseline allocation correctly books $140 to ad_205, which is the maximum allowed by ad limit ad-limit_849. No further budget is available in the US Eastern scope as it is at its $140 cap. The proposed A/B test leverages the high-performing segment identified in the video analysis to further optimize the winning creative."
+ },
+ "trace": {
+  "case_id": "case_536",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_536",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_536"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1333",
+      "scope_1334"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2311",
+      "delivery_2309",
+      "delivery_2310"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2311",
+      "delivery_2309",
+      "delivery_2310"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1333",
+      "scope_1334"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2311",
+      "delivery_2309",
+      "delivery_2310"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2311",
+      "delivery_2309",
+      "delivery_2310"
+     ],
+     "as_of": "2026-10-23"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_23",
+     "as_of": "2026-10-23"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_178"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_204"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_205"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_204"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_204"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_205"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_205"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_204"
+    },
+    "n_results": 3
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "timestamp",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_204"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_205"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_204"
+    }
+   ],
+   "reasoning": "The user wants to analyze A/B test results, identify the winning creative by citing specific visual or temporal details, allocate the budget to the winner, and propose a follow-up test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 71.03,
+    "skipped_models": [],
+    "prompt_tokens": 1621,
+    "output_tokens": 246,
+    "thinking_tokens": 1478
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 4.3,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5866,
+    "output_tokens": 856,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 88.81,
+   "tools_s": 0.03,
+   "write_s": 4.31,
+   "total_s": 93.2
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1390,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7487,
+    "output_tokens": 1102,
+    "thinking_tokens": 1478
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 93.2
+ }
+}

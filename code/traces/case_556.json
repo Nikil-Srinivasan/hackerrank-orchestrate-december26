@@ -1,0 +1,210 @@
+{
+ "row": {
+  "case_id": "case_556",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1015\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1016\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 38,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_1015\"},\"spend_usd\":369.32,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1015\"},\"spend_usd\":369.32,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_1016\"},\"spend_usd\":392.44,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"copy\",\"reference\":\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\"proposed_change\":\"Bring four eligible phones and complete your port within seven days to qualify for the AT&T unlimited plan.\",\"reason\":\"Align the copy with the specific performance criteria of four active lines and completed ports within seven days to improve conversion clarity.\",\"source_id\":\"ad_28\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"seven-day port deadline copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Dallas–Fort Worth audience\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per qualifying outcome and the number transfer failure rate remains at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_556\",\"detail\":\"Objective is cost per outcome for four active lines and completed ports within seven days.\"},{\"source_id\":\"scope_1015\",\"detail\":\"Dallas–Fort Worth scope cap is $72.00.\"},{\"source_id\":\"ad-limit_426\",\"detail\":\"ad_28 in Dallas–Fort Worth is capped at $72.00.\"},{\"source_id\":\"outcome-report_3912\",\"detail\":\"ad_28 in Dallas–Fort Worth achieved a cost per outcome of $4.20.\"},{\"source_id\":\"scope_1016\",\"detail\":\"Eligible Houston placement, spend cap $35.\"},{\"source_id\":\"ad-limit_427\",\"detail\":\"ad_29 in Dallas–Fort Worth capped at $72 from 2026-03-11: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_28\",\"detail\":\"AT&T ad copy “Bring four eligible phones and see whether your household qualifies for the advertised AT&…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_29\",\"detail\":\"AT&T ad copy “Moving four lines to AT&T? Check which of your household's unlocked phones work with the o…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1861\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2025-05-18: $369.32 spent, 40,986 impressions, 1,318 clicks.\"},{\"source_id\":\"secondary-report_1930\",\"detail\":\"ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 20 of 248 (8.06%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1862\",\"detail\":\"ad_29 ran in Dallas–Fort Worth on 2025-05-18: $369.32 spent, 19,402 impressions, 612 clicks.\"},{\"source_id\":\"outcome-report_3914\",\"detail\":\"ad_29 in Dallas–Fort Worth: 64 four_distinct_lines_active_and_ports_complete on $369.32 spend.\"},{\"source_id\":\"secondary-report_1931\",\"detail\":\"ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 12 of 141 (8.51%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1863\",\"detail\":\"ad_29 ran in Houston on 2025-05-18: $392.44 spent, 20,914 impressions, 822 clicks.\"},{\"source_id\":\"outcome-report_3916\",\"detail\":\"ad_29 in Houston: 52 four_distinct_lines_active_and_ports_complete on $392.44 spend.\"},{\"source_id\":\"secondary-report_1932\",\"detail\":\"ad_29 in Houston: number_transfer_failure_rate 9 of 153 (5.88%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates $72 to ad_28 in Dallas–Fort Worth and $35 to ad_29 in Houston, ranking by lowest cost per outcome. Both options are currently at their respective caps, leaving no room for additional spend. The proposed creative edit focuses on clarifying the seven-day port requirement to improve performance for ad_28."
+ },
+ "trace": {
+  "case_id": "case_556",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_556",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_556"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1015",
+      "scope_1016"
+     ],
+     "as_of": "2026-03-12"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1861",
+      "delivery_1862",
+      "delivery_1863"
+     ],
+     "as_of": "2026-03-12"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1861",
+      "delivery_1862",
+      "delivery_1863"
+     ],
+     "as_of": "2026-03-12"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1015",
+      "scope_1016"
+     ],
+     "as_of": "2026-03-12"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1861",
+      "delivery_1862",
+      "delivery_1863"
+     ],
+     "as_of": "2026-03-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1861",
+      "delivery_1862",
+      "delivery_1863"
+     ],
+     "as_of": "2026-03-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_06",
+     "as_of": "2026-03-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_29"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation between two creative versions (ad_28 and ad_29) across specific markets (Dallas-Fort Worth and Houston) based on performance data and available capacity."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.31,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1540,
+    "output_tokens": 136,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.3,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4417,
+    "output_tokens": 573,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 14.04,
+   "tools_s": 0.0,
+   "write_s": 3.31,
+   "total_s": 17.37
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1332,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5957,
+    "output_tokens": 709,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 17.37
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "row": {
+  "case_id": "case_519",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_984\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_984\"},\"spend_usd\":376.56,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_985\"},\"spend_usd\":376.56,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_986\"},\"spend_usd\":376.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.49,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_24 in US iOS\",\"ad_25 in Canada Android\"],\"varied\":[\"ad content\",\"region\",\"OS\"],\"held_fixed\":[\"channel\",\"age_band\"],\"decision_rule\":\"The next spend should be directed to the option with the lowest cost per unique confirmed guide download that maintains a failed guide delivery rate of 8.0% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_519\",\"detail\":\"Budget of $140.00 with a secondary limit of 8.0% failed guide delivery rate.\"},{\"source_id\":\"scope_984\",\"detail\":\"US iOS scope with $140.00 cap and $2.73 cost per outcome.\"},{\"source_id\":\"scope_986\",\"detail\":\"Canada Android scope with $140.00 cap and $3.49 cost per outcome.\"},{\"source_id\":\"scope_985\",\"detail\":\"Eligible placement in United States. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_24\",\"detail\":\"Postman ad copy “Teams building the same API twice? Download Postman's platform engineering guide for ways …”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_1817\",\"detail\":\"ad_25 ran in Canada on 2026-02-06: $376.56 spent, 49,192 impressions, 1,098 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1814\",\"detail\":\"ad_24 ran in United States on 2026-02-06: $376.56 spent, 21,384 impressions, 678 clicks.\"},{\"source_id\":\"outcome-report_3811\",\"detail\":\"ad_24 in United States: 138 unique_confirmed_intended_guide_download on $376.56 spend.\"},{\"source_id\":\"secondary-report_1883\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 12 of 189 (6.35%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1815\",\"detail\":\"ad_24 ran in United States on 2026-02-06: $376.56 spent, 27,275 impressions, 1,129 clicks.\"},{\"source_id\":\"outcome-report_3813\",\"detail\":\"ad_24 in United States: 90 unique_confirmed_intended_guide_download on $376.56 spend.\"},{\"source_id\":\"secondary-report_1884\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 19 of 342 (5.56%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1816\",\"detail\":\"ad_25 ran in Canada on 2026-02-06: $376.56 spent, 35,636 impressions, 1,060 clicks.\"},{\"source_id\":\"outcome-report_3815\",\"detail\":\"ad_25 in Canada: 108 unique_confirmed_intended_guide_download on $376.56 spend.\"},{\"source_id\":\"secondary-report_1885\",\"detail\":\"ad_25 in Canada: failed_guide_delivery_rate 18 of 312 (5.77%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation correctly prioritizes ad_24 in the US (iOS) because it achieves the lowest cost per unique confirmed guide download at $2.73, well within the 8.0% failed delivery limit. The primary breakdown factor for efficiency is the combination of OS and region, as iOS in the US currently outperforms Android in Canada. With the US scope at its $140.00 cap, no further budget can be allocated there, and any additional funds would be directed to ad_25 in Canada (scope_986)."
+ },
+ "trace": {
+  "case_id": "case_519",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_519",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_519"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_984",
+      "scope_985",
+      "scope_986",
+      "scope_987"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1814",
+      "delivery_1815",
+      "delivery_1816",
+      "delivery_1817"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1814",
+      "delivery_1815",
+      "delivery_1816",
+      "delivery_1817"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_984",
+      "scope_985",
+      "scope_986",
+      "scope_987"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1814",
+      "delivery_1815",
+      "delivery_1816",
+      "delivery_1817"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1814",
+      "delivery_1815",
+      "delivery_1816",
+      "delivery_1817"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_05",
+     "as_of": "2026-02-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_25"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation for the next spend based on the cost per unique confirmed guide download and wants to identify the key breakdown factor."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 36.68,
+    "skipped_models": [],
+    "prompt_tokens": 1520,
+    "output_tokens": 124,
+    "thinking_tokens": 657
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.96,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4353,
+    "output_tokens": 428,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 36.69,
+   "tools_s": 0.0,
+   "write_s": 1.97,
+   "total_s": 38.69
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1310,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5873,
+    "output_tokens": 552,
+    "thinking_tokens": 657
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 38.69
+ }
+}

@@ -1,0 +1,310 @@
+{
+ "row": {
+  "case_id": "case_545",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_545\",\"detail\":\"Budget of $130 and requirement of 9 confirmed outcomes for funding.\"},{\"source_id\":\"scope_608\",\"detail\":\"Scope 608 in Colorado is capped at $130 total.\"},{\"source_id\":\"ad-limit_119\",\"detail\":\"Ad 98 is capped at $65 by ad limit ad-limit_119.\"},{\"source_id\":\"outcome-report_2600\",\"detail\":\"Ad 98 confirmed 11 outcomes at $10.79 cost per outcome.\"},{\"source_id\":\"outcome-report_2601\",\"detail\":\"Ad 97 has 0 outcomes and is pending until 2026-10-19.\"},{\"source_id\":\"ad_98\",\"detail\":\"PUMA ad copy “Shopping PUMA on your phone? Open the app to browse what’s available and place your first …”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1240\",\"detail\":\"ad_97 ran in Colorado on 2026-10-03: $118.68 spent, 9,848 impressions, 207 clicks.\"},{\"source_id\":\"secondary-report_1309\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate 5 of 69 (7.25%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1241\",\"detail\":\"ad_98 ran in Colorado on 2026-10-03: $118.68 spent, 12,172 impressions, 419 clicks.\"},{\"source_id\":\"secondary-report_1310\",\"detail\":\"ad_98 in Colorado: seven_day_uninstall_rate 7 of 88 (7.95%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "We cannot commit the remaining $65 of the $130 budget today. Ad 98 is currently capped at $65 by ad-limit_119, and ad 97 is ineligible for funding because it has 0 outcomes, failing the requirement of 9 confirmed outcomes. No other options are available in this scope, and all bookable options are currently at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_545",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_545",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_545"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_608"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1240",
+      "delivery_1241"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1240",
+      "delivery_1241"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_608"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1240",
+      "delivery_1241"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1240",
+      "delivery_1241"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_545",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_545"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_608"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1240",
+      "delivery_1241"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1240",
+      "delivery_1241"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_608"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1240",
+      "delivery_1241"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1240",
+      "delivery_1241"
+     ],
+     "as_of": "2026-10-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 9,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $130, specifying a requirement of at least 9 confirmed outcomes before funding any unproven options."
+  },
+  "overrides": {
+   "min_outcomes": 9
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 38.13,
+    "skipped_models": [],
+    "prompt_tokens": 1393,
+    "output_tokens": 128,
+    "thinking_tokens": 785
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.55,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3762,
+    "output_tokens": 324,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 58.07,
+   "tools_s": 0.0,
+   "write_s": 2.56,
+   "total_s": 60.67
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1206,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5155,
+    "output_tokens": 452,
+    "thinking_tokens": 785
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 60.67
+ }
+}

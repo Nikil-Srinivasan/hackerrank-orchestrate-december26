@@ -1,0 +1,234 @@
+{
+ "row": {
+  "case_id": "case_232",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":480.52,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":404.64,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"polaroid annotations\",\"reference\":\"tiramisu-teas-1-1714832280077078-01.jpg\",\"proposed_change\":\"Revise the polaroid annotations to feature a clearer visual breakdown of the tiramisu base, Da Hong Pao tea swirl, and cocoa dusting.\",\"reason\":\"Ad_102 has a settled count of zero outcomes and a pending primary result settling on 2026-07-25, so we recommend a follow-up creative test for ad_102 since the current cohort has a settled count of zero.\",\"source_id\":\"outcome-report_2018\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_102 creative\",\"revised ad_102 creative\"],\"varied\":[\"polaroid-style photo annotations and product presentation\"],\"held_fixed\":[\"Los Angeles audience\",\"google_display channel\",\"iOS\",\"en-US\",\"copy\"],\"decision_rule\":\"Switch to the revised creative if it achieves a lower cost per fulfilled paid featured tiramisu drink order and the paid pickup cancellation rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_232\",\"detail\":\"Client question regarding revising the next creative after a disappointing launch for fulfilled paid featured-drink orders, recommending a follow-up creative test for ad_102 only if the current cohort has a settled count of zero.\"},{\"source_id\":\"scope_440\",\"detail\":\"Los Angeles / US / google_display / iOS / en-US scope with eligible status and max spend $135.0.\"},{\"source_id\":\"outcome-report_2018\",\"detail\":\"Ad_102 outcome report showing 0 outcomes and pending status settling on 2026-07-25.\"},{\"source_id\":\"ad-limit_93\",\"detail\":\"Current approved ceiling of $67 for ad_101 in scope_440.\"},{\"source_id\":\"ad_101\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"ad_102\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"delivery_985\",\"detail\":\"ad_102 ran in Orange County on 2026-07-02: $202.32 spent, 20,891 impressions, 674 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_984\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-11: $480.52 spent, 46,793 impressions, 636 clicks.\"},{\"source_id\":\"outcome-report_2017\",\"detail\":\"ad_101 in Los Angeles: 48 fulfilled_paid_featured_tiramisu_drink_order on $480.52 spend.\"},{\"source_id\":\"secondary-report_1053\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 12 of 202 (5.94%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_983\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-11: $404.64 spent, 33,851 impressions, 585 clicks.\"},{\"source_id\":\"secondary-report_1052\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 11 of 198 (5.56%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "We commit $67 to ad_101 in Los Angeles under scope_440, which is limited by ad limit ad-limit_93 ($67). Unallocated budget is $68.0, and scope_440 has $68.0 of room left with every bookable option currently at a cap. Ad_102 has a settled outcome count of zero (pending outcome report settling on 2026-07-25), so we commit nothing to it now and propose a follow-up creative test for ad_102 with revised visual annotations."
+ },
+ "trace": {
+  "case_id": "case_232",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_232",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_232"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_440",
+      "scope_441"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_985",
+      "delivery_983",
+      "delivery_984"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_985",
+      "delivery_983",
+      "delivery_984"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_440",
+      "scope_441"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_985",
+      "delivery_983",
+      "delivery_984"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_985",
+      "delivery_983",
+      "delivery_984"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_102"
+    }
+   ],
+   "reasoning": "The client wants to determine the current budget allocation and whether to revise the creative or initiate a follow-up test for ad_102, contingent on whether its outcome count is zero."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 73.85,
+    "skipped_models": [],
+    "prompt_tokens": 1505,
+    "output_tokens": 179,
+    "thinking_tokens": 1038
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.74,
+    "skipped_models": [],
+    "prompt_tokens": 4600,
+    "output_tokens": 469,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.74,
+    "skipped_models": [],
+    "prompt_tokens": 4670,
+    "output_tokens": 763,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 73.85,
+   "tools_s": 0.0,
+   "write_s": 1.75,
+   "total_s": 78.37
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1277,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.74
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10775,
+    "output_tokens": 1411,
+    "thinking_tokens": 1038
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 78.37
+ }
+}

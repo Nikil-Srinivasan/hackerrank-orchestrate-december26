@@ -1,0 +1,238 @@
+{
+ "row": {
+  "case_id": "case_446",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_323\"},\"allocation_usd\":51},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_324\"},\"allocation_usd\":71}]",
+  "unallocated_budget_usd": 54,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_323\"},\"spend_usd\":106.0,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":10.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_323\"},\"spend_usd\":106.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_324\"},\"spend_usd\":106.0,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"product crop\",\"reference\":\"tea'ramisu Da Hong Pao Milk tea with Cap\",\"proposed_change\":\"Increase the product crop size to fill 80% of the frame, focusing on the layered texture of the tiramisu base and silky cap.\",\"reason\":\"Testing whether a larger product crop improves order placement and collection rates for the oolong tiramisu drink.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"standard crop\",\"large crop\"],\"varied\":[\"product crop size\"],\"held_fixed\":[\"Los Angeles audience\",\"copy\",\"placement\",\"spend ($27 per arm)\"],\"decision_rule\":\"Switch to the large crop if it results in a lower cost per fulfilled paid featured tiramisu drink order, provided the paid pickup cancellation rate remains at or below 8.0% after both arms settle.\",\"estimated_cost_usd\":54,\"available_for_test_usd\":54,\"fits_budget\":true}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_446\",\"detail\":\"Objective: cost_per_outcome, success_event: fulfilled_paid_featured_tiramisu_drink_order, secondary_limit_pct: 8.0\"},{\"source_id\":\"scope_323\",\"detail\":\"Los Angeles scope cap $86.0\"},{\"source_id\":\"scope_324\",\"detail\":\"Orange County scope cap $71.0\"},{\"source_id\":\"ad-limit_64\",\"detail\":\"ad_102 in Los Angeles capped at $51.0\"},{\"source_id\":\"ad_102\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"ad_101\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"delivery_806\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-11: $106 spent, 10,700 impressions, 336 clicks.\"},{\"source_id\":\"outcome-report_1611\",\"detail\":\"ad_101 in Los Angeles: 28 fulfilled_paid_featured_tiramisu_drink_order on $106 spend.\"},{\"source_id\":\"secondary-report_875\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 6 of 56 (10.71%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_804\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-11: $106 spent, 9,880 impressions, 258 clicks.\"},{\"source_id\":\"outcome-report_1607\",\"detail\":\"ad_102 in Los Angeles: 21 fulfilled_paid_featured_tiramisu_drink_order on $106 spend.\"},{\"source_id\":\"secondary-report_873\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 2 of 48 (4.17%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_805\",\"detail\":\"ad_101 ran in Orange County on 2026-07-11: $106 spent, 10,290 impressions, 297 clicks.\"},{\"source_id\":\"outcome-report_1609\",\"detail\":\"ad_101 in Orange County: 15 fulfilled_paid_featured_tiramisu_drink_order on $106 spend.\"},{\"source_id\":\"secondary-report_874\",\"detail\":\"ad_101 in Orange County: paid_pickup_cancellation_rate 3 of 45 (6.67%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocates $51 to ad_102 in Los Angeles (limited by ad-limit_64) and $71 to ad_101 in Orange County (limited by scope cap). This leaves $54 unallocated, but no further room exists in the current scopes as all bookable options are at their respective caps. The proposed test in Los Angeles uses $54 of the remaining balance to fund two arms at $27 each to evaluate the impact of a larger product crop on order outcomes."
+ },
+ "trace": {
+  "case_id": "case_446",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_446",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_446"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_323",
+      "scope_324"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_804",
+      "delivery_805",
+      "delivery_806"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_804",
+      "delivery_805",
+      "delivery_806"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_323",
+      "scope_324"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_804",
+      "delivery_805",
+      "delivery_806"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_804",
+      "delivery_805",
+      "delivery_806"
+     ],
+     "as_of": "2026-07-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 27.0,
+    "total_usd": null,
+    "n_arms": null,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_101"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_102"
+    }
+   ],
+   "reasoning": "The user wants to fund rollout placements in Los Angeles and Orange County and design a new A/B test in Los Angeles to evaluate if a larger product crop improves order rates, requiring at least $27 per arm."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 56.66,
+    "skipped_models": [],
+    "prompt_tokens": 1554,
+    "output_tokens": 258,
+    "thinking_tokens": 1129
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.35,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5217,
+    "output_tokens": 619,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 56.66,
+   "tools_s": 0.0,
+   "write_s": 2.36,
+   "total_s": 59.05
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1340,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6771,
+    "output_tokens": 877,
+    "thinking_tokens": 1129
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 59.05
+ }
+}

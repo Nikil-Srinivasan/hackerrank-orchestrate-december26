@@ -1,0 +1,262 @@
+{
+ "row": {
+  "case_id": "case_550",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_131\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_131\"},\"spend_usd\":864.64,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":91,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_131\"},\"spend_usd\":864.64,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":154,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.36,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_145\",\"element\":\"opening line\",\"reference\":\"Check holiday pickup availability for this Apple Watch before you order.\",\"proposed_change\":\"Test a variation that emphasizes the 'Buy now & save 5%' offer as the opening line instead of the pickup availability check.\",\"reason\":\"The current treatment (ad_145) is outperforming the control (ad_09) with 154 outcomes versus 91, but testing the offer-first approach may further optimize the conversion rate.\",\"source_id\":\"ab-test_550\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_550\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA\",\"total spend\"],\"finding\":\"Arm 02 (ad_145) outperformed Arm 01 (ad_09) with 154 net fulfilled units compared to 91. Both arms met the secondary limit of <= 6.0% late gift fulfillment rate, with Arm 02 at 5.36% and Arm 01 at 5.49%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"offer-first opening\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"Twin Cities audience\",\"media asset\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch to the offer-first opening if it increases net fulfilled units while maintaining a late gift fulfillment rate of <= 6.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_550\",\"detail\":\"Objective is to maximize net fulfilled featured Apple units with a $125 budget.\"},{\"source_id\":\"ab-test_550\",\"detail\":\"A/B test comparing ad_09 and ad_145 in Twin Cities.\"},{\"source_id\":\"outcome-report_1116\",\"detail\":\"ad_145 achieved 154 net fulfilled units.\"},{\"source_id\":\"secondary-report_619\",\"detail\":\"ad_145 late gift fulfillment rate is 5.36%.\"},{\"source_id\":\"outcome-report_1114\",\"detail\":\"ab-test_550 arm_01 (ad_09) outcomes: 91 outcomes on $864.64 spend.\"},{\"source_id\":\"secondary-report_618\",\"detail\":\"ab-test_550 arm_01 (ad_09) secondary metric: 35 of 637 (5.49%), confirmed.\"},{\"source_id\":\"scope_131\",\"detail\":\"Eligible Twin Cities placement, spend cap $125.\"},{\"source_id\":\"ad_145\",\"detail\":\"Target ad copy “Check holiday pickup availability for this Apple Watch before you order.\\nApple Watch Serie…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_531\",\"detail\":\"ad_11 ran in Chicago on 2026-12-07: $735 spent, 44,147 impressions, 2,156 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_529\",\"detail\":\"ad_09 ran in Twin Cities on 2026-12-07: $864.64 spent, 57,641 impressions, 1,927 clicks.\"},{\"source_id\":\"delivery_530\",\"detail\":\"ad_145 ran in Twin Cities on 2026-12-07: $864.64 spent, 57,641 impressions, 2,013 clicks.\"}]",
+  "rationale": "The team can apply the creative edit in Twin Cities as the current treatment (ad_145) is already performing well and meets the secondary limit. The baseline allocation books ad_145 for $125 in Twin Cities, which is the maximum scope cap. No further budget is available for additional testing in this scope, so the proposed test should be considered for the next flight."
+ },
+ "trace": {
+  "case_id": "case_550",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_550",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_550"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_131",
+      "scope_132"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_529",
+      "delivery_530",
+      "delivery_531"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_529",
+      "delivery_530",
+      "delivery_531"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_131",
+      "scope_132"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_529",
+      "delivery_530",
+      "delivery_531"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_529",
+      "delivery_530",
+      "delivery_531"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_02",
+     "as_of": "2026-12-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_145"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_09"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_145"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_09"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_145"
+    }
+   ],
+   "reasoning": "The user is asking for a recommendation on whether to apply a creative edit in the Twin Cities region based on the results of an A/B test for net fulfilled Apple units."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 51.05,
+    "skipped_models": [],
+    "prompt_tokens": 1502,
+    "output_tokens": 199,
+    "thinking_tokens": 1171
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.81,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5590,
+    "output_tokens": 573,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.91,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5660,
+    "output_tokens": 811,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 79.02,
+   "tools_s": 0.0,
+   "write_s": 2.82,
+   "total_s": 85.8
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1310,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 3.93
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 12752,
+    "output_tokens": 1583,
+    "thinking_tokens": 1171
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 85.8
+ }
+}

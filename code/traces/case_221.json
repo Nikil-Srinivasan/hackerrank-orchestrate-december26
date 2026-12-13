@@ -1,0 +1,293 @@
+{
+ "row": {
+  "case_id": "case_221",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"allocation_usd\":55}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"spend_usd\":717.0,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"spend_usd\":717.0,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_140\",\"element\":\"copy and draft question\",\"reference\":\"Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\",\"proposed_change\":\"Incorporate a result verification cue stating 'Check your verification result before closing the run' to test if it improves completed practice runs.\",\"reason\":\"The client asks if a result verification cue can improve completed practice runs, and the test is currently awaiting approval.\",\"source_id\":\"case_221\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_140 baseline\",\"ad_140 with result verification cue\"],\"varied\":[\"result verification cue in creative copy\"],\"held_fixed\":[\"West Coast audience\",\"placement\",\"spend\",\"CTA\"],\"decision_rule\":\"Switch if the variant lowers cost per first verified assigned workflow after install and workflow verification failure rate stays at or below 12.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_221\",\"detail\":\"Client has $130 left and asks how many dollars can go into next week's budget to support first verified assigned workflows after install, and how to test the second variant later with the draft creative question 'can a result verification cue improve completed practice runs?'\"},{\"source_id\":\"scope_1396\",\"detail\":\"Northeast scope_1396 eligible with max spend $90.0\"},{\"source_id\":\"scope_1397\",\"detail\":\"West Coast scope_1397 eligible with max spend $75.0\"},{\"source_id\":\"ad_139\",\"detail\":\"Ad 139 with copy Try the release-notes workflow in the GitHub Copilot app.\"},{\"source_id\":\"ad_140\",\"detail\":\"Ad 140 with copy Install the GitHub Copilot app, open the assigned workflow in your practice organization, and verify its output.\"},{\"source_id\":\"ad-limit_518\",\"detail\":\"Ad limit ad-limit_518 caps ad_139 at $75.0\"},{\"source_id\":\"ad-limit_519\",\"detail\":\"Ad limit ad-limit_519 caps ad_140 at $55.0\"},{\"source_id\":\"delivery_2395\",\"detail\":\"ad_139 ran in Northeast on 2026-10-26: $717 spent, 59,339 impressions, 2,177 clicks.\"},{\"source_id\":\"outcome-report_5026\",\"detail\":\"ad_139 in Northeast: 120 first_verified_assigned_workflow_after_install on $717 spend.\"},{\"source_id\":\"secondary-report_2406\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 70 of 765 (9.15%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_2396\",\"detail\":\"ad_140 ran in West Coast on 2026-10-26: $717 spent, 55,640 impressions, 1,612 clicks.\"},{\"source_id\":\"outcome-report_5028\",\"detail\":\"ad_140 in West Coast: 90 first_verified_assigned_workflow_after_install on $717 spend.\"},{\"source_id\":\"secondary-report_2407\",\"detail\":\"ad_140 in West Coast: workflow_verification_failure_rate 25 of 280 (8.93%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "With $130 available, the baseline allocates $75 to ad_139 in the Northeast and $55 to ad_140 in the West Coast, matching the active ad limits. Every bookable option is at its current cap, leaving $0 unallocated. To test the second variant later regarding whether a result verification cue improves completed practice runs, compare ad_140 against a proposed variant featuring the verification cue while holding audience and placement fixed."
+ },
+ "trace": {
+  "case_id": "case_221",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_221",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_30"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_221"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1396",
+      "scope_1397"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2395",
+      "delivery_2396"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2395",
+      "delivery_2396"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1396",
+      "scope_1397"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2395",
+      "delivery_2396"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2395",
+      "delivery_2396"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_30",
+     "as_of": "2026-11-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_140"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_139"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1271,
+    "output_tokens": 788,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_140"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_140"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1564,
+    "output_tokens": 444,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_140"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "new_creative"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_139"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_140"
+    }
+   ],
+   "reasoning": "The client needs to allocate the remaining $130 budget for the upcoming week and is requesting a recommendation for a new A/B test variant to verify if specific cues improve workflow completion rates."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.9,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1615,
+    "output_tokens": 210,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.38,
+    "skipped_models": [],
+    "prompt_tokens": 5503,
+    "output_tokens": 650,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 47.47,
+   "tools_s": 5.37,
+   "write_s": 2.39,
+   "total_s": 55.25
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1386,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 9953,
+    "output_tokens": 2092,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 55.25
+ }
+}

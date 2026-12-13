@@ -1,0 +1,228 @@
+{
+ "row": {
+  "case_id": "case_375",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"allocation_usd\":82},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"allocation_usd\":63}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"spend_usd\":664.2,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"spend_usd\":664.2,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"workflow check timing\",\"reference\":\"00:01–00:06\",\"proposed_change\":\"Move the workflow check prompt to the 00:01 mark, immediately following the opening hook.\",\"reason\":\"Testing if earlier visibility of the workflow check improves the conversion rate for verified first published working projects.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current workflow check timing\",\"early workflow check timing\"],\"varied\":[\"workflow check placement\"],\"held_fixed\":[\"ad copy\",\"media\",\"audience\",\"placement\"],\"decision_rule\":\"Switch to the early workflow check if it lowers the cost per verified first published working project while maintaining a post-publish verification failure rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_375\",\"detail\":\"Budget of $145 and objective of cost per verified first published working project.\"},{\"source_id\":\"ad-limit_554\",\"detail\":\"Ad_113 capped at $82 in scope_1415.\"},{\"source_id\":\"ad-limit_555\",\"detail\":\"Ad_114 capped at $63 in scope_1416.\"},{\"source_id\":\"scope_1415\",\"detail\":\"Eligible Northeast placement, spend cap $110.\"},{\"source_id\":\"scope_1416\",\"detail\":\"Eligible West Coast placement, spend cap $90.\"},{\"source_id\":\"ad_113\",\"detail\":\"Lovable ad copy “Ready to share your first Lovable project? Verify that the required workflow works, then p…”, with linked creative.\"},{\"source_id\":\"ad_114\",\"detail\":\"Lovable ad copy “Start with the example brief and build a working version in Lovable. Check the starter wor…”, with linked creative.\"},{\"source_id\":\"delivery_2420\",\"detail\":\"ad_113 ran in Northeast on 2025-09-30: $664.20 spent, 65,461 impressions, 1,385 clicks.\"},{\"source_id\":\"outcome-report_5076\",\"detail\":\"ad_113 in Northeast: 102 verified_first_published_working_project on $664.20 spend.\"},{\"source_id\":\"secondary-report_2431\",\"detail\":\"ad_113 in Northeast: post_publish_verification_failure_rate 42 of 546 (7.69%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2421\",\"detail\":\"ad_114 ran in West Coast on 2025-09-30: $664.20 spent, 66,515 impressions, 2,474 clicks.\"},{\"source_id\":\"outcome-report_5078\",\"detail\":\"ad_114 in West Coast: 66 verified_first_published_working_project on $664.20 spend.\"},{\"source_id\":\"secondary-report_2432\",\"detail\":\"ad_114 in West Coast: post_publish_verification_failure_rate 42 of 564 (7.45%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The current budget is fully allocated to ad_113 ($82) and ad_114 ($63), totaling $145. Both options are currently at their respective ad limits, leaving no room for additional spend in the current cycle. The proposed test evaluates the impact of moving the workflow check earlier in the creative to improve conversion efficiency, measured against the primary cost-per-outcome metric and the 10% secondary failure limit."
+ },
+ "trace": {
+  "case_id": "case_375",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_375",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_375"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1415",
+      "scope_1416"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2420",
+      "delivery_2421"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2420",
+      "delivery_2421"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1415",
+      "scope_1416"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2420",
+      "delivery_2421"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2420",
+      "delivery_2421"
+     ],
+     "as_of": "2026-02-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24",
+     "as_of": "2026-02-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_113"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_114"
+    }
+   ],
+   "reasoning": "The user is asking for the budget allocation for the next week and a recommendation for an A/B test to determine the best placement of a workflow check within the ad creative."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 65.2,
+    "skipped_models": [],
+    "prompt_tokens": 1603,
+    "output_tokens": 199,
+    "thinking_tokens": 1196
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.98,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5471,
+    "output_tokens": 540,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 65.21,
+   "tools_s": 0.0,
+   "write_s": 1.99,
+   "total_s": 67.23
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1352,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7074,
+    "output_tokens": 739,
+    "thinking_tokens": 1196
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 67.23
+ }
+}

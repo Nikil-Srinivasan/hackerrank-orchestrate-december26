@@ -1,0 +1,266 @@
+{
+ "row": {
+  "case_id": "case_391",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_220\",\"scope\":{\"scope_id\":\"scope_1275\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_220\",\"scope\":{\"scope_id\":\"scope_1275\"},\"spend_usd\":664.08,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_221\",\"scope\":{\"scope_id\":\"scope_1275\"},\"spend_usd\":664.08,\"qualifying_outcomes\":82,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_220\",\"element\":\"video segment\",\"reference\":\"00:08.895–00:10.5\",\"proposed_change\":\"Move the segment starting at 00:08.895 to the opening of the video.\",\"reason\":\"This segment achieved the highest engagement with 0.98 CTA clicks per 100 playbacks and 88.71% retention, indicating it is the most effective hook for the Atlanta audience.\",\"source_id\":\"video-segment_620\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_391\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad creative\"],\"held_fixed\":[\"Atlanta audience\",\"placement\",\"delivery dates\",\"offer\",\"destination\"],\"finding\":\"Ad_220 (arm_02) outperformed ad_221 (arm_01) with a cost per outcome of $6.04 versus $8.10. Both arms met the secondary substitution rate limit of 10.0%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original ad_220\",\"ad_220 with reordered hook\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Atlanta audience\",\"placement\",\"copy\",\"CTA\",\"offer\",\"destination\"],\"decision_rule\":\"Switch to the reordered hook if it lowers the cost per fulfilled eligible first grocery order while maintaining a substitution rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_391\",\"detail\":\"Atlanta grocery account budget of $160.00.\"},{\"source_id\":\"scope_1275\",\"detail\":\"Atlanta scope eligible for $160.00 spend.\"},{\"source_id\":\"outcome-report_5275\",\"detail\":\"Ad_220 cost per outcome $6.04.\"},{\"source_id\":\"secondary-report_2258\",\"detail\":\"Ad_220 substitution rate 7.41%.\"},{\"source_id\":\"video-segment_620\",\"detail\":\"Highest engagement segment for ad_220 at 0.98 CTA clicks per 100 playbacks.\"},{\"source_id\":\"ab-test_391\",\"detail\":\"Completed comparison reported 2026-07-02: arm_01 = ad_221 in scope_1275; arm_02 = ad_220 in scope_1275.\"},{\"source_id\":\"outcome-report_5274\",\"detail\":\"ab-test_391 arm_01 (ad_221) outcomes: 82 outcomes on $664.08 spend.\"},{\"source_id\":\"secondary-report_2257\",\"detail\":\"ab-test_391 arm_01 (ad_221) secondary metric: 24 of 376 (6.38%), confirmed.\"},{\"source_id\":\"ad-limit_940\",\"detail\":\"ad_220 in Atlanta capped at $160.\"},{\"source_id\":\"ad-limit_939\",\"detail\":\"ad_221 in Atlanta capped at $160 from 2026-07-02: Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is\"},{\"source_id\":\"ad_220\",\"detail\":\"Amazon ad copy “Check delivery for your ZIP code before building your first Amazon Grocery basket.”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2231\",\"detail\":\"ad_83 ran in Chicago on 2026-03-25: $733.60 spent, 53,966 impressions, 3,500 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2230\",\"detail\":\"ad_220 ran in Atlanta on 2026-04-08: $664.08 spent, 47,400 impressions, 1,671 clicks.\"},{\"source_id\":\"delivery_2229\",\"detail\":\"ad_221 ran in Atlanta on 2026-04-08: $664.08 spent, 48,383 impressions, 1,415 clicks.\"}]",
+  "rationale": "Ad_220 is the winner for the Atlanta account with a cost per outcome of $6.04, compared to $8.10 for ad_221. Both ads met the secondary substitution rate limit. The baseline allocation books $160 to ad_220, which is at its cap, leaving no room for further spend in this scope. The proposed A/B test will evaluate if moving the high-performing 00:08.895–00:10.5 segment to the start of the video improves performance."
+ },
+ "trace": {
+  "case_id": "case_391",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_391",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_391"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1275",
+      "scope_1276"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2231",
+      "delivery_2229",
+      "delivery_2230"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2231",
+      "delivery_2229",
+      "delivery_2230"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1275",
+      "scope_1276"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2231",
+      "delivery_2229",
+      "delivery_2230"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2231",
+      "delivery_2229",
+      "delivery_2230"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_18",
+     "as_of": "2026-07-03"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_83"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_220"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_221"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_220"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_220"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_221"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_221"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_220"
+    },
+    "n_results": 3
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "allocation",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_220"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_221"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_220"
+    }
+   ],
+   "reasoning": "The user wants to analyze a previous trial for the Atlanta account, identify the winning creative using visual and playback data, allocate budget to it, and propose a follow-up A/B test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 63.35,
+    "skipped_models": [],
+    "prompt_tokens": 1615,
+    "output_tokens": 248,
+    "thinking_tokens": 1488
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 4.42,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5782,
+    "output_tokens": 865,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 66.42,
+   "tools_s": 0.02,
+   "write_s": 4.43,
+   "total_s": 70.92
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1384,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7397,
+    "output_tokens": 1113,
+    "thinking_tokens": 1488
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 70.92
+ }
+}

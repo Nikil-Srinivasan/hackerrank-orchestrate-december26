@@ -1,0 +1,254 @@
+{
+ "row": {
+  "case_id": "case_592",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"allocation_usd\":78}]",
+  "unallocated_budget_usd": 57,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104.0,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_315\"},\"spend_usd\":104.0,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":20.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_316\"},\"spend_usd\":104.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"CTA\",\"reference\":\"Learn More\",\"proposed_change\":\"Book Now\",\"reason\":\"Test a more direct booking cue to improve conversion intent while maintaining the secondary no-show rate limit.\",\"source_id\":\"ad_75\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Learn More\",\"Book Now\"],\"varied\":[\"CTA\"],\"held_fixed\":[\"Greater London audience\",\"copy\",\"media\",\"placement\"],\"decision_rule\":\"Switch to the winning CTA if it lowers the cost per attended test drive and maintains a dealer no-show rate of <= 18.0% after both arms reach $28 in media spend.\",\"estimated_cost_usd\":56,\"available_for_test_usd\":57,\"fits_budget\":true}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_592\",\"detail\":\"Objective: cost_per_outcome, secondary: dealer_no_show_rate <= 18.0%, budget: $204.\"},{\"source_id\":\"scope_315\",\"detail\":\"Greater London scope with $103 cap.\"},{\"source_id\":\"scope_316\",\"detail\":\"West Midlands scope with $78 cap.\"},{\"source_id\":\"ad-limit_52\",\"detail\":\"Ad limit of $69 on ad_75 in Greater London.\"},{\"source_id\":\"ad_75\",\"detail\":\"Renault ad copy “Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van be…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_76\",\"detail\":\"Renault ad copy “Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault d…”, CTA “Book Now”, with linked creative.\"},{\"source_id\":\"ad_77\",\"detail\":\"Peer ad from Ford Pro UK, used as a benchmark only.\"},{\"source_id\":\"delivery_731\",\"detail\":\"Peer Ford Pro UK delivery in West Midlands (instagram_feed) on 2026-04-15: $441.55 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_730\",\"detail\":\"Peer Ford Pro UK delivery in Greater London (facebook_feed) on 2026-04-16: $516.10 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"ad_78\",\"detail\":\"Peer ad from Ford Pro UK, used as a benchmark only.\"},{\"source_id\":\"delivery_732\",\"detail\":\"Peer Ford Pro UK delivery in Greater London (facebook_feed) on 2026-04-13: $77 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2211\",\"detail\":\"Peer Ford Pro UK delivery in Greater London (facebook_feed) on 2026-04-15: $85 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_733\",\"detail\":\"Peer Ford Pro UK delivery in West Midlands (instagram_feed) on 2026-04-16: $566.08 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_792\",\"detail\":\"ad_75 ran in Greater London on 2026-04-11: $104 spent, 8,805 impressions, 238 clicks.\"},{\"source_id\":\"outcome-report_1583\",\"detail\":\"ad_75 in Greater London: 23 attended_eligible_kangoo_e_tech_test_drive on $104 spend.\"},{\"source_id\":\"secondary-report_861\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 8 of 50 (16.0%) over 6 days, meets the <= 18% limit.\"},{\"source_id\":\"delivery_794\",\"detail\":\"ad_76 ran in Greater London on 2026-04-11: $104 spent, 9,625 impressions, 316 clicks.\"},{\"source_id\":\"outcome-report_1587\",\"detail\":\"ad_76 in Greater London: 30 attended_eligible_kangoo_e_tech_test_drive on $104 spend.\"},{\"source_id\":\"secondary-report_863\",\"detail\":\"ad_76 in Greater London: dealer_no_show_rate 12 of 58 (20.69%) over 6 days, misses the <= 18% limit.\"},{\"source_id\":\"delivery_793\",\"detail\":\"ad_76 ran in West Midlands on 2026-04-11: $104 spent, 9,215 impressions, 277 clicks.\"},{\"source_id\":\"outcome-report_1585\",\"detail\":\"ad_76 in West Midlands: 16 attended_eligible_kangoo_e_tech_test_drive on $104 spend.\"},{\"source_id\":\"secondary-report_862\",\"detail\":\"ad_76 in West Midlands: dealer_no_show_rate 7 of 46 (15.22%) over 6 days, meets the <= 18% limit.\"}]",
+  "rationale": "The baseline allocates $69 to ad_75 in Greater London (limited by ad-limit_52) and $78 to ad_76 in West Midlands (limited by scope cap), totaling $147. The remaining $57 budget is insufficient for further rollout as all bookable options are at their respective caps. The proposed A/B test in Greater London uses $56 of the remaining balance to test a 'Book Now' CTA against the current 'Learn More' cue, meeting the $28 per arm requirement. The budget and review date support this test, as it utilizes the unallocated balance without impacting the confirmed rollout placements."
+ },
+ "trace": {
+  "case_id": "case_592",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_592",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_592"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_315",
+      "scope_316"
+     ],
+     "as_of": "2026-04-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_792",
+      "delivery_793",
+      "delivery_794"
+     ],
+     "as_of": "2026-04-22"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_792",
+      "delivery_793",
+      "delivery_794"
+     ],
+     "as_of": "2026-04-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_315",
+      "scope_316"
+     ],
+     "as_of": "2026-04-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_792",
+      "delivery_793",
+      "delivery_794"
+     ],
+     "as_of": "2026-04-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_792",
+      "delivery_793",
+      "delivery_794"
+     ],
+     "as_of": "2026-04-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17",
+     "as_of": "2026-04-22"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 2
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 28.0,
+    "total_usd": 56.0,
+    "n_arms": 2,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test",
+    "peer_benchmark"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_75"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_76"
+    },
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to allocate the remaining budget to a new A/B test for a clearer booking cue after funding existing rollout placements, while ensuring the test meets a minimum media spend per arm and aligns with performance constraints."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.36,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1537,
+    "output_tokens": 295,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 5.76,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 6051,
+    "output_tokens": 586,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 41.71,
+   "tools_s": 0.0,
+   "write_s": 5.77,
+   "total_s": 47.53
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1337,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7588,
+    "output_tokens": 881,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 47.53
+ }
+}

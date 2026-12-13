@@ -1,0 +1,220 @@
+{
+ "row": {
+  "case_id": "case_377",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1266\"},\"spend_usd\":1414.72,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"copy\",\"proposed_change\":\"Everything you want in one breakfast deal: a bacon, egg & cheese, medium coffee, and six hash browns for $6. Only at Starbucks.\",\"reference\":\"On a tight break? Order in the Starbucks app and choose a pickup time at a participating store.\",\"reason\":\"Inspired by the Dunkin' peer ad (ad_17) which uses a specific, value-driven bundle offer to drive engagement.\",\"source_id\":\"ad_17\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"value-bundle copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Seattle audience\",\"CTA\",\"placement\",\"video\"],\"decision_rule\":\"Switch to the value-bundle copy if it lowers the cost per first fulfilled attributed app order while keeping the seven-day uninstall rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_377\",\"detail\":\"Objective is cost_per_outcome for first_fulfilled_attributed_app_order with a 10.0% secondary limit.\"},{\"source_id\":\"delivery_2218\",\"detail\":\"Dunkin' peer ad (ad_17) achieved 1296 engagement interactions and 80 first fulfilled orders in Seattle.\"},{\"source_id\":\"scope_1266\",\"detail\":\"Seattle scope is at its $130.0 cap.\"},{\"source_id\":\"ad_13\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_2217\",\"detail\":\"ad_12 ran in Boston on 2026-04-28: $1,666.08 spent, 117,132 impressions, 4,847 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_17\",\"detail\":\"Peer ad from Dunkin’, used as a benchmark only.\"},{\"source_id\":\"delivery_725\",\"detail\":\"Peer Dunkin’ delivery in Providence (instagram_feed) on 2026-05-25: $1,058.64 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2348\",\"detail\":\"Peer Dunkin’ delivery in Seattle (facebook_feed) on 2026-05-26: $486.43 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_724\",\"detail\":\"Peer Dunkin’ delivery in Boston (facebook_feed) on 2026-05-26: $840.19 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2216\",\"detail\":\"ad_12 ran in Seattle on 2026-05-26: $1,414.72 spent, 100,717 impressions, 2,694 clicks.\"},{\"source_id\":\"outcome-report_4657\",\"detail\":\"ad_12 in Seattle: 256 first_fulfilled_attributed_app_order on $1,414.72 spend.\"},{\"source_id\":\"secondary-report_2246\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 60 of 780 (7.69%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2215\",\"detail\":\"ad_13 ran in Seattle on 2026-05-26: $1,414.72 spent, 127,728 impressions, 1,888 clicks.\"},{\"source_id\":\"outcome-report_4655\",\"detail\":\"ad_13 in Seattle: 320 first_fulfilled_attributed_app_order on $1,414.72 spend.\"},{\"source_id\":\"secondary-report_2245\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 39 of 598 (6.52%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates the full $130.0 budget to ad_13 in Seattle, which is the most efficient option at $4.42 per outcome. No additional budget can be allocated as the scope is at its cap. We can use the Dunkin' peer ad (ad_17) as a benchmark for engagement, specifically noting its success with a value-focused offer, to test a new copy variation for ad_13."
+ },
+ "trace": {
+  "case_id": "case_377",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_377",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_377"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1266",
+      "scope_1267"
+     ],
+     "as_of": "2026-06-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2217",
+      "delivery_2215",
+      "delivery_2216"
+     ],
+     "as_of": "2026-06-06"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2217",
+      "delivery_2215",
+      "delivery_2216"
+     ],
+     "as_of": "2026-06-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1266",
+      "scope_1267"
+     ],
+     "as_of": "2026-06-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2217",
+      "delivery_2215",
+      "delivery_2216"
+     ],
+     "as_of": "2026-06-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2217",
+      "delivery_2215",
+      "delivery_2216"
+     ],
+     "as_of": "2026-06-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "peer_benchmark",
+    "new_creative"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for a spend evaluation, a proposal for a future test using a competitor (Dunkin') as a benchmark, and a creative suggestion derived from peer data."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 44.48,
+    "skipped_models": [],
+    "prompt_tokens": 1461,
+    "output_tokens": 173,
+    "thinking_tokens": 832
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.13,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4731,
+    "output_tokens": 572,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 44.49,
+   "tools_s": 0.0,
+   "write_s": 2.15,
+   "total_s": 46.68
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1278,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6192,
+    "output_tokens": 745,
+    "thinking_tokens": 832
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 46.68
+ }
+}

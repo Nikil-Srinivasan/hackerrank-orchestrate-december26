@@ -1,0 +1,227 @@
+{
+ "row": {
+  "case_id": "case_572",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1337\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1337\"},\"spend_usd\":457.8,\"qualifying_outcomes\":54,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1337\"},\"spend_usd\":457.8,\"qualifying_outcomes\":54,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_131\",\"element\":\"copy\",\"proposed_change\":\"Use the first sandbox publish walkthrough copy: 'New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.'\",\"reference\":\"New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign from draft to published.\",\"reason\":\"Placement approval requires the shipped creative to use the first sandbox publish walkthrough copy.\",\"source_id\":\"ad_131\"},{\"ad_variant_id\":\"ad_131\",\"element\":\"layout\",\"proposed_change\":\"Place the 'draft-to-publish' walkthrough copy before the high-level benefit 'Cut the bull$pend.'\",\"reference\":\"Cut the bull$pend.\",\"reason\":\"The walkthrough copy provides the necessary instructional context for the sandbox exercise before the high-level benefit is presented.\",\"source_id\":\"ad_131\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_572\",\"detail\":\"Budget $120.0, objective cost_per_outcome, secondary limit 10.0%.\"},{\"source_id\":\"scope_1337\",\"detail\":\"Eligible scope in Texas with $120.0 max spend.\"},{\"source_id\":\"ad_131\",\"detail\":\"Fundable ad with 8.48 cost_per_outcome and 7.84% failure rate.\"},{\"source_id\":\"delivery_2317\",\"detail\":\"ad_134 ran in New York on 2025-10-15: $557.58 spent, 37,372 impressions, 2,346 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2315\",\"detail\":\"ad_131 ran in Texas on 2025-10-29: $457.80 spent, 35,707 impressions, 1,206 clicks.\"},{\"source_id\":\"outcome-report_4863\",\"detail\":\"ad_131 in Texas: 54 verified_first_sandbox_campaign_published on $457.80 spend.\"},{\"source_id\":\"secondary-report_2332\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 24 of 306 (7.84%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2316\",\"detail\":\"ad_132 ran in Texas on 2025-10-29: $457.80 spent, 31,059 impressions, 1,218 clicks.\"},{\"source_id\":\"outcome-report_4865\",\"detail\":\"ad_132 in Texas: 54 verified_first_sandbox_campaign_published on $457.80 spend.\"},{\"source_id\":\"secondary-report_2333\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 24 of 378 (6.35%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Ad ad_131 is the only fundable option for scope_1337 and is allocated the full $120.0 budget, reaching the scope cap. Ad ad_132 is also fundable but cannot be booked as the scope is at its $120.0 limit. The creative for ad_131 must be updated to prioritize the sandbox walkthrough copy to meet placement approval requirements."
+ },
+ "trace": {
+  "case_id": "case_572",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_572",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_572"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1337",
+      "scope_1338"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2317",
+      "delivery_2315",
+      "delivery_2316"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2317",
+      "delivery_2315",
+      "delivery_2316"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1337",
+      "scope_1338"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2317",
+      "delivery_2315",
+      "delivery_2316"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2317",
+      "delivery_2315",
+      "delivery_2316"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_134"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_131"
+    }
+   ],
+   "reasoning": "The user wants to identify which fundable ad matches the 'first sandbox publish walkthrough copy' requirement and needs advice on the visual layout and ordering of elements within that creative."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 67.94,
+    "skipped_models": [],
+    "prompt_tokens": 1461,
+    "output_tokens": 167,
+    "thinking_tokens": 1240
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.86,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4232,
+    "output_tokens": 523,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 67.94,
+   "tools_s": 0.0,
+   "write_s": 2.87,
+   "total_s": 70.85
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1272,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5693,
+    "output_tokens": 690,
+    "thinking_tokens": 1240
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 70.85
+ }
+}

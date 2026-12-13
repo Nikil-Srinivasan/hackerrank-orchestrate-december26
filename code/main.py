@@ -85,9 +85,20 @@ def run_one(case_id: str, req_file: str, use_llm: bool, results_dir: Path) -> di
 
 # --------------------------------------------------------------------------- output + validation
 
+def _whole_usd(v, key: str = ""):
+    """Dollar amounts (keys ending in _usd) that are whole numbers are written as integers: 142, not 142.0."""
+    if isinstance(v, dict):
+        return {k: _whole_usd(x, k) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_whole_usd(x, key) for x in v]
+    if key.endswith("_usd") and isinstance(v, float) and v.is_integer():
+        return int(v)
+    return v
+
+
 def _compact(cell) -> str:
     value = json.loads(cell) if isinstance(cell, str) else cell
-    return json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+    return json.dumps(_whole_usd(value), separators=(",", ":"), ensure_ascii=False)
 
 
 def _number(x):
@@ -246,8 +257,10 @@ def main() -> int:
     if _stop.is_set():
         print(f"Interrupted: {done} cases finished and saved. Rerun the same command to resume.")
 
+    # the output always covers every request in the file: --cases/--limit only choose what to run,
+    # so a partial rerun never shrinks output.csv to the rerun cases
     rows, missing = [], []
-    for r in selected:
+    for r in requests:
         f = results_dir / f"{r['case_id']}.json"
         if f.exists():
             rows.append(json.loads(f.read_text(encoding="utf-8")))
@@ -259,7 +272,7 @@ def main() -> int:
         print(f"Run: {done} cases in {time.time() - t_start:.0f}s wall, avg {sum(secs) / len(secs):.1f}s per case "
               f"(per-case time; cases overlap across {args.workers} workers), fallbacks {fallbacks}")
         print(f"Models used this run: {dict(models)}")
-    ok = validate(out, selected)
+    ok = validate(out, requests)
     return 0 if ok and not missing else 1
 
 

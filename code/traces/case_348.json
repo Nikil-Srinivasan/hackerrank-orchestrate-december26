@@ -1,0 +1,338 @@
+{
+ "row": {
+  "case_id": "case_348",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_34\",\"element\":\"copy\",\"reference\":\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\"proposed_change\":\"Find your perfect fit: Stack Leatherette cases in every colour. Shop now.\",\"reason\":\"Ad_34 is currently underperforming ad_33 with a higher cost per outcome ($10.43 vs $6.16). Testing a more direct, action-oriented headline may improve conversion efficiency.\",\"source_id\":\"ad_34\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"action-oriented copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"scope_506\",\"ad_34\",\"media\"],\"decision_rule\":\"Switch to the new copy if it lowers the cost per retained eligible case order below $10.43 while maintaining an eligible case return rate of 10.0% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_348\",\"detail\":\"Budget $150.00, objective cost_per_outcome, secondary limit 10.0% return rate.\"},{\"source_id\":\"scope_506\",\"detail\":\"Mumbai scope for ad_33 and ad_34.\"},{\"source_id\":\"ad-limit_105\",\"detail\":\"Ad_34 capped at $75.00.\"},{\"source_id\":\"outcome-report_2254\",\"detail\":\"Ad_33 confirmed 22 outcomes at $6.16 cost per outcome.\"},{\"source_id\":\"outcome-report_2252\",\"detail\":\"Ad_34 confirmed 13 outcomes at $10.43 cost per outcome.\"},{\"source_id\":\"ad_33\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"ad_34\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"delivery_1084\",\"detail\":\"ad_33 ran in Mumbai on 2026-05-02: $135.61 spent, 25,413 impressions, 727 clicks.\"},{\"source_id\":\"secondary-report_1153\",\"detail\":\"ad_33 in Mumbai: eligible_case_return_rate 8 of 108 (7.41%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1085\",\"detail\":\"ad_34 ran in Mumbai on 2026-05-02: $135.61 spent, 20,854 impressions, 460 clicks.\"},{\"source_id\":\"secondary-report_1154\",\"detail\":\"ad_34 in Mumbai: eligible_case_return_rate 8 of 100 (8.0%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "We allocate the full $150 to ad_33 because it is the most efficient performer with a cost per outcome of $6.16 and a return rate of 7.41%, well within the 10% limit. Ad_34 is currently capped at $75 and has a higher cost per outcome of $10.43; it remains unfunded in the baseline to prioritize the lower-cost option. No further budget is available for ad_34 today."
+ },
+ "trace": {
+  "case_id": "case_348",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_348",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_348"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_506"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1084",
+      "delivery_1085"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1084",
+      "delivery_1085"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_506"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1084",
+      "delivery_1085"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1084",
+      "delivery_1085"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_348",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_348"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_506"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1084",
+      "delivery_1085"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1084",
+      "delivery_1085"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_506"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1084",
+      "delivery_1085"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1084",
+      "delivery_1085"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 11,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-05-15",
+   "question_asks": [
+    "allocation",
+    "timestamp"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate the remaining $150 budget to eligible ads while ensuring a minimum of 11 confirmed outcomes per option and meeting the booking deadline."
+  },
+  "overrides": {
+   "min_outcomes": 11
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.31,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1376,
+    "output_tokens": 143,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.9,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3930,
+    "output_tokens": 555,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.33,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4000,
+    "output_tokens": 668,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 53.92,
+   "tools_s": 0.0,
+   "write_s": 1.91,
+   "total_s": 58.23
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1200,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.34
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9306,
+    "output_tokens": 1366,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 58.23
+ }
+}

@@ -1,0 +1,268 @@
+{
+ "row": {
+  "case_id": "case_632",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_168\",\"scope\":{\"scope_id\":\"scope_194\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_168\",\"scope\":{\"scope_id\":\"scope_194\"},\"spend_usd\":461.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_194\"},\"spend_usd\":461.32,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_168\",\"element\":\"opening copy line\",\"reference\":\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\",\"proposed_change\":\"Keep the opening line “Ask a participating dealer to book a Kangoo E-Tech electric test drive.”\",\"reason\":\"The account team credits this single creative edit for the improvement in attended eligible Kangoo E-Tech test drives.\",\"source_id\":\"ab-test_632\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_632\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (“Ask a participating dealer to book a Kangoo E-Tech electric test drive.”)\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (ad_75) achieved a cost per outcome of $9.61 with a secondary dealer no-show rate of 16.67% (63/378), meeting the 18.0% limit. Arm B (ad_168, with the creative edit) achieved a cost per outcome of $4.44 with a secondary dealer no-show rate of 17.14% (72/420), also meeting the 18.0% limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current control\",\"dealer test drive opening\"],\"varied\":[\"opening caption line\"],\"held_fixed\":[\"Greater London audience\",\"media asset\",\"CTA label\",\"placement\",\"spend\"],\"decision_rule\":\"Switch if the edit lowers the cost per attended eligible Kangoo E-Tech test drive and the secondary dealer no-show rate stays at or below 18.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_632\",\"detail\":\"Campaign objective, budget of $155.0, success event, secondary metric limit, and decision deadline.\"},{\"source_id\":\"scope_194\",\"detail\":\"Greater London scope eligible with a max spend of $155.0.\"},{\"source_id\":\"ab-test_632\",\"detail\":\"A/B test comparing ad_75 and ad_168 showing the impact of the opening copy edit.\"},{\"source_id\":\"outcome-report_1308\",\"detail\":\"Outcome report for ad_168 in Greater London confirming cost per outcome of $4.44.\"},{\"source_id\":\"secondary-report_719\",\"detail\":\"Secondary report for ad_168 showing dealer no-show rate of 17.14%.\"},{\"source_id\":\"outcome-report_1306\",\"detail\":\"ab-test_632 arm_01 (ad_75) outcomes: 48 outcomes on $461.32 spend.\"},{\"source_id\":\"secondary-report_718\",\"detail\":\"ab-test_632 arm_01 (ad_75) secondary metric: 63 of 378 (16.67%), confirmed.\"},{\"source_id\":\"ad_168\",\"detail\":\"Renault ad copy “Ask a participating dealer to book a Kangoo E-Tech electric test drive.\\nCould the Kangoo E…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_627\",\"detail\":\"ad_76 ran in West Midlands on 2025-08-01: $392.16 spent, 27,934 impressions, 1,334 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_626\",\"detail\":\"ad_168 ran in Greater London on 2025-08-01: $461.32 spent, 32,951 impressions, 1,411 clicks.\"},{\"source_id\":\"delivery_625\",\"detail\":\"ad_75 ran in Greater London on 2025-08-01: $461.32 spent, 32,951 impressions, 1,313 clicks.\"}]",
+  "rationale": "We can claim that adding the opening line “Ask a participating dealer to book a Kangoo E-Tech electric test drive.” improved performance, dropping the cost per outcome from $9.61 to $4.44 while keeping the dealer no-show rate within the 18.0% limit (17.14%). We could repeat this edit across other regional campaigns targeting small fleet owners. The baseline booking allocates $155.0 to ad_168 in Greater London (scope_194) based on its lowest cost per outcome of $4.44. Every bookable option is at its scope cap of $155.0, leaving $0.0 unallocated."
+ },
+ "trace": {
+  "case_id": "case_632",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_632",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_632"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_194",
+      "scope_195"
+     ],
+     "as_of": "2026-04-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_625",
+      "delivery_626",
+      "delivery_627"
+     ],
+     "as_of": "2026-04-25"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_625",
+      "delivery_626",
+      "delivery_627"
+     ],
+     "as_of": "2026-04-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_194",
+      "scope_195"
+     ],
+     "as_of": "2026-04-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_625",
+      "delivery_626",
+      "delivery_627"
+     ],
+     "as_of": "2026-04-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_625",
+      "delivery_626",
+      "delivery_627"
+     ],
+     "as_of": "2026-04-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17",
+     "as_of": "2026-04-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_168"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_168"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_168"
+    },
+    "model": "gemini-3.8-flash",
+    "cached": false,
+    "skipped_models": [],
+    "prompt_tokens": 1324,
+    "output_tokens": 273,
+    "thinking_tokens": 82
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_168"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "creative_edit",
+    "ab_finding",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_75"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_76"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_168"
+    }
+   ],
+   "reasoning": "The user wants to identify the specific impact of a creative edit on the success metric and determine how to apply those findings to the budget allocation."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 37.2,
+    "skipped_models": [],
+    "prompt_tokens": 1625,
+    "output_tokens": 236,
+    "thinking_tokens": 1008
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.99,
+    "skipped_models": [],
+    "prompt_tokens": 5488,
+    "output_tokens": 999,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 37.2,
+   "tools_s": 12.8,
+   "write_s": 3.0,
+   "total_s": 53.03
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1411,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 8437,
+    "output_tokens": 1508,
+    "thinking_tokens": 1090
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.8-flash",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 53.03
+ }
+}

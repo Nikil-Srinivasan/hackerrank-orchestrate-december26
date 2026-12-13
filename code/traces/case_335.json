@@ -1,0 +1,202 @@
+{
+ "row": {
+  "case_id": "case_335",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_853\"},\"allocation_usd\":75}]",
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_852\"},\"spend_usd\":530.74,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":5.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_853\"},\"spend_usd\":530.74,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_335\",\"detail\":\"Objective: cost_per_outcome for retained_eligible_stack_case_order with a 10% secondary limit on eligible_case_return_rate.\"},{\"source_id\":\"ad-limit_283\",\"detail\":\"Ad_33 in Mumbai is restricted by an active $0 limit due to local availability constraints.\"},{\"source_id\":\"ad-limit_285\",\"detail\":\"Ad_34 in Delhi NCR is capped at $75.\"},{\"source_id\":\"scope_852\",\"detail\":\"Scope_852 (Mumbai) has $150 room but no bookable options due to ad-limit_283.\"},{\"source_id\":\"scope_853\",\"detail\":\"Scope_853 (Delhi NCR) has $75 room remaining, but the only bookable option (ad_34) is at its $75 cap.\"},{\"source_id\":\"ad_34\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"delivery_1619\",\"detail\":\"ad_33 ran in Mumbai on 2026-02-21: $530.74 spent, 106,000 impressions, 1,915 clicks.\"},{\"source_id\":\"outcome-report_3406\",\"detail\":\"ad_33 in Mumbai: 119 retained_eligible_stack_case_order on $530.74 spend.\"},{\"source_id\":\"secondary-report_1688\",\"detail\":\"ad_33 in Mumbai: eligible_case_return_rate 14 of 245 (5.71%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1620\",\"detail\":\"ad_34 ran in Delhi NCR on 2026-02-21: $530.74 spent, 122,540 impressions, 3,552 clicks.\"},{\"source_id\":\"outcome-report_3408\",\"detail\":\"ad_34 in Delhi NCR: 77 retained_eligible_stack_case_order on $530.74 spend.\"},{\"source_id\":\"secondary-report_1689\",\"detail\":\"ad_34 in Delhi NCR: eligible_case_return_rate 35 of 490 (7.14%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The campaign is currently limited by operational constraints. Ad_34 in Delhi NCR is booked at its $75 cap, and ad_33 in Mumbai is restricted by a $0 limit. Consequently, there is no additional spend that can be utilized for retained eligible case orders before the next operating cutoff, as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_335",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_335",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_335"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_852",
+      "scope_853"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1619",
+      "delivery_1620"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1619",
+      "delivery_1620"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_852",
+      "scope_853"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1619",
+      "delivery_1620"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1619",
+      "delivery_1620"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional budget that can be allocated to the campaign to drive retained eligible case orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 35.45,
+    "skipped_models": [],
+    "prompt_tokens": 1463,
+    "output_tokens": 117,
+    "thinking_tokens": 648
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.76,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4391,
+    "output_tokens": 385,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 64.01,
+   "tools_s": 0.0,
+   "write_s": 1.77,
+   "total_s": 65.8
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1225,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5854,
+    "output_tokens": 502,
+    "thinking_tokens": 648
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 65.8
+ }
+}

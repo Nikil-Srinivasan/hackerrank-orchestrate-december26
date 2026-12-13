@@ -1,0 +1,259 @@
+{
+ "row": {
+  "case_id": "case_411",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":640.8,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":640.8,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"opening line\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"proposed_change\":\"Check delivery for your PIN code before browsing the first-order offer. New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"reason\":\"The A/B test confirmed that adding this specific delivery-check hook significantly improved performance, reducing cost per outcome from $7.63 to $3.81.\",\"source_id\":\"ab-test_411\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_411\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"The treatment (ad_171) achieved a cost per outcome of $3.81 compared to $7.63 for the control (ad_85). Both arms met the secondary delivery failure rate limit of 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_411\",\"detail\":\"Objective is to minimize cost per first paid delivered eligible app order with a 10% delivery failure rate limit.\"},{\"source_id\":\"ab-test_411\",\"detail\":\"Comparison of ad_85 and ad_171 in Hyderabad scope_202.\"},{\"source_id\":\"outcome-report_1332\",\"detail\":\"ad_171 achieved 168 outcomes at $3.81 cost per outcome.\"},{\"source_id\":\"secondary-report_732\",\"detail\":\"ad_171 secondary failure rate was 9.09%.\"},{\"source_id\":\"outcome-report_1330\",\"detail\":\"ab-test_411 arm_01 (ad_85) outcomes: 84 outcomes on $640.80 spend.\"},{\"source_id\":\"secondary-report_731\",\"detail\":\"ab-test_411 arm_01 (ad_85) secondary metric: 60 of 660 (9.09%), confirmed.\"},{\"source_id\":\"scope_202\",\"detail\":\"Eligible Hyderabad placement, spend cap $120.\"},{\"source_id\":\"ad_171\",\"detail\":\"Flipkart ad copy “Check delivery for your PIN code before browsing the first-order offer.\\nNew to Flipkart? C…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_85\",\"detail\":\"Flipkart ad copy “New to Flipkart? Check the first-order offer in the app and shop styles that can be delive…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_639\",\"detail\":\"ad_86 ran in Pune on 2026-07-17: $544.62 spent, 103,211 impressions, 3,470 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_638\",\"detail\":\"ad_171 ran in Hyderabad on 2026-07-17: $640.80 spent, 122,936 impressions, 3,044 clicks.\"},{\"source_id\":\"delivery_637\",\"detail\":\"ad_85 ran in Hyderabad on 2026-07-17: $640.80 spent, 122,936 impressions, 2,675 clicks.\"}]",
+  "rationale": "The creative edit in ad_171 successfully lowered the cost per outcome to $3.81 while maintaining a delivery failure rate of 9.09%, well within the 10% limit. We have allocated the full $120 budget to ad_171 in Hyderabad (scope_202) as it is the most efficient option. No further budget is available as the scope is at its $120 cap."
+ },
+ "trace": {
+  "case_id": "case_411",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_411",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_411"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_202",
+      "scope_203"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_637",
+      "delivery_638",
+      "delivery_639"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_637",
+      "delivery_638",
+      "delivery_639"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_202",
+      "scope_203"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_637",
+      "delivery_638",
+      "delivery_639"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_637",
+      "delivery_638",
+      "delivery_639"
+     ],
+     "as_of": "2026-11-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-20"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_171"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_171"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_171"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_171"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_85"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_86"
+    }
+   ],
+   "reasoning": "The user is asking to identify the impact of a creative edit on the primary metric and determine where that successful creative approach can be applied to other segments."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 61.89,
+    "skipped_models": [],
+    "prompt_tokens": 1471,
+    "output_tokens": 228,
+    "thinking_tokens": 728
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.7,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5193,
+    "output_tokens": 693,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 65.06,
+   "tools_s": 0.01,
+   "write_s": 2.71,
+   "total_s": 67.81
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1267,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6664,
+    "output_tokens": 921,
+    "thinking_tokens": 728
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 67.81
+ }
+}

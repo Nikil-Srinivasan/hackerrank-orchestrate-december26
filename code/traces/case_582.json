@@ -1,0 +1,238 @@
+{
+ "row": {
+  "case_id": "case_582",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"spend_usd\":337.76,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1348\"},\"spend_usd\":337.76,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_72\",\"element\":\"copy\",\"reference\":\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\"proposed_change\":\"Visit the Amul Scooping Parlour in Parbhani and pick a flavour at the counter to verify your purchase.\",\"reason\":\"The current copy is generic; adding a direct call to action for the receipt-verified purchase may improve conversion clarity.\",\"source_id\":\"ad_72\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"direct verification copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Parbhani audience\",\"CTA\",\"media\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per verified in-store purchase and the invalid campaign code rate remains at or below 10%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_582\",\"detail\":\"Budget of $150.00 for verified in-store purchases with a 10% invalid code limit.\"},{\"source_id\":\"scope_1347\",\"detail\":\"Parbhani scope is eligible and capped at $150.00.\"},{\"source_id\":\"outcome-report_4889\",\"detail\":\"ad_72 in Parbhani achieved a cost per outcome of $5.63.\"},{\"source_id\":\"secondary-report_2344\",\"detail\":\"ad_72 in Parbhani met the secondary limit with a 7.5% invalid code rate.\"},{\"source_id\":\"scope_1348\",\"detail\":\"Eligible placement in Nashik. Spend cap $150.\"},{\"source_id\":\"ad_72\",\"detail\":\"Amul ad copy “Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats availa…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_2331\",\"detail\":\"ad_72 ran in Parbhani on 2026-04-21: $319 spent, 43,600 impressions, 1,004 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2330\",\"detail\":\"ad_71 ran in Nashik on 2026-04-14: $397.84 spent, 66,959 impressions, 1,982 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2328\",\"detail\":\"ad_72 ran in Parbhani on 2026-05-12: $337.76 spent, 48,668 impressions, 780 clicks.\"},{\"source_id\":\"delivery_2329\",\"detail\":\"ad_71 ran in Nashik on 2026-05-12: $337.76 spent, 44,587 impressions, 745 clicks.\"},{\"source_id\":\"outcome-report_4891\",\"detail\":\"ad_71 in Nashik: 44 verified_eligible_in_store_purchase on $337.76 spend.\"},{\"source_id\":\"secondary-report_2345\",\"detail\":\"ad_71 in Nashik: invalid_campaign_code_rate 20 of 260 (7.69%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Delivery_2331 does not provide a usable benchmark as it lacks outcomes and secondary metrics. The baseline allocates the full $150.00 to ad_72 in Parbhani (scope_1347) because it is the only eligible, fundable option that meets the secondary limit. No budget remains for Nashik (scope_1348), though that is where extra funds should be directed if the budget increases."
+ },
+ "trace": {
+  "case_id": "case_582",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_582",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_582"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1346",
+      "scope_1347",
+      "scope_1348",
+      "scope_1349"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2330",
+      "delivery_2331",
+      "delivery_2328",
+      "delivery_2329"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2330",
+      "delivery_2331",
+      "delivery_2328",
+      "delivery_2329"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1346",
+      "scope_1347",
+      "scope_1348",
+      "scope_1349"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2330",
+      "delivery_2331",
+      "delivery_2328",
+      "delivery_2329"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2330",
+      "delivery_2331",
+      "delivery_2328",
+      "delivery_2329"
+     ],
+     "as_of": "2026-05-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation and wants to determine if a specific past campaign report (delivery_2331) provides a usable benchmark for the current client."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 67.95,
+    "skipped_models": [],
+    "prompt_tokens": 1522,
+    "output_tokens": 136,
+    "thinking_tokens": 1308
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.1,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4368,
+    "output_tokens": 576,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.99,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4438,
+    "output_tokens": 601,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 67.96,
+   "tools_s": 0.0,
+   "write_s": 2.11,
+   "total_s": 72.09
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1277,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.0
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10328,
+    "output_tokens": 1313,
+    "thinking_tokens": 1308
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 72.09
+ }
+}

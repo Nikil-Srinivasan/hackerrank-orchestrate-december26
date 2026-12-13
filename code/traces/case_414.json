@@ -1,0 +1,261 @@
+{
+ "row": {
+  "case_id": "case_414",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_321\"},\"allocation_usd\":73},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_322\"},\"allocation_usd\":70}]",
+  "unallocated_budget_usd": 41,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_321\"},\"spend_usd\":92.0,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_321\"},\"spend_usd\":92.0,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_322\"},\"spend_usd\":92.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"copy\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"proposed_change\":\"A trainer for days on and off the field. Available in sizes 7-15. See available sizes for the Nike Air Monarch IV.\",\"reason\":\"Testing a specific size range cue early in the copy to help buyers stay sold after the returns window.\",\"source_id\":\"ad_92\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"size cue copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"California audience\",\"ad_92 creative\",\"placement\"],\"decision_rule\":\"Switch to the size cue copy if it achieves a lower cost per retained eligible Air Monarch IV order while maintaining an eligible Air Monarch IV return rate of <= 10.0% after both arms settle.\",\"estimated_cost_usd\":60,\"available_for_test_usd\":41,\"fits_budget\":false}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_414\",\"detail\":\"Objective is cost_per_outcome for retained_eligible_air_monarch_iv_order with a 10.0% return rate limit.\"},{\"source_id\":\"scope_321\",\"detail\":\"California scope_321 has a $91.0 max_spend_usd.\"},{\"source_id\":\"scope_322\",\"detail\":\"New York scope_322 has a $70.0 max_spend_usd.\"},{\"source_id\":\"ad-limit_61\",\"detail\":\"ad_92 in California is capped at $73.0.\"},{\"source_id\":\"ad_92\",\"detail\":\"Nike ad copy “A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_93\",\"detail\":\"Nike ad copy “Get the gear not afraid to put in the work. Nike Air Monarch IV”, CTA “See available sizes”, with linked creative.\"},{\"source_id\":\"delivery_801\",\"detail\":\"ad_92 ran in California on 2026-09-11: $92 spent, 9,450 impressions, 250 clicks.\"},{\"source_id\":\"outcome-report_1601\",\"detail\":\"ad_92 in California: 26 retained_eligible_air_monarch_iv_order on $92 spend.\"},{\"source_id\":\"secondary-report_870\",\"detail\":\"ad_92 in California: eligible_air_monarch_iv_return_rate 4 of 53 (7.55%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_803\",\"detail\":\"ad_93 ran in California on 2026-09-11: $92 spent, 10,270 impressions, 328 clicks.\"},{\"source_id\":\"outcome-report_1605\",\"detail\":\"ad_93 in California: 33 retained_eligible_air_monarch_iv_order on $92 spend.\"},{\"source_id\":\"secondary-report_872\",\"detail\":\"ad_93 in California: eligible_air_monarch_iv_return_rate 8 of 61 (13.11%) over 7 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_802\",\"detail\":\"ad_93 ran in New York on 2026-09-11: $92 spent, 9,860 impressions, 289 clicks.\"},{\"source_id\":\"outcome-report_1603\",\"detail\":\"ad_93 in New York: 19 retained_eligible_air_monarch_iv_order on $92 spend.\"},{\"source_id\":\"secondary-report_871\",\"detail\":\"ad_93 in New York: eligible_air_monarch_iv_return_rate 4 of 49 (8.16%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates $73.0 to ad_92 in California (limited by ad-limit_61) and $70.0 to ad_93 in New York (limited by scope cap). This leaves $41.0 in unallocated budget. The proposed test in California requires $27.0 per arm plus a $6.0 setup fee, totaling $60.0, which exceeds the $41.0 remaining balance. Therefore, the test cannot be funded under the current budget constraints."
+ },
+ "trace": {
+  "case_id": "case_414",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_414",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_414"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_321",
+      "scope_322"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_801",
+      "delivery_802",
+      "delivery_803"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_801",
+      "delivery_802",
+      "delivery_803"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_321",
+      "scope_322"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_801",
+      "delivery_802",
+      "delivery_803"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_801",
+      "delivery_802",
+      "delivery_803"
+     ],
+     "as_of": "2026-09-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 27.0,
+    "total_usd": null,
+    "n_arms": null,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": 6.0,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_92"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_93"
+    }
+   ],
+   "reasoning": "The user wants to fund rollout placements in California and New York and propose a new A/B test in California to provide a size cue earlier, while verifying if the remaining budget supports the test's minimum cost requirements."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 78.92,
+    "skipped_models": [],
+    "prompt_tokens": 1517,
+    "output_tokens": 257,
+    "thinking_tokens": 1211
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 13.1,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4810,
+    "output_tokens": 613,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 9.81,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4863,
+    "output_tokens": 623,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 78.93,
+   "tools_s": 0.0,
+   "write_s": 13.11,
+   "total_s": 101.89
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1314,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $54. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 9.82
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 11190,
+    "output_tokens": 1493,
+    "thinking_tokens": 1211
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 101.89
+ }
+}

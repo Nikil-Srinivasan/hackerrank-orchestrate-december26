@@ -1,0 +1,237 @@
+{
+ "row": {
+  "case_id": "case_316",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_843\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_840\"},\"spend_usd\":269.55,\"qualifying_outcomes\":115,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_841\"},\"spend_usd\":269.55,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_843\"},\"spend_usd\":269.55,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_25\",\"element\":\"copy\",\"reference\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\"proposed_change\":\"Building APIs in financial services? Download the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\"reason\":\"The current CTA is 'Download', but the copy uses 'Get'. Aligning the copy to the CTA may improve conversion efficiency.\",\"source_id\":\"ad_25\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"download-focused copy\"],\"varied\":[\"copy verb\"],\"held_fixed\":[\"ad_25\",\"scope_843\",\"CTA\",\"media\"],\"decision_rule\":\"Switch if the edit lowers the cost per unique confirmed guide download and the failed guide delivery rate remains at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_316\",\"detail\":\"Objective is cost per unique confirmed guide download with a 8.0% failed delivery limit.\"},{\"source_id\":\"scope_843\",\"detail\":\"ad_25 in scope_843 (Canada web) is the most efficient fundable option at $2.57 per outcome.\"},{\"source_id\":\"outcome-report_3379\",\"detail\":\"ad_25 in scope_843 achieved 105 outcomes at $2.57 cost per outcome.\"},{\"source_id\":\"secondary-report_1676\",\"detail\":\"ad_25 in scope_843 had a 5.0% failed delivery rate, meeting the 8.0% limit.\"},{\"source_id\":\"scope_840\",\"detail\":\"Eligible placement in United States. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"scope_841\",\"detail\":\"Eligible placement in United States. Spend cap $140.\"},{\"source_id\":\"ad_25\",\"detail\":\"Postman ad copy “Building APIs in financial services? Get the FinServ edition of Postman's guide to managin…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_1606\",\"detail\":\"ad_25 ran in Canada on 2026-02-05: $269.55 spent, 19,996 impressions, 1,286 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1604\",\"detail\":\"ad_24 ran in United States on 2026-02-05: $269.55 spent, 18,489 impressions, 841 clicks.\"},{\"source_id\":\"outcome-report_3373\",\"detail\":\"ad_24 in United States: 115 unique_confirmed_intended_guide_download on $269.55 spend.\"},{\"source_id\":\"secondary-report_1673\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 20 of 315 (6.35%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1605\",\"detail\":\"ad_24 ran in United States on 2026-02-05: $269.55 spent, 24,443 impressions, 1,385 clicks.\"},{\"source_id\":\"outcome-report_3375\",\"detail\":\"ad_24 in United States: 75 unique_confirmed_intended_guide_download on $269.55 spend.\"},{\"source_id\":\"secondary-report_1674\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 25 of 450 (5.56%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1607\",\"detail\":\"ad_25 ran in Canada on 2026-02-05: $269.55 spent, 28,070 impressions, 1,349 clicks.\"}]",
+  "rationale": "The next spend is best backed by ad_25 in scope_843 (Canada web), which is the most efficient fundable option at $2.57 per outcome. The primary driver of efficiency is the scope/channel combination, as it currently delivers the lowest cost per outcome while maintaining a 5.0% failed delivery rate. The baseline allocation correctly books $140 to this option, exhausting the scope cap."
+ },
+ "trace": {
+  "case_id": "case_316",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_316",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_316"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_840",
+      "scope_841",
+      "scope_842",
+      "scope_843"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1604",
+      "delivery_1605",
+      "delivery_1606",
+      "delivery_1607"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1604",
+      "delivery_1605",
+      "delivery_1606",
+      "delivery_1607"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_840",
+      "scope_841",
+      "scope_842",
+      "scope_843"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1604",
+      "delivery_1605",
+      "delivery_1606",
+      "delivery_1607"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1604",
+      "delivery_1605",
+      "delivery_1606",
+      "delivery_1607"
+     ],
+     "as_of": "2026-02-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_05",
+     "as_of": "2026-02-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_25"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the most efficient option for the next spend based on the lowest cost per unique confirmed guide download and understand which breakdown (ad, scope, etc.) is the primary driver of that efficiency."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 45.46,
+    "skipped_models": [],
+    "prompt_tokens": 1518,
+    "output_tokens": 135,
+    "thinking_tokens": 664
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.75,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4381,
+    "output_tokens": 424,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.72,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4451,
+    "output_tokens": 635,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 45.47,
+   "tools_s": 0.0,
+   "write_s": 2.76,
+   "total_s": 50.98
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1310,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.73
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10350,
+    "output_tokens": 1194,
+    "thinking_tokens": 664
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 50.98
+ }
+}

@@ -1,0 +1,239 @@
+{
+ "row": {
+  "case_id": "case_303",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1225\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1225\"},\"spend_usd\":495.46,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1225\"},\"spend_usd\":495.46,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_33\",\"element\":\"image gallery order\",\"reference\":\"stack-leatherette-fit-and-finish-2566306807184176-01.jpg\",\"proposed_change\":\"Start on the card showing several case colors (stack-leatherette-fit-and-finish-2566306807184176-01.jpg) and keep a later dark-red in-hand frame (stack-leatherette-fit-and-finish-2566306807184176-03.jpg).\",\"reason\":\"Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.\",\"source_id\":\"ad-limit_668\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current sequence\",\"color choices before fit details\"],\"varied\":[\"image gallery sequence\"],\"held_fixed\":[\"Mumbai audience\",\"copy\",\"placement\",\"spend\"],\"decision_rule\":\"Switch if the edit achieves a lower cost per retained eligible stack case order and seven-day eligible case return rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_303\",\"detail\":\"Product wants to show DailyObjects shoppers color choices before fit detail using the Mumbai slot.\"},{\"source_id\":\"scope_1225\",\"detail\":\"Mumbai scope eligible for $150.0 max spend.\"},{\"source_id\":\"ad-limit_668\",\"detail\":\"Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame.\"},{\"source_id\":\"ad-limit_671\",\"detail\":\"Cross-check ad_34 against the same placement sign-off.\"},{\"source_id\":\"ad_33\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"delivery_2162\",\"detail\":\"ad_153 ran in Delhi NCR on 2025-12-06: $603.47 spent, 112,562 impressions, 5,581 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2160\",\"detail\":\"ad_33 ran in Mumbai on 2025-12-20: $495.46 spent, 72,999 impressions, 1,676 clicks.\"},{\"source_id\":\"outcome-report_4538\",\"detail\":\"ad_33 in Mumbai: 112 retained_eligible_stack_case_order on $495.46 spend.\"},{\"source_id\":\"secondary-report_2200\",\"detail\":\"ad_33 in Mumbai: eligible_case_return_rate 28 of 350 (8.0%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2161\",\"detail\":\"ad_34 ran in Mumbai on 2025-12-20: $495.46 spent, 72,321 impressions, 1,795 clicks.\"},{\"source_id\":\"outcome-report_4540\",\"detail\":\"ad_34 in Mumbai: 112 retained_eligible_stack_case_order on $495.46 spend.\"},{\"source_id\":\"secondary-report_2201\",\"detail\":\"ad_34 in Mumbai: eligible_case_return_rate 28 of 371 (7.55%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book ad_33 in Mumbai for $150, limited by ad limit ad-limit_668 ($150). With the Mumbai slot in the current placement note, we can use the existing gallery (ad_33) starting on the card showing several case colors (stack-leatherette-fit-and-finish-2566306807184176-01.jpg) while keeping the later dark-red in-hand frame (stack-leatherette-fit-and-finish-2566306807184176-03.jpg); a stand-alone tile cannot use this booking. Scope_1225 is at cap and nowhere else can take extra budget."
+ },
+ "trace": {
+  "case_id": "case_303",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_303",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_303"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1225",
+      "scope_1226"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2162",
+      "delivery_2160",
+      "delivery_2161"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2162",
+      "delivery_2160",
+      "delivery_2161"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1225",
+      "scope_1226"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2162",
+      "delivery_2160",
+      "delivery_2161"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2162",
+      "delivery_2160",
+      "delivery_2161"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_153"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-05-17",
+   "question_asks": [
+    "creative_edit",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_33"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_34"
+    }
+   ],
+   "reasoning": "The user is asking for a creative review to determine if existing assets can accommodate a specific visual sequence (color choices before fit details) and needs to know which ad slots should remain active based on the current budget and performance."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.46,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1546,
+    "output_tokens": 215,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.17,
+    "skipped_models": [],
+    "prompt_tokens": 6100,
+    "output_tokens": 747,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 29.97,
+   "tools_s": 0.02,
+   "write_s": 2.18,
+   "total_s": 32.19
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1302,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7646,
+    "output_tokens": 962,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 32.19
+ }
+}

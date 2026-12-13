@@ -1,0 +1,277 @@
+{
+ "row": {
+  "case_id": "case_394",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_896\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_192\",\"scope\":{\"scope_id\":\"scope_896\"},\"spend_usd\":593.44,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":21.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_896\"},\"spend_usd\":593.44,\"qualifying_outcomes\":38,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_193\",\"element\":\"video opening\",\"reference\":\"00:02.768–00:03.9\",\"proposed_change\":\"Move the smartphone and keys shot to the opening of the video.\",\"reason\":\"This segment achieved the highest engagement with 0.73 CTA clicks per 100 playbacks, suggesting it is the most effective hook for driving app orders.\",\"source_id\":\"video-segment_518\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_394\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation\",\"CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"offer\",\"destination\"],\"finding\":\"Ad_193 (arm_01) achieved a cost per outcome of $15.62 with a 6.54% uninstall rate, while ad_192 (arm_02) cost $21.19 with a 5.13% uninstall rate. Both met the 10% secondary limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"smartphone hook opening\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch to the smartphone hook if it lowers the cost per first fulfilled attributed app order while maintaining a seven-day uninstall rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_394\",\"detail\":\"Seattle reopening pickup placement budget $130.\"},{\"source_id\":\"scope_896\",\"detail\":\"Seattle instagram_feed is the only eligible scope.\"},{\"source_id\":\"outcome-report_5221\",\"detail\":\"Ad_193 cost per outcome $15.62.\"},{\"source_id\":\"secondary-report_1759\",\"detail\":\"Ad_193 uninstall rate 6.54%.\"},{\"source_id\":\"video-segment_518\",\"detail\":\"Segment 518 (00:02.768–00:03.9) had 0.73 CTA clicks per 100 playbacks.\"},{\"source_id\":\"ab-test_394\",\"detail\":\"Completed comparison reported 2026-06-04: arm_01 = ad_193 in scope_896; arm_02 = ad_192 in scope_896.\"},{\"source_id\":\"outcome-report_5220\",\"detail\":\"ab-test_394 arm_02 (ad_192) outcomes: 28 outcomes on $593.44 spend.\"},{\"source_id\":\"secondary-report_1758\",\"detail\":\"ab-test_394 arm_02 (ad_192) secondary metric: 16 of 312 (5.13%), confirmed.\"},{\"source_id\":\"ad-limit_778\",\"detail\":\"ad_193 in Seattle capped at $130.\"},{\"source_id\":\"ad-limit_777\",\"detail\":\"ad_192 in Seattle capped at $130 from 2026-06-04: Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requir\"},{\"source_id\":\"ad_193\",\"detail\":\"Starbucks ad copy “Order in the Starbucks app and choose a pickup time at a participating store.”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1688\",\"detail\":\"ad_12 ran in Seattle on 2026-05-19: $312.12 spent, 24,592 impressions, 931 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1687\",\"detail\":\"ad_13 ran in Seattle on 2026-05-19: $312.12 spent, 20,641 impressions, 683 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1692\",\"detail\":\"ad_12 ran in Boston on 2026-05-19: $589.56 spent, 42,265 impressions, 1,170 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1691\",\"detail\":\"ad_13 ran in Boston on 2026-05-19: $832.32 spent, 49,783 impressions, 1,783 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1689\",\"detail\":\"ad_192 ran in Seattle on 2026-05-18: $593.44 spent, 43,178 impressions, 1,149 clicks.\"},{\"source_id\":\"delivery_1690\",\"detail\":\"ad_193 ran in Seattle on 2026-05-18: $593.44 spent, 45,672 impressions, 1,561 clicks.\"}]",
+  "rationale": "Ad_193 is the best-performing creative for the Seattle placement, delivering outcomes at $15.62 compared to $21.19 for ad_192. It is currently booked for the full $130 budget, which exhausts the scope capacity. No further budget can be allocated as all bookable options are at their caps."
+ },
+ "trace": {
+  "case_id": "case_394",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_394",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_394"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_895",
+      "scope_896",
+      "scope_897"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1689",
+      "delivery_1690",
+      "delivery_1687",
+      "delivery_1688",
+      "delivery_1691",
+      "delivery_1692"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1689",
+      "delivery_1690",
+      "delivery_1687",
+      "delivery_1688",
+      "delivery_1691",
+      "delivery_1692"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_895",
+      "scope_896",
+      "scope_897"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1689",
+      "delivery_1690",
+      "delivery_1687",
+      "delivery_1688",
+      "delivery_1691",
+      "delivery_1692"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1689",
+      "delivery_1690",
+      "delivery_1687",
+      "delivery_1688",
+      "delivery_1691",
+      "delivery_1692"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_192"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_193"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_192"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_193"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_192"
+    },
+    "n_results": 3
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-06-07",
+   "question_asks": [
+    "creative_edit",
+    "ab_finding",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_192"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_193"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_192"
+    }
+   ],
+   "reasoning": "The user wants to identify the best-performing creative for the Seattle placement based on historical data, inspect the specific creative elements to justify the choice, and propose a follow-up A/B test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.13,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1802,
+    "output_tokens": 260,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.8,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 7206,
+    "output_tokens": 816,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 54.67,
+   "tools_s": 0.03,
+   "write_s": 2.81,
+   "total_s": 57.55
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1509,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 9008,
+    "output_tokens": 1076,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 57.55
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "row": {
+  "case_id": "case_586",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_638\"},\"allocation_usd\":139.0}]",
+  "unallocated_budget_usd": 16,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_638\"},\"spend_usd\":454.8,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":29,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.66,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_638\"},\"spend_usd\":454.8,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":19,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_586\",\"detail\":\"The Renault dealer group wants more attended test drives in Greater London with a $155 budget and 18% no-show ceiling.\"},{\"source_id\":\"scope_638\",\"detail\":\"Greater London scope is eligible.\"},{\"source_id\":\"ad-limit_728\",\"detail\":\"Signed indivisible booking for ad_75 at $139 total.\"},{\"source_id\":\"ad-limit_730\",\"detail\":\"Signed indivisible booking for ad_76 at $73 total.\"},{\"source_id\":\"outcome-report_2708\",\"detail\":\"ad_75 projected outcomes of 29.\"},{\"source_id\":\"outcome-report_2707\",\"detail\":\"ad_76 projected outcomes of 19.\"},{\"source_id\":\"secondary-report_1356\",\"detail\":\"ad_75 secondary dealer no-show rate of 15.66% meets the limit.\"},{\"source_id\":\"secondary-report_1357\",\"detail\":\"ad_76 secondary dealer no-show rate of 15.31% meets the limit.\"},{\"source_id\":\"ad_75\",\"detail\":\"Renault ad copy “Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van be…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1289\",\"detail\":\"ad_75 ran in Lyon on 2025-10-01: $454.80 spent, 51,195 impressions, 2,471 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1287\",\"detail\":\"ad_75 ran in Greater London on 2025-10-01: $454.80 spent, 41,694 impressions, 1,922 clicks.\"},{\"source_id\":\"delivery_1288\",\"detail\":\"ad_76 ran in Greater London on 2025-10-01: $454.80 spent, 55,548 impressions, 1,541 clicks.\"}]",
+  "rationale": "Ad_75 yields the larger qualifying count (29 projected outcomes compared to 19 for ad_76) while respecting the 18% no-show ceiling. Book ad_75 in Greater London for one complete block at its signed price of $139. Ad_76 in Greater London is fundable but not booked because only one complete block can be booked and a higher-ranked block was chosen."
+ },
+ "trace": {
+  "case_id": "case_586",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_586",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_586"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_638",
+      "scope_639"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1287",
+      "delivery_1288",
+      "delivery_1289"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1287",
+      "delivery_1288",
+      "delivery_1289"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_638",
+      "scope_639"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1287",
+      "delivery_1288",
+      "delivery_1289"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1287",
+      "delivery_1288",
+      "delivery_1289"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17",
+     "as_of": "2026-04-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_586",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_586"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_638",
+      "scope_639"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1287",
+      "delivery_1288",
+      "delivery_1289"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1287",
+      "delivery_1288",
+      "delivery_1289"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_638",
+      "scope_639"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1287",
+      "delivery_1288",
+      "delivery_1289"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1287",
+      "delivery_1288",
+      "delivery_1289"
+     ],
+     "as_of": "2026-04-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17",
+     "as_of": "2026-04-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "fixed_blocks",
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to compare two fixed-price booking options in Greater London to determine which one yields the highest projected qualifying count while respecting the no-show rate limit."
+  },
+  "overrides": {
+   "booking_mode": "fixed_blocks"
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1784,
+    "output_tokens": 143,
+    "thinking_tokens": 773
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.66,
+    "skipped_models": [],
+    "prompt_tokens": 4860,
+    "output_tokens": 395,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.66,
+   "total_s": 1.7
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1582,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 4860,
+    "output_tokens": 395,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1784,
+    "output_tokens": 143,
+    "thinking_tokens": 773
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.7
+ }
+}

@@ -1,0 +1,338 @@
+{
+ "row": {
+  "case_id": "case_315",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_315\",\"detail\":\"Budget of $150 for retained Soundgear Clips orders with a 10% return rate limit.\"},{\"source_id\":\"scope_487\",\"detail\":\"California scope is capped at $150 total.\"},{\"source_id\":\"ad_117\",\"detail\":\"Confirmed performance: $4.26 cost per outcome, 7.14% return rate.\"},{\"source_id\":\"ad_118\",\"detail\":\"Confirmed performance: $7.74 cost per outcome, 8.0% return rate, capped at $75.\"},{\"source_id\":\"ad-limit_103\",\"detail\":\"ad_118 in California capped at $75 from 2026-07-13: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1056\",\"detail\":\"ad_117 ran in California on 2026-07-03: $85.12 spent, 5,042 impressions, 126 clicks.\"},{\"source_id\":\"outcome-report_2189\",\"detail\":\"ad_117 in California: 20 retained_eligible_soundgear_clips_order on $85.12 spend.\"},{\"source_id\":\"secondary-report_1125\",\"detail\":\"ad_117 in California: eligible_soundgear_clips_return_rate 2 of 28 (7.14%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1057\",\"detail\":\"ad_118 ran in California on 2026-07-03: $85.12 spent, 6,455 impressions, 197 clicks.\"},{\"source_id\":\"outcome-report_2187\",\"detail\":\"ad_118 in California: 11 retained_eligible_soundgear_clips_order on $85.12 spend.\"},{\"source_id\":\"secondary-report_1126\",\"detail\":\"ad_118 in California: eligible_soundgear_clips_return_rate 4 of 50 (8.0%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "We cannot commit additional budget today because the California scope is already at its $150 cap. Ad_117 is the most efficient option with a cost per outcome of $4.26 and a return rate of 7.14%, which meets the 10% limit. Ad_118 is also fundable but is restricted by an active $75 ad limit and has a higher cost per outcome of $7.74."
+ },
+ "trace": {
+  "case_id": "case_315",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_315",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_315"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_487"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1056",
+      "delivery_1057"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1056",
+      "delivery_1057"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_487"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1056",
+      "delivery_1057"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1056",
+      "delivery_1057"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_315",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_315"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_487"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1056",
+      "delivery_1057"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1056",
+      "delivery_1057"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_487"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1056",
+      "delivery_1057"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1056",
+      "delivery_1057"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 9,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $150, with a specific requirement that any unproven option must have at least 9 confirmed outcomes to be funded."
+  },
+  "overrides": {
+   "min_outcomes": 9
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 42.16,
+    "skipped_models": [],
+    "prompt_tokens": 1390,
+    "output_tokens": 132,
+    "thinking_tokens": 709
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.77,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3728,
+    "output_tokens": 324,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 22.28,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3822,
+    "output_tokens": 300,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 42.17,
+   "tools_s": 0.0,
+   "write_s": 1.78,
+   "total_s": 66.29
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1197,
+  "repair_retry": {
+   "before": [
+    "The rationale says \"We cannot commit additional budget today because the California scope is already at its $150 cap.\", but after this booking California (scope_487) has $0 of room (cap $150, booked $150). Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "after": [
+    "The rationale says \"We cannot commit additional budget today because the California scope (scope_487) is already at its $150.00 cap.\", but after this booking California (scope_487) has $0 of room (cap $150, booked $150). Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "kept": "original",
+   "latency_s": 22.29
+  },
+  "room_claims_unresolved": [
+   "The rationale says \"We cannot commit additional budget today because the California scope is already at its $150 cap.\", but after this booking California (scope_487) has $0 of room (cap $150, booked $150)."
+  ],
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 8940,
+    "output_tokens": 756,
+    "thinking_tokens": 709
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 66.29
+ }
+}

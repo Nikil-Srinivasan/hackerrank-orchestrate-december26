@@ -1,0 +1,333 @@
+{
+ "row": {
+  "case_id": "case_498",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_67\",\"element\":\"copy\",\"reference\":\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\"proposed_change\":\"Planning a holiday get-together? Check your local retailer for the featured Red Bull multipack.\",\"reason\":\"The current ad is underperforming with 0 outcomes. This edit clarifies the call to action to drive engagement while maintaining the holiday theme.\",\"source_id\":\"ad_67\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"revised copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Greater London audience\",\"facebook_stories\",\"iOS\",\"en-GB\"],\"decision_rule\":\"Switch to the revised copy if it achieves a lower cost per fulfilled featured multipack order than the current ad, provided the stock-related cancellation rate remains at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_498\",\"detail\":\"Budget of $145 with a requirement of 11 confirmed outcomes for unproven options.\"},{\"source_id\":\"scope_583\",\"detail\":\"Greater London scope with $145 cap.\"},{\"source_id\":\"ad_68\",\"detail\":\"Confirmed performance: 13 outcomes at $8.60 cost per outcome, 5.41% cancellation rate.\"},{\"source_id\":\"ad_67\",\"detail\":\"Pending performance: 0 outcomes, 6.25% cancellation rate.\"},{\"source_id\":\"ad-limit_115\",\"detail\":\"Ad limit of $72 on ad_68.\"},{\"source_id\":\"delivery_1201\",\"detail\":\"ad_67 ran in Greater London on 2026-12-05: $111.76 spent, 9,745 impressions, 309 clicks.\"},{\"source_id\":\"outcome-report_2514\",\"detail\":\"ad_67 in Greater London: fulfilled_featured_multipack_order pending at the cutoff, settles 2026-12-20.\"},{\"source_id\":\"secondary-report_1270\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 5 of 80 (6.25%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1202\",\"detail\":\"ad_68 ran in Greater London on 2026-12-05: $111.76 spent, 9,518 impressions, 259 clicks.\"},{\"source_id\":\"outcome-report_2513\",\"detail\":\"ad_68 in Greater London: 13 fulfilled_featured_multipack_order on $111.76 spend.\"},{\"source_id\":\"secondary-report_1271\",\"detail\":\"ad_68 in Greater London: stock_related_cancellation_rate 4 of 74 (5.41%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "We cannot commit the full $145 today because ad_68 is capped at $72 by ad-limit_115 and ad_67 is currently unfundable due to having 0 outcomes, failing the 11-outcome requirement. The baseline booking order allocates $72 to ad_68, which is the only fundable option. No further budget can be allocated as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_498",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_498",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_498"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_583"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1201",
+      "delivery_1202"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1201",
+      "delivery_1202"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_583"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1201",
+      "delivery_1202"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1201",
+      "delivery_1202"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_498",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_498"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_583"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1201",
+      "delivery_1202"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1201",
+      "delivery_1202"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_583"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1201",
+      "delivery_1202"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1201",
+      "delivery_1202"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 11,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $145, with a specific constraint that unproven options must have at least 11 confirmed outcomes before being funded."
+  },
+  "overrides": {
+   "min_outcomes": 11
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 40.11,
+    "skipped_models": [],
+    "prompt_tokens": 1369,
+    "output_tokens": 133,
+    "thinking_tokens": 719
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.99,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3755,
+    "output_tokens": 518,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.62,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3825,
+    "output_tokens": 608,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 53.85,
+   "tools_s": 0.0,
+   "write_s": 2.0,
+   "total_s": 58.53
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1200,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.62
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 8949,
+    "output_tokens": 1259,
+    "thinking_tokens": 719
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 58.53
+ }
+}

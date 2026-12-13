@@ -1,0 +1,238 @@
+{
+ "row": {
+  "case_id": "case_561",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_67\",\"element\":\"copy\",\"reference\":\"Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\"proposed_change\":\"Check participating retailers for the featured multipack before the holidays. Getting together over the holidays? Look for the featured Red Bull multipack at a participating retailer.\",\"reason\":\"The treatment (ad_166) achieved a lower cost per outcome of $3.98 compared to the control (ad_67) at $6.54, suggesting the new opening line is more effective.\",\"source_id\":\"ab-test_561\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_561\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA\",\"total spend\"],\"finding\":\"The control (ad_67) had a cost per outcome of $6.54 and a secondary cancellation rate of 7.29%, meeting the 8.0% limit. The treatment (ad_166) had a lower cost per outcome of $3.98, but its secondary cancellation rate is pending until 2026-12-23.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control\",\"treatment\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"Greater London audience\",\"media asset\",\"CTA\"],\"decision_rule\":\"Implement the creative edit if the treatment's secondary cancellation rate is <= 8.0% once the pending report settles on 2026-12-23.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_561\",\"detail\":\"Budget $145.00, objective cost_per_outcome, secondary limit 8.0%.\"},{\"source_id\":\"ab-test_561\",\"detail\":\"A/B test comparing ad_67 and ad_166 in Greater London.\"},{\"source_id\":\"outcome-report_1284\",\"detail\":\"ad_67 cost per outcome $6.54.\"},{\"source_id\":\"outcome-report_1286\",\"detail\":\"ad_166 cost per outcome $3.98.\"},{\"source_id\":\"secondary-report_706\",\"detail\":\"ad_67 cancellation rate 7.29%.\"},{\"source_id\":\"secondary-report_707\",\"detail\":\"ad_166 cancellation rate pending.\"},{\"source_id\":\"scope_187\",\"detail\":\"Eligible Greater London placement, spend cap $145.\"},{\"source_id\":\"ad_67\",\"detail\":\"Red Bull ad copy “Getting together over the holidays? Look for the featured Red Bull multipack at a particip…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_616\",\"detail\":\"ad_68 ran in West Midlands on 2026-12-05: $545.16 spent, 32,797 impressions, 2,480 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_615\",\"detail\":\"ad_166 ran in Greater London on 2026-12-05: $641.41 spent, 53,365 impressions, 2,525 clicks.\"},{\"source_id\":\"delivery_614\",\"detail\":\"ad_67 ran in Greater London on 2026-12-05: $641.41 spent, 53,365 impressions, 2,048 clicks.\"}]",
+  "rationale": "The baseline allocates the full $145.00 budget to ad_67 in Greater London, as it is the only fundable option in that scope. While ad_166 shows a lower cost per outcome, it cannot be funded until its secondary cancellation rate settles on 2026-12-23. Greater London is at its $145.00 cap, so no additional budget can be allocated."
+ },
+ "trace": {
+  "case_id": "case_561",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_561",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_561"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_187",
+      "scope_188"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_614",
+      "delivery_615",
+      "delivery_616"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_614",
+      "delivery_615",
+      "delivery_616"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_187",
+      "scope_188"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_614",
+      "delivery_615",
+      "delivery_616"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_614",
+      "delivery_615",
+      "delivery_616"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_166"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_166"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_166"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-12-22",
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_166"
+    }
+   ],
+   "reasoning": "The user is requesting an evaluation of the A/B test results for the featured multipack and wants to determine if a creative edit can be implemented in Greater London before the upcoming deadline."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.22,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1437,
+    "output_tokens": 182,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.41,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4758,
+    "output_tokens": 913,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 5.1,
+   "tools_s": 0.01,
+   "write_s": 2.42,
+   "total_s": 7.56
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1255,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6195,
+    "output_tokens": 1095,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 7.56
+ }
+}

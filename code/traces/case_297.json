@@ -1,0 +1,233 @@
+{
+ "row": {
+  "case_id": "case_297",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":238,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_832\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_832\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":294,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_297\",\"detail\":\"Budget is $160.0, objective cost_per_outcome for retained_order_with_featured_creme_bar, secondary metric featured_bar_substitution_rate <= 10.0%\"},{\"source_id\":\"scope_831\",\"detail\":\"Northeast US facebook_feed iOS 25-34 scope is eligible with max_spend_usd 160.0\"},{\"source_id\":\"scope_832\",\"detail\":\"Northeast US facebook_feed web 25-34 scope max_spend_usd 0.0\"},{\"source_id\":\"scope_833\",\"detail\":\"Midwest US facebook_feed Android 25-34 scope is not eligible\"},{\"source_id\":\"outcome-report_3349\",\"detail\":\"ad_127 in scope_831 achieved cost per outcome of $6.28\"},{\"source_id\":\"secondary-report_1661\",\"detail\":\"ad_127 in scope_831 had featured bar substitution rate of 8.21% (meets limit)\"},{\"source_id\":\"outcome-report_3351\",\"detail\":\"ad_128 in scope_831 achieved cost per outcome of $11.86\"},{\"source_id\":\"secondary-report_1662\",\"detail\":\"ad_128 in scope_831 had featured bar substitution rate of 7.14% (meets limit)\"},{\"source_id\":\"ad_127\",\"detail\":\"Hershey’s ad copy “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at …”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1596\",\"detail\":\"ad_127 ran in Midwest on 2026-04-20: $3,984.82 spent, 291,123 impressions, 8,340 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1597\",\"detail\":\"ad_128 ran in Midwest on 2026-04-20: $2,822.68 spent, 179,746 impressions, 4,291 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1592\",\"detail\":\"ad_127 ran in Northeast on 2026-04-20: $1,494.22 spent, 97,849 impressions, 6,299 clicks.\"},{\"source_id\":\"delivery_1593\",\"detail\":\"ad_128 ran in Northeast on 2026-04-20: $1,494.22 spent, 122,010 impressions, 4,919 clicks.\"},{\"source_id\":\"delivery_1594\",\"detail\":\"ad_127 ran in Northeast on 2026-04-20: $1,494.22 spent, 101,839 impressions, 3,963 clicks.\"},{\"source_id\":\"outcome-report_3353\",\"detail\":\"ad_127 in Northeast: 112 retained_order_with_featured_creme_bar on $1,494.22 spend.\"},{\"source_id\":\"secondary-report_1663\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 70 of 1008 (6.94%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1595\",\"detail\":\"ad_128 ran in Northeast on 2026-04-20: $1,494.22 spent, 107,635 impressions, 5,283 clicks.\"},{\"source_id\":\"outcome-report_3355\",\"detail\":\"ad_128 in Northeast: 294 retained_order_with_featured_creme_bar on $1,494.22 spend.\"},{\"source_id\":\"secondary-report_1664\",\"detail\":\"ad_128 in Northeast: featured_bar_substitution_rate 98 of 1176 (8.33%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate the full $160 budget to ad_127 in scope_831 (Northeast, iOS, facebook_feed, 25-34) because it achieves the lowest cost per retained order with a featured Creme Bar at $6.28 while meeting the 10.0% substitution rate limit at 8.21%. The ad breakdown matters most as ad_127 outperforms ad_128 ($6.28 versus $11.86) within the same scope. Scope_831 is now fully booked at its $160 cap, leaving $0 of remaining room and nowhere else to allocate extra budget."
+ },
+ "trace": {
+  "case_id": "case_297",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_297",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_297"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_831",
+      "scope_832",
+      "scope_833"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1592",
+      "delivery_1593",
+      "delivery_1594",
+      "delivery_1595",
+      "delivery_1596",
+      "delivery_1597"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1592",
+      "delivery_1593",
+      "delivery_1594",
+      "delivery_1595",
+      "delivery_1596",
+      "delivery_1597"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_831",
+      "scope_832",
+      "scope_833"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1592",
+      "delivery_1593",
+      "delivery_1594",
+      "delivery_1595",
+      "delivery_1596",
+      "delivery_1597"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1592",
+      "delivery_1593",
+      "delivery_1594",
+      "delivery_1595",
+      "delivery_1596",
+      "delivery_1597"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend based on the cost per retained order containing a featured Creme Bar and wants to know which breakdown (e.g., ad or scope) is the primary driver."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 46.72,
+    "skipped_models": [],
+    "prompt_tokens": 1609,
+    "output_tokens": 138,
+    "thinking_tokens": 753
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.99,
+    "skipped_models": [],
+    "prompt_tokens": 4813,
+    "output_tokens": 564,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.77,
+    "skipped_models": [],
+    "prompt_tokens": 4899,
+    "output_tokens": 560,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 46.73,
+   "tools_s": 0.0,
+   "write_s": 2.0,
+   "total_s": 50.52
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1312,
+  "repair_retry": {
+   "before": [
+    "The rationale says \"as scope_831 has available eligible budget room\", but after this booking Northeast (scope_831) has $0 of room (cap $160, booked $160). Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.78
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 11321,
+    "output_tokens": 1262,
+    "thinking_tokens": 753
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 50.52
+ }
+}

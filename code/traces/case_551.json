@@ -1,0 +1,206 @@
+{
+ "row": {
+  "case_id": "case_551",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_613\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_613\"},\"spend_usd\":307.74,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":13.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_613\"},\"spend_usd\":307.74,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"copy\",\"reference\":\"Run one prompt across multiple models. Pick the best output, then ship. Review your agent’s work, faster. Review demos, not diffs.\",\"proposed_change\":\"Try Cursor on the starter repository. Check that the assigned change passes the exercise tests before submitting your first review.\",\"reason\":\"Ad_135 is currently excluded due to a 13% test failure rate, which exceeds the 12% limit. Ad_136 is currently fundable and meeting the secondary limit; updating the copy of ad_135 to match the successful messaging of ad_136 may help improve its performance to meet the secondary constraint.\",\"source_id\":\"ad_136\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_135 (updated copy)\",\"ad_136 (current)\"],\"varied\":[\"copy\"],\"held_fixed\":[\"scope_613\",\"CTA\",\"media\"],\"decision_rule\":\"Switch to the updated ad_135 if it lowers the cost per first submitted review while maintaining a first exercise test failure rate of 12% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_551\",\"detail\":\"Objective is cost per first submitted review with a 12% secondary limit on test failure rate.\"},{\"source_id\":\"scope_613\",\"detail\":\"Northeast scope is eligible with a $125 cap.\"},{\"source_id\":\"ad_136\",\"detail\":\"Ad_136 is fundable with a 10% failure rate and $6.03 cost per outcome.\"},{\"source_id\":\"ad_135\",\"detail\":\"Ad_135 is excluded in scope_613 due to 13% failure rate.\"},{\"source_id\":\"delivery_1250\",\"detail\":\"ad_135 ran in West Coast on 2026-09-14: $384.66 spent, 19,877 impressions, 1,004 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1248\",\"detail\":\"ad_135 ran in Northeast on 2026-09-26: $307.74 spent, 15,599 impressions, 628 clicks.\"},{\"source_id\":\"outcome-report_2618\",\"detail\":\"ad_135 in Northeast: 66 first_submitted_review_of_passing_agent_change on $307.74 spend.\"},{\"source_id\":\"secondary-report_1317\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 26 of 200 (13.0%) over 3 days, misses the <= 12% limit.\"},{\"source_id\":\"delivery_1249\",\"detail\":\"ad_136 ran in Northeast on 2026-09-26: $307.74 spent, 21,788 impressions, 709 clicks.\"},{\"source_id\":\"outcome-report_2620\",\"detail\":\"ad_136 in Northeast: 51 first_submitted_review_of_passing_agent_change on $307.74 spend.\"},{\"source_id\":\"secondary-report_1318\",\"detail\":\"ad_136 in Northeast: first_exercise_test_failure_rate 26 of 260 (10.0%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "Ad_136 is the only fundable option in the Northeast scope and is currently allocated the full $125 budget. Ad_135 is excluded because its 13% test failure rate exceeds the 12% limit. No additional budget is available for allocation as the scope is at its $125 cap. I recommend updating the copy of ad_135 to align with the successful messaging of ad_136 to attempt to bring its failure rate within the required limit."
+ },
+ "trace": {
+  "case_id": "case_551",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_551",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_551"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_613",
+      "scope_614"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1250",
+      "delivery_1248",
+      "delivery_1249"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1250",
+      "delivery_1248",
+      "delivery_1249"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_613",
+      "scope_614"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1250",
+      "delivery_1248",
+      "delivery_1249"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1250",
+      "delivery_1248",
+      "delivery_1249"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should be allocated the next $125 of budget based on the primary objective of cost per first submitted review, subject to a secondary constraint on the test failure rate."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 35.52,
+    "skipped_models": [],
+    "prompt_tokens": 1437,
+    "output_tokens": 134,
+    "thinking_tokens": 732
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.57,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3918,
+    "output_tokens": 674,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 35.52,
+   "tools_s": 0.0,
+   "write_s": 2.58,
+   "total_s": 38.12
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1250,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5355,
+    "output_tokens": 808,
+    "thinking_tokens": 732
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 38.12
+ }
+}

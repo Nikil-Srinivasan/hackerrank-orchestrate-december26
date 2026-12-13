@@ -192,14 +192,9 @@
    {
     "phase": "plan",
     "model": "gemini-3.1-flash-lite",
-    "cached": false,
-    "latency_s": 1.09,
-    "skipped_models": [
-     {
-      "model": "gemma-4-31b-it",
-      "reason": "overloaded (503) 2x in a row"
-     }
-    ],
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
     "prompt_tokens": 1456,
     "output_tokens": 192,
     "thinking_tokens": 0
@@ -207,8 +202,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.02,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 4247,
     "output_tokens": 703,
@@ -217,8 +212,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.36,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 4317,
     "output_tokens": 814,
@@ -229,11 +224,11 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.03,
-   "plan_s": 29.8,
-   "tools_s": 0.01,
-   "write_s": 2.05,
-   "total_s": 34.27
+   "facts_s": 0.05,
+   "plan_s": 0.01,
+   "tools_s": 0.02,
+   "write_s": 0.02,
+   "total_s": 0.11
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1257,
@@ -243,20 +238,20 @@
    ],
    "after": [],
    "kept": "retry",
-   "latency_s": 2.37
+   "latency_s": 0.01
   },
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 3,
-    "prompt_tokens": 10020,
-    "output_tokens": 1709,
-    "thinking_tokens": 0
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 3,
+    "prompt_tokens": 10020,
+    "output_tokens": 1709,
     "thinking_tokens": 0
    }
   },
@@ -264,6 +259,11 @@
    "gemini-3.1-flash-lite",
    "gemini-3.5-flash-lite"
   ],
-  "wall_s": 34.27
+  "wall_s": 0.11,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

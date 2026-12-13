@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_538",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_998\"},\"spend_usd\":533.84,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_998\"},\"spend_usd\":533.84,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":3.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_999\"},\"spend_usd\":533.84,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_999\"},\"spend_usd\":533.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":3.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_538\",\"detail\":\"Objective is cost_per_outcome for confirmed_eligible_gift_claim with a secondary limit of 8.0% rejected_eligible_area_claim_rate.\"},{\"source_id\":\"scope_999\",\"detail\":\"Greater London web scope is eligible and has a $135.0 cap.\"},{\"source_id\":\"outcome-report_3857\",\"detail\":\"ad_23 in scope_999 achieved a cost_per_outcome of $3.18.\"},{\"source_id\":\"secondary-report_1904\",\"detail\":\"ad_23 in scope_999 had a rejected_eligible_area_claim_rate of 3.51%.\"},{\"source_id\":\"scope_998\",\"detail\":\"Eligible placement in Greater London. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_23\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1836\",\"detail\":\"ad_21 ran in West Midlands on 2026-11-24: $1,423.60 spent, 95,912 impressions, 2,453 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1837\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-24: $1,008.32 spent, 75,640 impressions, 2,048 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1832\",\"detail\":\"ad_21 ran in Greater London on 2026-11-24: $533.84 spent, 48,968 impressions, 983 clicks.\"},{\"source_id\":\"outcome-report_3851\",\"detail\":\"ad_21 in Greater London: 136 confirmed_eligible_gift_claim on $533.84 spend.\"},{\"source_id\":\"secondary-report_1901\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 27 of 549 (4.92%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1833\",\"detail\":\"ad_23 ran in Greater London on 2026-11-24: $533.84 spent, 39,486 impressions, 870 clicks.\"},{\"source_id\":\"outcome-report_3853\",\"detail\":\"ad_23 in Greater London: 72 confirmed_eligible_gift_claim on $533.84 spend.\"},{\"source_id\":\"secondary-report_1902\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 8 of 232 (3.45%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1834\",\"detail\":\"ad_21 ran in Greater London on 2026-11-24: $533.84 spent, 42,585 impressions, 1,143 clicks.\"},{\"source_id\":\"outcome-report_3855\",\"detail\":\"ad_21 in Greater London: 64 confirmed_eligible_gift_claim on $533.84 spend.\"},{\"source_id\":\"secondary-report_1903\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 40 of 712 (5.62%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1835\",\"detail\":\"ad_23 ran in Greater London on 2026-11-24: $533.84 spent, 35,730 impressions, 1,239 clicks.\"}]",
+  "rationale": "The next spend is most efficiently backed by ad_23 in the Greater London web scope (scope_999), which delivers the lowest cost per confirmed free-gift claim at $3.18 while maintaining a rejected claim rate of 3.51%, well within the 8.0% limit. The scope breakdown is the most relevant factor here because the budget is constrained by a $135.0 scope cap in Greater London, and all other eligible options are currently at their respective caps. No further budget can be allocated as all bookable options are at their limits."
+ },
+ "trace": {
+  "case_id": "case_538",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_538",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_538"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1000",
+      "scope_998",
+      "scope_999"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1832",
+      "delivery_1833",
+      "delivery_1834",
+      "delivery_1835",
+      "delivery_1836",
+      "delivery_1837"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1832",
+      "delivery_1833",
+      "delivery_1834",
+      "delivery_1835",
+      "delivery_1836",
+      "delivery_1837"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1000",
+      "scope_998",
+      "scope_999"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1832",
+      "delivery_1833",
+      "delivery_1834",
+      "delivery_1835",
+      "delivery_1836",
+      "delivery_1837"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1832",
+      "delivery_1833",
+      "delivery_1834",
+      "delivery_1835",
+      "delivery_1836",
+      "delivery_1837"
+     ],
+     "as_of": "2026-12-12"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for an optimal budget allocation strategy based on the most efficient cost per confirmed free-gift claim, while considering the secondary metric constraint. They also request an explanation of which breakdown (scope or ad) is most relevant for this decision."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 4.3,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1603,
+    "output_tokens": 172,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 7.44,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4754,
+    "output_tokens": 381,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 39.14,
+   "tools_s": 0.0,
+   "write_s": 7.45,
+   "total_s": 46.62
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1320,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6357,
+    "output_tokens": 553,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 46.62
+ }
+}

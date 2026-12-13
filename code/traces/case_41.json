@@ -59,13 +59,6 @@
     "n_results": 6
    },
    {
-    "tool": "get_brief",
-    "args": {
-     "campaign_id": "campaign_21"
-    },
-    "n_results": 1
-   },
-   {
     "tool": "get_secondary",
     "args": {
      "delivery_ids": [
@@ -76,20 +69,6 @@
      "as_of": "2026-12-12"
     },
     "n_results": 3
-   },
-   {
-    "tool": "get_brief",
-    "args": {
-     "campaign_id": "campaign_15"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_scopes",
-    "args": {
-     "case_id": "case_37"
-    },
-    "n_results": 2
    },
    {
     "tool": "get_ad_limits",
@@ -103,50 +82,6 @@
     "n_results": 0
    },
    {
-    "tool": "get_brief",
-    "args": {
-     "campaign_id": "campaign_02"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_deliveries",
-    "args": {
-     "scope_ids": [
-      "scope_655",
-      "scope_656"
-     ],
-     "as_of": "2026-10-15"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_scopes",
-    "args": {
-     "case_id": "case_38"
-    },
-    "n_results": 2
-   },
-   {
-    "tool": "get_outcomes",
-    "args": {
-     "delivery_ids": [
-      "delivery_1314",
-      "delivery_1315",
-      "delivery_1316"
-     ],
-     "as_of": "2026-10-15"
-    },
-    "n_results": 7
-   },
-   {
-    "tool": "get_scopes",
-    "args": {
-     "case_id": "case_36"
-    },
-    "n_results": 1
-   },
-   {
     "tool": "get_ab_tests",
     "args": {
      "delivery_ids": [
@@ -159,50 +94,6 @@
     "n_results": 1
    },
    {
-    "tool": "get_secondary",
-    "args": {
-     "delivery_ids": [
-      "delivery_1314",
-      "delivery_1315",
-      "delivery_1316"
-     ],
-     "as_of": "2026-10-15"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_deliveries",
-    "args": {
-     "scope_ids": [
-      "scope_329",
-      "scope_330"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_deliveries",
-    "args": {
-     "scope_ids": [
-      "scope_1379"
-     ],
-     "as_of": "2026-12-16"
-    },
-    "n_results": 2
-   },
-   {
-    "tool": "get_ad_limits",
-    "args": {
-     "scope_ids": [
-      "scope_655",
-      "scope_656"
-     ],
-     "as_of": "2026-10-15"
-    },
-    "n_results": 2
-   },
-   {
     "tool": "get_video_segments",
     "args": {
      "delivery_ids": [
@@ -213,187 +104,6 @@
      "as_of": "2026-12-12"
     },
     "n_results": 0
-   },
-   {
-    "tool": "get_outcomes",
-    "args": {
-     "delivery_ids": [
-      "delivery_816",
-      "delivery_814",
-      "delivery_815"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 6
-   },
-   {
-    "tool": "get_secondary",
-    "args": {
-     "delivery_ids": [
-      "delivery_816",
-      "delivery_814",
-      "delivery_815"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_ab_tests",
-    "args": {
-     "delivery_ids": [
-      "delivery_1314",
-      "delivery_1315",
-      "delivery_1316"
-     ],
-     "as_of": "2026-10-15"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_outcomes",
-    "args": {
-     "delivery_ids": [
-      "delivery_2372",
-      "delivery_2373"
-     ],
-     "as_of": "2026-12-16"
-    },
-    "n_results": 4
-   },
-   {
-    "tool": "get_ad_limits",
-    "args": {
-     "scope_ids": [
-      "scope_329",
-      "scope_330"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_video_segments",
-    "args": {
-     "delivery_ids": [
-      "delivery_1314",
-      "delivery_1315",
-      "delivery_1316"
-     ],
-     "as_of": "2026-10-15"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_secondary",
-    "args": {
-     "delivery_ids": [
-      "delivery_2372",
-      "delivery_2373"
-     ],
-     "as_of": "2026-12-16"
-    },
-    "n_results": 2
-   },
-   {
-    "tool": "get_peer_benchmarks",
-    "args": {
-     "campaign_id": "campaign_21",
-     "as_of": "2026-10-15"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ab_tests",
-    "args": {
-     "delivery_ids": [
-      "delivery_816",
-      "delivery_814",
-      "delivery_815"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ad_limits",
-    "args": {
-     "scope_ids": [
-      "scope_1379"
-     ],
-     "as_of": "2026-12-16"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_97"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_video_segments",
-    "args": {
-     "delivery_ids": [
-      "delivery_816",
-      "delivery_814",
-      "delivery_815"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_98"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_peer_benchmarks",
-    "args": {
-     "campaign_id": "campaign_15",
-     "as_of": "2026-12-20"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ab_tests",
-    "args": {
-     "delivery_ids": [
-      "delivery_2372",
-      "delivery_2373"
-     ],
-     "as_of": "2026-12-16"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_67"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_video_segments",
-    "args": {
-     "delivery_ids": [
-      "delivery_2372",
-      "delivery_2373"
-     ],
-     "as_of": "2026-12-16"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_68"
-    },
-    "n_results": 1
    },
    {
     "tool": "get_peer_benchmarks",
@@ -425,36 +135,12 @@
     "n_results": 1
    },
    {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_97"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_147"
-    },
-    "model": "gemini-3.6-flash",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 763,
-    "output_tokens": 571,
-    "thinking_tokens": 947
-   },
-   {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_147"
     },
-    "n_results": 1
+    "n_results": 1,
+    "cached": true
    },
    {
     "tool": "get_peer_benchmarks",
@@ -493,14 +179,9 @@
    {
     "phase": "plan",
     "model": "gemini-3.1-flash-lite",
-    "cached": false,
-    "latency_s": 1.0,
-    "skipped_models": [
-     {
-      "model": "gemma-4-31b-it",
-      "reason": "overloaded (503) 2x in a row"
-     }
-    ],
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
     "prompt_tokens": 1492,
     "output_tokens": 195,
     "thinking_tokens": 0
@@ -508,8 +189,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.02,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 5701,
     "output_tokens": 531,
@@ -518,8 +199,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.31,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 5771,
     "output_tokens": 890,
@@ -530,11 +211,11 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.06,
-   "plan_s": 12.33,
-   "tools_s": 27.2,
-   "write_s": 2.04,
-   "total_s": 43.96
+   "facts_s": 0.09,
+   "plan_s": 0.06,
+   "tools_s": 0.01,
+   "write_s": 0.04,
+   "total_s": 0.21
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1289,
@@ -544,28 +225,32 @@
    ],
    "after": [],
    "kept": "retry",
-   "latency_s": 2.33
+   "latency_s": 0.01
   },
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 4,
-    "prompt_tokens": 13727,
-    "output_tokens": 2187,
-    "thinking_tokens": 947
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 3,
+    "prompt_tokens": 12964,
+    "output_tokens": 1616,
     "thinking_tokens": 0
    }
   },
   "models_used": [
    "gemini-3.1-flash-lite",
-   "gemini-3.5-flash-lite",
-   "gemini-3.6-flash"
+   "gemini-3.5-flash-lite"
   ],
-  "wall_s": 43.96
+  "wall_s": 0.21,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

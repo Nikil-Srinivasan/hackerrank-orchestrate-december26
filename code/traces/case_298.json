@@ -1,0 +1,305 @@
+{
+ "row": {
+  "case_id": "case_298",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_477\"},\"allocation_usd\":75}]",
+  "unallocated_budget_usd": 75,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_477\"},\"spend_usd\":115.66,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_477\"},\"spend_usd\":115.66,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_298\",\"detail\":\"Commit the last $150 today with a $75 ad cap and require at least 11 confirmed outcomes.\"},{\"source_id\":\"scope_477\",\"detail\":\"Mumbai scope in Instagram feed on iOS.\"},{\"source_id\":\"ad_34\",\"detail\":\"Fundable ad with 13 outcomes at $8.90 cost per outcome and 8.0% return rate.\"},{\"source_id\":\"ad_33\",\"detail\":\"Unproven option excluded due to 0 outcomes and pending primary result settling on 2026-05-16.\"},{\"source_id\":\"ad-limit_101\",\"detail\":\"Active ad limit capping ad_34 at $75.00.\"},{\"source_id\":\"delivery_1040\",\"detail\":\"ad_33 ran in Mumbai on 2026-05-02: $115.66 spent, 20,089 impressions, 636 clicks.\"},{\"source_id\":\"outcome-report_2152\",\"detail\":\"ad_33 in Mumbai: retained_eligible_stack_case_order pending at the cutoff, settles 2026-05-16.\"},{\"source_id\":\"secondary-report_1109\",\"detail\":\"ad_33 in Mumbai: eligible_case_return_rate 8 of 108 (7.41%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1041\",\"detail\":\"ad_34 ran in Mumbai on 2026-05-02: $115.66 spent, 21,726 impressions, 365 clicks.\"},{\"source_id\":\"outcome-report_2151\",\"detail\":\"ad_34 in Mumbai: 13 retained_eligible_stack_case_order on $115.66 spend.\"},{\"source_id\":\"secondary-report_1110\",\"detail\":\"ad_34 in Mumbai: eligible_case_return_rate 8 of 100 (8.0%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate $75.00 to ad_34 in Mumbai following the lowest cost per outcome ranking rule, limited by ad limit ad-limit_101 ($75). The remaining $75.00 of the budget cannot be allocated because every bookable option is at a cap and ad_33 has too few outcomes and a pending primary result settling on 2026-05-16."
+ },
+ "trace": {
+  "case_id": "case_298",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_298",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_298"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_477"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1040",
+      "delivery_1041"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1040",
+      "delivery_1041"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_477"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1040",
+      "delivery_1041"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1040",
+      "delivery_1041"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_298",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_298"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_477"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1040",
+      "delivery_1041"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1040",
+      "delivery_1041"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_477"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1040",
+      "delivery_1041"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1040",
+      "delivery_1041"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 11,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $150, with a specific constraint that any unproven option must have at least 11 confirmed outcomes before being funded."
+  },
+  "overrides": {
+   "min_outcomes": 11
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 40.09,
+    "skipped_models": [],
+    "prompt_tokens": 1370,
+    "output_tokens": 134,
+    "thinking_tokens": 731
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.35,
+    "skipped_models": [],
+    "prompt_tokens": 3974,
+    "output_tokens": 301,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 40.09,
+   "tools_s": 0.0,
+   "write_s": 1.36,
+   "total_s": 41.5
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1198,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5344,
+    "output_tokens": 435,
+    "thinking_tokens": 731
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 41.5
+ }
+}

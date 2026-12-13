@@ -1,0 +1,247 @@
+{
+ "row": {
+  "case_id": "case_413",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1284\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1284\"},\"spend_usd\":923.49,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1284\"},\"spend_usd\":923.49,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.81,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_127\",\"element\":\"copy\",\"reference\":\"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\"proposed_change\":\"Try a more direct call to action: 'Find your HERSHEY’S Creme Bar at a local retailer. Order now for pickup or delivery.'\",\"reason\":\"The current copy is performing well, but testing a more urgent CTA may further improve the cost per retained order while maintaining the substitution rate.\",\"source_id\":\"ad_127\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"direct CTA copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"ad_127\",\"scope_1284\",\"placement\",\"budget\"],\"decision_rule\":\"Switch to the new copy if it lowers the cost per retained order with a featured Creme Bar while keeping the featured_bar_substitution_rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_413\",\"detail\":\"Objective is cost_per_outcome for retained_order_with_featured_creme_bar with a 10% substitution limit.\"},{\"source_id\":\"delivery_2244\",\"detail\":\"Reference extract for performance review.\"},{\"source_id\":\"scope_1284\",\"detail\":\"Northeast scope is eligible with a $160.00 cap.\"},{\"source_id\":\"outcome-report_4709\",\"detail\":\"ad_127 in scope_1284 achieved a cost per outcome of $4.66.\"},{\"source_id\":\"secondary-report_2269\",\"detail\":\"ad_127 in scope_1284 had a substitution rate of 8.11%, meeting the 10% limit.\"},{\"source_id\":\"ad_127\",\"detail\":\"Hershey’s ad copy “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at …”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2243\",\"detail\":\"ad_128 ran in Midwest on 2026-03-31: $1,087.65 spent, 105,078 impressions, 3,277 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2241\",\"detail\":\"ad_127 ran in Northeast on 2026-04-28: $923.49 spent, 74,835 impressions, 1,431 clicks.\"},{\"source_id\":\"delivery_2242\",\"detail\":\"ad_128 ran in Northeast on 2026-04-28: $923.49 spent, 82,692 impressions, 1,664 clicks.\"},{\"source_id\":\"outcome-report_4711\",\"detail\":\"ad_128 in Northeast: 162 retained_order_with_featured_creme_bar on $923.49 spend.\"},{\"source_id\":\"secondary-report_2270\",\"detail\":\"ad_128 in Northeast: featured_bar_substitution_rate 35 of 448 (7.81%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The past campaign report (delivery_2244) is a usable benchmark as it confirms ad_127 is currently the most efficient option in the Northeast (scope_1284) at $4.66 per outcome. The baseline allocates the full $160.00 budget to ad_127 in this scope, as it is the most cost-effective and meets the secondary substitution limit. No additional budget is available as the scope is at its $160.00 cap."
+ },
+ "trace": {
+  "case_id": "case_413",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_413",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_413"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1283",
+      "scope_1284",
+      "scope_1285"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2243",
+      "delivery_2244",
+      "delivery_2241",
+      "delivery_2242"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 9
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2243",
+      "delivery_2244",
+      "delivery_2241",
+      "delivery_2242"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1283",
+      "scope_1284",
+      "scope_1285"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2243",
+      "delivery_2244",
+      "delivery_2241",
+      "delivery_2242"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2243",
+      "delivery_2244",
+      "delivery_2241",
+      "delivery_2242"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to determine if a past campaign report (delivery_2244) provides a usable benchmark and is asking for a budget allocation to maximize retained orders of featured Creme Bars."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 73.35,
+    "skipped_models": [],
+    "prompt_tokens": 1521,
+    "output_tokens": 160,
+    "thinking_tokens": 1009
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.64,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4259,
+    "output_tokens": 581,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.61,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4329,
+    "output_tokens": 697,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 73.35,
+   "tools_s": 0.0,
+   "write_s": 2.65,
+   "total_s": 79.65
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1289,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 3.62
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10109,
+    "output_tokens": 1438,
+    "thinking_tokens": 1009
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 79.65
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "row": {
+  "case_id": "case_577",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":228,\"primary\":{\"name\":\"net_value\",\"value\":4736.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":9.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"net_value\",\"value\":3176.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_51\",\"ad_50\"],\"varied\":[\"creative content\"],\"held_fixed\":[\"Northeast / US / instagram_feed / iOS / en-US\",\"budget\"],\"decision_rule\":\"Switch to ad_50 if the late gift delivery rate drops to 8% or below while maintaining a higher net value per dollar than ad_51.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_577\",\"detail\":\"Objective: net_value from retained_eligible_playset_order. Budget: $125. Secondary limit: late_gift_delivery_rate <= 8.0%.\"},{\"source_id\":\"scope_630\",\"detail\":\"Northeast scope is eligible with a $125 cap.\"},{\"source_id\":\"outcome-report_2681\",\"detail\":\"ad_51 in scope_630 achieved 2.6664 net_value_per_dollar and 6.0% late gift delivery rate.\"},{\"source_id\":\"outcome-report_2679\",\"detail\":\"ad_50 in scope_630 achieved 3.9758 net_value_per_dollar but failed secondary limit at 9.0%.\"},{\"source_id\":\"ad_51\",\"detail\":\"Barnes & Noble ad copy “Set the scene for a new story with the Calico Critters Country Home playset. See what come…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1277\",\"detail\":\"ad_50 ran in Midwest on 2026-11-05: $1,489.20 spent, 100,544 impressions, 2,177 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1275\",\"detail\":\"ad_50 ran in Northeast on 2026-11-17: $1,191.36 spent, 65,162 impressions, 2,115 clicks.\"},{\"source_id\":\"secondary-report_1344\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 81 of 900 (9.0%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_1276\",\"detail\":\"ad_51 ran in Northeast on 2026-11-17: $1,191.36 spent, 69,491 impressions, 3,085 clicks.\"},{\"source_id\":\"secondary-report_1345\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 72 of 1200 (6.0%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Ad_51 is the only fundable option in the Northeast scope that meets the 8% late gift delivery rate cap, so it receives the full $125 allocation. Ad_50 has a higher net value per dollar (3.98 vs 2.67) but is currently excluded for exceeding the delivery rate limit. No additional budget is available as the scope is at its $125 cap."
+ },
+ "trace": {
+  "case_id": "case_577",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_577",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_577"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_630",
+      "scope_631"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1277",
+      "delivery_1275",
+      "delivery_1276"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1277",
+      "delivery_1275",
+      "delivery_1276"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_630",
+      "scope_631"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1277",
+      "delivery_1275",
+      "delivery_1276"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1277",
+      "delivery_1275",
+      "delivery_1276"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should receive the next $125 of budget to maximize net contribution while staying within the 8% late gift delivery rate cap."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 53.62,
+    "skipped_models": [],
+    "prompt_tokens": 1464,
+    "output_tokens": 127,
+    "thinking_tokens": 707
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.33,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3963,
+    "output_tokens": 509,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.21,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4033,
+    "output_tokens": 606,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 53.62,
+   "tools_s": 0.0,
+   "write_s": 2.33,
+   "total_s": 59.22
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1260,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [
+    "The rationale says \"No additional budget can be allocated as the Northeast scope is at its $125 cap.\", but after this booking Northeast (scope_630) has $0 of room (cap $125, booked $125). Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "kept": "original",
+   "latency_s": 3.21
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9460,
+    "output_tokens": 1242,
+    "thinking_tokens": 707
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 59.22
+ }
+}

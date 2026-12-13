@@ -1,0 +1,206 @@
+{
+ "row": {
+  "case_id": "case_380",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_521\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_521\"},\"spend_usd\":538.79,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":88.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":85,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_521\"},\"spend_usd\":538.79,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":81.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":85,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_23\",\"element\":\"copy\",\"proposed_change\":\"Incorporate a clearer call to action regarding the 'approved poster' locations to improve the QR scan attribution rate.\",\"reason\":\"Ad_23 has a lower cost per outcome ($6.41) than ad_21 ($9.62) but currently fails the secondary metric requirement (81.67% vs 85.0%). Improving the attribution rate is necessary to make this lower-cost ad eligible for funding.\",\"source_id\":\"ad_23\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_23 copy\",\"revised ad_23 copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Greater London audience\",\"CTA\",\"placement\",\"spend\"],\"decision_rule\":\"Switch to the revised copy if it maintains or lowers the cost per confirmed eligible gift claim while raising the approved poster share of QR entries to at least 85.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_380\",\"detail\":\"Budget of $135.00 and secondary metric requirement of >= 85.0% approved poster share.\"},{\"source_id\":\"scope_521\",\"detail\":\"Greater London scope is eligible with a $135.00 cap.\"},{\"source_id\":\"ad_21\",\"detail\":\"Ad_21 meets secondary limit (88.33%) but has a higher cost per outcome of $9.62.\"},{\"source_id\":\"ad_23\",\"detail\":\"Ad_23 has a lower cost per outcome of $6.41 but fails the secondary limit at 81.67%.\"},{\"source_id\":\"delivery_1109\",\"detail\":\"ad_21 ran in Dublin on 2026-11-25: $538.79 spent, 75,725 impressions, 2,179 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1107\",\"detail\":\"ad_21 ran in Greater London on 2026-11-25: $538.79 spent, 52,718 impressions, 1,710 clicks.\"},{\"source_id\":\"outcome-report_2306\",\"detail\":\"ad_21 in Greater London: 56 confirmed_eligible_gift_claim on $538.79 spend.\"},{\"source_id\":\"secondary-report_2513\",\"detail\":\"ad_21 in Greater London: approved_poster_share_of_qr_entries 106 of 120 (88.33%) over 7 days, meets the >= 85% limit.\"},{\"source_id\":\"delivery_1108\",\"detail\":\"ad_23 ran in Greater London on 2026-11-25: $538.79 spent, 63,383 impressions, 2,027 clicks.\"},{\"source_id\":\"outcome-report_2305\",\"detail\":\"ad_23 in Greater London: 84 confirmed_eligible_gift_claim on $538.79 spend.\"},{\"source_id\":\"secondary-report_2514\",\"detail\":\"ad_23 in Greater London: approved_poster_share_of_qr_entries 98 of 120 (81.67%) over 7 days, misses the >= 85% limit.\"}]",
+  "rationale": "The baseline allocates the full $135.00 budget to ad_21 in Greater London because it is the only option that currently meets the 85% secondary metric requirement. Ad_23 is more cost-effective at $6.41 per outcome compared to $9.62 for ad_21, but it is currently excluded for failing the secondary limit. No additional budget is available as the scope is at its $135.00 cap."
+ },
+ "trace": {
+  "case_id": "case_380",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_380",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_380"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_521",
+      "scope_522"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1107",
+      "delivery_1108",
+      "delivery_1109"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1107",
+      "delivery_1108",
+      "delivery_1109"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 5
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_521",
+      "scope_522"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1107",
+      "delivery_1108",
+      "delivery_1109"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1107",
+      "delivery_1108",
+      "delivery_1109"
+     ],
+     "as_of": "2026-12-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate the budget to the ad cut with the lowest cost per outcome that satisfies the secondary metric requirement of at least 85% approved poster share."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 68.41,
+    "skipped_models": [],
+    "prompt_tokens": 1495,
+    "output_tokens": 127,
+    "thinking_tokens": 672
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.15,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3970,
+    "output_tokens": 640,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 71.66,
+   "tools_s": 0.0,
+   "write_s": 2.16,
+   "total_s": 73.85
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1313,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5465,
+    "output_tokens": 767,
+    "thinking_tokens": 672
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 73.85
+ }
+}

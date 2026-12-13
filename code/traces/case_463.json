@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_463",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_940\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_941\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_940\"},\"spend_usd\":662.3,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_940\"},\"spend_usd\":662.3,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_941\"},\"spend_usd\":703.7,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"copy\",\"reference\":\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"proposed_change\":\"Get the gear not afraid to put in the work. Nike Air Monarch IV\",\"reason\":\"Test the copy from the higher-performing ad_93 in the California market to see if it improves the cost per outcome for ad_92.\",\"source_id\":\"ad_93\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"work-focused copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"California audience\",\"CTA\",\"placement\",\"spend\"],\"decision_rule\":\"Switch to the work-focused copy if it lowers the cost per retained eligible Air Monarch IV order while maintaining an eligible return rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_463\",\"detail\":\"Objective is to minimize cost per retained eligible Air Monarch IV order with a return rate limit of 10%.\"},{\"source_id\":\"scope_940\",\"detail\":\"California scope cap is $62.00.\"},{\"source_id\":\"scope_941\",\"detail\":\"New York scope cap is $35.00.\"},{\"source_id\":\"ad-limit_358\",\"detail\":\"ad_92 in California is capped at $62.00.\"},{\"source_id\":\"ad-limit_359\",\"detail\":\"ad_93 in California capped at $62 from 2026-09-23: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_92\",\"detail\":\"Nike ad copy “A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_93\",\"detail\":\"Nike ad copy “Get the gear not afraid to put in the work. Nike Air Monarch IV”, CTA “See available sizes”, with linked creative.\"},{\"source_id\":\"delivery_1753\",\"detail\":\"ad_92 ran in California on 2025-12-16: $662.30 spent, 54,212 impressions, 1,177 clicks.\"},{\"source_id\":\"outcome-report_3684\",\"detail\":\"ad_92 in California: 200 retained_eligible_air_monarch_iv_order on $662.30 spend.\"},{\"source_id\":\"secondary-report_1822\",\"detail\":\"ad_92 in California: eligible_air_monarch_iv_return_rate 16 of 240 (6.67%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1754\",\"detail\":\"ad_93 ran in California on 2025-12-16: $662.30 spent, 59,823 impressions, 2,027 clicks.\"},{\"source_id\":\"outcome-report_3686\",\"detail\":\"ad_93 in California: 140 retained_eligible_air_monarch_iv_order on $662.30 spend.\"},{\"source_id\":\"secondary-report_1823\",\"detail\":\"ad_93 in California: eligible_air_monarch_iv_return_rate 33 of 440 (7.5%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1755\",\"detail\":\"ad_93 ran in New York on 2025-12-16: $703.70 spent, 55,711 impressions, 1,030 clicks.\"},{\"source_id\":\"outcome-report_3688\",\"detail\":\"ad_93 in New York: 110 retained_eligible_air_monarch_iv_order on $703.70 spend.\"},{\"source_id\":\"secondary-report_1824\",\"detail\":\"ad_93 in New York: eligible_air_monarch_iv_return_rate 9 of 189 (4.76%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates $62 to ad_92 in California and $35 to ad_93 in New York, following the lowest cost per outcome rule. Both options are currently at their respective caps, leaving no room for additional spend. I recommend testing the copy from ad_93 within the ad_92 California placement to determine if the work-focused messaging can further optimize the cost per outcome."
+ },
+ "trace": {
+  "case_id": "case_463",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_463",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_463"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_940",
+      "scope_941"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1753",
+      "delivery_1754",
+      "delivery_1755"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1753",
+      "delivery_1754",
+      "delivery_1755"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_940",
+      "scope_941"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1753",
+      "delivery_1754",
+      "delivery_1755"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1753",
+      "delivery_1754",
+      "delivery_1755"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation across different creative versions and markets based on the provided performance metrics."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 57.18,
+    "skipped_models": [],
+    "prompt_tokens": 1501,
+    "output_tokens": 115,
+    "thinking_tokens": 714
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.94,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4356,
+    "output_tokens": 484,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.4,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4426,
+    "output_tokens": 566,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 57.18,
+   "tools_s": 0.0,
+   "write_s": 1.96,
+   "total_s": 61.58
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1258,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.4
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10283,
+    "output_tokens": 1165,
+    "thinking_tokens": 714
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 61.58
+ }
+}

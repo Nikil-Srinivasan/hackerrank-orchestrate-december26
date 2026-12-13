@@ -1,0 +1,358 @@
+{
+ "row": {
+  "case_id": "case_595",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1355\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1355\"},\"spend_usd\":249.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1356\"},\"spend_usd\":249.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_71\",\"element\":\"copy\",\"reference\":\"In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.\",\"proposed_change\":\"In Panchvati, Nashik? Visit the Panchvati, Nashik Amul Scooping Parlour and pick a flavour at the counter.\",\"reason\":\"Placement approval requires the creative to explicitly use Panchvati, Nashik parlour wording to ensure location accuracy and reduce potential errors.\",\"source_id\":\"ad_71\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"Panchvati-specific copy\"],\"varied\":[\"parlour name specificity\"],\"held_fixed\":[\"Nashik audience\",\"CTA\",\"media\",\"placement\"],\"decision_rule\":\"Switch to the Panchvati-specific copy if it maintains or lowers the cost per outcome while keeping the invalid campaign code rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_595\",\"detail\":\"Placement approval requires the shipped creative to use Panchvati, Nashik parlour wording.\"},{\"source_id\":\"scope_1355\",\"detail\":\"Eligible scope for Nashik with a $150.0 budget cap.\"},{\"source_id\":\"ad_71\",\"detail\":\"Currently booked ad for Nashik with a cost per outcome of $5.2 and 7.69% invalid campaign code rate.\"},{\"source_id\":\"scope_1356\",\"detail\":\"Eligible placement in Parbhani. Spend cap $150.\"},{\"source_id\":\"delivery_2341\",\"detail\":\"ad_73 ran in Nashik on 2026-03-01: $288.90 spent, 45,219 impressions, 1,165 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2339\",\"detail\":\"ad_71 ran in Nashik on 2026-03-15: $249.36 spent, 48,086 impressions, 838 clicks.\"},{\"source_id\":\"outcome-report_4912\",\"detail\":\"ad_71 in Nashik: 48 verified_eligible_in_store_purchase on $249.36 spend.\"},{\"source_id\":\"secondary-report_2353\",\"detail\":\"ad_71 in Nashik: invalid_campaign_code_rate 12 of 156 (7.69%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2340\",\"detail\":\"ad_72 ran in Parbhani on 2026-03-15: $249.36 spent, 44,407 impressions, 559 clicks.\"},{\"source_id\":\"outcome-report_4914\",\"detail\":\"ad_72 in Parbhani: 48 verified_eligible_in_store_purchase on $249.36 spend.\"},{\"source_id\":\"secondary-report_2354\",\"detail\":\"ad_72 in Parbhani: invalid_campaign_code_rate 12 of 150 (8.0%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Ad ad_71 is the only eligible and fundable ad for the Nashik region, and it is fully allocated at the $150.0 scope cap. The baseline booking order prioritizes ad_71 due to its confirmed status and compliance with the secondary limit. To meet placement requirements, the parlour name should be updated in the copy to explicitly state 'Panchvati, Nashik' to reduce location errors."
+ },
+ "trace": {
+  "case_id": "case_595",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_595",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_595"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1355",
+      "scope_1356",
+      "scope_1357"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2341",
+      "delivery_2339",
+      "delivery_2340"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2341",
+      "delivery_2339",
+      "delivery_2340"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1355",
+      "scope_1356",
+      "scope_1357"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2341",
+      "delivery_2339",
+      "delivery_2340"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2341",
+      "delivery_2339",
+      "delivery_2340"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_73"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_595",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_595"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1355",
+      "scope_1356",
+      "scope_1357"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2341",
+      "delivery_2339",
+      "delivery_2340"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2341",
+      "delivery_2339",
+      "delivery_2340"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1355",
+      "scope_1356",
+      "scope_1357"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2341",
+      "delivery_2339",
+      "delivery_2340"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2341",
+      "delivery_2339",
+      "delivery_2340"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_73"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 1,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-05-23",
+   "question_asks": [
+    "creative_edit",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_71"
+    }
+   ],
+   "reasoning": "The user is asking which ad is eligible for funding based on specific creative requirements (Panchvati, Nashik wording) and whether modifying the parlour name in the creative would improve performance."
+  },
+  "overrides": {
+   "min_outcomes": 1
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.62,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1505,
+    "output_tokens": 180,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.09,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4656,
+    "output_tokens": 556,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 33.51,
+   "tools_s": 0.0,
+   "write_s": 2.1,
+   "total_s": 35.64
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1293,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6161,
+    "output_tokens": 736,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 35.64
+ }
+}

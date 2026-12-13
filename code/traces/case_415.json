@@ -1,0 +1,246 @@
+{
+ "row": {
+  "case_id": "case_415",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_185\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_185\"},\"spend_usd\":584.94,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_185\"},\"spend_usd\":584.94,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_166\",\"element\":\"opening copy line\",\"reference\":\"Check participating retailers for the featured multipack before the holidays.\",\"proposed_change\":\"Keep the current opening line as it is already performing better than the control.\",\"reason\":\"The A/B test confirms that ad_166 (the treatment) is significantly more cost-effective than ad_67 (the control) in Greater London.\",\"source_id\":\"ab-test_415\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_415\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media asset\",\"offer\",\"CTA\",\"spend\"],\"finding\":\"The treatment (ad_166) achieved a cost per outcome of $4.24 with a 6.6% cancellation rate, outperforming the control (ad_67) which cost $6.96 per outcome with a 7.29% cancellation rate. Both arms met the 8.0% secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_415\",\"detail\":\"Reviewing A/B test results for Greater London to optimize fulfilled featured multipack orders.\"},{\"source_id\":\"ab-test_415\",\"detail\":\"Comparison of ad_67 and ad_166 in Greater London.\"},{\"source_id\":\"outcome-report_1280\",\"detail\":\"ad_166 primary metric: $4.24 cost per outcome.\"},{\"source_id\":\"secondary-report_704\",\"detail\":\"ad_166 secondary metric: 6.6% cancellation rate.\"},{\"source_id\":\"outcome-report_1278\",\"detail\":\"ab-test_415 arm_01 (ad_67) outcomes: 84 outcomes on $584.94 spend.\"},{\"source_id\":\"secondary-report_703\",\"detail\":\"ab-test_415 arm_01 (ad_67) secondary metric: 42 of 576 (7.29%), confirmed.\"},{\"source_id\":\"scope_185\",\"detail\":\"Eligible Greater London placement, spend cap $145.\"},{\"source_id\":\"ad_166\",\"detail\":\"Red Bull ad copy “Check participating retailers for the featured multipack before the holidays.\\nGetting toge…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_613\",\"detail\":\"ad_68 ran in West Midlands on 2026-11-29: $497.22 spent, 43,957 impressions, 2,118 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_612\",\"detail\":\"ad_166 ran in Greater London on 2026-11-29: $584.94 spent, 45,627 impressions, 2,433 clicks.\"},{\"source_id\":\"delivery_611\",\"detail\":\"ad_67 ran in Greater London on 2026-11-29: $584.94 spent, 45,627 impressions, 2,006 clicks.\"}]",
+  "rationale": "The team should continue using the creative edit in ad_166, as it is the top-performing ad in Greater London with a cost per outcome of $4.24. The baseline allocation books ad_166 for the full $145 scope cap, as it is the most efficient option. No further creative edits are required because the current treatment already satisfies the secondary cancellation rate limit of 8.0%."
+ },
+ "trace": {
+  "case_id": "case_415",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_415",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_415"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_185",
+      "scope_186"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_611",
+      "delivery_612",
+      "delivery_613"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_611",
+      "delivery_612",
+      "delivery_613"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_185",
+      "scope_186"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_611",
+      "delivery_612",
+      "delivery_613"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_611",
+      "delivery_612",
+      "delivery_613"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_166"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_166"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_166"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_166"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_67"
+    }
+   ],
+   "reasoning": "The user wants to determine if the A/B test results justify applying a proposed creative edit for the Greater London region."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 59.68,
+    "skipped_models": [],
+    "prompt_tokens": 1439,
+    "output_tokens": 188,
+    "thinking_tokens": 1155
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 4.08,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4936,
+    "output_tokens": 646,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 59.68,
+   "tools_s": 0.01,
+   "write_s": 4.08,
+   "total_s": 63.81
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1255,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6375,
+    "output_tokens": 834,
+    "thinking_tokens": 1155
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 63.81
+ }
+}

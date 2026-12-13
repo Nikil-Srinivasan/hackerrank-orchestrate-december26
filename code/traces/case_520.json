@@ -1,0 +1,319 @@
+{
+ "row": {
+  "case_id": "case_520",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_596\"},\"allocation_usd\":123.0}]",
+  "unallocated_budget_usd": 7,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_596\"},\"spend_usd\":811.3,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":8,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_596\"},\"spend_usd\":811.3,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":13,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_520\",\"detail\":\"Starbucks Seattle placement booking with $130 budget and 10% maximum seven-day uninstall rate limit.\"},{\"source_id\":\"scope_596\",\"detail\":\"Eligible Seattle scope for facebook_feed on iOS.\"},{\"source_id\":\"ad-limit_724\",\"detail\":\"Signed indivisible booking for ad_13 in scope_596 at $123 total.\"},{\"source_id\":\"outcome-report_2558\",\"detail\":\"Projected outcomes of 13 for ad_13 in scope_596.\"},{\"source_id\":\"secondary-report_1290\",\"detail\":\"Confirmed seven-day uninstall rate of 7.89% for ad_13 in scope_596, meeting the limit.\"},{\"source_id\":\"ad-limit_722\",\"detail\":\"ad_12 in Seattle capped at $60 from 2026-06-03: Signed indivisible booking for the next flight: $60 total, one market and ad. This is the full block\"},{\"source_id\":\"ad_13\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1223\",\"detail\":\"ad_13 ran in Vancouver on 2026-04-02: $811.30 spent, 77,304 impressions, 3,110 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1222\",\"detail\":\"ad_12 ran in Seattle on 2026-04-02: $811.30 spent, 71,629 impressions, 2,990 clicks.\"},{\"source_id\":\"outcome-report_2557\",\"detail\":\"ad_12 in Seattle: 119 first_fulfilled_attributed_app_order on $811.30 spend.\"},{\"source_id\":\"secondary-report_1291\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 35 of 490 (7.14%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1221\",\"detail\":\"ad_13 ran in Seattle on 2026-04-02: $811.30 spent, 72,430 impressions, 2,107 clicks.\"}]",
+  "rationale": "Book one complete block: ad_13 in scope_596 at its signed price of $123, producing 13 projected outcomes with a 7.89% secondary uninstall rate. This option ranks first by most confirmed outcomes and satisfies the secondary limit. Ad_12 in scope_596 remains unbooked because only one complete block can be booked and a higher-ranked block was chosen."
+ },
+ "trace": {
+  "case_id": "case_520",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_520",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_520"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_596",
+      "scope_597"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1221",
+      "delivery_1222",
+      "delivery_1223"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1221",
+      "delivery_1222",
+      "delivery_1223"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_596",
+      "scope_597"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1221",
+      "delivery_1222",
+      "delivery_1223"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1221",
+      "delivery_1222",
+      "delivery_1223"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_520",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_520"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_596",
+      "scope_597"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1221",
+      "delivery_1222",
+      "delivery_1223"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1221",
+      "delivery_1222",
+      "delivery_1223"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_596",
+      "scope_597"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1221",
+      "delivery_1222",
+      "delivery_1223"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1221",
+      "delivery_1222",
+      "delivery_1223"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "fixed_blocks",
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate the budget to a single indivisible booking block in Seattle to maximize first fulfilled app orders, subject to a secondary metric constraint on the uninstall rate."
+  },
+  "overrides": {
+   "booking_mode": "fixed_blocks"
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 26.28,
+    "skipped_models": [],
+    "prompt_tokens": 1776,
+    "output_tokens": 144,
+    "thinking_tokens": 764
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.72,
+    "skipped_models": [],
+    "prompt_tokens": 4792,
+    "output_tokens": 375,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 26.28,
+   "tools_s": 0.0,
+   "write_s": 1.73,
+   "total_s": 28.06
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1596,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6568,
+    "output_tokens": 519,
+    "thinking_tokens": 764
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 28.06
+ }
+}

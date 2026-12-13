@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_585",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1035\"},\"spend_usd\":838.11,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1036\"},\"spend_usd\":890.5,\"qualifying_outcomes\":117,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"copy\",\"reference\":\"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\"proposed_change\":\"See how JBL Soundgear Clips sit on the ear in an everyday setting.\",\"reason\":\"Ad 118 is currently outperforming Ad 117 in California with a lower cost per outcome ($3.58 vs $5.37). Aligning the copy of Ad 117 to the more effective messaging of Ad 118 may improve its performance.\",\"source_id\":\"ad_117\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"updated copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"California audience\",\"CTA\",\"media\",\"placement\"],\"decision_rule\":\"Switch to the updated copy if it lowers the cost per retained Soundgear Clips order while maintaining an eligible return rate of 10% or less after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_585\",\"detail\":\"Maximize retained Soundgear Clips orders within a $150 budget and 10% return rate limit.\"},{\"source_id\":\"scope_1035\",\"detail\":\"California scope cap of $75.00.\"},{\"source_id\":\"scope_1036\",\"detail\":\"Florida scope cap of $35.00.\"},{\"source_id\":\"ad_118\",\"detail\":\"Ad 118 is the top performer with a cost per outcome of $3.58 in California.\"},{\"source_id\":\"ad_117\",\"detail\":\"Ad 117 has a higher cost per outcome of $5.37 in California.\"},{\"source_id\":\"ad-limit_458\",\"detail\":\"ad_118 in California capped at $75.\"},{\"source_id\":\"ad-limit_459\",\"detail\":\"ad_117 in California capped at $75 from 2026-07-14: Placement approval for this variant and segment.\"},{\"source_id\":\"delivery_1886\",\"detail\":\"ad_117 ran in California on 2026-06-28: $838.11 spent, 90,053 impressions, 3,019 clicks.\"},{\"source_id\":\"outcome-report_3966\",\"detail\":\"ad_117 in California: 156 retained_eligible_soundgear_clips_order on $838.11 spend.\"},{\"source_id\":\"secondary-report_1955\",\"detail\":\"ad_117 in California: eligible_soundgear_clips_return_rate 55 of 725 (7.59%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1885\",\"detail\":\"ad_118 ran in California on 2026-06-28: $838.11 spent, 63,589 impressions, 1,333 clicks.\"},{\"source_id\":\"outcome-report_3964\",\"detail\":\"ad_118 in California: 234 retained_eligible_soundgear_clips_order on $838.11 spend.\"},{\"source_id\":\"secondary-report_1954\",\"detail\":\"ad_118 in California: eligible_soundgear_clips_return_rate 22 of 330 (6.67%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1887\",\"detail\":\"ad_118 ran in Florida on 2026-06-28: $890.50 spent, 84,858 impressions, 3,031 clicks.\"},{\"source_id\":\"outcome-report_3968\",\"detail\":\"ad_118 in Florida: 117 retained_eligible_soundgear_clips_order on $890.50 spend.\"},{\"source_id\":\"secondary-report_1956\",\"detail\":\"ad_118 in Florida: eligible_soundgear_clips_return_rate 55 of 755 (7.28%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates $75 to Ad 118 in California and $35 to Ad 118 in Florida, both ranked by lowest cost per outcome. All bookable options are currently at their respective scope or ad caps, leaving no room for additional spend. I recommend updating the copy of Ad 117 to match the more successful messaging of Ad 118 to improve its cost-efficiency."
+ },
+ "trace": {
+  "case_id": "case_585",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_585",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_585"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1035",
+      "scope_1036"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1885",
+      "delivery_1886",
+      "delivery_1887"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1885",
+      "delivery_1886",
+      "delivery_1887"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1035",
+      "scope_1036"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1885",
+      "delivery_1886",
+      "delivery_1887"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1885",
+      "delivery_1886",
+      "delivery_1887"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation across creatives and markets based on the performance of retained Soundgear Clips orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 58.62,
+    "skipped_models": [],
+    "prompt_tokens": 1517,
+    "output_tokens": 116,
+    "thinking_tokens": 677
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.1,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4398,
+    "output_tokens": 481,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.24,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4468,
+    "output_tokens": 652,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 58.62,
+   "tools_s": 0.0,
+   "write_s": 2.11,
+   "total_s": 63.0
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1264,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.24
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10383,
+    "output_tokens": 1249,
+    "thinking_tokens": 677
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 63.0
+ }
+}

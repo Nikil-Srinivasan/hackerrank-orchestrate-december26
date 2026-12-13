@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_334",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"allocation_usd\":67},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 33,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_850\"},\"spend_usd\":1119.43,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_850\"},\"spend_usd\":1119.43,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_851\"},\"spend_usd\":1189.5,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"copy\",\"reference\":\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"proposed_change\":\"What if you could send a free gift, in secret, to someone special? Claim yours now.\",\"reason\":\"Ad_21 is currently underperforming ad_23 in cost per outcome ($10.76 vs $6.15). Updating the copy to a more direct CTA may improve conversion efficiency.\",\"source_id\":\"ad_21\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"direct CTA copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"media\",\"CTA\",\"audience\",\"placement\"],\"decision_rule\":\"Switch to the direct CTA copy if it lowers the cost per confirmed eligible gift claim while maintaining a rejected eligible area claim rate of 8.0% or lower.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_334\",\"detail\":\"Objective is cost_per_outcome for confirmed_eligible_gift_claim with a secondary limit of 8.0%.\"},{\"source_id\":\"outcome-report_3399\",\"detail\":\"Ad_21 cost per outcome is $10.76 in Greater London.\"},{\"source_id\":\"outcome-report_3401\",\"detail\":\"Ad_23 cost per outcome is $6.15 in Greater London.\"},{\"source_id\":\"ad-limit_280\",\"detail\":\"Ad_21 is capped at $67 in scope_850.\"},{\"source_id\":\"ad-limit_281\",\"detail\":\"Ad_23 is capped at $67 in scope_850.\"},{\"source_id\":\"scope_850\",\"detail\":\"Eligible Greater London placement, spend cap $67.\"},{\"source_id\":\"scope_851\",\"detail\":\"Eligible West Midlands placement, spend cap $35.\"},{\"source_id\":\"ad_23\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_21\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1616\",\"detail\":\"ad_21 ran in Greater London on 2026-11-23: $1,119.43 spent, 81,507 impressions, 2,021 clicks.\"},{\"source_id\":\"secondary-report_1685\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 26 of 637 (4.08%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1617\",\"detail\":\"ad_23 ran in Greater London on 2026-11-23: $1,119.43 spent, 114,725 impressions, 2,548 clicks.\"},{\"source_id\":\"secondary-report_1686\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 52 of 988 (5.26%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1618\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-23: $1,189.50 spent, 78,446 impressions, 1,993 clicks.\"},{\"source_id\":\"outcome-report_3403\",\"detail\":\"ad_23 in West Midlands: 65 confirmed_eligible_gift_claim on $1,189.50 spend.\"},{\"source_id\":\"secondary-report_1687\",\"detail\":\"ad_23 in West Midlands: rejected_eligible_area_claim_rate 39 of 637 (6.12%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation prioritizes ad_23 in Greater London ($67) and West Midlands ($35) due to its superior cost per outcome performance. Ad_21 is currently fundable but is not booked because its scope cap in Greater London is fully utilized by the more efficient ad_23. No additional budget can be allocated as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_334",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_334",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_334"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_850",
+      "scope_851"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1616",
+      "delivery_1617",
+      "delivery_1618"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1616",
+      "delivery_1617",
+      "delivery_1618"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_850",
+      "scope_851"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1616",
+      "delivery_1617",
+      "delivery_1618"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1616",
+      "delivery_1617",
+      "delivery_1618"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation across creative versions and markets based on the performance of confirmed free-gift claims."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 64.18,
+    "skipped_models": [],
+    "prompt_tokens": 1542,
+    "output_tokens": 117,
+    "thinking_tokens": 696
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.31,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4377,
+    "output_tokens": 518,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.31,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4447,
+    "output_tokens": 647,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 70.17,
+   "tools_s": 0.0,
+   "write_s": 2.32,
+   "total_s": 74.84
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1299,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.32
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10366,
+    "output_tokens": 1282,
+    "thinking_tokens": 696
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 74.84
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "row": {
+  "case_id": "case_285",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"net_value\",\"value\":7162.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"net_value\",\"value\":5482.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_285\",\"detail\":\"Maximize net value from retained eligible Coastal Collection order using delivery_2147 as reference. Budget is $155.00.\"},{\"source_id\":\"delivery_2147\",\"detail\":\"Past campaign report for ad_123 in New York scope_1212 with spend 772.20 and unavailable outcome results.\"},{\"source_id\":\"scope_1213\",\"detail\":\"New York / US / facebook_feed / iOS / en-US scope is eligible with a $155.00 max spend cap.\"},{\"source_id\":\"outcome-report_4503\",\"detail\":\"New York qualifying outcome report for ad_123 showing net value 7162.20 and net value per dollar of 8.7579.\"},{\"source_id\":\"secondary-report_2188\",\"detail\":\"Coastal Collection return rate for ad_123 in New York was 4.55% (17 out of 374), meeting the 8.0% limit.\"},{\"source_id\":\"outcome-report_4505\",\"detail\":\"New York qualifying outcome report for ad_124 showing net value 5482.20 and net value per dollar of 6.7036.\"},{\"source_id\":\"secondary-report_2189\",\"detail\":\"Coastal Collection return rate for ad_124 in New York was 6.35% (28 out of 441), meeting the 8.0% limit.\"},{\"source_id\":\"ad_123\",\"detail\":\"Bose ad copy “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coa…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2146\",\"detail\":\"ad_124 ran in Massachusetts on 2026-05-13: $963 spent, 81,479 impressions, 2,935 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2144\",\"detail\":\"ad_123 ran in New York on 2026-06-10: $817.80 spent, 65,940 impressions, 1,590 clicks.\"},{\"source_id\":\"delivery_2145\",\"detail\":\"ad_124 ran in New York on 2026-06-10: $817.80 spent, 69,226 impressions, 1,665 clicks.\"}]",
+  "rationale": "The past campaign reference delivery_2147 provides an unusable benchmark for this client because its primary outcome and return rate results are unavailable by the cutoff. To maximize net contribution, allocate the entire $155.00 budget to ad_123 in New York (scope_1213) as it ranks first with a net value per dollar of 8.76 and a return rate of 4.55%, satisfying the secondary limit. Every bookable option in New York is at its scope cap of $155.00, so no extra budget can be allocated elsewhere."
+ },
+ "trace": {
+  "case_id": "case_285",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_285",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_285"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1212",
+      "scope_1213",
+      "scope_1214"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2146",
+      "delivery_2147",
+      "delivery_2144",
+      "delivery_2145"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2146",
+      "delivery_2147",
+      "delivery_2144",
+      "delivery_2145"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1212",
+      "scope_1213",
+      "scope_1214"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2146",
+      "delivery_2147",
+      "delivery_2144",
+      "delivery_2145"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2146",
+      "delivery_2147",
+      "delivery_2144",
+      "delivery_2145"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to know if a past campaign report (delivery_2147) provides a usable benchmark and asks for a budget allocation to maximize net contribution."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 53.54,
+    "skipped_models": [],
+    "prompt_tokens": 1514,
+    "output_tokens": 155,
+    "thinking_tokens": 978
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.69,
+    "skipped_models": [],
+    "prompt_tokens": 4303,
+    "output_tokens": 559,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 56.38,
+   "tools_s": 0.0,
+   "write_s": 1.69,
+   "total_s": 58.09
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1298,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5817,
+    "output_tokens": 714,
+    "thinking_tokens": 978
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 58.09
+ }
+}

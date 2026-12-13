@@ -1,0 +1,284 @@
+{
+ "row": {
+  "case_id": "case_328",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1409\"},\"allocation_usd\":90},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1410\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1409\"},\"spend_usd\":751.77,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_121\",\"scope\":{\"scope_id\":\"scope_1409\"},\"spend_usd\":751.77,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":14.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1410\"},\"spend_usd\":751.77,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"video opening\",\"reference\":\"00:00–00:05\",\"proposed_change\":\"Show the ear fit of the Soundgear Clips in the first shot while maintaining the current use case.\",\"reason\":\"Testing if prioritizing the ear fit visual improves conversion while holding the use case fixed.\",\"source_id\":\"ad_117\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"ear fit first\"],\"varied\":[\"opening shot\"],\"held_fixed\":[\"use case\",\"copy\",\"CTA\",\"audience\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per retained eligible Soundgear Clips order and the eligible Soundgear Clips return rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_328\",\"detail\":\"Budget $150.0, objective cost_per_outcome, secondary limit 10.0%.\"},{\"source_id\":\"scope_1409\",\"detail\":\"California scope, ad_117 eligible, ad-limit_542 cap $90.0.\"},{\"source_id\":\"scope_1410\",\"detail\":\"Florida scope, ad_118 eligible, ad-limit_543 cap $85.0.\"},{\"source_id\":\"ad-limit_542\",\"detail\":\"ad_117 in California capped at $90.\"},{\"source_id\":\"ad-limit_543\",\"detail\":\"ad_118 in Florida capped at $85.\"},{\"source_id\":\"ad_117\",\"detail\":\"JBL ad copy “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear C…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"ad_118\",\"detail\":\"JBL ad copy “Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an ever…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_2413\",\"detail\":\"ad_117 ran in California on 2026-07-03: $751.77 spent, 57,157 impressions, 1,630 clicks.\"},{\"source_id\":\"outcome-report_5062\",\"detail\":\"ad_117 in California: 198 retained_eligible_soundgear_clips_order on $751.77 spend.\"},{\"source_id\":\"secondary-report_2424\",\"detail\":\"ad_117 in California: eligible_soundgear_clips_return_rate 18 of 279 (6.45%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2415\",\"detail\":\"ad_121 ran in California on 2026-07-03: $751.77 spent, 48,183 impressions, 2,643 clicks.\"},{\"source_id\":\"outcome-report_5066\",\"detail\":\"ad_121 in California: 270 retained_eligible_soundgear_clips_order on $751.77 spend.\"},{\"source_id\":\"secondary-report_2426\",\"detail\":\"ad_121 in California: eligible_soundgear_clips_return_rate 91 of 609 (14.94%) over 7 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_2414\",\"detail\":\"ad_118 ran in Florida on 2026-07-03: $751.77 spent, 44,472 impressions, 2,154 clicks.\"},{\"source_id\":\"outcome-report_5064\",\"detail\":\"ad_118 in Florida: 135 retained_eligible_soundgear_clips_order on $751.77 spend.\"},{\"source_id\":\"secondary-report_2425\",\"detail\":\"ad_118 in Florida: eligible_soundgear_clips_return_rate 27 of 405 (6.67%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates $90 to ad_117 in California (limited by ad-limit_542) and $60 to ad_118 in Florida (limited by remaining budget). This ranking follows the lowest cost per outcome first. The proposed creative test addresses the ear-fit visual question by comparing the current opening to a version prioritizing the fit, which should be evaluated against the primary cost metric and the 10.0% return rate limit."
+ },
+ "trace": {
+  "case_id": "case_328",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_328",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_328"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1409",
+      "scope_1410"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2413",
+      "delivery_2414",
+      "delivery_2415"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2413",
+      "delivery_2414",
+      "delivery_2415"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1409",
+      "scope_1410"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2413",
+      "delivery_2414",
+      "delivery_2415"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2413",
+      "delivery_2414",
+      "delivery_2415"
+     ],
+     "as_of": "2026-07-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_121"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_117"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_118"
+    },
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to allocate a $150 budget across two markets and determine if a creative test regarding ear-fit visuals should be implemented to improve performance."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.38,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1623,
+    "output_tokens": 222,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.28,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5002,
+    "output_tokens": 558,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.6,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5055,
+    "output_tokens": 555,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.06,
+   "plan_s": 19.65,
+   "tools_s": 0.06,
+   "write_s": 2.29,
+   "total_s": 24.67
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1353,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $25. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.61
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 11680,
+    "output_tokens": 1335,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 24.67
+ }
+}

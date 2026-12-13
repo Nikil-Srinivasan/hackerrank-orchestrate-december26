@@ -1,0 +1,273 @@
+{
+ "row": {
+  "case_id": "case_613",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_613\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\",\"CTA label\"],\"held_fixed\":[\"audience eligibility\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"The treatment (ad_180) significantly improved performance, reducing the cost per verified first published working project from $10.17 to $4.48. Both arms met the secondary limit of 10% (ad_180: 9.38%, ad_113: 8.8%).\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_613\",\"detail\":\"Budget $145.0 and secondary limit of 10.0% for post_publish_verification_failure_rate.\"},{\"source_id\":\"ab-test_613\",\"detail\":\"Comparison between ad_113 (control) and ad_180 (treatment) in Northeast.\"},{\"source_id\":\"outcome-report_1400\",\"detail\":\"ad_113 cost per outcome: $10.17\"},{\"source_id\":\"outcome-report_1402\",\"detail\":\"ad_180 cost per outcome: $4.48\"},{\"source_id\":\"secondary-report_767\",\"detail\":\"ad_113 failure rate: 8.8%\"},{\"source_id\":\"secondary-report_768\",\"detail\":\"ad_180 failure rate: 9.38%\"},{\"source_id\":\"scope_225\",\"detail\":\"Eligible Northeast placement, spend cap $145.\"},{\"source_id\":\"ad_180\",\"detail\":\"Lovable ad copy “Run the required workflow before publishing your first project.\\nReady to share your first …”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_674\",\"detail\":\"ad_114 ran in West Coast on 2025-12-11: $665.84 spent, 61,799 impressions, 2,671 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_672\",\"detail\":\"ad_113 ran in Northeast on 2025-12-11: $783.37 spent, 86,718 impressions, 2,918 clicks.\"},{\"source_id\":\"delivery_673\",\"detail\":\"ad_180 ran in Northeast on 2025-12-11: $783.37 spent, 86,718 impressions, 3,817 clicks.\"}]",
+  "rationale": "Book ad_180 in the Northeast for $145 as it is the lowest-cost eligible option at $4.48 per outcome and meets the 10% failure rate limit. The creative edit—adding the opening line 'Run the required workflow before publishing your first project.' and the 'Learn More' CTA—reduced the cost per outcome from $10.17 to $4.48. This success is already applied to the full budget in the only eligible scope (Northeast), as the West Coast scope is ineligible."
+ },
+ "trace": {
+  "case_id": "case_613",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_613",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_613"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_225",
+      "scope_226"
+     ],
+     "as_of": "2026-02-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_672",
+      "delivery_673",
+      "delivery_674"
+     ],
+     "as_of": "2026-02-07"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_672",
+      "delivery_673",
+      "delivery_674"
+     ],
+     "as_of": "2026-02-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_225",
+      "scope_226"
+     ],
+     "as_of": "2026-02-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_672",
+      "delivery_673",
+      "delivery_674"
+     ],
+     "as_of": "2026-02-07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_672",
+      "delivery_673",
+      "delivery_674"
+     ],
+     "as_of": "2026-02-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24",
+     "as_of": "2026-02-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_180"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_180"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_180"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "allocation",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_113"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_114"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_180"
+    }
+   ],
+   "reasoning": "The user wants to identify the performance lift attributed to a specific creative edit and determine how to allocate the budget to repeat that success."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 54.97,
+    "skipped_models": [],
+    "prompt_tokens": 1460,
+    "output_tokens": 226,
+    "thinking_tokens": 872
+   },
+   {
+    "phase": "write",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 97.61,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.1-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5847,
+    "output_tokens": 652,
+    "thinking_tokens": 2221
+   },
+   {
+    "phase": "write",
+    "error": "all models failed or exhausted: gemini-3.5-flash-lite: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.1-flash-lite: daily quota exhausted until 2026-12-13T08:00:00Z | gemma-4-31b-it: overloaded (504) 2x in a row"
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 54.98,
+   "tools_s": 0.01,
+   "write_s": 219.41,
+   "total_s": 456.0
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1269,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "error": "all models failed or exhausted: gemini-3.5-flash-lite: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.1-flash-lite: daily quota exhausted until 2026-12-13T08:00:00Z | gemma-4-31b-it: overloaded (504) 2x in a row",
+   "kept": "original"
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7307,
+    "output_tokens": 878,
+    "thinking_tokens": 3093
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 456.0
+ }
+}

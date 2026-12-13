@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_309",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_484\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_484\"},\"spend_usd\":1450.96,\"qualifying_outcomes\":266,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":9.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_484\"},\"spend_usd\":1450.96,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_37\",\"element\":\"copy\",\"reference\":\"Save on a new iPhone 18 Pro by trading in your Android phone.\",\"proposed_change\":\"Save on a new iPhone 18 Pro by trading in your Android phone. Check your trade-in value today.\",\"reason\":\"Ad_37 is currently excluded due to a 9.0% invalid estimate rate, which exceeds the 8% limit. Adding a more specific call to action may help qualify the audience and lower the invalid rate.\",\"source_id\":\"ad_37\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"updated copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"California audience\",\"CTA\",\"placement\"],\"decision_rule\":\"Switch to the updated copy if it lowers the invalid estimate rate to 8% or below while maintaining a competitive cost per first completed trade-in estimate.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_309\",\"detail\":\"Objective is cost per first completed eligible trade-in estimate with an 8% invalid estimate rate cap.\"},{\"source_id\":\"scope_484\",\"detail\":\"California scope has $155 available and is currently at its cap.\"},{\"source_id\":\"ad_38\",\"detail\":\"Ad_38 is the only fundable option in California, meeting the 6% invalid rate limit.\"},{\"source_id\":\"ad_37\",\"detail\":\"Ad_37 in California is excluded for a 9% invalid estimate rate.\"},{\"source_id\":\"delivery_1053\",\"detail\":\"ad_37 ran in New York on 2026-10-07: $1,813.70 spent, 91,328 impressions, 2,817 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1051\",\"detail\":\"ad_37 ran in California on 2026-10-19: $1,450.96 spent, 115,001 impressions, 5,943 clicks.\"},{\"source_id\":\"outcome-report_2175\",\"detail\":\"ad_37 in California: 266 first_completed_eligible_trade_in_estimate on $1,450.96 spend.\"},{\"source_id\":\"secondary-report_1120\",\"detail\":\"ad_37 in California: invalid_estimate_rate 126 of 1400 (9.0%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_1052\",\"detail\":\"ad_38 ran in California on 2026-10-19: $1,450.96 spent, 102,876 impressions, 4,266 clicks.\"},{\"source_id\":\"outcome-report_2177\",\"detail\":\"ad_38 in California: 196 first_completed_eligible_trade_in_estimate on $1,450.96 spend.\"},{\"source_id\":\"secondary-report_1121\",\"detail\":\"ad_38 in California: invalid_estimate_rate 84 of 1400 (6.0%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Ad_38 is the only fundable option in California and is currently allocated the full $155 budget. Ad_37 is excluded because its 9% invalid estimate rate exceeds the 8% limit. To improve performance and potentially qualify Ad_37 for future budget, I recommend testing updated copy to better filter the audience."
+ },
+ "trace": {
+  "case_id": "case_309",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_309",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_309"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_484",
+      "scope_485"
+     ],
+     "as_of": "2026-11-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1053",
+      "delivery_1051",
+      "delivery_1052"
+     ],
+     "as_of": "2026-11-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1053",
+      "delivery_1051",
+      "delivery_1052"
+     ],
+     "as_of": "2026-11-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_484",
+      "scope_485"
+     ],
+     "as_of": "2026-11-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1053",
+      "delivery_1051",
+      "delivery_1052"
+     ],
+     "as_of": "2026-11-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1053",
+      "delivery_1051",
+      "delivery_1052"
+     ],
+     "as_of": "2026-11-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_37"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_38"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should receive the next $155 of budget based on the primary objective of cost per outcome and a secondary constraint on the invalid estimate rate."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 40.91,
+    "skipped_models": [],
+    "prompt_tokens": 1415,
+    "output_tokens": 129,
+    "thinking_tokens": 660
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.03,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3858,
+    "output_tokens": 442,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.62,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3928,
+    "output_tokens": 570,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 40.92,
+   "tools_s": 0.0,
+   "write_s": 2.04,
+   "total_s": 45.6
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1215,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.63
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9201,
+    "output_tokens": 1141,
+    "thinking_tokens": 660
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 45.6
+ }
+}

@@ -1,0 +1,228 @@
+{
+ "row": {
+  "case_id": "case_515",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1437\"},\"spend_usd\":531.88,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1438\"},\"spend_usd\":531.88,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_71\",\"element\":\"headline\",\"reference\":\"YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\",\"proposed_change\":\"PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR, SAMBHAJINAGAR: YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.\",\"reason\":\"Testing if placing the specific parlour name and location first reduces location errors as requested.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"parlour name first\"],\"varied\":[\"headline order\"],\"held_fixed\":[\"audience\",\"placement\",\"CTA\",\"media\"],\"decision_rule\":\"Switch to the parlour-name-first variant if it lowers the cost per verified eligible in-store purchase and the invalid campaign code rate remains at or below 10% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_515\",\"detail\":\"Client has $150 total budget and asks for allocation and a test to reduce location errors.\"},{\"source_id\":\"ad-limit_598\",\"detail\":\"ad_72 in Parbhani capped at $85.\"},{\"source_id\":\"ad-limit_599\",\"detail\":\"ad_71 in Nashik capped at $65.\"},{\"source_id\":\"scope_1437\",\"detail\":\"Eligible Parbhani placement, no scope cap.\"},{\"source_id\":\"scope_1438\",\"detail\":\"Eligible Nashik placement, spend cap $150.\"},{\"source_id\":\"ad_72\",\"detail\":\"Amul ad copy “Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats availa…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"ad_71\",\"detail\":\"Amul ad copy “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_2445\",\"detail\":\"ad_72 ran in Parbhani on 2026-05-05: $531.88 spent, 100,169 impressions, 2,480 clicks.\"},{\"source_id\":\"outcome-report_5126\",\"detail\":\"ad_72 in Parbhani: 104 verified_eligible_in_store_purchase on $531.88 spend.\"},{\"source_id\":\"secondary-report_2456\",\"detail\":\"ad_72 in Parbhani: invalid_campaign_code_rate 24 of 300 (8.0%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2446\",\"detail\":\"ad_71 ran in Nashik on 2026-05-05: $531.88 spent, 66,585 impressions, 1,049 clicks.\"},{\"source_id\":\"outcome-report_5128\",\"detail\":\"ad_71 in Nashik: 80 verified_eligible_in_store_purchase on $531.88 spend.\"},{\"source_id\":\"secondary-report_2457\",\"detail\":\"ad_71 in Nashik: invalid_campaign_code_rate 12 of 132 (9.09%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The current budget of $150 is fully allocated to the baseline: $85 for ad_72 in Parbhani and $65 for ad_71 in Nashik. No additional dollars can be added to next week's budget because all bookable options are currently at their respective ad limits. The proposed test varies the headline order in ad_71 to address the client's question regarding location errors."
+ },
+ "trace": {
+  "case_id": "case_515",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_515",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_515"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1437",
+      "scope_1438"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2445",
+      "delivery_2446"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2445",
+      "delivery_2446"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1437",
+      "scope_1438"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2445",
+      "delivery_2446"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2445",
+      "delivery_2446"
+     ],
+     "as_of": "2026-05-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_71"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_72"
+    }
+   ],
+   "reasoning": "The client is asking for the budget allocation for the next week and a recommendation for a creative test to determine if placing the parlour name first reduces location errors."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 55.1,
+    "skipped_models": [],
+    "prompt_tokens": 1596,
+    "output_tokens": 193,
+    "thinking_tokens": 1024
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 4.84,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5307,
+    "output_tokens": 560,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 55.1,
+   "tools_s": 0.0,
+   "write_s": 4.85,
+   "total_s": 59.98
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1341,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6903,
+    "output_tokens": 753,
+    "thinking_tokens": 1024
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 59.98
+ }
+}

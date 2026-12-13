@@ -1,0 +1,298 @@
+{
+ "row": {
+  "case_id": "case_171",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1151\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1151\"},\"spend_usd\":546.98,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1151\"},\"spend_usd\":546.98,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_67\",\"element\":\"video opening\",\"reference\":\"00:00–00:05\",\"proposed_change\":\"Move the weekend retailer availability multipack video segment to appear before the festive montage.\",\"reason\":\"Placement approval requires the shipped creative to use weekend retailer availability multipack video.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"festive montage first\",\"weekend retailer availability multipack video first\"],\"varied\":[\"opening scene order\"],\"held_fixed\":[\"audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit meets placement approval for weekend retailer availability multipack video and keeps cost per fulfilled featured multipack order at or below target while maintaining stock-related cancellation rate at or below 8.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_171\",\"detail\":\"Budget $145.0, objective cost_per_outcome, success event fulfilled_featured_multipack_order, secondary metric stock_related_cancellation_rate <= 8.0%\"},{\"source_id\":\"scope_1151\",\"detail\":\"Greater London scope eligible with max spend $145.0\"},{\"source_id\":\"scope_1152\",\"detail\":\"West Midlands scope not eligible, excluded\"},{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 fundable in scope 1151 with primary cost per outcome 4.6 and secondary 5.0%\"},{\"source_id\":\"ad_68\",\"detail\":\"Ad 68 fundable in scope 1151 with primary cost per outcome 4.6 and secondary 6.0%\"},{\"source_id\":\"delivery_2060\",\"detail\":\"ad_70 ran in West Midlands on 2026-11-20: $649.53 spent, 60,491 impressions, 4,209 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2058\",\"detail\":\"ad_67 ran in Greater London on 2026-12-04: $546.98 spent, 41,100 impressions, 1,745 clicks.\"},{\"source_id\":\"outcome-report_4325\",\"detail\":\"ad_67 in Greater London: 119 fulfilled_featured_multipack_order on $546.98 spend.\"},{\"source_id\":\"secondary-report_2113\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 21 of 420 (5.0%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2059\",\"detail\":\"ad_68 ran in Greater London on 2026-12-04: $546.98 spent, 40,784 impressions, 1,469 clicks.\"},{\"source_id\":\"outcome-report_4327\",\"detail\":\"ad_68 in Greater London: 119 fulfilled_featured_multipack_order on $546.98 spend.\"},{\"source_id\":\"secondary-report_2114\",\"detail\":\"ad_68 in Greater London: stock_related_cancellation_rate 21 of 350 (6.0%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Book ad_67 in Greater London for $145.0, reaching the scope cap of $145.0 with $0.0 unallocated budget remaining. Every bookable option is at a cap. Under the placement review, ad_68 contains the weekend retailer availability multipack video, which should appear before the festive montage to meet placement approval."
+ },
+ "trace": {
+  "case_id": "case_171",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_171",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_171"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1151",
+      "scope_1152"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2060",
+      "delivery_2058",
+      "delivery_2059"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2060",
+      "delivery_2058",
+      "delivery_2059"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1151",
+      "scope_1152"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2060",
+      "delivery_2058",
+      "delivery_2059"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2060",
+      "delivery_2058",
+      "delivery_2059"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_70"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_67"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 744,
+    "output_tokens": 252,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_68"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 728,
+    "output_tokens": 389,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_67"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_68"
+    }
+   ],
+   "reasoning": "The user wants to identify which fundable ad matches the 'weekend retailer availability multipack video' requirement and needs guidance on the visual sequence for a creative edit."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 61.36,
+    "skipped_models": [],
+    "prompt_tokens": 1451,
+    "output_tokens": 193,
+    "thinking_tokens": 1578
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.98,
+    "skipped_models": [],
+    "prompt_tokens": 4561,
+    "output_tokens": 577,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 61.36,
+   "tools_s": 2.7,
+   "write_s": 1.99,
+   "total_s": 66.07
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1274,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 7484,
+    "output_tokens": 1411,
+    "thinking_tokens": 1578
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 66.07
+ }
+}

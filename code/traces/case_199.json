@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_199",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_419\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_419\"},\"spend_usd\":909.5,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"value\":3250.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.34,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_419\"},\"spend_usd\":909.5,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"net_value\",\"value\":4290.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_199\",\"detail\":\"Client asks why carts, orders, and final results disagree, and where the next $125 should go for net value under a secondary limit of 8.0% late gift delivery rate.\"},{\"source_id\":\"scope_419\",\"detail\":\"Northeast scope in US on instagram_feed with $125.0 max spend.\"},{\"source_id\":\"scope_420\",\"detail\":\"Toronto scope is ineligible.\"},{\"source_id\":\"outcome-report_1947\",\"detail\":\"Ad 51 produced 200 outcomes worth $4,290.50 in net value.\"},{\"source_id\":\"secondary-report_1022\",\"detail\":\"Ad 51 late gift delivery rate is 5.33% (36 of 675).\"},{\"source_id\":\"outcome-report_1948\",\"detail\":\"Ad 50 produced 160 outcomes worth $3,250.50 in net value.\"},{\"source_id\":\"secondary-report_1021\",\"detail\":\"Ad 50 late gift delivery rate is 5.34% (42 of 786).\"},{\"source_id\":\"ad_51\",\"detail\":\"Barnes & Noble ad copy “Set the scene for a new story with the Calico Critters Country Home playset. See what come…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_954\",\"detail\":\"ad_50 ran in Toronto on 2026-12-05: $909.50 spent, 65,239 impressions, 1,765 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_952\",\"detail\":\"ad_50 ran in Northeast on 2026-12-05: $909.50 spent, 76,888 impressions, 2,322 clicks.\"},{\"source_id\":\"delivery_953\",\"detail\":\"ad_51 ran in Northeast on 2026-12-05: $909.50 spent, 75,221 impressions, 2,032 clicks.\"}]",
+  "rationale": "Carts and preliminary clicks differ from final results because success counts only paid, fulfilled orders for eligible playsets that customers keep through the return window. Allocate the $125 to ad_51 in the Northeast scope because it ranks first with $4.72 net value per dollar. No extra budget can be placed elsewhere as every bookable option is at a cap."
+ },
+ "trace": {
+  "case_id": "case_199",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_199",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_199"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_419",
+      "scope_420"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_952",
+      "delivery_953",
+      "delivery_954"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_952",
+      "delivery_953",
+      "delivery_954"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_419",
+      "scope_420"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_952",
+      "delivery_953",
+      "delivery_954"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_952",
+      "delivery_953",
+      "delivery_954"
+     ],
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The client is seeking an explanation for a discrepancy between cart/order metrics and the final results, and wants a recommendation on how to allocate an additional $125."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 39.09,
+    "skipped_models": [],
+    "prompt_tokens": 1451,
+    "output_tokens": 127,
+    "thinking_tokens": 902
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.68,
+    "skipped_models": [],
+    "prompt_tokens": 3929,
+    "output_tokens": 475,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 39.1,
+   "tools_s": 0.0,
+   "write_s": 1.69,
+   "total_s": 40.82
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1247,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5380,
+    "output_tokens": 602,
+    "thinking_tokens": 902
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 40.82
+ }
+}

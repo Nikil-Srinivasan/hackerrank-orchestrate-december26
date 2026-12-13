@@ -1,0 +1,206 @@
+{
+ "row": {
+  "case_id": "case_209",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_425\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_425\"},\"spend_usd\":425.46,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":77.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_425\"},\"spend_usd\":425.46,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":82.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":80,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_209\",\"detail\":\"Ramp's Northeast team demo booking budget and audit rules\"},{\"source_id\":\"scope_425\",\"detail\":\"Northeast scope eligible with $130.0 max spend\"},{\"source_id\":\"outcome-report_1968\",\"detail\":\"Ad 55 cost per outcome in Northeast\"},{\"source_id\":\"secondary-report_2508\",\"detail\":\"Ad 55 audited booking rate of 82.5% meeting the 80.0% limit\"},{\"source_id\":\"ad_55\",\"detail\":\"Ramp ad copy “Give Finance a clearer view of connected AI spend across supported providers with Ramp Tok…”, CTA “Request a demo”, with linked creative.\"},{\"source_id\":\"delivery_963\",\"detail\":\"ad_54 ran in Singapore on 2026-01-03: $425.46 spent, 27,209 impressions, 738 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_961\",\"detail\":\"ad_54 ran in Northeast on 2026-01-03: $425.46 spent, 28,448 impressions, 829 clicks.\"},{\"source_id\":\"outcome-report_1966\",\"detail\":\"ad_54 in Northeast: 150 attended_qualified_token_spend_demo on $425.46 spend.\"},{\"source_id\":\"secondary-report_2506\",\"detail\":\"ad_54 in Northeast: target_company_share_of_booked_demos 93 of 120 (77.5%) over 7 days, misses the >= 80% limit.\"},{\"source_id\":\"delivery_962\",\"detail\":\"ad_55 ran in Northeast on 2026-01-03: $425.46 spent, 30,080 impressions, 1,040 clicks.\"}]",
+  "rationale": "Allocate $130 to ad_55 in the Northeast (scope_425) via booking_order rank 1, as it successfully meets the 80% audited booking rate limit at 82.5% while ad_54 fails at 77.5%. Scope 425 is at its $130.0 scope cap, leaving $0.0 unallocated budget and no remaining room."
+ },
+ "trace": {
+  "case_id": "case_209",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_209",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_209"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_425",
+      "scope_426"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_961",
+      "delivery_962",
+      "delivery_963"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_961",
+      "delivery_962",
+      "delivery_963"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 5
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_425",
+      "scope_426"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_961",
+      "delivery_962",
+      "delivery_963"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_961",
+      "delivery_962",
+      "delivery_963"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the most efficient ad for 'attended Token Spend Management demos' in the Northeast region, specifically filtering for ads that meet an 80% audited booking rate threshold based on specific company criteria."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.92,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1472,
+    "output_tokens": 136,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.43,
+    "skipped_models": [],
+    "prompt_tokens": 3943,
+    "output_tokens": 275,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 5.81,
+   "tools_s": 0.0,
+   "write_s": 1.44,
+   "total_s": 7.27
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1318,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5415,
+    "output_tokens": 411,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 7.27
+ }
+}

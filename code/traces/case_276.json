@@ -1,0 +1,234 @@
+{
+ "row": {
+  "case_id": "case_276",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1204\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1204\"},\"spend_usd\":400.56,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1204\"},\"spend_usd\":400.56,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"copy\",\"reference\":\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"proposed_change\":\"Build your AI factory on NVIDIA DGX systems. Credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\",\"reason\":\"Placement approval requires the shipped creative to use AI factory build and infrastructure guide message and credit the first confirmed delivery.\",\"source_id\":\"ad_46\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current sizing guide\",\"explicit audience sizing guide\"],\"varied\":[\"audience visibility in copy\"],\"held_fixed\":[\"Northeast US audience\",\"facebook_feed\",\"iOS\",\"en-US\",\"budget\"],\"decision_rule\":\"Switch if the edit lowers cost per unique confirmed AI factory guide download and the failed guide delivery rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_276\",\"detail\":\"Placement review requires AI factory build and infrastructure guide message, and credit the first confirmed delivery of the assigned AI factory guide after an eligible ad click.\"},{\"source_id\":\"scope_1204\",\"detail\":\"Northeast US scope_1204 is eligible with max spend $120.0.\"},{\"source_id\":\"ad_46\",\"detail\":\"ad_46 is fundable with $120.0 allocation at $4.45 cost per outcome and 5.0% secondary rate.\"},{\"source_id\":\"outcome-report_4480\",\"detail\":\"Confirmed outcome report for ad_46.\"},{\"source_id\":\"secondary-report_2179\",\"detail\":\"Confirmed secondary report for ad_46 showing 5.0% failed guide delivery rate.\"},{\"source_id\":\"delivery_2135\",\"detail\":\"ad_49 ran in West Coast on 2026-03-24: $453 spent, 30,269 impressions, 1,803 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2133\",\"detail\":\"ad_46 ran in Northeast on 2026-04-07: $400.56 spent, 32,734 impressions, 1,046 clicks.\"},{\"source_id\":\"delivery_2134\",\"detail\":\"ad_47 ran in Northeast on 2026-04-07: $400.56 spent, 37,507 impressions, 790 clicks.\"},{\"source_id\":\"outcome-report_4482\",\"detail\":\"ad_47 in Northeast: 90 unique_confirmed_ai_factory_guide_download on $400.56 spend.\"},{\"source_id\":\"secondary-report_2180\",\"detail\":\"ad_47 in Northeast: failed_guide_delivery_rate 18 of 294 (6.12%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Fund existing ad_46 in Northeast scope_1204 for $120.00, fully utilizing the $120.00 scope cap at a cost per outcome of $4.45 and a 5.0% failed guide delivery rate. Keep the server rack installation visual and data center engineer profile view visible, and update the copy to explicitly state the audience and infrastructure guide delivery terms. Every bookable option is at a cap with no extra room available."
+ },
+ "trace": {
+  "case_id": "case_276",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_276",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_276"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1204",
+      "scope_1205"
+     ],
+     "as_of": "2026-08-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2135",
+      "delivery_2133",
+      "delivery_2134"
+     ],
+     "as_of": "2026-08-21"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2135",
+      "delivery_2133",
+      "delivery_2134"
+     ],
+     "as_of": "2026-08-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1204",
+      "scope_1205"
+     ],
+     "as_of": "2026-08-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2135",
+      "delivery_2133",
+      "delivery_2134"
+     ],
+     "as_of": "2026-08-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2135",
+      "delivery_2133",
+      "delivery_2134"
+     ],
+     "as_of": "2026-08-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_49"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_46"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_47"
+    }
+   ],
+   "reasoning": "The user wants to identify which fundable ad meets the placement review criteria and is asking for specific creative edits regarding visibility and audience targeting."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 59.41,
+    "skipped_models": [],
+    "prompt_tokens": 1468,
+    "output_tokens": 188,
+    "thinking_tokens": 1085
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.92,
+    "skipped_models": [],
+    "prompt_tokens": 4442,
+    "output_tokens": 551,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 59.41,
+   "tools_s": 0.01,
+   "write_s": 1.93,
+   "total_s": 61.38
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1296,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5910,
+    "output_tokens": 739,
+    "thinking_tokens": 1085
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 61.38
+ }
+}

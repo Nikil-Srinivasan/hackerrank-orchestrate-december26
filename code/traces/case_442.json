@@ -1,0 +1,206 @@
+{
+ "row": {
+  "case_id": "case_442",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"allocation_usd\":58}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105.0,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":30,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105.0,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":23,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"spend_usd\":105.0,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":18,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Seattle ad_13\",\"Boston ad_12\"],\"varied\":[\"market\"],\"held_fixed\":[\"budget\",\"objective\"],\"decision_rule\":\"Maximize first fulfilled app orders while keeping seven-day uninstall rates at or below 10%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_442\",\"detail\":\"Maximize first fulfilled app orders with $120 budget and 10% secondary uninstall limit.\"},{\"source_id\":\"ad-limit_19\",\"detail\":\"Seattle ad_13 capped at $62.\"},{\"source_id\":\"scope_293\",\"detail\":\"Seattle ad_13 projected 8.0% uninstall rate.\"},{\"source_id\":\"scope_294\",\"detail\":\"Boston ad_12 projected 8.33% uninstall rate.\"},{\"source_id\":\"ad_13\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"ad_12\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”.\"},{\"source_id\":\"delivery_761\",\"detail\":\"ad_12 ran in Seattle on 2026-05-22: $105 spent, 6,615 impressions, 260 clicks.\"},{\"source_id\":\"outcome-report_1521\",\"detail\":\"ad_12 in Seattle: 30 first_fulfilled_attributed_app_order on $105 spend.\"},{\"source_id\":\"secondary-report_830\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 7 of 58 (12.07%) over 7 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_759\",\"detail\":\"ad_13 ran in Seattle on 2026-05-22: $105 spent, 5,795 impressions, 182 clicks.\"},{\"source_id\":\"outcome-report_1517\",\"detail\":\"ad_13 in Seattle: 23 first_fulfilled_attributed_app_order on $105 spend.\"},{\"source_id\":\"secondary-report_828\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 4 of 50 (8.0%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_760\",\"detail\":\"ad_12 ran in Boston on 2026-05-22: $105 spent, 6,205 impressions, 221 clicks.\"},{\"source_id\":\"outcome-report_1519\",\"detail\":\"ad_12 in Boston: 18 first_fulfilled_attributed_app_order on $105 spend.\"},{\"source_id\":\"secondary-report_829\",\"detail\":\"ad_12 in Boston: seven_day_uninstall_rate 4 of 48 (8.33%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The plan allocates $62 to Seattle ad_13 and $58 to Boston ad_12, totaling the $120 budget. Seattle is prioritized first due to higher projected outcomes, though it is constrained by a $62 ad limit. Boston receives the remaining $58, which is within its $64 scope cap. Both options meet the 10% secondary uninstall limit and the 12% per-market uninstall cap."
+ },
+ "trace": {
+  "case_id": "case_442",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_442",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_442"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_293",
+      "scope_294"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_759",
+      "delivery_760",
+      "delivery_761"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_759",
+      "delivery_760",
+      "delivery_761"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_293",
+      "scope_294"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_759",
+      "delivery_760",
+      "delivery_761"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_759",
+      "delivery_760",
+      "delivery_761"
+     ],
+     "as_of": "2026-06-02"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-02"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to maximize first fulfilled app orders by choosing between three fixed booking options (Seattle, Boston, or a bundle) within a $120 budget, subject to an overall 10% uninstall rate limit and a 12% per-market uninstall cap."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 50.76,
+    "skipped_models": [],
+    "prompt_tokens": 1657,
+    "output_tokens": 149,
+    "thinking_tokens": 827
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 17.84,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4351,
+    "output_tokens": 421,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 50.77,
+   "tools_s": 0.0,
+   "write_s": 17.85,
+   "total_s": 68.65
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1466,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6008,
+    "output_tokens": 570,
+    "thinking_tokens": 827
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 68.65
+ }
+}

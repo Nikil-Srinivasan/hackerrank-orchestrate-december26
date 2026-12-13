@@ -1,0 +1,266 @@
+{
+ "row": {
+  "case_id": "case_352",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"allocation_usd\":69},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"allocation_usd\":75}]",
+  "unallocated_budget_usd": 71,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93.0,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_299\"},\"spend_usd\":93.0,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_300\"},\"spend_usd\":93.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"copy\",\"reference\":\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\",\"proposed_change\":\"Bring your eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\",\"reason\":\"Testing a broader opening to attract households with fewer than four lines while maintaining the core offer.\",\"source_id\":\"ad_28\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"broadened copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Dallas–Fort Worth audience\",\"ad_28\",\"placement\"],\"decision_rule\":\"Switch to the broadened copy if it lowers the cost per qualifying outcome while keeping the number transfer failure rate at or below 10.0% after both arms reach $32 of media spend.\",\"estimated_cost_usd\":64,\"available_for_test_usd\":71,\"fits_budget\":true,\"fits_deadline\":null}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_352\",\"detail\":\"Objective is cost_per_outcome with a 10.0% secondary limit on transfer failure rate.\"},{\"source_id\":\"scope_299\",\"detail\":\"Dallas–Fort Worth scope cap is $114.0.\"},{\"source_id\":\"scope_300\",\"detail\":\"Houston scope cap is $75.0.\"},{\"source_id\":\"ad-limit_28\",\"detail\":\"Ad_28 in Dallas–Fort Worth is capped at $69.\"},{\"source_id\":\"ad_28\",\"detail\":\"AT&T ad copy “Bring four eligible phones and see whether your household qualifies for the advertised AT&…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_29\",\"detail\":\"AT&T ad copy “Moving four lines to AT&T? Check which of your household's unlocked phones work with the o…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_768\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2026-02-27: $93 spent, 6,440 impressions, 194 clicks.\"},{\"source_id\":\"outcome-report_1535\",\"detail\":\"ad_28 in Dallas–Fort Worth: 26 four_distinct_lines_active_and_ports_complete on $93 spend.\"},{\"source_id\":\"secondary-report_837\",\"detail\":\"ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 4 of 53 (7.55%) over 8 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_770\",\"detail\":\"ad_29 ran in Dallas–Fort Worth on 2026-02-27: $93 spent, 7,260 impressions, 272 clicks.\"},{\"source_id\":\"outcome-report_1539\",\"detail\":\"ad_29 in Dallas–Fort Worth: 33 four_distinct_lines_active_and_ports_complete on $93 spend.\"},{\"source_id\":\"secondary-report_839\",\"detail\":\"ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 8 of 61 (13.11%) over 8 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_769\",\"detail\":\"ad_29 ran in Houston on 2026-02-27: $93 spent, 6,850 impressions, 233 clicks.\"},{\"source_id\":\"outcome-report_1537\",\"detail\":\"ad_29 in Houston: 21 four_distinct_lines_active_and_ports_complete on $93 spend.\"},{\"source_id\":\"secondary-report_838\",\"detail\":\"ad_29 in Houston: number_transfer_failure_rate 4 of 51 (7.84%) over 8 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates $69 to ad_28 in Dallas–Fort Worth (limited by ad-limit_28) and $75 to ad_29 in Houston (limited by scope cap). These placements are funded as they meet the secondary limit. The remaining $71 of budget is unallocated because all bookable options are at their respective caps. We propose a test in Dallas–Fort Worth using the $71 balance to evaluate if broadening the copy for ad_28 can qualify households with fewer than four lines, requiring $32 per arm to ensure a valid comparison."
+ },
+ "trace": {
+  "case_id": "case_352",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_352",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_352"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_299",
+      "scope_300"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_768",
+      "delivery_769",
+      "delivery_770"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_768",
+      "delivery_769",
+      "delivery_770"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_299",
+      "scope_300"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_768",
+      "delivery_769",
+      "delivery_770"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_768",
+      "delivery_769",
+      "delivery_770"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_06",
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_29"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 32.0,
+    "total_usd": null,
+    "n_arms": null,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-03-15",
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "explain_pending"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_28"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_29"
+    }
+   ],
+   "reasoning": "The user wants to fund rollout placements in Dallas–Fort Worth and Houston based on mature evidence, while using the remaining budget to design a new A/B test for households with fewer than four lines."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.43,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1545,
+    "output_tokens": 271,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.52,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5202,
+    "output_tokens": 621,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.33,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5255,
+    "output_tokens": 599,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 49.35,
+   "tools_s": 0.02,
+   "write_s": 2.54,
+   "total_s": 54.26
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1382,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $45. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.33
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 12002,
+    "output_tokens": 1491,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 54.26
+ }
+}

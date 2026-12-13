@@ -1,0 +1,202 @@
+{
+ "row": {
+  "case_id": "case_576",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1031\"},\"spend_usd\":465.85,\"qualifying_outcomes\":95,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"spend_usd\":465.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_576\",\"detail\":\"Objective is to maximize first verified two-channel cross-posts within a $135 budget and a 12% failure rate limit.\"},{\"source_id\":\"scope_1031\",\"detail\":\"Ad_58 is ineligible due to an active $0 ad limit (ad-limit_453).\"},{\"source_id\":\"scope_1032\",\"detail\":\"Ad_61 is fundable and capped at $67 by ad-limit_455.\"},{\"source_id\":\"ad-limit_454\",\"detail\":\"Ad_58 capacity of $135 is not effective until 2026-04-12, after the decision deadline.\"},{\"source_id\":\"ad-limit_455\",\"detail\":\"ad_61 in US Pacific capped at $67.\"},{\"source_id\":\"ad-limit_453\",\"detail\":\"ad_58 in US Eastern blocked ($0) from 2026-04-07: Updated operations approval for workspaces that can connect both assigned test channels. Availabilit\"},{\"source_id\":\"ad_61\",\"detail\":\"Fanout ad copy “Schedule a test post\\nOpen on the scheduled post preview\\nScheduling checklist”, CTA “Schedule a test post”.\"},{\"source_id\":\"delivery_1880\",\"detail\":\"ad_58 ran in US Eastern on 2025-08-09: $465.85 spent, 31,398 impressions, 959 clicks.\"},{\"source_id\":\"outcome-report_3953\",\"detail\":\"ad_58 in US Eastern: 95 first_confirmed_two_channel_cross_post on $465.85 spend.\"},{\"source_id\":\"secondary-report_1949\",\"detail\":\"ad_58 in US Eastern: two_channel_publication_failure_rate 35 of 400 (8.75%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_1881\",\"detail\":\"ad_61 ran in US Pacific on 2025-08-09: $465.85 spent, 41,480 impressions, 860 clicks.\"},{\"source_id\":\"outcome-report_3955\",\"detail\":\"ad_61 in US Pacific: 65 first_confirmed_two_channel_cross_post on $465.85 spend.\"},{\"source_id\":\"secondary-report_1950\",\"detail\":\"ad_61 in US Pacific: two_channel_publication_failure_rate 35 of 380 (9.21%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "The current budget allocation is $67 to ad_61 in the US Pacific scope, which is the only fundable option currently available. Ad_58 in the US Eastern scope is restricted by a $0 ad limit until April 12, 2026, and no other options are bookable. Consequently, there is no additional spend that can be utilized for first verified two-channel cross-posts before the next operating cutoff."
+ },
+ "trace": {
+  "case_id": "case_576",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_576",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_576"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1031",
+      "scope_1032"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1880",
+      "delivery_1881"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1880",
+      "delivery_1881"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1031",
+      "scope_1032"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1880",
+      "delivery_1881"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1880",
+      "delivery_1881"
+     ],
+     "as_of": "2026-04-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_13",
+     "as_of": "2026-04-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_61"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to achieve the primary objective (first verified two-channel cross-posts) before the next operating cutoff."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 42.05,
+    "skipped_models": [],
+    "prompt_tokens": 1475,
+    "output_tokens": 128,
+    "thinking_tokens": 764
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.65,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4126,
+    "output_tokens": 350,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 42.05,
+   "tools_s": 0.0,
+   "write_s": 1.66,
+   "total_s": 43.74
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1237,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5601,
+    "output_tokens": 478,
+    "thinking_tokens": 764
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 43.74
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "row": {
+  "case_id": "case_157",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1141\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1141\"},\"spend_usd\":513.18,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1141\"},\"spend_usd\":513.18,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"copy and visual\",\"reference\":\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\"proposed_change\":\"Update the creative to explicitly feature first app order browsing wording and visual, showing the first paid app order after an ad-attributed new install once the order is fulfilled.\",\"reason\":\"Placement approval requires the shipped creative to use first app order browsing wording and visual.\",\"source_id\":\"ad_97\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_97 copy\",\"earlier first-order cue\"],\"varied\":[\"position of the first-order browsing cue\"],\"held_fixed\":[\"Colorado audience\",\"placement\",\"CTA\",\"spend\"],\"decision_rule\":\"Switch if moving the first-order cue earlier reduces low-intent installs while keeping the seven-day uninstall rate at or below 10.0% and maintaining the cost per outcome.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_157\",\"detail\":\"Campaign 21 placement review, budget $130.0, and success event fulfilled_first_app_order_from_new_install.\"},{\"source_id\":\"scope_1141\",\"detail\":\"Colorado scope eligible with a max spend of $130.0.\"},{\"source_id\":\"ad_97\",\"detail\":\"Existing ad_97 in scope_1141.\"},{\"source_id\":\"outcome-report_4295\",\"detail\":\"Outcome report for ad_97 showing cost per outcome of $4.5.\"},{\"source_id\":\"secondary-report_2101\",\"detail\":\"Secondary seven-day uninstall rate for ad_97 at 7.41%.\"},{\"source_id\":\"delivery_2046\",\"detail\":\"ad_99 ran in Texas on 2026-09-19: $625.02 spent, 40,921 impressions, 1,634 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2044\",\"detail\":\"ad_97 ran in Colorado on 2026-10-03: $513.18 spent, 38,582 impressions, 963 clicks.\"},{\"source_id\":\"delivery_2045\",\"detail\":\"ad_98 ran in Colorado on 2026-10-03: $513.18 spent, 28,736 impressions, 822 clicks.\"},{\"source_id\":\"outcome-report_4297\",\"detail\":\"ad_98 in Colorado: 114 fulfilled_first_app_order_from_new_install on $513.18 spend.\"},{\"source_id\":\"secondary-report_2102\",\"detail\":\"ad_98 in Colorado: seven_day_uninstall_rate 24 of 342 (7.02%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Under the baseline allocation, allocate $130.0 to ad_97 in scope_1141 (Colorado), which is limited by the scope cap of $130.0 with a cost per outcome of $4.50 and a secondary uninstall rate of 7.41%. Ad_97 can be funded under the placement review provided its creative is updated to use first app order browsing wording and visuals. Moving the first-order cue earlier helps clarify expectations for new installs and is proposed to reduce low-intent installs while keeping uninstalls within the 10.0% limit."
+ },
+ "trace": {
+  "case_id": "case_157",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_157",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_157"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1141",
+      "scope_1142"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2046",
+      "delivery_2044",
+      "delivery_2045"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2046",
+      "delivery_2044",
+      "delivery_2045"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1141",
+      "scope_1142"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2046",
+      "delivery_2044",
+      "delivery_2045"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2046",
+      "delivery_2044",
+      "delivery_2045"
+     ],
+     "as_of": "2026-10-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_99"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_97"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_98"
+    }
+   ],
+   "reasoning": "The user wants to identify which fundable ad meets specific placement review criteria regarding wording and visuals, and asks about the effect of moving a creative cue on install quality."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 42.17,
+    "skipped_models": [],
+    "prompt_tokens": 1475,
+    "output_tokens": 201,
+    "thinking_tokens": 1127
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 3.09,
+    "skipped_models": [],
+    "prompt_tokens": 4472,
+    "output_tokens": 698,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 58.6,
+   "tools_s": 0.0,
+   "write_s": 3.1,
+   "total_s": 61.71
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1273,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5947,
+    "output_tokens": 899,
+    "thinking_tokens": 1127
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 61.71
+ }
+}

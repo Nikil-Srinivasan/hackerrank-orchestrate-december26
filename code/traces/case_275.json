@@ -1,0 +1,238 @@
+{
+ "row": {
+  "case_id": "case_275",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 25,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120.0,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":33.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_257\"},\"spend_usd\":120.0,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":13.64,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_76\",\"element\":\"image\",\"reference\":\"kangoo-electric-test-drive-958576530566999.jpg\",\"proposed_change\":\"A still-image ad showing a white Renault Kangoo E-Tech electric van parked on a Greater London street alongside a small urban workspace or loading bay, with a visible charging point nearby.\",\"reason\":\"Shows a small-fleet owner an authentic workday context and clear electric utility, borrowing the real-world street aesthetic from ad_76 and the professional clarity from Ford Pro UK's E-Transit Custom ad.\",\"source_id\":\"ad_76\"},{\"ad_variant_id\":\"ad_76\",\"element\":\"copy\",\"reference\":\"Run a small fleet? Book a Kangoo E-Tech electric test drive with a participating Renault dealer and see how it fits your workday.\",\"proposed_change\":\"Run a Greater London small fleet? Book your Kangoo E-Tech electric test drive today and see how it fits your workday. Eligible for government van grants.\",\"reason\":\"Integrates the localized small-fleet focus of ad_76 with the clear grant incentive messaging seen in Ford Pro UK's E-Transit Custom ad (ad_78).\",\"source_id\":\"ad_76\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_76 studio/street hybrid\",\"new localized Greater London fleet image with grant mention\"],\"varied\":[\"image background context\",\"copy reference to grants\"],\"held_fixed\":[\"Greater London audience\",\"CTA 'Book Now'\",\"channel\",\"budget\"],\"decision_rule\":\"Switch if the new creative lowers the cost per attended eligible Kangoo E-Tech test drive and the dealer no-show rate stays at or below 18.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_275\",\"detail\":\"Campaign briefing for Greater London Renault dealer group with $155.0 budget and 18.0% secondary limit\"},{\"source_id\":\"scope_257\",\"detail\":\"Greater London scope eligible with max spend $130.0\"},{\"source_id\":\"ad_76\",\"detail\":\"Ad 76 confirmed fundable in Greater London with cost per outcome of $6.32 and 13.64% secondary no-show rate\"},{\"source_id\":\"ad_75\",\"detail\":\"Ad 75 excluded in Greater London due to failing secondary limit at 33.33%\"},{\"source_id\":\"ad_78\",\"detail\":\"Ford Pro UK E-Transit Custom ad featuring government plug-in van grant messaging\"},{\"source_id\":\"delivery_721\",\"detail\":\"ad_76 ran in West Midlands on 2026-04-20: $115 spent, 8,700 impressions, 245 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_77\",\"detail\":\"Peer ad from Ford Pro UK, used as a benchmark only.\"},{\"source_id\":\"delivery_731\",\"detail\":\"Peer Ford Pro UK delivery in West Midlands (instagram_feed) on 2026-04-15: $441.55 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_730\",\"detail\":\"Peer Ford Pro UK delivery in Greater London (facebook_feed) on 2026-04-16: $516.10 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_732\",\"detail\":\"Peer Ford Pro UK delivery in Greater London (facebook_feed) on 2026-04-13: $77 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2211\",\"detail\":\"Peer Ford Pro UK delivery in Greater London (facebook_feed) on 2026-04-15: $85 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_733\",\"detail\":\"Peer Ford Pro UK delivery in West Midlands (instagram_feed) on 2026-04-16: $566.08 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_719\",\"detail\":\"ad_75 ran in Greater London on 2026-04-20: $120 spent, 9,000 impressions, 270 clicks.\"},{\"source_id\":\"outcome-report_1494\",\"detail\":\"ad_75 in Greater London: 12 attended_eligible_kangoo_e_tech_test_drive on $120 spend.\"},{\"source_id\":\"secondary-report_816\",\"detail\":\"ad_75 in Greater London: dealer_no_show_rate 6 of 18 (33.33%) over 4 days, misses the <= 18% limit.\"},{\"source_id\":\"delivery_720\",\"detail\":\"ad_76 ran in Greater London on 2026-04-20: $120 spent, 8,400 impressions, 168 clicks.\"},{\"source_id\":\"outcome-report_1496\",\"detail\":\"ad_76 in Greater London: 19 attended_eligible_kangoo_e_tech_test_drive on $120 spend.\"},{\"source_id\":\"secondary-report_817\",\"detail\":\"ad_76 in Greater London: dealer_no_show_rate 3 of 22 (13.64%) over 4 days, meets the <= 18% limit.\"}]",
+  "rationale": "Book ad_76 in Greater London for $130, as it is the only fundable option meeting the secondary limit of <= 18.0% with a confirmed cost per outcome of $6.32. Ad_75 is excluded for failing the secondary limit at 33.33%. Greater London is at its scope cap of $130.0, leaving $25.0 unallocated with nowhere else to book."
+ },
+ "trace": {
+  "case_id": "case_275",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_275",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_275"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_257",
+      "scope_258"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_719",
+      "delivery_720",
+      "delivery_721"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_719",
+      "delivery_720",
+      "delivery_721"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_257",
+      "scope_258"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_719",
+      "delivery_720",
+      "delivery_721"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_719",
+      "delivery_720",
+      "delivery_721"
+     ],
+     "as_of": "2026-04-26"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17",
+     "as_of": "2026-04-26"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_75"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_76"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_17"
+    },
+    "n_results": 2
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "new_creative",
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_75"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_76"
+    },
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is requesting a creative brief for a new ad based on a review of existing Renault ads and competitor (Ford Pro UK) creative, as well as a budget allocation for current ads."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 52.78,
+    "skipped_models": [],
+    "prompt_tokens": 1474,
+    "output_tokens": 225,
+    "thinking_tokens": 878
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.71,
+    "skipped_models": [],
+    "prompt_tokens": 5650,
+    "output_tokens": 874,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 55.81,
+   "tools_s": 0.0,
+   "write_s": 2.72,
+   "total_s": 58.56
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1284,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7124,
+    "output_tokens": 1099,
+    "thinking_tokens": 878
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 58.56
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "row": {
+  "case_id": "case_517",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1328\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1328\"},\"spend_usd\":658.62,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1328\"},\"spend_usd\":658.62,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_33\",\"ad_34\"],\"varied\":[\"media assets\"],\"held_fixed\":[\"Mumbai audience\",\"copy\",\"placement\"],\"decision_rule\":\"Switch to ad_34 if it lowers the cost per retained eligible case order while maintaining an eligible case return rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_517\",\"detail\":\"Objective is cost per retained eligible stack case order with a 10.0% return rate limit.\"},{\"source_id\":\"delivery_2304\",\"detail\":\"Reference extract for performance review.\"},{\"source_id\":\"scope_1328\",\"detail\":\"Mumbai scope is eligible with a $150.00 spend cap.\"},{\"source_id\":\"outcome-report_4833\",\"detail\":\"ad_33 cost per outcome is $3.66.\"},{\"source_id\":\"secondary-report_2320\",\"detail\":\"ad_33 return rate is 6.06%.\"},{\"source_id\":\"outcome-report_4835\",\"detail\":\"ad_34 cost per outcome is $4.57.\"},{\"source_id\":\"secondary-report_2321\",\"detail\":\"ad_34 return rate is 6.82%.\"},{\"source_id\":\"ad_33\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"delivery_2303\",\"detail\":\"ad_34 ran in Delhi NCR on 2026-04-08: $775.71 spent, 135,580 impressions, 3,929 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2301\",\"detail\":\"ad_33 ran in Mumbai on 2026-05-06: $658.62 spent, 137,574 impressions, 2,088 clicks.\"},{\"source_id\":\"delivery_2302\",\"detail\":\"ad_34 ran in Mumbai on 2026-05-06: $658.62 spent, 116,596 impressions, 2,996 clicks.\"}]",
+  "rationale": "The past campaign report (delivery_2304) provides a usable benchmark for Mumbai, where ad_33 currently outperforms ad_34 with a lower cost per outcome of $3.66 versus $4.57. Both ads meet the 10.0% return rate limit. We have allocated the full $150.00 budget to ad_33 in scope_1328, as it is the most efficient option. No further budget is available as the scope is at its $150.00 cap."
+ },
+ "trace": {
+  "case_id": "case_517",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_517",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_517"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1327",
+      "scope_1328",
+      "scope_1329"
+     ],
+     "as_of": "2026-05-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2303",
+      "delivery_2304",
+      "delivery_2301",
+      "delivery_2302"
+     ],
+     "as_of": "2026-05-17"
+    },
+    "n_results": 9
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2303",
+      "delivery_2304",
+      "delivery_2301",
+      "delivery_2302"
+     ],
+     "as_of": "2026-05-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1327",
+      "scope_1328",
+      "scope_1329"
+     ],
+     "as_of": "2026-05-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2303",
+      "delivery_2304",
+      "delivery_2301",
+      "delivery_2302"
+     ],
+     "as_of": "2026-05-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2303",
+      "delivery_2304",
+      "delivery_2301",
+      "delivery_2302"
+     ],
+     "as_of": "2026-05-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine if a past campaign report (delivery_2304) provides a usable benchmark and requests a budget allocation for retained eligible case orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 70.78,
+    "skipped_models": [],
+    "prompt_tokens": 1487,
+    "output_tokens": 133,
+    "thinking_tokens": 1140
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.15,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4448,
+    "output_tokens": 592,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 117.0,
+   "tools_s": 0.0,
+   "write_s": 2.16,
+   "total_s": 119.2
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1262,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5935,
+    "output_tokens": 725,
+    "thinking_tokens": 1140
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 119.2
+ }
+}

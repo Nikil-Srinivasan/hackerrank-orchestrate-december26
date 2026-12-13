@@ -1,0 +1,243 @@
+{
+ "row": {
+  "case_id": "case_501",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_181\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_181\"},\"spend_usd\":516.84,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":3.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_181\"},\"spend_usd\":516.84,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":3.66,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_63\",\"element\":\"opening copy\",\"reference\":\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\"proposed_change\":\"Eligible adults can open the fantasy app to see the Battle Royale format. Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\"reason\":\"The treatment ad (ad_164) outperformed the control (ad_63) by adding a direct, benefit-focused opening line, resulting in a lower cost per outcome ($3.19 vs $6.63).\",\"source_id\":\"ab-test_501\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_501\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"finding\":\"The treatment (ad_164) achieved a cost per outcome of $3.19 with a 3.74% rejection rate, while the control (ad_63) cost $6.63 with a 3.66% rejection rate. Both met the 5.0% secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_501\",\"detail\":\"Objective is cost per eligible attributed first app open with a 5.0% rejection rate limit.\"},{\"source_id\":\"ab-test_501\",\"detail\":\"Comparison of ad_63 and ad_164 in scope_181.\"},{\"source_id\":\"outcome-report_1268\",\"detail\":\"ad_164 primary performance: 162 outcomes at $3.19 cost per outcome.\"},{\"source_id\":\"outcome-report_1266\",\"detail\":\"ad_63 primary performance: 78 outcomes at $6.63 cost per outcome.\"},{\"source_id\":\"secondary-report_697\",\"detail\":\"ab-test_501 arm_01 (ad_63) secondary metric: 12 of 328 (3.66%), confirmed.\"},{\"source_id\":\"secondary-report_698\",\"detail\":\"ab-test_501 arm_02 (ad_164) secondary metric: 12 of 321 (3.74%), confirmed.\"},{\"source_id\":\"scope_181\",\"detail\":\"Eligible designated area A placement, spend cap $140.\"},{\"source_id\":\"ad_164\",\"detail\":\"DraftKings ad copy “Eligible adults can open the fantasy app to see the Battle Royale format.\\nWant to see how …”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"ad_63\",\"detail\":\"DraftKings ad copy “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app a…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_607\",\"detail\":\"ad_64 ran in designated area B on 2026-08-30: $439.32 spent, 28,958 impressions, 2,029 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_606\",\"detail\":\"ad_164 ran in designated area A on 2026-08-30: $516.84 spent, 32,430 impressions, 1,500 clicks.\"},{\"source_id\":\"delivery_605\",\"detail\":\"ad_63 ran in designated area A on 2026-08-30: $516.84 spent, 32,430 impressions, 1,338 clicks.\"}]",
+  "rationale": "The baseline allocates the full $140 budget to ad_164 in scope_181 because it is the most efficient performer at $3.19 per outcome. The creative edit in ad_164—prefacing the copy with a clear value proposition—is responsible for the improved performance over ad_63. This strategy should be repeated by updating the control ad (ad_63) with the same opening line to improve its efficiency."
+ },
+ "trace": {
+  "case_id": "case_501",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_501",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_501"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_181",
+      "scope_182"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_605",
+      "delivery_606",
+      "delivery_607"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_605",
+      "delivery_606",
+      "delivery_607"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_181",
+      "scope_182"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_605",
+      "delivery_606",
+      "delivery_607"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_605",
+      "delivery_606",
+      "delivery_607"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_164"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_164"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_164"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_63"
+    }
+   ],
+   "reasoning": "The user is asking to identify the specific creative edit responsible for performance improvements in ad_164 compared to ad_63 and determine if this strategy can be replicated elsewhere."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.08,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1462,
+    "output_tokens": 200,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.53,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5684,
+    "output_tokens": 712,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 39.25,
+   "tools_s": 0.03,
+   "write_s": 3.55,
+   "total_s": 42.85
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1266,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7146,
+    "output_tokens": 912,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 42.85
+ }
+}

@@ -59,6 +59,7 @@ def main() -> int:
     ap.add_argument("--until", help="only entries before this UTC time")
     ap.add_argument("--phases", default="plan,write,media", help="phases that belong to the agent run (judge excluded)")
     ap.add_argument("--out", default="code/evaluation/usage_report.md")
+    ap.add_argument("--note", help="a short note printed under the header (for example, what the window includes)")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -140,6 +141,7 @@ def main() -> int:
          if run_ids else "Entries carry no run_id (they predate run tagging); the selection is by case_id"
          + (f" and time window ({args.since or 'start'} to {args.until or 'end'})." if args.since or args.until else "."),
          "",
+         *([f"> **Note.** {args.note}", ""] if args.note else []),
          "## Totals", "",
          f"- Real API requests sent: **{sent}**. Answered: {tot['ok']}. Rejected or failed: "
          f"{sent - tot['ok']} (429: {tot['429']}, 5xx/timeout: {tot['5xx/timeout']}, invalid JSON: {tot['invalid_json']}, "

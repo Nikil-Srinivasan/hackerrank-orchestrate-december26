@@ -1,0 +1,265 @@
+{
+ "row": {
+  "case_id": "case_188",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1156\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1156\"},\"spend_usd\":539.52,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1156\"},\"spend_usd\":539.52,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_33\",\"element\":\"image selection\",\"reference\":\"stack-leatherette-fit-and-finish-2566306807184176-03.jpg\",\"proposed_change\":\"Show a real hand holding the dark-red case and keep the visible camera cutout. Remove the cover showing multiple colorways as it is not the accepted render.\",\"reason\":\"The paid unit accepts exactly one image and must align with the placement sign-off.\",\"source_id\":\"ad-limit_665\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_188\",\"detail\":\"Mumbai mobile placement recommendation for Stack Leatherette cases with a $150 budget.\"},{\"source_id\":\"scope_1156\",\"detail\":\"Mumbai instagram_feed scope is eligible with a max spend of $150.0.\"},{\"source_id\":\"ad_33\",\"detail\":\"Ad 33 booked in scope_1156.\"},{\"source_id\":\"ad-limit_665\",\"detail\":\"Ad limit capping ad_33 at $150 due to creative render requirements.\"},{\"source_id\":\"ad-limit_662\",\"detail\":\"ad_34 in Mumbai capped at $118 from 2026-05-14: The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the vis\"},{\"source_id\":\"delivery_2067\",\"detail\":\"ad_153 ran in Delhi NCR on 2025-12-16: $657.20 spent, 111,373 impressions, 5,021 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2065\",\"detail\":\"ad_33 ran in Mumbai on 2025-12-30: $539.52 spent, 86,058 impressions, 2,416 clicks.\"},{\"source_id\":\"outcome-report_4340\",\"detail\":\"ad_33 in Mumbai: 128 retained_eligible_stack_case_order on $539.52 spend.\"},{\"source_id\":\"secondary-report_2119\",\"detail\":\"ad_33 in Mumbai: eligible_case_return_rate 32 of 400 (8.0%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2066\",\"detail\":\"ad_34 ran in Mumbai on 2025-12-30: $539.52 spent, 98,048 impressions, 2,729 clicks.\"},{\"source_id\":\"outcome-report_4342\",\"detail\":\"ad_34 in Mumbai: 128 retained_eligible_stack_case_order on $539.52 spend.\"},{\"source_id\":\"secondary-report_2120\",\"detail\":\"ad_34 in Mumbai: eligible_case_return_rate 32 of 424 (7.55%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Allocate the full $150 budget to ad_33 in Mumbai (scope_1156) following the lowest cost per outcome ranking, where it achieves a cost of $4.21 per outcome and an 8.0% return rate meeting the 10.0% limit. For the new still image, keep the real hand holding the dark-red case and the visible camera cutout, and remove the multi-colorway cover as specified by the placement sign-off. Every bookable option in Mumbai is at its cap, leaving no room for extra budget."
+ },
+ "trace": {
+  "case_id": "case_188",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_188",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_188"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1156",
+      "scope_1157"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2067",
+      "delivery_2065",
+      "delivery_2066"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2067",
+      "delivery_2065",
+      "delivery_2066"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1156",
+      "scope_1157"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2067",
+      "delivery_2065",
+      "delivery_2066"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2067",
+      "delivery_2065",
+      "delivery_2066"
+     ],
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_153"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_34"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1267,
+    "output_tokens": 205,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_33"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_34"
+    }
+   ],
+   "reasoning": "The user is asking for a creative recommendation on what elements to retain from the current render when creating a new still image for the Mumbai mobile placement."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 43.99,
+    "skipped_models": [],
+    "prompt_tokens": 1536,
+    "output_tokens": 186,
+    "thinking_tokens": 866
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.82,
+    "skipped_models": [],
+    "prompt_tokens": 6043,
+    "output_tokens": 490,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 71.89,
+   "tools_s": 4.88,
+   "write_s": 1.83,
+   "total_s": 78.61
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1296,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 8846,
+    "output_tokens": 881,
+    "thinking_tokens": 866
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 78.61
+ }
+}

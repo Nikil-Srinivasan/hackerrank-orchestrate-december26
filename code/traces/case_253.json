@@ -1,0 +1,305 @@
+{
+ "row": {
+  "case_id": "case_253",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"spend_usd\":104.45,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_453\"},\"spend_usd\":104.45,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_253\",\"detail\":\"Commit $145 budget for fulfilled featured multipack orders by 2026-12-19 with a secondary stock-related cancellation rate limit of <= 8.0%\"},{\"source_id\":\"scope_453\",\"detail\":\"Greater London scope eligible with max spend of $145.00\"},{\"source_id\":\"ad_67\",\"detail\":\"Ad 67 primary option in Greater London with cost per outcome of $4.75 and secondary rate 6.25%\"},{\"source_id\":\"ad_68\",\"detail\":\"Ad 68 option in Greater London with cost per outcome of $8.03, capped at $72 by ad limit ad-limit_96\"},{\"source_id\":\"outcome-report_2066\",\"detail\":\"Ad 67 produced 22 confirmed outcomes in Greater London\"},{\"source_id\":\"secondary-report_1072\",\"detail\":\"Ad 67 secondary stock-related cancellation rate is 6.25% (6/96), meeting the <= 8.0% limit\"},{\"source_id\":\"ad-limit_96\",\"detail\":\"ad_68 in Greater London capped at $72 from 2026-12-15: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1003\",\"detail\":\"ad_67 ran in Greater London on 2026-12-05: $104.45 spent, 12,991 impressions, 343 clicks.\"},{\"source_id\":\"delivery_1004\",\"detail\":\"ad_68 ran in Greater London on 2026-12-05: $104.45 spent, 9,429 impressions, 215 clicks.\"},{\"source_id\":\"outcome-report_2064\",\"detail\":\"ad_68 in Greater London: 13 fulfilled_featured_multipack_order on $104.45 spend.\"},{\"source_id\":\"secondary-report_1073\",\"detail\":\"ad_68 in Greater London: stock_related_cancellation_rate 4 of 74 (5.41%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Yes, we can commit the $145 today. Allocate the full $145 to ad_67 in Greater London (scope_453), ranked first due to its lowest cost per outcome of $4.75 and a secondary stock-related cancellation rate of 6.25%, which meets the <= 8.0% limit. Ad_68 is bypassed as it is more expensive at $8.03 per outcome and capped at $72.00. Scope_453 is now at its $145.00 cap with no extra room available."
+ },
+ "trace": {
+  "case_id": "case_253",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_253",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_253"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_453"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1003",
+      "delivery_1004"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1003",
+      "delivery_1004"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_453"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1003",
+      "delivery_1004"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1003",
+      "delivery_1004"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_253",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_253"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_453"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1003",
+      "delivery_1004"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1003",
+      "delivery_1004"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_453"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1003",
+      "delivery_1004"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1003",
+      "delivery_1004"
+     ],
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 11,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $145, with a specific constraint that any unproven option must have at least 11 confirmed outcomes before being funded."
+  },
+  "overrides": {
+   "min_outcomes": 11
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 40.17,
+    "skipped_models": [],
+    "prompt_tokens": 1373,
+    "output_tokens": 134,
+    "thinking_tokens": 700
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.98,
+    "skipped_models": [],
+    "prompt_tokens": 3689,
+    "output_tokens": 449,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 40.17,
+   "tools_s": 0.0,
+   "write_s": 1.99,
+   "total_s": 42.2
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1201,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5062,
+    "output_tokens": 583,
+    "thinking_tokens": 700
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 42.2
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "row": {
+  "case_id": "case_624",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1074\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1074\"},\"spend_usd\":1059.12,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1074\"},\"spend_usd\":1059.12,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_624\",\"detail\":\"Question about where the next spend be backed by the most efficient qualified delivery for retained Soundgear Clips orders and which breakdown matters\"},{\"source_id\":\"scope_1074\",\"detail\":\"California / US / facebook_feed / iOS / en-US scope is eligible with a max spend of $150.0\"},{\"source_id\":\"scope_1075\",\"detail\":\"California / US / facebook_feed / web / en-US scope is not eligible\"},{\"source_id\":\"scope_1076\",\"detail\":\"Florida / US / facebook_feed / Android / en-US scope is not eligible\"},{\"source_id\":\"delivery_1949\",\"detail\":\"Delivery record for ad_117 in scope_1074\"},{\"source_id\":\"delivery_1950\",\"detail\":\"Delivery record for ad_118 in scope_1074\"},{\"source_id\":\"outcome-report_4097\",\"detail\":\"Outcome report for ad_117 in scope_1074 showing cost per outcome of $5.88\"},{\"source_id\":\"outcome-report_4099\",\"detail\":\"Outcome report for ad_118 in scope_1074 showing cost per outcome of $12.61\"},{\"source_id\":\"secondary-report_2018\",\"detail\":\"Secondary return rate report for ad_117 in scope_1074 showing 7.62%\"},{\"source_id\":\"secondary-report_2019\",\"detail\":\"Secondary return rate report for ad_118 in scope_1074 showing 8.24%\"},{\"source_id\":\"ad_117\",\"detail\":\"JBL ad copy “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear C…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_1951\",\"detail\":\"ad_117 ran in California on 2026-02-01: $1,059.12 spent, 59,268 impressions, 1,931 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1952\",\"detail\":\"ad_118 ran in California on 2026-02-01: $1,059.12 spent, 87,881 impressions, 2,489 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1953\",\"detail\":\"ad_117 ran in Florida on 2026-02-01: $2,824.44 spent, 158,069 impressions, 3,281 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1954\",\"detail\":\"ad_118 ran in Florida on 2026-02-01: $2,000.64 spent, 147,525 impressions, 3,791 clicks; this scope is not eligible for booking.\"}]",
+  "rationale": "Book ad_117 in California with the $150.00 budget allocation, limited by the scope cap $150. Ad_117 achieves the most efficient qualified delivery for retained Soundgear Clips orders with a cost per outcome of $5.88 and a 7.62% return rate (meeting the <= 10.0% limit), compared to ad_118 at $12.61 in the same scope. The ad breakdown matters most because both qualifying options operate within the same California scope, making the creative variant (ad_117 versus ad_118) the key differentiator for efficiency. Every other scope is ineligible."
+ },
+ "trace": {
+  "case_id": "case_624",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_624",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_624"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1074",
+      "scope_1075",
+      "scope_1076"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1949",
+      "delivery_1950",
+      "delivery_1951",
+      "delivery_1952",
+      "delivery_1953",
+      "delivery_1954"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1949",
+      "delivery_1950",
+      "delivery_1951",
+      "delivery_1952",
+      "delivery_1953",
+      "delivery_1954"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1074",
+      "scope_1075",
+      "scope_1076"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1949",
+      "delivery_1950",
+      "delivery_1951",
+      "delivery_1952",
+      "delivery_1953",
+      "delivery_1954"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1949",
+      "delivery_1950",
+      "delivery_1951",
+      "delivery_1952",
+      "delivery_1953",
+      "delivery_1954"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify the most efficient placement for the next spend based on the cost per retained Soundgear Clips order and understand which breakdown (ad, scope, etc.) determines this efficiency."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 30.35,
+    "skipped_models": [],
+    "prompt_tokens": 1721,
+    "output_tokens": 141,
+    "thinking_tokens": 784
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.9,
+    "skipped_models": [],
+    "prompt_tokens": 4823,
+    "output_tokens": 574,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 41.7,
+   "tools_s": 0.0,
+   "write_s": 1.92,
+   "total_s": 43.65
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1423,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6544,
+    "output_tokens": 715,
+    "thinking_tokens": 784
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 43.65
+ }
+}

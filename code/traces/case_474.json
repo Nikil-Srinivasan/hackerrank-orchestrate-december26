@@ -1,0 +1,250 @@
+{
+ "row": {
+  "case_id": "case_474",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"value\":3725.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6749.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":7.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_182\",\"element\":\"opening line\",\"reference\":\"Check availability for the Coastal Collection open earbuds first.\",\"proposed_change\":\"Test a variation that emphasizes the 'Coastal Collection' exclusivity earlier in the copy to see if it improves net value per dollar while maintaining the return rate below 8.0%.\",\"reason\":\"Ad_182 is currently the top performer in New York with a net value per dollar of $10.51, and we want to optimize this winning creative further.\",\"source_id\":\"ab-test_474\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_474\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"media\",\"offer\",\"CTA\",\"spend\"],\"finding\":\"Arm 02 (ad_182) outperformed Arm 01 (ad_123) with a net value per dollar of $10.51 versus $5.80. Both arms met the secondary return rate limit of 8.0% (7.53% and 6.61% respectively).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_182\",\"new copy variation\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"New York audience\",\"media\",\"CTA\",\"spend\"],\"decision_rule\":\"Switch to the new copy if it increases net value per dollar and the Coastal Collection return rate remains at or below 8.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_474\",\"detail\":\"Review A/B report for net contribution and evaluate creative edit for New York.\"},{\"source_id\":\"scope_231\",\"detail\":\"New York scope is eligible with a $155.00 cap.\"},{\"source_id\":\"ab-test_474\",\"detail\":\"A/B test comparing ad_123 and ad_182 in New York.\"},{\"source_id\":\"outcome-report_1420\",\"detail\":\"Ad_182 net value performance.\"},{\"source_id\":\"secondary-report_778\",\"detail\":\"Ad_182 return rate of 7.53%.\"},{\"source_id\":\"outcome-report_1418\",\"detail\":\"ab-test_474 arm_01 (ad_123) outcomes: 104 outcomes on $642.32 spend.\"},{\"source_id\":\"secondary-report_777\",\"detail\":\"ab-test_474 arm_01 (ad_123) secondary metric: 40 of 605 (6.61%), confirmed.\"},{\"source_id\":\"ad_182\",\"detail\":\"Bose ad copy “Check availability for the Coastal Collection open earbuds first.\\nLooking for the open-ear…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_683\",\"detail\":\"ad_124 ran in Massachusetts on 2026-06-03: $546 spent, 39,288 impressions, 2,720 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_681\",\"detail\":\"ad_123 ran in New York on 2026-06-03: $642.32 spent, 42,176 impressions, 1,808 clicks.\"},{\"source_id\":\"delivery_682\",\"detail\":\"ad_182 ran in New York on 2026-06-03: $642.32 spent, 42,176 impressions, 2,035 clicks.\"}]",
+  "rationale": "Ad_182 is the top-performing creative in New York, delivering a net value per dollar of $10.51, and is currently booked for the full $155.00 scope cap. Because the scope is at its cap and no other options are bookable, we cannot increase spend, but we can refine the creative. The team can proceed with the proposed creative edit for ad_182 as it has successfully met the 8.0% return rate limit."
+ },
+ "trace": {
+  "case_id": "case_474",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_474",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_474"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_231",
+      "scope_232"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_681",
+      "delivery_682",
+      "delivery_683"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_681",
+      "delivery_682",
+      "delivery_683"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_231",
+      "scope_232"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_681",
+      "delivery_682",
+      "delivery_683"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_681",
+      "delivery_682",
+      "delivery_683"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_182"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_182"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_182"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-06-23",
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_123"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_182"
+    }
+   ],
+   "reasoning": "The user is evaluating the performance of existing Coastal Collection ads to determine if a creative edit can be implemented in New York before the next flight deadline."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.83,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1481,
+    "output_tokens": 205,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.98,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5046,
+    "output_tokens": 849,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 6.42,
+   "tools_s": 0.01,
+   "write_s": 2.99,
+   "total_s": 9.45
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1288,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6527,
+    "output_tokens": 1054,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 9.45
+ }
+}

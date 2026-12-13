@@ -1,0 +1,284 @@
+{
+ "row": {
+  "case_id": "case_251",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_235\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_235\"},\"spend_usd\":596.4,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_235\"},\"spend_usd\":596.4,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_183\",\"element\":\"opening copy line\",\"reference\":\"Look for the Affogato Creme Bar in your retailer’s current stock.\",\"proposed_change\":\"Change the opening line to match the proposed creative edit tested in Northeast: “Look for the Affogato Creme Bar in your retailer’s current stock.”\",\"reason\":\"The A/B test in Northeast confirmed that adding this opening line to the existing ad copy improved the cost per outcome from $6.09 (control ad_127) down to $3.70 (treatment ad_183) while keeping the featured bar substitution rate well within the 10.0% limit at 8.77%.\",\"source_id\":\"ab-test_251\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_251\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (“Look for the Affogato Creme Bar in your retailer’s current stock.”)\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm B (ad_183) achieved a lower cost per outcome of $3.70 compared to $6.09 for Arm A (ad_127). Both arms met the secondary limit of a featured bar substitution rate <= 10.0%, with Arm A at 8.79% and Arm B at 8.77%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_251\",\"detail\":\"Review A/B report for retained orders containing a featured Creme Bar in Northeast before the next flight.\"},{\"source_id\":\"ab-test_251\",\"detail\":\"Completed A/B comparison between ad_127 (control) and ad_183 (treatment) in scope_235.\"},{\"source_id\":\"scope_235\",\"detail\":\"Northeast scope eligible for spend with a $160.0 max spend cap.\"},{\"source_id\":\"outcome-report_1430\",\"detail\":\"Control outcome report showing cost per outcome of $6.09 for ad_127.\"},{\"source_id\":\"outcome-report_1432\",\"detail\":\"Treatment outcome report showing cost per outcome of $3.70 for ad_183.\"},{\"source_id\":\"secondary-report_784\",\"detail\":\"Control secondary report showing featured bar substitution rate of 8.79%.\"},{\"source_id\":\"secondary-report_785\",\"detail\":\"Treatment secondary report showing featured bar substitution rate of 8.77%.\"},{\"source_id\":\"ad_183\",\"detail\":\"Hershey’s ad copy “Look for the Affogato Creme Bar in your retailer’s current stock.\\nPick up an Affogato HERS…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_689\",\"detail\":\"ad_128 ran in Midwest on 2026-04-22: $506.94 spent, 31,163 impressions, 1,820 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_687\",\"detail\":\"ad_127 ran in Northeast on 2026-04-22: $596.40 spent, 35,724 impressions, 1,533 clicks.\"},{\"source_id\":\"delivery_688\",\"detail\":\"ad_183 ran in Northeast on 2026-04-22: $596.40 spent, 35,724 impressions, 1,746 clicks.\"}]",
+  "rationale": "The team can and should apply the proposed creative edit in Northeast. The baseline booking order allocates the $160.00 budget entirely to ad_183 in scope_235 (Northeast) because it achieved the lowest cost per outcome of $3.70 while maintaining a valid substitution rate of 8.77%. Scope_235 is at its $160.00 scope cap with no remaining unallocated budget room. The completed A/B test confirms the creative edit successfully improved performance without violating the 10.0% substitution limit."
+ },
+ "trace": {
+  "case_id": "case_251",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_251",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_251"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_235",
+      "scope_236"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_687",
+      "delivery_688",
+      "delivery_689"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_687",
+      "delivery_688",
+      "delivery_689"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_235",
+      "scope_236"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_687",
+      "delivery_688",
+      "delivery_689"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_687",
+      "delivery_688",
+      "delivery_689"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_183"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_183"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_183"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1542,
+    "output_tokens": 783,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_183"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_127"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_183"
+    }
+   ],
+   "reasoning": "The user wants to review A/B test results to decide if a proposed creative edit should be applied to the ads running in the Northeast region."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 53.93,
+    "skipped_models": [],
+    "prompt_tokens": 1490,
+    "output_tokens": 195,
+    "thinking_tokens": 829
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.47,
+    "skipped_models": [],
+    "prompt_tokens": 5945,
+    "output_tokens": 705,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.49,
+    "skipped_models": [],
+    "prompt_tokens": 6015,
+    "output_tokens": 851,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 53.93,
+   "tools_s": 2.21,
+   "write_s": 2.48,
+   "total_s": 61.16
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1277,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.5
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 14992,
+    "output_tokens": 2534,
+    "thinking_tokens": 829
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 61.16
+ }
+}

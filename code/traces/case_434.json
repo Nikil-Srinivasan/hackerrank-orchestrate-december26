@@ -1,0 +1,214 @@
+{
+ "row": {
+  "case_id": "case_434",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_918\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_916\"},\"spend_usd\":1107.47,\"qualifying_outcomes\":117,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_918\"},\"spend_usd\":1107.47,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_434\",\"detail\":\"Objective is cost per eligible attributed first app open with a 5% secondary limit on install eligibility rejection rate.\"},{\"source_id\":\"scope_918\",\"detail\":\"Ad_64 in scope_918 (designated area B / web) is the most efficient fundable option at $5.68 per outcome.\"},{\"source_id\":\"scope_916\",\"detail\":\"Ad_63 in scope_916 (designated area A / web) is the only other fundable option at $9.47 per outcome.\"},{\"source_id\":\"ad_64\",\"detail\":\"DraftKings ad copy “New to the DraftKings fantasy app? Eligible adults can download it and see what the first …”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1716\",\"detail\":\"ad_63 ran in designated area A on 2026-09-06: $1,107.47 spent, 90,030 impressions, 3,812 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1718\",\"detail\":\"ad_64 ran in designated area B on 2026-09-06: $1,107.47 spent, 83,995 impressions, 2,965 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1717\",\"detail\":\"ad_63 ran in designated area A on 2026-09-06: $1,107.47 spent, 80,556 impressions, 1,804 clicks.\"},{\"source_id\":\"outcome-report_3609\",\"detail\":\"ad_63 in designated area A: 117 eligible_attributed_first_app_open on $1,107.47 spend.\"},{\"source_id\":\"secondary-report_1786\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 13 of 546 (2.38%) over 3 days, meets the <= 5% limit.\"},{\"source_id\":\"delivery_1719\",\"detail\":\"ad_64 ran in designated area B on 2026-09-06: $1,107.47 spent, 65,972 impressions, 1,770 clicks.\"},{\"source_id\":\"outcome-report_3613\",\"detail\":\"ad_64 in designated area B: 195 eligible_attributed_first_app_open on $1,107.47 spend.\"},{\"source_id\":\"secondary-report_1788\",\"detail\":\"ad_64 in designated area B: install_eligibility_rejection_rate 13 of 494 (2.63%) over 3 days, meets the <= 5% limit.\"}]",
+  "rationale": "The next spend is most efficiently backed by ad_64 in scope_918 (designated area B / web), which delivers at $5.68 per eligible attributed first app open. The primary breakdown dimension driving this efficiency is the platform/OS, specifically the 'web' environment, which is the only eligible and fundable segment for both designated areas. The baseline allocation fully utilizes the $140 budget in scope_918, leaving no remaining room for additional spend."
+ },
+ "trace": {
+  "case_id": "case_434",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_434",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_434"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_915",
+      "scope_916",
+      "scope_917",
+      "scope_918"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1716",
+      "delivery_1717",
+      "delivery_1718",
+      "delivery_1719"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1716",
+      "delivery_1717",
+      "delivery_1718",
+      "delivery_1719"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_915",
+      "scope_916",
+      "scope_917",
+      "scope_918"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1716",
+      "delivery_1717",
+      "delivery_1718",
+      "delivery_1719"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1716",
+      "delivery_1717",
+      "delivery_1718",
+      "delivery_1719"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation for the next spend based on the cost per eligible attributed first app open and wants to identify which breakdown dimension is the primary driver of that efficiency."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 48.58,
+    "skipped_models": [],
+    "prompt_tokens": 1509,
+    "output_tokens": 131,
+    "thinking_tokens": 742
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.71,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4309,
+    "output_tokens": 311,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 48.59,
+   "tools_s": 0.0,
+   "write_s": 1.72,
+   "total_s": 50.34
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1275,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5818,
+    "output_tokens": 442,
+    "thinking_tokens": 742
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 50.34
+ }
+}

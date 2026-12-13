@@ -16,7 +16,7 @@
    {
     "tool": "get_request",
     "args": {
-     "case_id": "case_41",
+     "case_id": "case_37",
      "requests_file": "marketing_requests.csv"
     },
     "n_results": 1
@@ -24,63 +24,7 @@
    {
     "tool": "get_brief",
     "args": {
-     "campaign_id": "campaign_04"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_scopes",
-    "args": {
-     "case_id": "case_41"
-    },
-    "n_results": 2
-   },
-   {
-    "tool": "get_deliveries",
-    "args": {
-     "scope_ids": [
-      "scope_140",
-      "scope_141"
-     ],
-     "as_of": "2026-12-12"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_outcomes",
-    "args": {
-     "delivery_ids": [
-      "delivery_543",
-      "delivery_544",
-      "delivery_545"
-     ],
-     "as_of": "2026-12-12"
-    },
-    "n_results": 6
-   },
-   {
-    "tool": "get_brief",
-    "args": {
      "campaign_id": "campaign_21"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_secondary",
-    "args": {
-     "delivery_ids": [
-      "delivery_543",
-      "delivery_544",
-      "delivery_545"
-     ],
-     "as_of": "2026-12-12"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_brief",
-    "args": {
-     "campaign_id": "campaign_15"
     },
     "n_results": 1
    },
@@ -92,24 +36,6 @@
     "n_results": 2
    },
    {
-    "tool": "get_ad_limits",
-    "args": {
-     "scope_ids": [
-      "scope_140",
-      "scope_141"
-     ],
-     "as_of": "2026-12-12"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_brief",
-    "args": {
-     "campaign_id": "campaign_02"
-    },
-    "n_results": 1
-   },
-   {
     "tool": "get_deliveries",
     "args": {
      "scope_ids": [
@@ -119,13 +45,6 @@
      "as_of": "2026-10-15"
     },
     "n_results": 3
-   },
-   {
-    "tool": "get_scopes",
-    "args": {
-     "case_id": "case_38"
-    },
-    "n_results": 2
    },
    {
     "tool": "get_outcomes",
@@ -140,25 +59,6 @@
     "n_results": 7
    },
    {
-    "tool": "get_scopes",
-    "args": {
-     "case_id": "case_36"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ab_tests",
-    "args": {
-     "delivery_ids": [
-      "delivery_543",
-      "delivery_544",
-      "delivery_545"
-     ],
-     "as_of": "2026-12-12"
-    },
-    "n_results": 1
-   },
-   {
     "tool": "get_secondary",
     "args": {
      "delivery_ids": [
@@ -169,27 +69,6 @@
      "as_of": "2026-10-15"
     },
     "n_results": 3
-   },
-   {
-    "tool": "get_deliveries",
-    "args": {
-     "scope_ids": [
-      "scope_329",
-      "scope_330"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_deliveries",
-    "args": {
-     "scope_ids": [
-      "scope_1379"
-     ],
-     "as_of": "2026-12-16"
-    },
-    "n_results": 2
    },
    {
     "tool": "get_ad_limits",
@@ -203,42 +82,6 @@
     "n_results": 2
    },
    {
-    "tool": "get_video_segments",
-    "args": {
-     "delivery_ids": [
-      "delivery_543",
-      "delivery_544",
-      "delivery_545"
-     ],
-     "as_of": "2026-12-12"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_outcomes",
-    "args": {
-     "delivery_ids": [
-      "delivery_816",
-      "delivery_814",
-      "delivery_815"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 6
-   },
-   {
-    "tool": "get_secondary",
-    "args": {
-     "delivery_ids": [
-      "delivery_816",
-      "delivery_814",
-      "delivery_815"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 3
-   },
-   {
     "tool": "get_ab_tests",
     "args": {
      "delivery_ids": [
@@ -251,28 +94,6 @@
     "n_results": 0
    },
    {
-    "tool": "get_outcomes",
-    "args": {
-     "delivery_ids": [
-      "delivery_2372",
-      "delivery_2373"
-     ],
-     "as_of": "2026-12-16"
-    },
-    "n_results": 4
-   },
-   {
-    "tool": "get_ad_limits",
-    "args": {
-     "scope_ids": [
-      "scope_329",
-      "scope_330"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 0
-   },
-   {
     "tool": "get_video_segments",
     "args": {
      "delivery_ids": [
@@ -283,45 +104,12 @@
      "as_of": "2026-10-15"
     },
     "n_results": 0
-   },
-   {
-    "tool": "get_secondary",
-    "args": {
-     "delivery_ids": [
-      "delivery_2372",
-      "delivery_2373"
-     ],
-     "as_of": "2026-12-16"
-    },
-    "n_results": 2
    },
    {
     "tool": "get_peer_benchmarks",
     "args": {
      "campaign_id": "campaign_21",
      "as_of": "2026-10-15"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ab_tests",
-    "args": {
-     "delivery_ids": [
-      "delivery_816",
-      "delivery_814",
-      "delivery_815"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ad_limits",
-    "args": {
-     "scope_ids": [
-      "scope_1379"
-     ],
-     "as_of": "2026-12-16"
     },
     "n_results": 0
    },
@@ -333,18 +121,6 @@
     "n_results": 1
    },
    {
-    "tool": "get_video_segments",
-    "args": {
-     "delivery_ids": [
-      "delivery_816",
-      "delivery_814",
-      "delivery_815"
-     ],
-     "as_of": "2026-12-20"
-    },
-    "n_results": 0
-   },
-   {
     "tool": "get_ad",
     "args": {
      "ad_id": "ad_98"
@@ -352,150 +128,20 @@
     "n_results": 1
    },
    {
-    "tool": "get_request",
+    "tool": "inspect_creative",
     "args": {
-     "case_id": "case_47",
-     "requests_file": "marketing_requests.csv"
+     "ad_id": "ad_97"
     },
-    "n_results": 1
-   },
-   {
-    "tool": "get_brief",
-    "args": {
-     "campaign_id": "campaign_13"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_scopes",
-    "args": {
-     "case_id": "case_47"
-    },
-    "n_results": 2
-   },
-   {
-    "tool": "get_deliveries",
-    "args": {
-     "scope_ids": [
-      "scope_177",
-      "scope_178"
-     ],
-     "as_of": "2026-04-10"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_outcomes",
-    "args": {
-     "delivery_ids": [
-      "delivery_599",
-      "delivery_600",
-      "delivery_601"
-     ],
-     "as_of": "2026-04-10"
-    },
-    "n_results": 6
-   },
-   {
-    "tool": "get_secondary",
-    "args": {
-     "delivery_ids": [
-      "delivery_599",
-      "delivery_600",
-      "delivery_601"
-     ],
-     "as_of": "2026-04-10"
-    },
-    "n_results": 3
-   },
-   {
-    "tool": "get_ad_limits",
-    "args": {
-     "scope_ids": [
-      "scope_177",
-      "scope_178"
-     ],
-     "as_of": "2026-04-10"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ab_tests",
-    "args": {
-     "delivery_ids": [
-      "delivery_599",
-      "delivery_600",
-      "delivery_601"
-     ],
-     "as_of": "2026-04-10"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_video_segments",
-    "args": {
-     "delivery_ids": [
-      "delivery_599",
-      "delivery_600",
-      "delivery_601"
-     ],
-     "as_of": "2026-04-10"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_peer_benchmarks",
-    "args": {
-     "campaign_id": "campaign_13",
-     "as_of": "2026-04-10"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_58"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_61"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_162"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_98"
-    },
-    "model": "gemini-3.6-flash",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 1302,
-    "output_tokens": 211,
-    "thinking_tokens": 461
+    "n_results": 1,
+    "cached": true
    },
    {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_98"
     },
-    "n_results": 1
+    "n_results": 1,
+    "cached": true
    }
   ],
   "plan": {
@@ -526,14 +172,9 @@
    {
     "phase": "plan",
     "model": "gemini-3.1-flash-lite",
-    "cached": false,
-    "latency_s": 1.44,
-    "skipped_models": [
-     {
-      "model": "gemma-4-31b-it",
-      "reason": "overloaded (503) 2x in a row"
-     }
-    ],
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
     "prompt_tokens": 1512,
     "output_tokens": 186,
     "thinking_tokens": 0
@@ -541,8 +182,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 1.48,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 4493,
     "output_tokens": 427,
@@ -553,34 +194,38 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.05,
-   "plan_s": 30.37,
-   "tools_s": 57.99,
-   "write_s": 1.5,
-   "total_s": 89.92
+   "facts_s": 0.08,
+   "plan_s": 0.08,
+   "tools_s": 0.0,
+   "write_s": 0.02,
+   "total_s": 0.18
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1268,
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 3,
-    "prompt_tokens": 7307,
-    "output_tokens": 824,
-    "thinking_tokens": 461
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 2,
+    "prompt_tokens": 6005,
+    "output_tokens": 613,
     "thinking_tokens": 0
    }
   },
   "models_used": [
    "gemini-3.1-flash-lite",
-   "gemini-3.5-flash-lite",
-   "gemini-3.6-flash"
+   "gemini-3.5-flash-lite"
   ],
-  "wall_s": 89.92
+  "wall_s": 0.18,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

@@ -1,0 +1,205 @@
+{
+ "row": {
+  "case_id": "case_622",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1070\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1070\"},\"spend_usd\":1642.35,\"qualifying_outcomes\":315,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1071\"},\"spend_usd\":1642.35,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_622\",\"detail\":\"Budget of $130.0 for fulfilled first app orders.\"},{\"source_id\":\"ad-limit_476\",\"detail\":\"Capped ad_97 in scope_1070 at $130.0.\"},{\"source_id\":\"ad-limit_478\",\"detail\":\"Capped ad_98 in scope_1071 at $65.0.\"},{\"source_id\":\"scope_1071\",\"detail\":\"Scope cap of $115.0 for Texas.\"},{\"source_id\":\"scope_1070\",\"detail\":\"Eligible Colorado placement, spend cap $130.\"},{\"source_id\":\"ad_97\",\"detail\":\"PUMA ad copy “Looking for early-access drops? Check what’s available in the PUMA app before placing your…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1945\",\"detail\":\"ad_97 ran in Colorado on 2026-07-08: $1,642.35 spent, 109,174 impressions, 3,060 clicks.\"},{\"source_id\":\"outcome-report_4089\",\"detail\":\"ad_97 in Colorado: 315 fulfilled_first_app_order_from_new_install on $1,642.35 spend.\"},{\"source_id\":\"secondary-report_2014\",\"detail\":\"ad_97 in Colorado: seven_day_uninstall_rate 45 of 735 (6.12%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1946\",\"detail\":\"ad_98 ran in Texas on 2026-07-08: $1,642.35 spent, 114,271 impressions, 3,821 clicks.\"},{\"source_id\":\"outcome-report_4091\",\"detail\":\"ad_98 in Texas: 225 fulfilled_first_app_order_from_new_install on $1,642.35 spend.\"},{\"source_id\":\"secondary-report_2015\",\"detail\":\"ad_98 in Texas: seven_day_uninstall_rate 60 of 930 (6.45%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book ad_97 in Colorado for $130, as it has the lowest cost per outcome ($5.21) and meets the uninstall limit (6.12%). An additional $65 could be used for ad_98 in Texas, which is fundable and meets the uninstall limit (6.45%) but is capped by ad limit ad-limit_478."
+ },
+ "trace": {
+  "case_id": "case_622",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_622",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_622"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1070",
+      "scope_1071"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1945",
+      "delivery_1946"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1945",
+      "delivery_1946"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1070",
+      "scope_1071"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1945",
+      "delivery_1946"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1945",
+      "delivery_1946"
+     ],
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_21",
+     "as_of": "2026-10-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_97"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_98"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to the campaign for fulfilled first app orders before the next operating cutoff."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 46.12,
+    "skipped_models": [],
+    "prompt_tokens": 1488,
+    "output_tokens": 121,
+    "thinking_tokens": 682
+   },
+   {
+    "phase": "write",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 71.66,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.1-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4163,
+    "output_tokens": 304,
+    "thinking_tokens": 1315
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 49.75,
+   "tools_s": 0.0,
+   "write_s": 108.73,
+   "total_s": 158.5
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1236,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5651,
+    "output_tokens": 425,
+    "thinking_tokens": 1997
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 158.5
+ }
+}

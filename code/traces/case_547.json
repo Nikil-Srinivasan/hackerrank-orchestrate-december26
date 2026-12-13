@@ -1,0 +1,225 @@
+{
+ "row": {
+  "case_id": "case_547",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1011\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1010\"},\"spend_usd\":673.28,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6718.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1010\"},\"spend_usd\":673.28,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":4030.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1011\"},\"spend_usd\":673.28,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"value\":3694.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1011\"},\"spend_usd\":673.28,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"value\":8062.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_547\",\"detail\":\"Objective is to maximize net value from retained Coastal Collection orders with a return rate limit of 8.0%.\"},{\"source_id\":\"scope_1011\",\"detail\":\"New York / web / facebook_feed scope is eligible with a $155 budget cap.\"},{\"source_id\":\"outcome-report_3899\",\"detail\":\"Ad_124 in scope_1011 achieved the highest net value per dollar at $11.98.\"},{\"source_id\":\"secondary-report_1924\",\"detail\":\"Ad_124 in scope_1011 has a return rate of 5.0%, meeting the 8.0% limit.\"},{\"source_id\":\"scope_1010\",\"detail\":\"Eligible placement in New York. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_124\",\"detail\":\"Bose ad copy “QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coa…”, CTA “Check availability”, with linked creative.\"},{\"source_id\":\"delivery_1856\",\"detail\":\"ad_123 ran in Massachusetts on 2026-06-02: $1,795.52 spent, 119,928 impressions, 3,425 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1857\",\"detail\":\"ad_124 ran in Massachusetts on 2026-06-02: $1,271.76 spent, 90,629 impressions, 1,813 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1852\",\"detail\":\"ad_123 ran in New York on 2026-06-02: $673.28 spent, 58,981 impressions, 3,252 clicks.\"},{\"source_id\":\"outcome-report_3893\",\"detail\":\"ad_123 in New York: 176 retained_eligible_coastal_collection_order on $673.28 spend.\"},{\"source_id\":\"secondary-report_1921\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 51 of 884 (5.77%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1853\",\"detail\":\"ad_124 ran in New York on 2026-06-02: $673.28 spent, 53,500 impressions, 2,510 clicks.\"},{\"source_id\":\"outcome-report_3895\",\"detail\":\"ad_124 in New York: 112 retained_eligible_coastal_collection_order on $673.28 spend.\"},{\"source_id\":\"secondary-report_1922\",\"detail\":\"ad_124 in New York: coastal_collection_return_rate 24 of 544 (4.41%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1854\",\"detail\":\"ad_123 ran in New York on 2026-06-02: $673.28 spent, 56,946 impressions, 2,866 clicks.\"},{\"source_id\":\"outcome-report_3897\",\"detail\":\"ad_123 in New York: 104 retained_eligible_coastal_collection_order on $673.28 spend.\"},{\"source_id\":\"secondary-report_1923\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 40 of 695 (5.76%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1855\",\"detail\":\"ad_124 ran in New York on 2026-06-02: $673.28 spent, 50,209 impressions, 1,402 clicks.\"}]",
+  "rationale": "The baseline allocation correctly prioritizes ad_124 in the New York web scope (scope_1011) with the full $155 budget, as it delivers the highest net value per dollar ($11.98) while maintaining a return rate of 5.0%, well within the 8.0% limit. This breakdown matters because the web platform in New York significantly outperforms the iOS platform for this specific campaign. No further budget can be allocated as all bookable options are currently at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_547",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_547",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_547"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1010",
+      "scope_1011",
+      "scope_1012"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1852",
+      "delivery_1853",
+      "delivery_1854",
+      "delivery_1855",
+      "delivery_1856",
+      "delivery_1857"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1852",
+      "delivery_1853",
+      "delivery_1854",
+      "delivery_1855",
+      "delivery_1856",
+      "delivery_1857"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1010",
+      "scope_1011",
+      "scope_1012"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1852",
+      "delivery_1853",
+      "delivery_1854",
+      "delivery_1855",
+      "delivery_1856",
+      "delivery_1857"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1852",
+      "delivery_1853",
+      "delivery_1854",
+      "delivery_1855",
+      "delivery_1856",
+      "delivery_1857"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the optimal allocation of the remaining budget to maximize net contribution from retained Coastal Collection orders, while requiring an explanation of which breakdown (e.g., region, ad, or platform) drives the most efficient delivery."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.39,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1618,
+    "output_tokens": 147,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.37,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4908,
+    "output_tokens": 366,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 38.38,
+   "tools_s": 0.0,
+   "write_s": 2.38,
+   "total_s": 40.78
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1325,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6526,
+    "output_tokens": 513,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 40.78
+ }
+}

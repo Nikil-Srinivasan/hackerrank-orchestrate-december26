@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_211",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_770\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_769\"},\"spend_usd\":1570.38,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"net_value\",\"value\":6437.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":3.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_769\"},\"spend_usd\":1570.38,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"net_value\",\"value\":3525.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_770\"},\"spend_usd\":1570.38,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"net_value\",\"value\":3161.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_770\"},\"spend_usd\":1570.38,\"qualifying_outcomes\":364,\"primary\":{\"name\":\"net_value\",\"value\":7893.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_211\",\"detail\":\"Question about where the next spend would be backed by the most efficient qualified delivery for net contribution from retained eligible playsets, count paid fulfilled orders for eligible playsets that customers keep through the return window, budget $125.0, objective net_value, success_event retained_eligible_playset_order, secondary late_gift_delivery_rate <= 8.0%, as_of 2026-12-19.\"},{\"source_id\":\"scope_770\",\"detail\":\"Northeast US facebook_feed web en-US scope is eligible with max spend $125.0.\"},{\"source_id\":\"delivery_1493\",\"detail\":\"Delivery for ad_51 in scope_770.\"},{\"source_id\":\"outcome-report_3141\",\"detail\":\"Outcome report for ad_51 in scope_770 showing net_value of $7893.62 and net_value_per_dollar of 5.0266.\"},{\"source_id\":\"secondary-report_1562\",\"detail\":\"Secondary report for ad_51 in scope_770 showing late gift delivery rate of 4.55% (42/924), meeting the <= 8.0% limit.\"},{\"source_id\":\"scope_769\",\"detail\":\"Eligible placement in Northeast. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_51\",\"detail\":\"Barnes & Noble ad copy “Set the scene for a new story with the Calico Critters Country Home playset. See what come…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1494\",\"detail\":\"ad_50 ran in Midwest on 2026-12-04: $4,187.54 spent, 263,927 impressions, 3,993 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1495\",\"detail\":\"ad_51 ran in Midwest on 2026-12-04: $2,966.18 spent, 194,106 impressions, 2,999 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1490\",\"detail\":\"ad_50 ran in Northeast on 2026-12-04: $1,570.38 spent, 113,535 impressions, 2,228 clicks.\"},{\"source_id\":\"outcome-report_3135\",\"detail\":\"ad_50 in Northeast: 308 retained_eligible_playset_order on $1,570.38 spend.\"},{\"source_id\":\"secondary-report_1559\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 26 of 728 (3.57%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1491\",\"detail\":\"ad_51 ran in Northeast on 2026-12-04: $1,570.38 spent, 80,773 impressions, 2,350 clicks.\"},{\"source_id\":\"outcome-report_3137\",\"detail\":\"ad_51 in Northeast: 196 retained_eligible_playset_order on $1,570.38 spend.\"},{\"source_id\":\"secondary-report_1560\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 42 of 714 (5.88%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1492\",\"detail\":\"ad_50 ran in Northeast on 2026-12-04: $1,570.38 spent, 157,183 impressions, 6,126 clicks.\"},{\"source_id\":\"outcome-report_3139\",\"detail\":\"ad_50 in Northeast: 182 retained_eligible_playset_order on $1,570.38 spend.\"},{\"source_id\":\"secondary-report_1561\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 120 of 1992 (6.02%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Allocate the full $125.00 budget to ad_51 in scope_770 (Northeast / US / facebook_feed / web / en-US), which is booked first in the booking order because it achieves the highest net value per dollar ($5.03) while respecting the 8.0% late gift delivery rate limit at 4.55%. The breakdown that matters compares performance across the Northeast web and iOS placements, where web delivery via ad_51 demonstrates superior efficiency with 364 outcomes and $7,893.62 in net value. Every other bookable option is currently at its cap, leaving no room for additional spend."
+ },
+ "trace": {
+  "case_id": "case_211",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_211",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_211"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_769",
+      "scope_770",
+      "scope_771"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1490",
+      "delivery_1491",
+      "delivery_1492",
+      "delivery_1493",
+      "delivery_1494",
+      "delivery_1495"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1490",
+      "delivery_1491",
+      "delivery_1492",
+      "delivery_1493",
+      "delivery_1494",
+      "delivery_1495"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_769",
+      "scope_770",
+      "scope_771"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1490",
+      "delivery_1491",
+      "delivery_1492",
+      "delivery_1493",
+      "delivery_1494",
+      "delivery_1495"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1490",
+      "delivery_1491",
+      "delivery_1492",
+      "delivery_1493",
+      "delivery_1494",
+      "delivery_1495"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend to maximize net contribution from retained eligible playsets and wants to know which breakdown is the primary driver."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 43.36,
+    "skipped_models": [],
+    "prompt_tokens": 1639,
+    "output_tokens": 126,
+    "thinking_tokens": 780
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.79,
+    "skipped_models": [],
+    "prompt_tokens": 4876,
+    "output_tokens": 542,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 95.25,
+   "tools_s": 0.0,
+   "write_s": 1.8,
+   "total_s": 97.07
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1340,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6515,
+    "output_tokens": 668,
+    "thinking_tokens": 780
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 97.07
+ }
+}

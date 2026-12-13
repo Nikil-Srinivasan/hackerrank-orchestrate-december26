@@ -1,0 +1,344 @@
+{
+ "row": {
+  "case_id": "case_443",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_923\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_923\"},\"spend_usd\":986.15,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_924\"},\"spend_usd\":986.15,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_443\",\"detail\":\"Budget of $140.00 for eligible attributed first app opens.\"},{\"source_id\":\"scope_923\",\"detail\":\"Scope 923 (designated area A) is at its $140.00 cap.\"},{\"source_id\":\"scope_924\",\"detail\":\"Scope 924 (designated area B) has $70.00 in remaining room.\"},{\"source_id\":\"ad-limit_349\",\"detail\":\"Ad 64 in scope 924 is capped at $70.00.\"},{\"source_id\":\"ad-limit_347\",\"detail\":\"ad_63 in designated area A capped at $140.\"},{\"source_id\":\"ad_63\",\"detail\":\"DraftKings ad copy “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app a…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_1725\",\"detail\":\"ad_63 ran in designated area A on 2026-08-30: $986.15 spent, 68,726 impressions, 2,381 clicks.\"},{\"source_id\":\"outcome-report_3626\",\"detail\":\"ad_63 in designated area A: 231 eligible_attributed_first_app_open on $986.15 spend.\"},{\"source_id\":\"secondary-report_1794\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 18 of 708 (2.54%) over 3 days, meets the <= 5% limit.\"},{\"source_id\":\"delivery_1726\",\"detail\":\"ad_64 ran in designated area B on 2026-08-30: $986.15 spent, 84,759 impressions, 3,059 clicks.\"},{\"source_id\":\"outcome-report_3628\",\"detail\":\"ad_64 in designated area B: 165 eligible_attributed_first_app_open on $986.15 spend.\"},{\"source_id\":\"secondary-report_1795\",\"detail\":\"ad_64 in designated area B: install_eligibility_rejection_rate 18 of 936 (1.92%) over 3 days, meets the <= 5% limit.\"}]",
+  "rationale": "The baseline allocation fully utilizes the $140.00 budget by booking ad_63 in scope_923, which is at its $140.00 cap. No additional spend can be allocated to scope_923. While scope_924 has $140.00 of total scope capacity, ad_64 is limited to $70.00 by ad-limit_349, and currently has $70.00 of room available. However, since the total campaign budget of $140.00 is already exhausted by the primary booking, there is no unallocated budget remaining to fund ad_64."
+ },
+ "trace": {
+  "case_id": "case_443",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_443",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_443"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_923",
+      "scope_924"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1725",
+      "delivery_1726"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1725",
+      "delivery_1726"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_923",
+      "scope_924"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1725",
+      "delivery_1726"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1725",
+      "delivery_1726"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_443",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_443"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_923",
+      "scope_924"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1725",
+      "delivery_1726"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1725",
+      "delivery_1726"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_923",
+      "scope_924"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1725",
+      "delivery_1726"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1725",
+      "delivery_1726"
+     ],
+     "as_of": "2026-09-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-16"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 1,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-09-18",
+   "question_asks": [
+    "allocation",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_63"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_64"
+    }
+   ],
+   "reasoning": "The user is asking for the remaining fundable budget for eligible first app opens before the upcoming cutoff, requiring an analysis of current spend against caps and a review of ad creative to confirm the specific event trigger."
+  },
+  "overrides": {
+   "min_outcomes": 1
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.74,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1475,
+    "output_tokens": 211,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.4,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5426,
+    "output_tokens": 374,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 40.69,
+   "tools_s": 0.0,
+   "write_s": 2.41,
+   "total_s": 43.14
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1238,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6901,
+    "output_tokens": 585,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 43.14
+ }
+}

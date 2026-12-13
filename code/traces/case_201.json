@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_201",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_760\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_761\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 45,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_760\"},\"spend_usd\":1242.56,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_760\"},\"spend_usd\":1242.56,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_761\"},\"spend_usd\":1320.16,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":16.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_201\",\"detail\":\"Campaign 09 budget is $160.0, objective cost_per_outcome for retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10.0%.\"},{\"source_id\":\"scope_760\",\"detail\":\"California scope_760 max spend $80.0.\"},{\"source_id\":\"scope_761\",\"detail\":\"Texas scope_761 max spend $35.0.\"},{\"source_id\":\"ad-limit_208\",\"detail\":\"Ad limit ad-limit_208 caps ad_41 in scope_760 at $80.0.\"},{\"source_id\":\"outcome-report_3105\",\"detail\":\"ad_41 in scope_760 achieved cost per outcome of $5.55.\"},{\"source_id\":\"secondary-report_1545\",\"detail\":\"ad_41 in scope_760 had a return rate of 7.06%.\"},{\"source_id\":\"outcome-report_3109\",\"detail\":\"ad_42 in scope_761 achieved cost per outcome of $16.50.\"},{\"source_id\":\"secondary-report_1547\",\"detail\":\"ad_42 in scope_761 had a return rate of 7.25%.\"},{\"source_id\":\"ad-limit_209\",\"detail\":\"ad_42 in California capped at $80 from 2026-03-24: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_41\",\"detail\":\"Samsung ad copy “Curious what happens to your group chats when you switch? See how conversations carry over…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_42\",\"detail\":\"Samsung ad copy “Share photos with your friends on different phones. See how Quick Share works on the Galax…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1476\",\"detail\":\"ad_41 ran in California on 2026-03-11: $1,242.56 spent, 82,882 impressions, 4,467 clicks.\"},{\"source_id\":\"delivery_1477\",\"detail\":\"ad_42 ran in California on 2026-03-11: $1,242.56 spent, 102,656 impressions, 4,525 clicks.\"},{\"source_id\":\"outcome-report_3107\",\"detail\":\"ad_42 in California: 128 retained_eligible_fold8_switcher_order on $1,242.56 spend.\"},{\"source_id\":\"secondary-report_1546\",\"detail\":\"ad_42 in California: eligible_fold8_return_rate 64 of 1024 (6.25%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1478\",\"detail\":\"ad_42 ran in Texas on 2026-03-11: $1,320.16 spent, 89,092 impressions, 3,432 clicks.\"}]",
+  "rationale": "Allocate $80 to ad_41 in California (scope_760), limited by ad limit ad-limit_208 ($80) because it ranks first with a cost per outcome of $5.55 and a return rate of 7.06%. Allocate the remaining $35 to ad_42 in Texas (scope_761), limited by the scope cap of $35 with a cost per outcome of $16.50 and a return rate of 7.25%. Both booked options meet the secondary limit of <= 10.0%. Every bookable option is at a cap and there is $45.0 unallocated budget."
+ },
+ "trace": {
+  "case_id": "case_201",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_201",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_201"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_760",
+      "scope_761"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1476",
+      "delivery_1477",
+      "delivery_1478"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1476",
+      "delivery_1477",
+      "delivery_1478"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_760",
+      "scope_761"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1476",
+      "delivery_1477",
+      "delivery_1478"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1476",
+      "delivery_1477",
+      "delivery_1478"
+     ],
+     "as_of": "2026-03-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09",
+     "as_of": "2026-03-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation (which creative, which market, and how much) based on the performance of retained Fold8 switcher orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 30.93,
+    "skipped_models": [],
+    "prompt_tokens": 1524,
+    "output_tokens": 124,
+    "thinking_tokens": 559
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.75,
+    "skipped_models": [],
+    "prompt_tokens": 4367,
+    "output_tokens": 604,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 30.93,
+   "tools_s": 0.0,
+   "write_s": 1.76,
+   "total_s": 32.71
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1300,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5891,
+    "output_tokens": 728,
+    "thinking_tokens": 559
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 32.71
+ }
+}

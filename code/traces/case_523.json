@@ -1,0 +1,228 @@
+{
+ "row": {
+  "case_id": "case_523",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1439\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1440\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1439\"},\"spend_usd\":591.4,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1440\"},\"spend_usd\":591.4,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"copy\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"proposed_change\":\"New to Flipkart? Check the first-order offer in the app and shop styles. Eligible for delivery to your PIN code.\",\"reason\":\"Testing if explicitly stating PIN-code eligibility as a condition reduces mismatched clicks.\",\"source_id\":\"ad_85\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"PIN-code eligibility copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"CTA\"],\"decision_rule\":\"Switch to the variant that lowers cost per first paid delivered eligible app order while maintaining a first order delivery failure rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_523\",\"detail\":\"Budget of $120 and objective of cost_per_outcome for first paid delivered eligible app orders.\"},{\"source_id\":\"ad-limit_602\",\"detail\":\"ad_85 in scope_1439 capped at $70.\"},{\"source_id\":\"ad-limit_603\",\"detail\":\"ad_86 in scope_1440 capped at $50.\"},{\"source_id\":\"scope_1439\",\"detail\":\"Eligible Hyderabad placement, spend cap $120.\"},{\"source_id\":\"scope_1440\",\"detail\":\"Eligible Pune placement, spend cap $120.\"},{\"source_id\":\"ad_85\",\"detail\":\"Flipkart ad copy “New to Flipkart? Check the first-order offer in the app and shop styles that can be delive…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_86\",\"detail\":\"Flipkart ad copy “Start with something for your home. Check delivery to your PIN code and review the first-o…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2447\",\"detail\":\"ad_85 ran in Hyderabad on 2026-03-26: $591.40 spent, 169,257 impressions, 6,849 clicks.\"},{\"source_id\":\"outcome-report_5130\",\"detail\":\"ad_85 in Hyderabad: 270 first_paid_delivered_eligible_app_order on $591.40 spend.\"},{\"source_id\":\"secondary-report_2458\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 140 of 1757 (7.97%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2448\",\"detail\":\"ad_86 ran in Pune on 2026-03-26: $591.40 spent, 117,791 impressions, 4,771 clicks.\"},{\"source_id\":\"outcome-report_5132\",\"detail\":\"ad_86 in Pune: 210 first_paid_delivered_eligible_app_order on $591.40 spend.\"},{\"source_id\":\"secondary-report_2459\",\"detail\":\"ad_86 in Pune: first_order_delivery_failure_rate 60 of 770 (7.79%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocation fully utilizes the $120 budget by booking $70 to ad_85 in Hyderabad and $50 to ad_86 in Pune, both limited by their respective ad caps. No additional dollars can be allocated as all bookable options are at their current caps. To address the client's question, I have proposed an A/B test comparing the current copy against a version that emphasizes PIN-code eligibility to determine if it reduces mismatched clicks."
+ },
+ "trace": {
+  "case_id": "case_523",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_523",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_523"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1439",
+      "scope_1440"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2447",
+      "delivery_2448"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2447",
+      "delivery_2448"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1439",
+      "scope_1440"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2447",
+      "delivery_2448"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2447",
+      "delivery_2448"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_85"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_86"
+    }
+   ],
+   "reasoning": "The client is asking for the budget allocation for next week given specific shared caps and wants a recommendation for a future test to see if stating PIN-code eligibility in the creative reduces mismatched clicks."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 52.43,
+    "skipped_models": [],
+    "prompt_tokens": 1606,
+    "output_tokens": 200,
+    "thinking_tokens": 976
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.08,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4832,
+    "output_tokens": 544,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 70.17,
+   "tools_s": 0.0,
+   "write_s": 3.09,
+   "total_s": 73.3
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1352,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6438,
+    "output_tokens": 744,
+    "thinking_tokens": 976
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 73.3
+ }
+}

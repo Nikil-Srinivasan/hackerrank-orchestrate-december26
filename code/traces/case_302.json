@@ -1,0 +1,211 @@
+{
+ "row": {
+  "case_id": "case_302",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_117\",\"element\":\"caption opening line\",\"reference\":\"Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\"proposed_change\":\"See how the clip sits around your ear before choosing a pair.\\nCurious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\"reason\":\"Apply the treatment's opening line to test if it maintains lower cost per outcome while keeping the 7-day return rate at or below 10.0%.\",\"source_id\":\"ab-test_302\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_302\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"caption opening line\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (control ad_117) achieved $10.67 cost per outcome with a confirmed secondary 7-day return rate of 9.32% (55 returns out of 590), meeting the <= 10.0% limit. Arm B (treatment ad_181) achieved $6.10 cost per outcome, but its secondary return rate report is pending and settles on 2026-07-21.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control\",\"treatment\"],\"varied\":[\"caption opening line\"],\"held_fixed\":[\"California audience\",\"Instagram feed\",\"iOS\",\"media asset\",\"CTA\"],\"decision_rule\":\"Switch if the edit lowers cost per retained eligible Soundgear Clips order and 7-day return rates stay at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_302\",\"detail\":\"Review A/B report for retained Soundgear Clips orders in California before next flight with $150 budget and 10.0% return rate limit.\"},{\"source_id\":\"scope_229\",\"detail\":\"California scope eligible with a max spend of $150.0.\"},{\"source_id\":\"ab-test_302\",\"detail\":\"Completed A/B test comparing control ad_117 and treatment ad_181 in California.\"},{\"source_id\":\"outcome-report_1412\",\"detail\":\"Control ad_117 cost per outcome was $10.67.\"},{\"source_id\":\"outcome-report_1414\",\"detail\":\"Treatment ad_181 cost per outcome was $6.10.\"},{\"source_id\":\"secondary-report_774\",\"detail\":\"Treatment ad_181 secondary return rate is pending and settles on 2026-07-21.\"},{\"source_id\":\"secondary-report_773\",\"detail\":\"ab-test_302 arm_01 (ad_117) secondary metric: 55 of 590 (9.32%), confirmed.\"},{\"source_id\":\"ad_117\",\"detail\":\"JBL ad copy “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear C…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_680\",\"detail\":\"ad_118 ran in Florida on 2026-07-03: $761.60 spent, 49,608 impressions, 2,653 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_678\",\"detail\":\"ad_117 ran in California on 2026-07-03: $896.07 spent, 45,805 impressions, 2,058 clicks.\"},{\"source_id\":\"delivery_679\",\"detail\":\"ad_181 ran in California on 2026-07-03: $896.07 spent, 45,805 impressions, 2,503 clicks.\"}]",
+  "rationale": "Book ad_117 in California (scope_229) for $150, hitting its scope cap of $150.0 with no unallocated budget remaining. The team cannot apply the proposed creative edit (ad_181) before the next flight because its secondary return rate report is pending and does not settle until 2026-07-21, missing the decision deadline of 2026-07-20."
+ },
+ "trace": {
+  "case_id": "case_302",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_302",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_302"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_229",
+      "scope_230"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_678",
+      "delivery_679",
+      "delivery_680"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_678",
+      "delivery_679",
+      "delivery_680"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_229",
+      "scope_230"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_678",
+      "delivery_679",
+      "delivery_680"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_678",
+      "delivery_679",
+      "delivery_680"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_181"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to evaluate the results of an A/B test to determine if a proposed creative edit should be applied in California based on the performance of retained Soundgear Clips orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 54.24,
+    "skipped_models": [],
+    "prompt_tokens": 1463,
+    "output_tokens": 138,
+    "thinking_tokens": 1610
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.87,
+    "skipped_models": [],
+    "prompt_tokens": 4629,
+    "output_tokens": 1042,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [
+   "None"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 54.24,
+   "tools_s": 0.0,
+   "write_s": 2.88,
+   "total_s": 57.15
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1249,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6092,
+    "output_tokens": 1180,
+    "thinking_tokens": 1610
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 57.15
+ }
+}

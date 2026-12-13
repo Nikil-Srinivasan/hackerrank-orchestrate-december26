@@ -1,0 +1,373 @@
+{
+ "row": {
+  "case_id": "case_486",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_165\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_183\"},\"spend_usd\":614.18,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":3.66,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_63\",\"element\":\"opening line and CTA\",\"reference\":\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\"proposed_change\":\"Change opening line to 'Eligible adults can open the fantasy app to see the Battle Royale format.' and update CTA from 'Install Now' to 'Learn More'.\",\"reason\":\"The treatment (ad_165) which incorporated these specific changes achieved a significantly lower cost per outcome ($3.25) compared to the control (ad_63) at $6.75.\",\"source_id\":\"ab-test_486\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_486\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\",\"CTA\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"The treatment (ad_165) achieved a cost per outcome of $3.25 with a 4.35% rejection rate, while the control (ad_63) cost $6.75 with a 3.66% rejection rate. Both met the 5% secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_486\",\"detail\":\"Objective is cost_per_outcome with a $140 budget and 5% secondary limit.\"},{\"source_id\":\"ab-test_486\",\"detail\":\"Comparison of ad_63 and ad_165 in scope_183.\"},{\"source_id\":\"outcome-report_1274\",\"detail\":\"ad_165 performance: 189 outcomes at $3.25 cost per outcome.\"},{\"source_id\":\"secondary-report_701\",\"detail\":\"ad_165 secondary metric: 4.35% rejection rate.\"},{\"source_id\":\"outcome-report_1272\",\"detail\":\"ab-test_486 arm_01 (ad_63) outcomes: 91 outcomes on $614.18 spend.\"},{\"source_id\":\"secondary-report_700\",\"detail\":\"ab-test_486 arm_01 (ad_63) secondary metric: 15 of 410 (3.66%), confirmed.\"},{\"source_id\":\"scope_183\",\"detail\":\"Eligible designated area A placement, spend cap $140.\"},{\"source_id\":\"ad_165\",\"detail\":\"DraftKings ad copy “Eligible adults can open the fantasy app to see the Battle Royale format.\\nWant to see how …”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_63\",\"detail\":\"DraftKings ad copy “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app a…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_610\",\"detail\":\"ad_64 ran in designated area B on 2026-09-04: $522.06 spent, 45,109 impressions, 2,386 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_609\",\"detail\":\"ad_165 ran in designated area A on 2026-09-04: $614.18 spent, 48,215 impressions, 1,918 clicks.\"},{\"source_id\":\"delivery_608\",\"detail\":\"ad_63 ran in designated area A on 2026-09-04: $614.18 spent, 48,215 impressions, 1,782 clicks.\"}]",
+  "rationale": "The baseline allocates the full $140 budget to ad_165 in scope_183 because it is the most efficient performer at $3.25 per outcome. The creative edit—specifically the new opening line and 'Learn More' CTA—is credited with the performance improvement observed in the A/B test. As scope_183 is at its $140 cap, no further budget can be allocated, but this creative strategy should be repeated in other eligible scopes."
+ },
+ "trace": {
+  "case_id": "case_486",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_486",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_486"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_183",
+      "scope_184"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_608",
+      "delivery_609",
+      "delivery_610"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_608",
+      "delivery_609",
+      "delivery_610"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_183",
+      "scope_184"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_608",
+      "delivery_609",
+      "delivery_610"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_608",
+      "delivery_609",
+      "delivery_610"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_165"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_486",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_486"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_183",
+      "scope_184"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_608",
+      "delivery_609",
+      "delivery_610"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_608",
+      "delivery_609",
+      "delivery_610"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_183",
+      "scope_184"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_608",
+      "delivery_609",
+      "delivery_610"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_608",
+      "delivery_609",
+      "delivery_610"
+     ],
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_165"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_165"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_165"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 1,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_165"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_63"
+    }
+   ],
+   "reasoning": "The user wants to identify the specific creative edit responsible for performance improvements in the top-performing ad and determine if this element can be replicated in other ads."
+  },
+  "overrides": {
+   "min_outcomes": 1
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.5,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1462,
+    "output_tokens": 196,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.61,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5300,
+    "output_tokens": 715,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 5.16,
+   "tools_s": 0.01,
+   "write_s": 2.63,
+   "total_s": 7.88
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1265,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6762,
+    "output_tokens": 911,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 7.88
+ }
+}

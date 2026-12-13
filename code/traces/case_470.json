@@ -1,0 +1,344 @@
+{
+ "row": {
+  "case_id": "case_470",
+  "allocations_json": "[]",
+  "unallocated_budget_usd": 135,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"net_value\",\"value\":-35.25,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"net_value\",\"value\":-44.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_470\",\"detail\":\"The Los Angeles CHAGEE pickup campaign reservation comparison request with $135 budget.\"},{\"source_id\":\"scope_564\",\"detail\":\"Los Angeles scope 564 is eligible with max spend $135.\"},{\"source_id\":\"ad-limit_740\",\"detail\":\"Ad limit for ad_101 with signed contribution $5.85 per qualifying order before incentive.\"},{\"source_id\":\"ad-limit_742\",\"detail\":\"Ad limit for ad_102 with signed contribution $7.10 per qualifying order before incentive.\"},{\"source_id\":\"outcome-report_2451\",\"detail\":\"Projected net value $-35.25 for ad_101 in Los Angeles.\"},{\"source_id\":\"outcome-report_2452\",\"detail\":\"Projected net value $-44.0 for ad_102 in Los Angeles.\"},{\"source_id\":\"delivery_1174\",\"detail\":\"ad_102 ran in Ho Chi Minh City on 2026-07-08: $988.47 spent, 131,684 impressions, 4,454 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1173\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-08: $988.47 spent, 84,538 impressions, 3,138 clicks.\"},{\"source_id\":\"secondary-report_1242\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 54 of 873 (6.19%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1172\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-08: $988.47 spent, 78,006 impressions, 1,455 clicks.\"},{\"source_id\":\"secondary-report_1241\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 35 of 595 (5.88%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Compare the whole-order contribution for each approved booking in Los Angeles (scope_564). For ad_101, projected outcomes equal 19, resulting in a projected net value of $-35.25. For ad_102, projected outcomes equal 14, resulting in a projected net value of $-44.0. Neither reservation offers a positive net value, so the budget stays unallocated."
+ },
+ "trace": {
+  "case_id": "case_470",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_470",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_470"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_564",
+      "scope_565"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1172",
+      "delivery_1173",
+      "delivery_1174"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1172",
+      "delivery_1173",
+      "delivery_1174"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_564",
+      "scope_565"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1172",
+      "delivery_1173",
+      "delivery_1174"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1172",
+      "delivery_1173",
+      "delivery_1174"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_470",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_470"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_564",
+      "scope_565"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1172",
+      "delivery_1173",
+      "delivery_1174"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1172",
+      "delivery_1173",
+      "delivery_1174"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_564",
+      "scope_565"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1172",
+      "delivery_1173",
+      "delivery_1174"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1172",
+      "delivery_1173",
+      "delivery_1174"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {
+    "ad_101": 5.85,
+    "ad_102": 7.1
+   },
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "fixed_blocks",
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to compare two full-budget reservation options to see if either provides a positive net value, requiring a projection of outcomes based on historical performance."
+  },
+  "overrides": {
+   "unit_values": {
+    "ad_101": 5.85,
+    "ad_102": 7.1
+   },
+   "booking_mode": "fixed_blocks"
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1839,
+    "output_tokens": 173,
+    "thinking_tokens": 1537
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.74,
+    "skipped_models": [],
+    "prompt_tokens": 4829,
+    "output_tokens": 555,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.51,
+    "skipped_models": [],
+    "prompt_tokens": 4906,
+    "output_tokens": 372,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 3.65,
+   "total_s": 5.51
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1650,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $111.15, $11.40, $99.40, $8.40. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.85
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 9735,
+    "output_tokens": 927,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1839,
+    "output_tokens": 173,
+    "thinking_tokens": 1537
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 5.51
+ }
+}

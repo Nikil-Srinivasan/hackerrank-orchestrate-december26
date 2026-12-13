@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_189",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":83.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_189\",\"detail\":\"GitHub wants to fund the Northeast workflow with the lowest cost per verified first completion, with an audited rate of at least 82% and pending audits deferred.\"},{\"source_id\":\"scope_415\",\"detail\":\"Northeast scope_415 is eligible with a max spend of $130.00.\"},{\"source_id\":\"outcome-report_1934\",\"detail\":\"Ad ad_139 achieved a cost per outcome of $6.66 in scope_415.\"},{\"source_id\":\"secondary-report_2516\",\"detail\":\"Ad ad_139 confirmed a secondary correct practice organization share of workflow starts of 83.33% (50/60), meeting the 82.0% limit.\"},{\"source_id\":\"outcome-report_1933\",\"detail\":\"Ad ad_140 achieved a cost per outcome of $5.18 in scope_415.\"},{\"source_id\":\"secondary-report_2517\",\"detail\":\"Ad ad_140 secondary correct practice organization share of workflow starts is pending and settles on 2026-11-18.\"},{\"source_id\":\"ad_139\",\"detail\":\"GitHub ad copy “Try the release-notes workflow in the GitHub Copilot app. Run the assigned steps and check…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_948\",\"detail\":\"ad_139 ran in Warsaw on 2026-10-30: $559.38 spent, 66,212 impressions, 2,582 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_946\",\"detail\":\"ad_139 ran in Northeast on 2026-10-30: $559.38 spent, 68,719 impressions, 2,056 clicks.\"},{\"source_id\":\"delivery_947\",\"detail\":\"ad_140 ran in Northeast on 2026-10-30: $559.38 spent, 41,302 impressions, 1,241 clicks.\"}]",
+  "rationale": "Book ad_139 in Northeast (scope_415) for $130.00, reaching the scope cap of $130.00. Ad_140 is excluded because its secondary correct practice organization share of workflow starts audit is pending and settles on 2026-11-18, so it is deferred as required. Every bookable option is at a cap, leaving $0.00 in unallocated budget."
+ },
+ "trace": {
+  "case_id": "case_189",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_189",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_30"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_189"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_415",
+      "scope_416"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_946",
+      "delivery_947",
+      "delivery_948"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_946",
+      "delivery_947",
+      "delivery_948"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 5
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_415",
+      "scope_416"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_946",
+      "delivery_947",
+      "delivery_948"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_946",
+      "delivery_947",
+      "delivery_948"
+     ],
+     "as_of": "2026-11-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_30",
+     "as_of": "2026-11-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_140"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate the budget to the Northeast workflow with the lowest cost per verified first completion, provided the audited rate is at least 82% and pending audits are deferred."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 38.15,
+    "skipped_models": [],
+    "prompt_tokens": 1496,
+    "output_tokens": 130,
+    "thinking_tokens": 890
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.61,
+    "skipped_models": [],
+    "prompt_tokens": 4033,
+    "output_tokens": 486,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 38.16,
+   "tools_s": 0.0,
+   "write_s": 1.62,
+   "total_s": 39.79
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1353,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5529,
+    "output_tokens": 616,
+    "thinking_tokens": 890
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 39.79
+ }
+}

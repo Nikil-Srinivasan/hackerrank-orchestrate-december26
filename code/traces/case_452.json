@@ -1,0 +1,231 @@
+{
+ "row": {
+  "case_id": "case_452",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1296\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1296\"},\"spend_usd\":488.52,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1297\"},\"spend_usd\":488.52,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_72\",\"element\":\"copy\",\"reference\":\"Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats available in store.\",\"proposed_change\":\"Visit the Amul Parlour in Vidya Nagar, Nandkheda Road, Parbhani. Drop in to see the scoops and treats available in store.\",\"reason\":\"Placement approval requires specific participating parlour wording and storefront creative; naming the parlour location first reduces location errors.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"specific location copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Parbhani audience\",\"storefront image\",\"CTA\",\"placement\"],\"decision_rule\":\"Switch to the specific location copy if it maintains a cost per outcome at or below the current $5.09 and keeps the invalid campaign code rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_452\",\"detail\":\"Placement approval requires Parbhani participating parlour wording and storefront creative.\"},{\"source_id\":\"scope_1297\",\"detail\":\"Eligible scope for Parbhani with $150.0 max spend.\"},{\"source_id\":\"outcome-report_4749\",\"detail\":\"Current cost per outcome for ad_72 is $5.09.\"},{\"source_id\":\"secondary-report_2285\",\"detail\":\"Current invalid campaign code rate for ad_72 is 8.0%.\"},{\"source_id\":\"scope_1296\",\"detail\":\"Eligible Nashik placement, spend cap $150.\"},{\"source_id\":\"ad_71\",\"detail\":\"Amul ad copy “In Panchvati, Nashik? Visit the Amul Scooping Parlour and pick a flavour at the counter.”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"ad_72\",\"detail\":\"Amul ad copy “Near a participating Amul parlour in Parbhani? Drop in to see the scoops and treats availa…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_2261\",\"detail\":\"ad_73 ran in Nashik on 2026-02-12: $565.98 spent, 88,296 impressions, 3,499 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2259\",\"detail\":\"ad_71 ran in Nashik on 2026-02-26: $488.52 spent, 76,323 impressions, 2,223 clicks.\"},{\"source_id\":\"outcome-report_4747\",\"detail\":\"ad_71 in Nashik: 96 verified_eligible_in_store_purchase on $488.52 spend.\"},{\"source_id\":\"secondary-report_2284\",\"detail\":\"ad_71 in Nashik: invalid_campaign_code_rate 24 of 312 (7.69%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2260\",\"detail\":\"ad_72 ran in Parbhani on 2026-02-26: $488.52 spent, 67,141 impressions, 1,663 clicks.\"}]",
+  "rationale": "Ad_71 is currently booked for $150 in Nashik, reaching its scope cap. Ad_72 is the only eligible ad for Parbhani and is currently unfunded with $150 in available room. We recommend updating the copy of ad_72 to explicitly name the Vidya Nagar, Parbhani location to meet placement requirements while maintaining the existing storefront creative."
+ },
+ "trace": {
+  "case_id": "case_452",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_452",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_452"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1296",
+      "scope_1297",
+      "scope_1298"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2261",
+      "delivery_2259",
+      "delivery_2260"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2261",
+      "delivery_2259",
+      "delivery_2260"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1296",
+      "scope_1297",
+      "scope_1298"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2261",
+      "delivery_2259",
+      "delivery_2260"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2261",
+      "delivery_2259",
+      "delivery_2260"
+     ],
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_16",
+     "as_of": "2026-05-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_71"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_73"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_72"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_72"
+    }
+   ],
+   "reasoning": "The user wants to identify which ad is fundable under placement review for Parbhani and requires specific creative edits to ensure the wording and storefront visuals meet approval requirements."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 48.63,
+    "skipped_models": [],
+    "prompt_tokens": 1508,
+    "output_tokens": 165,
+    "thinking_tokens": 1111
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.44,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4565,
+    "output_tokens": 632,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [
+   "inspect_creative:ad_72"
+  ],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 78.08,
+   "tools_s": 0.0,
+   "write_s": 2.45,
+   "total_s": 80.56
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1295,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6073,
+    "output_tokens": 797,
+    "thinking_tokens": 1111
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 80.56
+ }
+}

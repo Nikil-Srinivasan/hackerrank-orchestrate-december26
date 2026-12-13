@@ -1,0 +1,220 @@
+{
+ "row": {
+  "case_id": "case_491",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_964\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_964\"},\"spend_usd\":648.76,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_964\"},\"spend_usd\":648.76,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_491\",\"detail\":\"Budget of $120.00 with a 10% maximum failure rate for verified first sandbox campaign published.\"},{\"source_id\":\"scope_964\",\"detail\":\"Only eligible scope for the campaign, capped at $120.00.\"},{\"source_id\":\"outcome-report_3748\",\"detail\":\"Ad_132 in scope_964 achieved a cost per outcome of $3.56.\"},{\"source_id\":\"outcome-report_3746\",\"detail\":\"Ad_131 in scope_964 achieved a cost per outcome of $7.13.\"},{\"source_id\":\"ad_132\",\"detail\":\"LinkedIn ad copy “3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads”, CTA “Try the campaign exercise”, with linked creative.\"},{\"source_id\":\"delivery_1781\",\"detail\":\"ad_131 ran in Texas on 2026-04-28: $648.76 spent, 44,415 impressions, 1,631 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1782\",\"detail\":\"ad_132 ran in Texas on 2026-04-28: $648.76 spent, 54,584 impressions, 2,588 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1785\",\"detail\":\"ad_131 ran in New York on 2026-04-28: $1,729.91 spent, 112,039 impressions, 5,020 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1786\",\"detail\":\"ad_132 ran in New York on 2026-04-28: $1,225.35 spent, 77,128 impressions, 3,688 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1783\",\"detail\":\"ad_131 ran in Texas on 2026-04-28: $648.76 spent, 50,917 impressions, 2,951 clicks.\"},{\"source_id\":\"secondary-report_1852\",\"detail\":\"ad_131 in Texas: first_sandbox_publish_failure_rate 105 of 1337 (7.85%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1784\",\"detail\":\"ad_132 ran in Texas on 2026-04-28: $648.76 spent, 41,366 impressions, 765 clicks.\"},{\"source_id\":\"secondary-report_1853\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 14 of 196 (7.14%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The next spend is most efficiently backed by ad_132 in scope_964 (Texas / web), which delivers a cost per outcome of $3.56 compared to $7.13 for ad_131. The breakdown by ad variant is the primary driver of efficiency here, as both options share the same scope. The baseline allocation correctly assigns the full $120.00 budget to ad_132, as it is the most efficient option and the scope is at its $120.00 cap."
+ },
+ "trace": {
+  "case_id": "case_491",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_491",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_491"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_963",
+      "scope_964",
+      "scope_965"
+     ],
+     "as_of": "2026-08-28"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1781",
+      "delivery_1782",
+      "delivery_1783",
+      "delivery_1784",
+      "delivery_1785",
+      "delivery_1786"
+     ],
+     "as_of": "2026-08-28"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1781",
+      "delivery_1782",
+      "delivery_1783",
+      "delivery_1784",
+      "delivery_1785",
+      "delivery_1786"
+     ],
+     "as_of": "2026-08-28"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_963",
+      "scope_964",
+      "scope_965"
+     ],
+     "as_of": "2026-08-28"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1781",
+      "delivery_1782",
+      "delivery_1783",
+      "delivery_1784",
+      "delivery_1785",
+      "delivery_1786"
+     ],
+     "as_of": "2026-08-28"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1781",
+      "delivery_1782",
+      "delivery_1783",
+      "delivery_1784",
+      "delivery_1785",
+      "delivery_1786"
+     ],
+     "as_of": "2026-08-28"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-28"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend based on the primary metric (cost per outcome) and wants to know which breakdown (e.g., ad or scope) is the key driver."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 42.87,
+    "skipped_models": [],
+    "prompt_tokens": 1564,
+    "output_tokens": 136,
+    "thinking_tokens": 714
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.98,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4659,
+    "output_tokens": 358,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 45.69,
+   "tools_s": 0.0,
+   "write_s": 2.0,
+   "total_s": 47.71
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1295,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6223,
+    "output_tokens": 494,
+    "thinking_tokens": 714
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 47.71
+ }
+}

@@ -82,8 +82,11 @@ re-derive or round them differently. Write the parts of the plan that need judgm
   in that order, and why it ranks there); only booked options belong in the order, never
   unfunded ones. Write money as $5.39, not 5.3934.
   Explain any pending result that cannot change today's decision.
+  When options carry a `block`, the booking is one complete block at its signed price: give the
+  projected outcomes and the projected primary value from the facts, never historical totals.
   Any claim about remaining room, caps, or where extra budget could go must match
-  `room_after_booking` in the baseline (computed in code): a scope with `at_cap: true` has
+  `room_after_booking` in the baseline (computed in code), and any claim that an option is the
+  only fundable one must match `fundable_but_not_booked`: a scope with `at_cap: true` has
   no room left; `extra_budget_could_go_to` lists the only places an extra dollar could go.
 - Answer every part of the question. Be concise.
 

@@ -1,0 +1,237 @@
+{
+ "row": {
+  "case_id": "case_395",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":11.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_530\"},\"spend_usd\":826.54,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"copy\",\"reference\":\"New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.\",\"proposed_change\":\"New to Flipkart? Shop styles delivered to your PIN code and enjoy our first-order offer in the app.\",\"reason\":\"The current copy is associated with an 11.0% delivery failure rate, which exceeds the 10% limit. Rephrasing to emphasize the offer and delivery convenience may help improve performance metrics.\",\"source_id\":\"ad_85\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"revised copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Hyderabad audience\",\"CTA\",\"media\",\"placement\"],\"decision_rule\":\"Switch to the revised copy if it lowers the first-order delivery failure rate to 10% or below while maintaining a competitive cost per first paid delivered eligible app order.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_395\",\"detail\":\"Client objective is cost per first paid delivered eligible app order with a 10% delivery failure rate cap.\"},{\"source_id\":\"scope_530\",\"detail\":\"Hyderabad scope is at its $120 cap.\"},{\"source_id\":\"ad_86\",\"detail\":\"Ad 86 is the only fundable option in Hyderabad, meeting the failure rate limit at 8.0%.\"},{\"source_id\":\"ad_85\",\"detail\":\"Ad 85 in Hyderabad is excluded due to an 11.0% failure rate.\"},{\"source_id\":\"delivery_1123\",\"detail\":\"ad_85 ran in Pune on 2026-09-17: $1,033.24 spent, 191,994 impressions, 4,715 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1121\",\"detail\":\"ad_85 ran in Hyderabad on 2026-09-29: $826.54 spent, 149,621 impressions, 4,062 clicks.\"},{\"source_id\":\"outcome-report_2336\",\"detail\":\"ad_85 in Hyderabad: 221 first_paid_delivered_eligible_app_order on $826.54 spend.\"},{\"source_id\":\"secondary-report_1190\",\"detail\":\"ad_85 in Hyderabad: first_order_delivery_failure_rate 143 of 1300 (11.0%) over 3 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_1122\",\"detail\":\"ad_86 ran in Hyderabad on 2026-09-29: $826.54 spent, 231,499 impressions, 7,386 clicks.\"},{\"source_id\":\"outcome-report_2338\",\"detail\":\"ad_86 in Hyderabad: 156 first_paid_delivered_eligible_app_order on $826.54 spend.\"},{\"source_id\":\"secondary-report_1191\",\"detail\":\"ad_86 in Hyderabad: first_order_delivery_failure_rate 104 of 1300 (8.0%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Ad 86 is the only creative that meets the 10% delivery failure rate limit in Hyderabad and is currently booked for the full $120 budget. Ad 85 is excluded because its 11.0% failure rate exceeds the limit. I have proposed a copy revision for Ad 85 to test if it can bring the failure rate within the required threshold for future budget allocation."
+ },
+ "trace": {
+  "case_id": "case_395",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_395",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_395"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_530",
+      "scope_531"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1123",
+      "delivery_1121",
+      "delivery_1122"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1123",
+      "delivery_1121",
+      "delivery_1122"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_530",
+      "scope_531"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1123",
+      "delivery_1121",
+      "delivery_1122"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1123",
+      "delivery_1121",
+      "delivery_1122"
+     ],
+     "as_of": "2026-11-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-21"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for an allocation recommendation for the next $120 of budget, specifically identifying which creative meets the performance and failure rate constraints."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.16,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1424,
+    "output_tokens": 145,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.29,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3891,
+    "output_tokens": 430,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.32,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3961,
+    "output_tokens": 601,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 46.34,
+   "tools_s": 0.0,
+   "write_s": 2.3,
+   "total_s": 52.0
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1222,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 3.32
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9276,
+    "output_tokens": 1176,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 52.0
+ }
+}

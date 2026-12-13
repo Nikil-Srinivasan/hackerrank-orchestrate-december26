@@ -1,0 +1,202 @@
+{
+ "row": {
+  "case_id": "case_514",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_983\"},\"allocation_usd\":62}]",
+  "unallocated_budget_usd": 63,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_982\"},\"spend_usd\":811.25,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_983\"},\"spend_usd\":811.25,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.64,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_514\",\"detail\":\"Budget of $125.00 for retained eligible Air Monarch IV orders.\"},{\"source_id\":\"ad-limit_403\",\"detail\":\"Ad_93 in New York is capped at $62.00.\"},{\"source_id\":\"ad-limit_401\",\"detail\":\"Ad_92 in California is capped at $0.00.\"},{\"source_id\":\"scope_983\",\"detail\":\"Scope_983 has $18.00 of remaining room under its $80.00 scope cap.\"},{\"source_id\":\"scope_982\",\"detail\":\"Eligible placement in California. No scope spend cap.\"},{\"source_id\":\"ad_93\",\"detail\":\"Nike ad copy “Get the gear not afraid to put in the work. Nike Air Monarch IV”, CTA “See available sizes”, with linked creative.\"},{\"source_id\":\"delivery_1812\",\"detail\":\"ad_92 ran in California on 2025-10-18: $811.25 spent, 71,297 impressions, 4,008 clicks.\"},{\"source_id\":\"outcome-report_3807\",\"detail\":\"ad_92 in California: 198 retained_eligible_air_monarch_iv_order on $811.25 spend.\"},{\"source_id\":\"secondary-report_1881\",\"detail\":\"ad_92 in California: eligible_air_monarch_iv_return_rate 66 of 891 (7.41%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1813\",\"detail\":\"ad_93 ran in New York on 2025-10-18: $811.25 spent, 54,308 impressions, 4,082 clicks.\"},{\"source_id\":\"outcome-report_3809\",\"detail\":\"ad_93 in New York: 132 retained_eligible_air_monarch_iv_order on $811.25 spend.\"},{\"source_id\":\"secondary-report_1882\",\"detail\":\"ad_93 in New York: eligible_air_monarch_iv_return_rate 72 of 942 (7.64%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocation books $62.00 to ad_93 in New York, which is the only fundable option. No additional spend can be allocated because all bookable options are currently at their respective caps. Specifically, ad_93 is at its $62.00 ad limit, and ad_92 in California is restricted by a $0.00 limit."
+ },
+ "trace": {
+  "case_id": "case_514",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_514",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_514"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_982",
+      "scope_983"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1812",
+      "delivery_1813"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1812",
+      "delivery_1813"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_982",
+      "scope_983"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1812",
+      "delivery_1813"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1812",
+      "delivery_1813"
+     ],
+     "as_of": "2026-09-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_92"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_93"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to the campaign for retained eligible Air Monarch IV orders, likely considering existing caps and the remaining budget."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 50.15,
+    "skipped_models": [],
+    "prompt_tokens": 1464,
+    "output_tokens": 127,
+    "thinking_tokens": 550
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.46,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4162,
+    "output_tokens": 309,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 53.21,
+   "tools_s": 0.0,
+   "write_s": 2.47,
+   "total_s": 55.73
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1223,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5626,
+    "output_tokens": 436,
+    "thinking_tokens": 550
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 55.73
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "row": {
+  "case_id": "case_589",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1037\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1037\"},\"spend_usd\":1646.88,\"qualifying_outcomes\":352,\"primary\":{\"name\":\"net_value\",\"value\":7505.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1038\"},\"spend_usd\":1646.88,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"net_value\",\"value\":5009.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_589\",\"detail\":\"Objective is to maximize net value from retained eligible playset orders with a $125 budget.\"},{\"source_id\":\"scope_1037\",\"detail\":\"Northeast scope is at its $125 cap due to ad-limit_461.\"},{\"source_id\":\"scope_1038\",\"detail\":\"Midwest scope has $125 total capacity and $62 remaining ad-limit capacity for ad_51.\"},{\"source_id\":\"ad-limit_463\",\"detail\":\"Ad limit ad-limit_463 restricts ad_51 in the Midwest to $62.\"},{\"source_id\":\"ad-limit_461\",\"detail\":\"ad_50 in Northeast capped at $125.\"},{\"source_id\":\"ad_50\",\"detail\":\"Barnes & Noble ad copy “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and che…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_1888\",\"detail\":\"ad_50 ran in Northeast on 2026-12-03: $1,646.88 spent, 153,380 impressions, 4,814 clicks.\"},{\"source_id\":\"outcome-report_3971\",\"detail\":\"ad_50 in Northeast: 352 retained_eligible_playset_order on $1,646.88 spend.\"},{\"source_id\":\"secondary-report_1957\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 49 of 945 (5.19%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1889\",\"detail\":\"ad_51 ran in Midwest on 2026-12-03: $1,646.88 spent, 106,045 impressions, 2,869 clicks.\"},{\"source_id\":\"outcome-report_3973\",\"detail\":\"ad_51 in Midwest: 256 retained_eligible_playset_order on $1,646.88 spend.\"},{\"source_id\":\"secondary-report_1958\",\"detail\":\"ad_51 in Midwest: late_gift_delivery_rate 35 of 630 (5.56%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocates the full $125 budget to ad_50 in the Northeast, which is the highest-performing option with a net value per dollar of 4.5572. The Northeast scope is now at its $125 cap. While the Midwest scope (scope_1038) has $125 of total room, ad_51 is restricted by a $62 ad limit (ad-limit_463). Therefore, no additional spend can be allocated to net contribution from retained eligible playsets before the next cutoff."
+ },
+ "trace": {
+  "case_id": "case_589",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_589",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_589"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1037",
+      "scope_1038"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1888",
+      "delivery_1889"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1888",
+      "delivery_1889"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1037",
+      "scope_1038"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1888",
+      "delivery_1889"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1888",
+      "delivery_1889"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to maximize the net contribution from retained eligible playset orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 36.36,
+    "skipped_models": [],
+    "prompt_tokens": 1534,
+    "output_tokens": 119,
+    "thinking_tokens": 685
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.88,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4243,
+    "output_tokens": 351,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.88,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4336,
+    "output_tokens": 359,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 36.36,
+   "tools_s": 0.0,
+   "write_s": 1.89,
+   "total_s": 40.16
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1283,
+  "repair_retry": {
+   "before": [
+    "The rationale says \"While the Midwest scope (ad_51) has $62 of remaining capacity\", but after this booking Midwest (scope_1038) has $125 of room (cap $125, booked $0). Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.89
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10113,
+    "output_tokens": 829,
+    "thinking_tokens": 685
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 40.16
+ }
+}

@@ -1,0 +1,261 @@
+{
+ "row": {
+  "case_id": "case_598",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_303\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_304\"},\"allocation_usd\":82}]",
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_303\"},\"spend_usd\":100.0,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_303\"},\"spend_usd\":100.0,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":12.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_304\"},\"spend_usd\":100.0,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_33\",\"element\":\"copy\",\"reference\":\"Find the Stack Leatherette case for your phone model and pick the colour that suits you.\",\"proposed_change\":\"Check your phone model first, then pick your Stack Leatherette colour.\",\"reason\":\"Test if leading with the compatibility check improves conversion efficiency as requested.\",\"source_id\":\"ad_33\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Control (Current Copy)\",\"Test (Compatibility-First Copy)\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Mumbai audience\",\"media\",\"placement\"],\"decision_rule\":\"Switch to the compatibility-first copy if it lowers the cost per retained eligible stack case order while maintaining an eligible case return rate of 10.0% or less after both arms spend at least $20 plus the $16 setup fee.\",\"estimated_cost_usd\":56,\"available_for_test_usd\":65,\"fits_budget\":true}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_598\",\"detail\":\"Objective: cost_per_outcome, success_event: retained_eligible_stack_case_order, secondary: eligible_case_return_rate <= 10.0%\"},{\"source_id\":\"scope_303\",\"detail\":\"Mumbai scope with $106.0 max spend.\"},{\"source_id\":\"scope_304\",\"detail\":\"Delhi NCR scope with $82.0 max spend.\"},{\"source_id\":\"ad-limit_34\",\"detail\":\"Ad limit on ad_33 in Mumbai capped at $60.0.\"},{\"source_id\":\"ad_33\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"ad_34\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"delivery_774\",\"detail\":\"ad_33 ran in Mumbai on 2026-05-02: $100 spent, 6,655 impressions, 198 clicks.\"},{\"source_id\":\"outcome-report_1547\",\"detail\":\"ad_33 in Mumbai: 20 retained_eligible_stack_case_order on $100 spend.\"},{\"source_id\":\"secondary-report_843\",\"detail\":\"ad_33 in Mumbai: eligible_case_return_rate 3 of 47 (6.38%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_776\",\"detail\":\"ad_34 ran in Mumbai on 2026-05-02: $100 spent, 7,475 impressions, 276 clicks.\"},{\"source_id\":\"outcome-report_1551\",\"detail\":\"ad_34 in Mumbai: 27 retained_eligible_stack_case_order on $100 spend.\"},{\"source_id\":\"secondary-report_845\",\"detail\":\"ad_34 in Mumbai: eligible_case_return_rate 7 of 55 (12.73%) over 7 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_775\",\"detail\":\"ad_34 ran in Delhi NCR on 2026-05-02: $100 spent, 7,065 impressions, 237 clicks.\"},{\"source_id\":\"outcome-report_1549\",\"detail\":\"ad_34 in Delhi NCR: 14 retained_eligible_stack_case_order on $100 spend.\"},{\"source_id\":\"secondary-report_844\",\"detail\":\"ad_34 in Delhi NCR: eligible_case_return_rate 3 of 44 (6.82%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocates $60 to ad_33 in Mumbai (limited by ad-limit_34) and $82 to ad_34 in Delhi NCR (limited by scope cap). These placements are funded as they meet the secondary return rate limit. The remaining $65 of the $207 budget cannot be allocated because all bookable options are at their respective caps. The proposed A/B test in Mumbai will utilize the remaining budget room to evaluate if leading with compatibility improves performance."
+ },
+ "trace": {
+  "case_id": "case_598",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_598",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_598"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_303",
+      "scope_304"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_774",
+      "delivery_775",
+      "delivery_776"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_774",
+      "delivery_775",
+      "delivery_776"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_303",
+      "scope_304"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_774",
+      "delivery_775",
+      "delivery_776"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_774",
+      "delivery_775",
+      "delivery_776"
+     ],
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 20.0,
+    "total_usd": null,
+    "n_arms": null,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": 16.0,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_33"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_34"
+    }
+   ],
+   "reasoning": "The user wants to allocate budget to approved rollout placements in Mumbai and Delhi NCR and propose an A/B test in Mumbai to determine if leading with compatibility improves performance, subject to specific cost requirements."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 63.74,
+    "skipped_models": [],
+    "prompt_tokens": 1519,
+    "output_tokens": 253,
+    "thinking_tokens": 1240
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.32,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5674,
+    "output_tokens": 580,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.3,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5727,
+    "output_tokens": 596,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 69.67,
+   "tools_s": 0.0,
+   "write_s": 2.32,
+   "total_s": 74.33
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1323,
+  "repair_retry": {
+   "before": [
+    "These dollar figures match no value in the facts: $36. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.31
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 12920,
+    "output_tokens": 1429,
+    "thinking_tokens": 1240
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 74.33
+ }
+}

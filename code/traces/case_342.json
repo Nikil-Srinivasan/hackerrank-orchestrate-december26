@@ -1,0 +1,220 @@
+{
+ "row": {
+  "case_id": "case_342",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_859\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":17.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_859\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_860\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.58,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_860\"},\"spend_usd\":1006.48,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_342\",\"detail\":\"Objective is cost per fulfilled paid featured-tiramisu drink order with a secondary limit of 8% on paid pickup cancellation rate.\"},{\"source_id\":\"scope_860\",\"detail\":\"Scope 860 (Los Angeles, web) is the only eligible and fundable scope with remaining capacity.\"},{\"source_id\":\"outcome-report_3435\",\"detail\":\"Ad 101 in scope 860 achieved a cost per outcome of $6.62.\"},{\"source_id\":\"secondary-report_1702\",\"detail\":\"Ad 101 in scope 860 had a 5.58% cancellation rate, meeting the 8% limit.\"},{\"source_id\":\"scope_859\",\"detail\":\"Eligible placement in Los Angeles. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_101\",\"detail\":\"CHAGEE ad copy “Which tiramisu tea are you picking up? Choose Da Hong Pao oolong or matcha at a participat…”, with linked creative.\"},{\"source_id\":\"delivery_1635\",\"detail\":\"ad_101 ran in Orange County on 2026-07-08: $1,901.04 spent, 72,550 impressions, 1,753 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1634\",\"detail\":\"ad_102 ran in Orange County on 2026-07-08: $2,683.84 spent, 138,500 impressions, 4,941 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1631\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-08: $1,006.48 spent, 91,113 impressions, 3,961 clicks.\"},{\"source_id\":\"outcome-report_3431\",\"detail\":\"ad_101 in Los Angeles: 56 fulfilled_paid_featured_tiramisu_drink_order on $1,006.48 spend.\"},{\"source_id\":\"secondary-report_1700\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 66 of 1200 (5.5%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1630\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-08: $1,006.48 spent, 72,701 impressions, 2,749 clicks.\"},{\"source_id\":\"outcome-report_3429\",\"detail\":\"ad_102 in Los Angeles: 120 fulfilled_paid_featured_tiramisu_drink_order on $1,006.48 spend.\"},{\"source_id\":\"secondary-report_1699\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 24 of 472 (5.08%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1633\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-08: $1,006.48 spent, 93,375 impressions, 4,245 clicks.\"},{\"source_id\":\"delivery_1632\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-08: $1,006.48 spent, 62,087 impressions, 2,567 clicks.\"},{\"source_id\":\"outcome-report_3433\",\"detail\":\"ad_102 in Los Angeles: 48 fulfilled_paid_featured_tiramisu_drink_order on $1,006.48 spend.\"},{\"source_id\":\"secondary-report_1701\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 24 of 464 (5.17%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation correctly prioritizes ad_101 in scope_860 (Los Angeles, web) because it offers the most efficient cost per outcome at $6.62 while maintaining a 5.58% cancellation rate, well within the 8% limit. The entire $135 budget is allocated here, reaching the scope cap. No further budget can be allocated as all bookable options are currently at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_342",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_342",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_342"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_859",
+      "scope_860",
+      "scope_861"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1630",
+      "delivery_1631",
+      "delivery_1632",
+      "delivery_1633",
+      "delivery_1634",
+      "delivery_1635"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1630",
+      "delivery_1631",
+      "delivery_1632",
+      "delivery_1633",
+      "delivery_1634",
+      "delivery_1635"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_859",
+      "scope_860",
+      "scope_861"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1630",
+      "delivery_1631",
+      "delivery_1632",
+      "delivery_1633",
+      "delivery_1634",
+      "delivery_1635"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1630",
+      "delivery_1631",
+      "delivery_1632",
+      "delivery_1633",
+      "delivery_1634",
+      "delivery_1635"
+     ],
+     "as_of": "2026-07-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend based on the cost per fulfilled paid featured-drink order."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 30.75,
+    "skipped_models": [],
+    "prompt_tokens": 1610,
+    "output_tokens": 118,
+    "thinking_tokens": 671
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.85,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4772,
+    "output_tokens": 349,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.05,
+   "plan_s": 30.76,
+   "tools_s": 0.0,
+   "write_s": 1.86,
+   "total_s": 32.66
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1304,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6382,
+    "output_tokens": 467,
+    "thinking_tokens": 671
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 32.66
+ }
+}

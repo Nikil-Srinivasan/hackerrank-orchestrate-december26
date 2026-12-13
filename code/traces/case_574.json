@@ -1,0 +1,225 @@
+{
+ "row": {
+  "case_id": "case_574",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1027\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1027\"},\"spend_usd\":618.48,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":5.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1028\"},\"spend_usd\":618.48,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_574\",\"detail\":\"Objective is to maximize retained eligible Stack Leatherette orders within a $150 budget and 10% return rate limit.\"},{\"source_id\":\"scope_1027\",\"detail\":\"Mumbai scope is at its $150 cap with ad_33 booked.\"},{\"source_id\":\"scope_1028\",\"detail\":\"Delhi NCR scope has $150 total room, with ad_34 having $75 of remaining capacity.\"},{\"source_id\":\"ad-limit_449\",\"detail\":\"Ad limit for ad_34 in Delhi NCR restricts spend to $75.\"},{\"source_id\":\"ad-limit_447\",\"detail\":\"ad_33 in Mumbai capped at $150.\"},{\"source_id\":\"ad_33\",\"detail\":\"DailyObjects ad copy “Find the Stack Leatherette case for your phone model and pick the colour that suits you.”, with linked creative.\"},{\"source_id\":\"delivery_1875\",\"detail\":\"ad_33 ran in Mumbai on 2026-02-22: $618.48 spent, 111,717 impressions, 2,000 clicks.\"},{\"source_id\":\"outcome-report_3942\",\"detail\":\"ad_33 in Mumbai: 136 retained_eligible_stack_case_order on $618.48 spend.\"},{\"source_id\":\"secondary-report_1944\",\"detail\":\"ad_33 in Mumbai: eligible_case_return_rate 16 of 280 (5.71%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1876\",\"detail\":\"ad_34 ran in Delhi NCR on 2026-02-22: $618.48 spent, 140,777 impressions, 2,867 clicks.\"},{\"source_id\":\"outcome-report_3944\",\"detail\":\"ad_34 in Delhi NCR: 88 retained_eligible_stack_case_order on $618.48 spend.\"},{\"source_id\":\"secondary-report_1945\",\"detail\":\"ad_34 in Delhi NCR: eligible_case_return_rate 40 of 560 (7.14%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocation fully utilizes the $150 budget on ad_33 in Mumbai, which is the most efficient option. While Delhi NCR (scope_1028) has $150 of total scope room, ad_34 is restricted by an active ad limit of $75. Consequently, no additional spend can be allocated to retained eligible orders before the next cutoff."
+ },
+ "trace": {
+  "case_id": "case_574",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_574",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_574"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1027",
+      "scope_1028"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1875",
+      "delivery_1876"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1875",
+      "delivery_1876"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1027",
+      "scope_1028"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1875",
+      "delivery_1876"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1875",
+      "delivery_1876"
+     ],
+     "as_of": "2026-05-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_07",
+     "as_of": "2026-05-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_33"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_34"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to the campaign for retained eligible case orders before the next operating cutoff."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 51.07,
+    "skipped_models": [],
+    "prompt_tokens": 1474,
+    "output_tokens": 121,
+    "thinking_tokens": 643
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.94,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4393,
+    "output_tokens": 302,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.68,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4485,
+    "output_tokens": 317,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 51.07,
+   "tools_s": 0.0,
+   "write_s": 1.95,
+   "total_s": 54.73
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1228,
+  "repair_retry": {
+   "before": [
+    "The rationale says \"While ad_34 in Delhi NCR has $75 of remaining capacity\", but after this booking Delhi NCR (scope_1028) has $150 of room (cap $150, booked $0). Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.68
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10352,
+    "output_tokens": 740,
+    "thinking_tokens": 643
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 54.73
+ }
+}

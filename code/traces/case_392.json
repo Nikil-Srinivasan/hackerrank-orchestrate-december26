@@ -1,0 +1,221 @@
+{
+ "row": {
+  "case_id": "case_392",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1421\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1422\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1421\"},\"spend_usd\":797.3,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1422\"},\"spend_usd\":797.3,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_25\",\"element\":\"copy\",\"reference\":\"Building APIs in financial services? Get the FinServ edition of Postman's guide to managing API sprawl and avoiding unexpected changes.\",\"proposed_change\":\"Building APIs in financial services? See how our finance-specific examples make managing API sprawl and avoiding unexpected changes easier to recognize.\",\"reason\":\"The client wants to test if finance-specific examples improve guide recognition and download intent.\",\"source_id\":\"ad_25\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"finance-specific examples copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"ad_25\",\"scope_1422\",\"placement\",\"CTA\"],\"decision_rule\":\"Switch to the finance-specific copy if it lowers the cost per unique confirmed intended guide download while maintaining a failed guide delivery rate of 8.0% or lower.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_392\",\"detail\":\"Client has $140 remaining budget and seeks to test finance-specific copy for PDF downloads.\"},{\"source_id\":\"ad-limit_566\",\"detail\":\"ad_24 in scope_1421 is capped at $80.\"},{\"source_id\":\"ad-limit_567\",\"detail\":\"ad_25 in scope_1422 is capped at $60.\"},{\"source_id\":\"scope_1421\",\"detail\":\"Eligible United States placement, spend cap $115.\"},{\"source_id\":\"scope_1422\",\"detail\":\"Eligible Canada placement, spend cap $140.\"},{\"source_id\":\"ad_24\",\"detail\":\"Postman ad copy “Teams building the same API twice? Download Postman's platform engineering guide for ways …”, CTA “Download”, with linked creative.\"},{\"source_id\":\"ad_25\",\"detail\":\"Postman ad copy “Building APIs in financial services? Get the FinServ edition of Postman's guide to managin…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_2426\",\"detail\":\"ad_24 ran in United States on 2025-09-27: $797.30 spent, 44,559 impressions, 1,045 clicks.\"},{\"source_id\":\"outcome-report_5088\",\"detail\":\"ad_24 in United States: 140 unique_confirmed_intended_guide_download on $797.30 spend.\"},{\"source_id\":\"secondary-report_2437\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 16 of 348 (4.6%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2427\",\"detail\":\"ad_25 ran in Canada on 2025-09-27: $797.30 spent, 55,435 impressions, 1,627 clicks.\"},{\"source_id\":\"outcome-report_5090\",\"detail\":\"ad_25 in Canada: 98 unique_confirmed_intended_guide_download on $797.30 spend.\"},{\"source_id\":\"secondary-report_2438\",\"detail\":\"ad_25 in Canada: failed_guide_delivery_rate 30 of 528 (5.68%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The current budget of $140 is fully allocated to the baseline: $80 for ad_24 in the United States and $60 for ad_25 in Canada. Both options are currently at their respective ad limits, meaning no additional dollars can be allocated to these placements today. The proposed test for ad_25 will evaluate if finance-specific copy improves download outcomes while keeping the failed guide delivery rate within the 8.0% limit."
+ },
+ "trace": {
+  "case_id": "case_392",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_392",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_392"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1421",
+      "scope_1422"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2426",
+      "delivery_2427"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2426",
+      "delivery_2427"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1421",
+      "scope_1422"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2426",
+      "delivery_2427"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2426",
+      "delivery_2427"
+     ],
+     "as_of": "2026-02-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_05",
+     "as_of": "2026-02-18"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_25"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-02-21",
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_25"
+    }
+   ],
+   "reasoning": "The client wants to allocate remaining budget for PDF downloads and is seeking a strategy to test a creative variant focused on finance-specific examples."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.15,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1613,
+    "output_tokens": 177,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.11,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4727,
+    "output_tokens": 557,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 4.95,
+   "tools_s": 0.0,
+   "write_s": 2.13,
+   "total_s": 7.1
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1393,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6340,
+    "output_tokens": 734,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 7.1
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "row": {
+  "case_id": "case_366",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":518.6,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":615.8,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"copy\",\"reference\":\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\"proposed_change\":\"Switch to a more direct call-to-action: 'Switch four lines to AT&T and keep your current phones. Check eligibility today.'\",\"reason\":\"The current ad has zero outcomes and is pending settlement; a more direct CTA may improve conversion.\",\"source_id\":\"ad_28\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original ad_28\",\"revised ad_28\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Dallas–Fort Worth audience\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch to the revised copy if it lowers the cost per qualifying outcome and the number transfer failure rate remains at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_366\",\"detail\":\"Budget $145.0, objective cost_per_outcome, secondary limit 10.0%.\"},{\"source_id\":\"ad_28\",\"detail\":\"ad_28 in scope_517 has 0 outcomes and is pending settlement on 2026-03-16.\"},{\"source_id\":\"ad_29\",\"detail\":\"ad_29 in scope_517 is booked at $72.0, cost per outcome $10.26.\"},{\"source_id\":\"scope_517\",\"detail\":\"Eligible Dallas–Fort Worth placement, no scope cap.\"},{\"source_id\":\"ad-limit_106\",\"detail\":\"ad_29 in Dallas–Fort Worth capped at $72.\"},{\"source_id\":\"delivery_1103\",\"detail\":\"ad_28 ran in Houston on 2026-02-16: $259.30 spent, 20,146 impressions, 751 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1101\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2026-02-25: $518.60 spent, 45,205 impressions, 1,624 clicks.\"},{\"source_id\":\"outcome-report_2291\",\"detail\":\"ad_28 in Dallas–Fort Worth: four_distinct_lines_active_and_ports_complete pending at the cutoff, settles 2026-03-16.\"},{\"source_id\":\"secondary-report_1170\",\"detail\":\"ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 50 of 635 (7.87%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1102\",\"detail\":\"ad_29 ran in Dallas–Fort Worth on 2026-02-25: $615.80 spent, 46,393 impressions, 2,357 clicks.\"},{\"source_id\":\"outcome-report_2290\",\"detail\":\"ad_29 in Dallas–Fort Worth: 60 four_distinct_lines_active_and_ports_complete on $615.80 spend.\"},{\"source_id\":\"secondary-report_1171\",\"detail\":\"ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 40 of 530 (7.55%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "We commit $72 to ad_29 in Dallas–Fort Worth, which is the only currently fundable option and is capped by ad-limit_106. Since ad_28 has zero outcomes and is pending settlement, we recommend a follow-up creative test for ad_28 as requested. No additional budget can be allocated as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_366",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_366",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_366"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_517",
+      "scope_518"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1103",
+      "delivery_1101",
+      "delivery_1102"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1103",
+      "delivery_1101",
+      "delivery_1102"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_517",
+      "scope_518"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1103",
+      "delivery_1101",
+      "delivery_1102"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1103",
+      "delivery_1101",
+      "delivery_1102"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_06",
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_29"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_28"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_29"
+    }
+   ],
+   "reasoning": "The client wants to know the current budget allocation and whether to initiate a follow-up creative test for ad_28, conditional on its current outcome count being zero."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 46.71,
+    "skipped_models": [],
+    "prompt_tokens": 1494,
+    "output_tokens": 203,
+    "thinking_tokens": 1020
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.8,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4979,
+    "output_tokens": 574,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 49.88,
+   "tools_s": 0.0,
+   "write_s": 2.81,
+   "total_s": 52.71
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1326,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6473,
+    "output_tokens": 777,
+    "thinking_tokens": 1020
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 52.71
+ }
+}

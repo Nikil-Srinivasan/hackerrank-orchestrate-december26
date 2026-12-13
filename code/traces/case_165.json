@@ -1,0 +1,223 @@
+{
+ "row": {
+  "case_id": "case_165",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"allocation_usd\":53}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"spend_usd\":438.06,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"spend_usd\":438.06,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"video opening\",\"reference\":\"00:00–00:27\",\"proposed_change\":\"Show a passing test result before the demo preview in the opening segment.\",\"reason\":\"Address the draft creative question to see if showing a passing test result improves performance.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"passing test result shown first\"],\"varied\":[\"opening scene showing a passing test result\"],\"held_fixed\":[\"target audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch to the variant if it achieves a lower cost per qualifying outcome and keeps the first exercise test failure rate at or below 12.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_165\",\"detail\":\"The client has $125 left and the test is awaiting approval.\"},{\"source_id\":\"ad-limit_502\",\"detail\":\"ad_135 in scope_1388 is capped at $72.\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"ad_136 in scope_1389 is capped at $53.\"},{\"source_id\":\"scope_1388\",\"detail\":\"Eligible Northeast placement, spend cap $125.\"},{\"source_id\":\"scope_1389\",\"detail\":\"Eligible West Coast placement, spend cap $125.\"},{\"source_id\":\"ad_135\",\"detail\":\"Cursor ad copy “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’…”, CTA “Open the starter exercise”, with linked creative.\"},{\"source_id\":\"ad_136\",\"detail\":\"Cursor ad copy “Try Cursor on the starter repository. Check that the assigned change passes the exercise t…”, CTA “Sign Up”, with linked creative.\"},{\"source_id\":\"delivery_2385\",\"detail\":\"ad_135 ran in Northeast on 2026-08-26: $438.06 spent, 43,318 impressions, 1,123 clicks.\"},{\"source_id\":\"outcome-report_5006\",\"detail\":\"ad_135 in Northeast: 96 first_submitted_review_of_passing_agent_change on $438.06 spend.\"},{\"source_id\":\"secondary-report_2396\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 46 of 506 (9.09%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_2386\",\"detail\":\"ad_136 ran in West Coast on 2026-08-26: $438.06 spent, 22,282 impressions, 622 clicks.\"},{\"source_id\":\"outcome-report_5008\",\"detail\":\"ad_136 in West Coast: 60 first_submitted_review_of_passing_agent_change on $438.06 spend.\"},{\"source_id\":\"secondary-report_2397\",\"detail\":\"ad_136 in West Coast: first_exercise_test_failure_rate 27 of 258 (10.47%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "With the remaining $125 budget, allocate $72 to ad_135 in the Northeast (scope_1388) and $53 to ad_136 on the West Coast (scope_1389) based on lowest cost per outcome first. Every bookable option is at a cap with no extra budget room remaining. The second variant can be tested by comparing the current opening against an edit showing a passing test result before the demo preview, judging by cost per outcome while keeping the first exercise test failure rate at or below 12.0%."
+ },
+ "trace": {
+  "case_id": "case_165",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_165",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_165"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1388",
+      "scope_1389"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2385",
+      "delivery_2386"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2385",
+      "delivery_2386"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1388",
+      "scope_1389"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2385",
+      "delivery_2386"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2385",
+      "delivery_2386"
+     ],
+     "as_of": "2026-10-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_135"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_136"
+    }
+   ],
+   "reasoning": "The client wants to determine the budget allocation for the next week based on a shared cap and seeks a recommendation for testing a specific creative variant."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 48.43,
+    "skipped_models": [],
+    "prompt_tokens": 1630,
+    "output_tokens": 192,
+    "thinking_tokens": 1047
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.55,
+    "skipped_models": [],
+    "prompt_tokens": 5163,
+    "output_tokens": 452,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 48.43,
+   "tools_s": 0.0,
+   "write_s": 1.56,
+   "total_s": 50.01
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1383,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6793,
+    "output_tokens": 644,
+    "thinking_tokens": 1047
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 50.01
+ }
+}

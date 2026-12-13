@@ -1,0 +1,285 @@
+{
+ "row": {
+  "case_id": "case_503",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_246\"},\"spend_usd\":324.68,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"spend_usd\":324.68,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":11.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_186\",\"element\":\"opening copy line\",\"reference\":\"Run the starter tests before submitting your first agent-change review.\",\"proposed_change\":\"Open with “Check that the assigned change passes the exercise tests before submitting your first review.”\",\"reason\":\"The account team credits a single creative edit for the improvement in first submitted reviews of passing agent changes. We can claim this specific opening line improvement and repeat it where eligible.\",\"source_id\":\"ab-test_503\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_503\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added an opening line to the existing ad copy (“Run the starter tests before submitting your first agent-change review.”)\",\"CTA changed from “Open the starter exercise” to “Learn More”.\"],\"held_fixed\":[\"Both arms shared audience eligibility, platform and placement, delivery dates, media asset, offer, original body copy, and total arm spend.\"],\"finding\":\"Arm 1 (ad_135) achieved a cost per outcome of $6.76 with a secondary rate of 10.68% (33/309), meeting the limit. Arm 2 (ad_186) achieved a cost per outcome of $3.12 with a secondary rate of 11.46% (44/384), meeting the limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"proposed opening\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"Northeast audience\",\"platform and placement\",\"media asset\",\"offer\",\"total spend\"],\"decision_rule\":\"Switch if the new opening line lowers cost per first submitted review of passing agent changes and the first exercise test failure rate stays at or below 12.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_503\",\"detail\":\"Budget is $125.0, objective is cost_per_outcome, success event is first_submitted_review_of_passing_agent_change, secondary metric first_exercise_test_failure_rate <= 12.0%.\"},{\"source_id\":\"ab-test_503\",\"detail\":\"Completed A/B test comparing ad_135 and ad_186 in Northeast.\"},{\"source_id\":\"outcome-report_1466\",\"detail\":\"Northeast qualifying outcome report for ad_186 showing $3.12 cost per outcome.\"},{\"source_id\":\"secondary-report_803\",\"detail\":\"Northeast secondary report for ad_186 showing 11.46% failure rate, meeting limit.\"},{\"source_id\":\"outcome-report_1464\",\"detail\":\"ab-test_503 arm_01 (ad_135) outcomes: 48 outcomes on $324.68 spend.\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"ab-test_503 arm_01 (ad_135) secondary metric: 33 of 309 (10.68%), confirmed.\"},{\"source_id\":\"scope_246\",\"detail\":\"Eligible Northeast placement, spend cap $125.\"},{\"source_id\":\"ad_186\",\"detail\":\"Cursor ad copy “Run the starter tests before submitting your first agent-change review.\\nRun one prompt acr…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_706\",\"detail\":\"ad_136 ran in West Coast on 2026-08-03: $276 spent, 19,648 impressions, 1,377 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_704\",\"detail\":\"ad_135 ran in Northeast on 2026-08-03: $324.68 spent, 18,306 impressions, 684 clicks.\"},{\"source_id\":\"delivery_705\",\"detail\":\"ad_186 ran in Northeast on 2026-08-03: $324.68 spent, 18,306 impressions, 915 clicks.\"}]",
+  "rationale": "Book ad_186 in scope_246 (Northeast) for $125.00, ranked first by lowest cost per outcome ($3.12 versus $6.76) while meeting the secondary failure rate limit of 11.46% <= 12.0%. Ad_135 remains unbooked because its scope cap is already used by higher-ranked bookings. Every bookable option is at its cap, so extra budget could go nowhere."
+ },
+ "trace": {
+  "case_id": "case_503",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_503",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_503"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_246",
+      "scope_247"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_704",
+      "delivery_705",
+      "delivery_706"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_704",
+      "delivery_705",
+      "delivery_706"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_246",
+      "scope_247"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_704",
+      "delivery_705",
+      "delivery_706"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_704",
+      "delivery_705",
+      "delivery_706"
+     ],
+     "as_of": "2026-10-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_186"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_186"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_186"
+    },
+    "model": "gemini-3.8-flash",
+    "cached": false,
+    "skipped_models": [],
+    "prompt_tokens": 2769,
+    "output_tokens": 732,
+    "thinking_tokens": 213
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_186"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "creative_edit",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_135"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_136"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_186"
+    }
+   ],
+   "reasoning": "The user is asking to quantify the improvement attributed to a creative edit and determine where to reallocate budget to repeat that success."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 42.85,
+    "skipped_models": [],
+    "prompt_tokens": 1621,
+    "output_tokens": 228,
+    "thinking_tokens": 1291
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.6,
+    "skipped_models": [],
+    "prompt_tokens": 6239,
+    "output_tokens": 887,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.5,
+    "skipped_models": [],
+    "prompt_tokens": 6317,
+    "output_tokens": 833,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 42.86,
+   "tools_s": 34.7,
+   "write_s": 2.61,
+   "total_s": 82.69
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1432,
+  "repair_retry": {
+   "before": [
+    "The creative recommendation for ad_186 (opening copy line) proposes text that is already in the current ad. Propose a real change and quote the current line in `reference`. Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.51
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 4,
+    "prompt_tokens": 16946,
+    "output_tokens": 2680,
+    "thinking_tokens": 1504
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemini-3.8-flash",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 82.69
+ }
+}

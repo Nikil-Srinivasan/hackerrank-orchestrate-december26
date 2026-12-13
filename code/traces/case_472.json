@@ -1,0 +1,206 @@
+{
+ "row": {
+  "case_id": "case_472",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_949\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_950\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 28,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_949\"},\"spend_usd\":553.6,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"net_value\",\"value\":2982.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_949\"},\"spend_usd\":553.6,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"net_value\",\"value\":4230.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_950\"},\"spend_usd\":588.16,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":2323.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_472\",\"detail\":\"Maximize net value from retained eligible playset orders with a $125 budget.\"},{\"source_id\":\"scope_949\",\"detail\":\"Northeast scope cap is $62.00.\"},{\"source_id\":\"scope_950\",\"detail\":\"Midwest scope cap is $35.00.\"},{\"source_id\":\"ad-limit_369\",\"detail\":\"ad_51 in Northeast is capped at $62.00.\"},{\"source_id\":\"outcome-report_3713\",\"detail\":\"ad_51 in Northeast achieved $7.64 net value per dollar.\"},{\"source_id\":\"outcome-report_3715\",\"detail\":\"ad_51 in Midwest achieved $3.95 net value per dollar.\"},{\"source_id\":\"ad-limit_368\",\"detail\":\"ad_50 in Northeast capped at $62 from 2026-12-16: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_51\",\"detail\":\"Barnes & Noble ad copy “Set the scene for a new story with the Calico Critters Country Home playset. See what come…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1766\",\"detail\":\"ad_50 ran in Northeast on 2026-12-01: $553.60 spent, 50,573 impressions, 1,227 clicks.\"},{\"source_id\":\"outcome-report_3711\",\"detail\":\"ad_50 in Northeast: 136 retained_eligible_playset_order on $553.60 spend.\"},{\"source_id\":\"secondary-report_1835\",\"detail\":\"ad_50 in Northeast: late_gift_delivery_rate 30 of 510 (5.88%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1767\",\"detail\":\"ad_51 ran in Northeast on 2026-12-01: $553.60 spent, 45,246 impressions, 1,605 clicks.\"},{\"source_id\":\"secondary-report_1836\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 36 of 660 (5.45%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1768\",\"detail\":\"ad_51 ran in Midwest on 2026-12-01: $588.16 spent, 45,088 impressions, 1,953 clicks.\"},{\"source_id\":\"secondary-report_1837\",\"detail\":\"ad_51 in Midwest: late_gift_delivery_rate 49 of 903 (5.43%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation is optimal. We fund ad_51 in the Northeast for $62.00, as it provides the highest net value per dollar ($7.64), followed by ad_51 in the Midwest for $35.00 ($3.95 per dollar). Both placements meet the secondary limit of 8.0% late gift delivery rate. All bookable options are currently at their respective scope or ad caps, leaving no room for further budget allocation."
+ },
+ "trace": {
+  "case_id": "case_472",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_472",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_472"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_949",
+      "scope_950"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1766",
+      "delivery_1767",
+      "delivery_1768"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1766",
+      "delivery_1767",
+      "delivery_1768"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_949",
+      "scope_950"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1766",
+      "delivery_1767",
+      "delivery_1768"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1766",
+      "delivery_1767",
+      "delivery_1768"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation (which creative, which market, and how much) based on the net contribution performance of the ads."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 43.95,
+    "skipped_models": [],
+    "prompt_tokens": 1556,
+    "output_tokens": 123,
+    "thinking_tokens": 729
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.94,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4471,
+    "output_tokens": 401,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 43.96,
+   "tools_s": 0.0,
+   "write_s": 2.43,
+   "total_s": 46.43
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1315,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6027,
+    "output_tokens": 524,
+    "thinking_tokens": 729
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 46.43
+ }
+}

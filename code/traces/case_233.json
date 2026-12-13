@@ -1,0 +1,236 @@
+{
+ "row": {
+  "case_id": "case_233",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":96},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":75}]",
+  "unallocated_budget_usd": 44,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":93.0,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":93.0,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":93.0,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"copy\",\"reference\":\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\"proposed_change\":\"Bring fewer than four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan. Review the terms before transferring your numbers.\",\"reason\":\"AT&T is seeing interest from households with fewer than four phones; this test qualifies them earlier.\",\"source_id\":\"case_233\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"four lines required\",\"fewer than four lines allowed\"],\"varied\":[\"eligible phone count requirement in copy\"],\"held_fixed\":[\"Dallas–Fort Worth audience\",\"channel\",\"OS\",\"placement\",\"media\"],\"decision_rule\":\"Switch if the test variant lowers cost per qualifying outcome and the number transfer failure rate stays at or below 10.0% after both arms settle, supported by a media spend of at least $32 per arm and available budget within the review date.\",\"estimated_cost_usd\":64,\"available_for_test_usd\":44,\"fits_budget\":false}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_233\",\"detail\":\"AT&T is seeing interest from households with fewer than four phones; budget is $215.0.\"},{\"source_id\":\"scope_301\",\"detail\":\"Dallas–Fort Worth scope with $114.0 max spend.\"},{\"source_id\":\"scope_302\",\"detail\":\"Houston scope with $75.0 max spend.\"},{\"source_id\":\"ad-limit_31\",\"detail\":\"ad_28 in scope_301 is capped at $96.0.\"},{\"source_id\":\"ad_28\",\"detail\":\"AT&T ad copy “Bring four eligible phones and see whether your household qualifies for the advertised AT&…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"ad_29\",\"detail\":\"AT&T ad copy “Moving four lines to AT&T? Check which of your household's unlocked phones work with the o…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_771\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2026-02-27: $93 spent, 6,440 impressions, 194 clicks.\"},{\"source_id\":\"outcome-report_1541\",\"detail\":\"ad_28 in Dallas–Fort Worth: 26 four_distinct_lines_active_and_ports_complete on $93 spend.\"},{\"source_id\":\"secondary-report_840\",\"detail\":\"ad_28 in Dallas–Fort Worth: number_transfer_failure_rate 4 of 53 (7.55%) over 8 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_773\",\"detail\":\"ad_29 ran in Dallas–Fort Worth on 2026-02-27: $93 spent, 7,260 impressions, 272 clicks.\"},{\"source_id\":\"outcome-report_1545\",\"detail\":\"ad_29 in Dallas–Fort Worth: 33 four_distinct_lines_active_and_ports_complete on $93 spend.\"},{\"source_id\":\"secondary-report_842\",\"detail\":\"ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 8 of 61 (13.11%) over 8 days, misses the <= 10% limit.\"},{\"source_id\":\"delivery_772\",\"detail\":\"ad_29 ran in Houston on 2026-02-27: $93 spent, 6,850 impressions, 233 clicks.\"},{\"source_id\":\"outcome-report_1543\",\"detail\":\"ad_29 in Houston: 21 four_distinct_lines_active_and_ports_complete on $93 spend.\"},{\"source_id\":\"secondary-report_841\",\"detail\":\"ad_29 in Houston: number_transfer_failure_rate 4 of 51 (7.84%) over 8 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book order 1: ad_28 in Dallas–Fort Worth for $96, limited by ad limit ad-limit_31 ($96), with a cost per outcome of $3.58 and a secondary percentage of 7.55%. Book order 2: ad_29 in Houston for $75, limited by scope cap $75, with a cost per outcome of $4.43 and a secondary percentage of 7.84%. This allocates $171.0 total, leaving $44.0 of unallocated budget. The proposed test costs $64 but only $44 is left after the booking, so it does not fit the remaining budget."
+ },
+ "trace": {
+  "case_id": "case_233",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_233",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_233"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_301",
+      "scope_302"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_771",
+      "delivery_772",
+      "delivery_773"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_771",
+      "delivery_772",
+      "delivery_773"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_301",
+      "scope_302"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_771",
+      "delivery_772",
+      "delivery_773"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_771",
+      "delivery_772",
+      "delivery_773"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_06",
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_29"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": {
+    "per_arm_usd": 32.0,
+    "total_usd": null,
+    "n_arms": null,
+    "delivery_days": null,
+    "reporting_days": null
+   },
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to fund existing rollout placements in DFW and Houston up to their caps and then propose a new test in DFW using the remaining budget, ensuring a minimum spend of $32 per arm."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1689,
+    "output_tokens": 208,
+    "thinking_tokens": 1101
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 4410,
+    "output_tokens": 702,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 4509,
+    "output_tokens": 439,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 0.9,
+   "tools_s": 0.0,
+   "write_s": 0.03,
+   "total_s": 0.98
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1532,
+  "repair_retry": {
+   "before": [
+    "The rationale says \"Using the remaining balance in Dallas–Fort Worth, assess a separate test slot comparing four lines versus fewer than four lines with at least $32 of media per a\", but the test costs $64 and $44 is available, so fits_budget is false. Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "after": [
+    "These dollar figures match no value in the facts: $18.00. Copy every dollar figure exactly from the facts, baseline or A/B arms (do not recompute or re-round)."
+   ],
+   "kept": "original",
+   "latency_s": 0.04
+  },
+  "test_budget_rewritten": [
+   {
+    "old": "Using the remaining balance in Dallas–Fort Worth, assess a separate test slot comparing four lines versus fewer than four lines with at least $32 of media per arm, supported by the available budget and the March 15 decision deadline.",
+    "new": "The proposed test costs $64 but only $44 is left after the booking, so it does not fit the remaining budget."
+   }
+  ],
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 3,
+    "prompt_tokens": 10608,
+    "output_tokens": 1349,
+    "thinking_tokens": 1101
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 0.98
+ }
+}

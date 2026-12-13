@@ -1,0 +1,210 @@
+{
+ "row": {
+  "case_id": "case_479",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_181\",\"element\":\"opening caption line\",\"reference\":\"See how the clip sits around your ear before choosing a pair.\\nCurious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear Clips.\",\"proposed_change\":\"The team cannot apply the proposed creative edit in California before the next flight because the completed A/B test already evaluated and deployed this variation as arm_02 (ad_181), which is currently booked. To make further edits, a new test must be proposed.\",\"reason\":\"The proposed creative edit is already the active treatment in California under ad_181.\",\"source_id\":\"ab-test_479\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_479\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA label\",\"total arm spend\"],\"finding\":\"Arm A (ad_117, control) achieved a cost per retained eligible soundgear clips order of $10.28 with a 9.32% return rate (44 returns out of 472). Arm B (ad_181, treatment) achieved a cost per retained eligible soundgear clips order of $5.87 with an 8.74% return rate (54 returns out of 618). Both arms met the secondary limit of <= 10.0% return rate.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_479\",\"detail\":\"Review the A/B report for retained Soundgear Clips orders and determine if the team can apply the proposed creative edit in California before the next flight.\"},{\"source_id\":\"ab-test_479\",\"detail\":\"Completed A/B comparison for Soundgear Clips in California comparing ad_117 and ad_181.\"},{\"source_id\":\"outcome-report_1406\",\"detail\":\"Outcome report for ad_117 showing cost per outcome of $10.28.\"},{\"source_id\":\"secondary-report_770\",\"detail\":\"Secondary report for ad_117 showing return rate of 9.32%.\"},{\"source_id\":\"outcome-report_1408\",\"detail\":\"Outcome report for ad_181 showing cost per outcome of $5.87.\"},{\"source_id\":\"secondary-report_771\",\"detail\":\"Secondary report for ad_181 showing return rate of 8.74%\"},{\"source_id\":\"scope_227\",\"detail\":\"California scope with max spend of $150.0.\"},{\"source_id\":\"delivery_675\",\"detail\":\"Delivery record for ad_117 in California.\"},{\"source_id\":\"delivery_676\",\"detail\":\"Delivery record for ad_181 in California.\"},{\"source_id\":\"ad_181\",\"detail\":\"JBL ad copy “See how the clip sits around your ear before choosing a pair.\\nCurious what open-ear clips …”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_677\",\"detail\":\"ad_118 ran in Florida on 2026-05-10: $943.38 spent, 77,247 impressions, 2,994 clicks; this scope is not eligible for booking.\"}]",
+  "rationale": "The team cannot apply the proposed creative edit in California before the next flight because the edit is already the active treatment (ad_181) evaluated in the completed A/B test. In the baseline booking order, ad_181 is booked in California (scope_227) for $150, limited by the scope cap of $150, achieving a cost per outcome of $5.87 and an 8.74% return rate. Ad_117 is fundable but not booked because its scope cap is already used by higher-ranked bookings. No extra budget can be allocated as every bookable option is at its cap."
+ },
+ "trace": {
+  "case_id": "case_479",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_479",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_479"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_227",
+      "scope_228"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_675",
+      "delivery_676",
+      "delivery_677"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_675",
+      "delivery_676",
+      "delivery_677"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_227",
+      "scope_228"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_675",
+      "delivery_676",
+      "delivery_677"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_675",
+      "delivery_676",
+      "delivery_677"
+     ],
+     "as_of": "2026-07-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_181"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to review the A/B test results to determine if a proposed creative edit should be implemented for the California region."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 46.3,
+    "skipped_models": [],
+    "prompt_tokens": 1607,
+    "output_tokens": 138,
+    "thinking_tokens": 1113
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.35,
+    "skipped_models": [],
+    "prompt_tokens": 4705,
+    "output_tokens": 852,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 46.3,
+   "tools_s": 0.0,
+   "write_s": 2.36,
+   "total_s": 48.72
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1387,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6312,
+    "output_tokens": 990,
+    "thinking_tokens": 1113
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 48.72
+ }
+}

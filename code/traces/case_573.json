@@ -1,0 +1,247 @@
+{
+ "row": {
+  "case_id": "case_573",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1340\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1340\"},\"spend_usd\":869.64,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1340\"},\"spend_usd\":869.64,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_114\",\"element\":\"copy\",\"reference\":\"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\"proposed_change\":\"Focus on the 'verified first published' outcome by updating to: 'Build your first Lovable project using the starter workflow. Publish it, verify the URL, and join our community of builders.'\",\"reason\":\"The current copy is slightly generic; emphasizing the verification step may improve the quality of outcomes and align better with the success event.\",\"source_id\":\"ad_114\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"verified-focused copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Northeast audience\",\"media\",\"placement\",\"spend\"],\"decision_rule\":\"Switch to the new copy if it lowers the cost per verified first published working project while maintaining a post-publish verification failure rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_573\",\"detail\":\"Budget of $145.00 with a 10% secondary limit on verification failure.\"},{\"source_id\":\"scope_1340\",\"detail\":\"Northeast scope is the only eligible region with a $145.00 cap.\"},{\"source_id\":\"delivery_2321\",\"detail\":\"Reference extract for campaign performance.\"},{\"source_id\":\"outcome-report_4869\",\"detail\":\"ad_113 performance: $4.26 cost per outcome.\"},{\"source_id\":\"outcome-report_4871\",\"detail\":\"ad_114 performance: $5.57 cost per outcome.\"},{\"source_id\":\"ad_113\",\"detail\":\"Lovable ad copy “Ready to share your first Lovable project? Verify that the required workflow works, then p…”, with linked creative.\"},{\"source_id\":\"ad_114\",\"detail\":\"Lovable ad copy “Start with the example brief and build a working version in Lovable. Check the starter wor…”, with linked creative.\"},{\"source_id\":\"delivery_2320\",\"detail\":\"ad_114 ran in West Coast on 2025-12-31: $1,024.20 spent, 98,637 impressions, 4,148 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2318\",\"detail\":\"ad_113 ran in Northeast on 2026-01-28: $869.64 spent, 88,584 impressions, 1,752 clicks.\"},{\"source_id\":\"secondary-report_2335\",\"detail\":\"ad_113 in Northeast: post_publish_verification_failure_rate 36 of 492 (7.32%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2319\",\"detail\":\"ad_114 ran in Northeast on 2026-01-28: $869.64 spent, 84,551 impressions, 2,263 clicks.\"},{\"source_id\":\"secondary-report_2336\",\"detail\":\"ad_114 in Northeast: post_publish_verification_failure_rate 36 of 564 (6.38%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The past campaign delivery (delivery_2321) provides a useful benchmark for cost efficiency, but ad_113 is currently the strongest performer in the Northeast scope with a cost per outcome of $4.26 compared to ad_114's $5.57. We have allocated the full $145.00 budget to ad_113 in the Northeast (scope_1340) as it is the most cost-effective option. No further budget is available as the scope is at its $145.00 cap."
+ },
+ "trace": {
+  "case_id": "case_573",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_573",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_573"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1339",
+      "scope_1340",
+      "scope_1341"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2320",
+      "delivery_2321",
+      "delivery_2318",
+      "delivery_2319"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2320",
+      "delivery_2321",
+      "delivery_2318",
+      "delivery_2319"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1339",
+      "scope_1340",
+      "scope_1341"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2320",
+      "delivery_2321",
+      "delivery_2318",
+      "delivery_2319"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2320",
+      "delivery_2321",
+      "delivery_2318",
+      "delivery_2319"
+     ],
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24",
+     "as_of": "2026-02-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user wants to determine if a specific past campaign delivery (delivery_2321) serves as a usable benchmark and requests a budget allocation for verified first published projects."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 47.09,
+    "skipped_models": [],
+    "prompt_tokens": 1495,
+    "output_tokens": 157,
+    "thinking_tokens": 931
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.42,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4245,
+    "output_tokens": 528,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.24,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4315,
+    "output_tokens": 674,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 50.13,
+   "tools_s": 0.0,
+   "write_s": 2.42,
+   "total_s": 55.83
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1277,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 3.25
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10055,
+    "output_tokens": 1359,
+    "thinking_tokens": 931
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 55.83
+ }
+}

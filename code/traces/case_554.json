@@ -1,0 +1,206 @@
+{
+ "row": {
+  "case_id": "case_554",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_617\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_617\"},\"spend_usd\":689.76,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_617\"},\"spend_usd\":689.76,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_114\",\"element\":\"copy\",\"reference\":\"Start with the example brief and build a working version in Lovable. Check the starter workflow before you publish.\",\"proposed_change\":\"Start with the example brief and build a working version in Lovable. Verify your workflow, then publish and check your URL to count as a verified project.\",\"reason\":\"The discrepancy between created projects and verified outcomes suggests users are not completing the final verification step. Clarifying the requirement in the copy should improve the conversion rate.\",\"source_id\":\"ad_114\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"verification-focused copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"ad_114\",\"scope_617\",\"media\"],\"decision_rule\":\"Switch to the verification-focused copy if it lowers the cost per verified first published working project while maintaining a post-publish verification failure rate of 10% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_554\",\"detail\":\"The client seeks to resolve the gap between project creation and verified outcomes using the remaining $145 budget.\"},{\"source_id\":\"ad_114\",\"detail\":\"Ad 114 is the top performer in scope_617 with a cost per outcome of $4.79.\"},{\"source_id\":\"secondary-report_1324\",\"detail\":\"Ad 114 currently meets the secondary limit with a 7.0% failure rate.\"},{\"source_id\":\"scope_617\",\"detail\":\"Eligible Northeast placement, no scope cap.\"},{\"source_id\":\"delivery_1256\",\"detail\":\"ad_113 ran in Singapore on 2025-05-31: $689.76 spent, 86,107 impressions, 2,351 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1254\",\"detail\":\"ad_113 ran in Northeast on 2025-05-31: $689.76 spent, 52,715 impressions, 1,371 clicks.\"},{\"source_id\":\"outcome-report_2633\",\"detail\":\"ad_113 in Northeast: 96 verified_first_published_working_project on $689.76 spend.\"},{\"source_id\":\"secondary-report_1323\",\"detail\":\"ad_113 in Northeast: post_publish_verification_failure_rate 63 of 864 (7.29%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1255\",\"detail\":\"ad_114 ran in Northeast on 2025-05-31: $689.76 spent, 71,553 impressions, 2,128 clicks.\"},{\"source_id\":\"outcome-report_2632\",\"detail\":\"ad_114 in Northeast: 144 verified_first_published_working_project on $689.76 spend.\"}]",
+  "rationale": "The baseline allocation directs the full $145 to ad_114 in scope_617, as it is the most efficient option with a cost per outcome of $4.79. The discrepancy between created projects and verified outcomes is likely due to users failing to complete the final verification step. By updating the copy in ad_114 to explicitly mention the verification requirement, we aim to align the number of created projects with the final verified results."
+ },
+ "trace": {
+  "case_id": "case_554",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_554",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_554"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_617",
+      "scope_618"
+     ],
+     "as_of": "2026-02-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1254",
+      "delivery_1255",
+      "delivery_1256"
+     ],
+     "as_of": "2026-02-06"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1254",
+      "delivery_1255",
+      "delivery_1256"
+     ],
+     "as_of": "2026-02-06"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_617",
+      "scope_618"
+     ],
+     "as_of": "2026-02-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1254",
+      "delivery_1255",
+      "delivery_1256"
+     ],
+     "as_of": "2026-02-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1254",
+      "delivery_1255",
+      "delivery_1256"
+     ],
+     "as_of": "2026-02-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_24",
+     "as_of": "2026-02-06"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_113"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_114"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The client is asking for the allocation of an additional $145 and wants to understand the discrepancy between the number of starter projects created and the final verified outcomes."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 53.61,
+    "skipped_models": [],
+    "prompt_tokens": 1388,
+    "output_tokens": 126,
+    "thinking_tokens": 731
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.12,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3831,
+    "output_tokens": 582,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 53.62,
+   "tools_s": 0.0,
+   "write_s": 2.14,
+   "total_s": 55.77
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1207,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5219,
+    "output_tokens": 708,
+    "thinking_tokens": 731
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 55.77
+ }
+}

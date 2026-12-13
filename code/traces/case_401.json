@@ -1,0 +1,228 @@
+{
+ "row": {
+  "case_id": "case_401",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1423\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1424\"},\"allocation_usd\":50}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1423\"},\"spend_usd\":434.04,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":3.03,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1424\"},\"spend_usd\":434.04,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_47\",\"element\":\"copy\",\"reference\":\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\"proposed_change\":\"Sizing your next AI deployment? Our infrastructure guide shows your team exactly how to scale. Download the NVIDIA DGX guide today.\",\"reason\":\"The client wants to test if showing the audience more explicitly improves performance. This revision emphasizes the infrastructure team as the target audience.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"explicit audience copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"ad_47\",\"scope_1424\",\"placement\",\"CTA\"],\"decision_rule\":\"Switch to the explicit audience copy if it results in a lower cost per unique confirmed AI factory guide download while maintaining a failed guide delivery rate of 8.0% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_401\",\"detail\":\"Budget of $120 available for next week.\"},{\"source_id\":\"ad-limit_570\",\"detail\":\"ad_46 capped at $70 in scope_1423.\"},{\"source_id\":\"ad-limit_571\",\"detail\":\"ad_47 capped at $50 in scope_1424.\"},{\"source_id\":\"scope_1423\",\"detail\":\"Eligible Northeast placement, spend cap $120.\"},{\"source_id\":\"scope_1424\",\"detail\":\"Eligible West Coast placement, spend cap $85.\"},{\"source_id\":\"ad_46\",\"detail\":\"NVIDIA ad copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infra…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"ad_47\",\"detail\":\"NVIDIA ad copy “Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity…”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_2428\",\"detail\":\"ad_46 ran in Northeast on 2026-05-16: $434.04 spent, 23,644 impressions, 454 clicks.\"},{\"source_id\":\"outcome-report_5092\",\"detail\":\"ad_46 in Northeast: 96 unique_confirmed_ai_factory_guide_download on $434.04 spend.\"},{\"source_id\":\"secondary-report_2439\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 4 of 132 (3.03%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2429\",\"detail\":\"ad_47 ran in West Coast on 2026-05-16: $434.04 spent, 28,399 impressions, 835 clicks.\"},{\"source_id\":\"outcome-report_5094\",\"detail\":\"ad_47 in West Coast: 72 unique_confirmed_ai_factory_guide_download on $434.04 spend.\"},{\"source_id\":\"secondary-report_2440\",\"detail\":\"ad_47 in West Coast: failed_guide_delivery_rate 20 of 380 (5.26%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The current budget of $120 is fully allocated to the baseline: $70 for ad_46 in the Northeast and $50 for ad_47 in the West Coast. Both options are currently at their respective ad limits, meaning no additional budget can be deployed until these caps are adjusted. The proposed test for ad_47 addresses the creative hypothesis by explicitly mentioning the infrastructure team in the copy."
+ },
+ "trace": {
+  "case_id": "case_401",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_401",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_401"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1423",
+      "scope_1424"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2428",
+      "delivery_2429"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2428",
+      "delivery_2429"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1423",
+      "scope_1424"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2428",
+      "delivery_2429"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2428",
+      "delivery_2429"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_46"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_47"
+    }
+   ],
+   "reasoning": "The client is asking for the budget allocation for next week given a shared cap and wants a recommendation on how to test a specific creative hypothesis about the sizing guide's audience visibility."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 52.21,
+    "skipped_models": [],
+    "prompt_tokens": 1597,
+    "output_tokens": 198,
+    "thinking_tokens": 1014
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.54,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4830,
+    "output_tokens": 547,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 52.21,
+   "tools_s": 0.0,
+   "write_s": 2.55,
+   "total_s": 54.79
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1365,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6427,
+    "output_tokens": 745,
+    "thinking_tokens": 1014
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 54.79
+ }
+}

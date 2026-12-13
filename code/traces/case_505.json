@@ -1,0 +1,206 @@
+{
+ "row": {
+  "case_id": "case_505",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_975\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_976\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 40,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_975\"},\"spend_usd\":587.07,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_975\"},\"spend_usd\":587.07,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_976\"},\"spend_usd\":623.7,\"qualifying_outcomes\":81,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_505\",\"detail\":\"Objective: cost_per_outcome for retained_eligible_soundgear_clips_order with a 10% return rate limit.\"},{\"source_id\":\"scope_975\",\"detail\":\"California scope with $75 cap.\"},{\"source_id\":\"scope_976\",\"detail\":\"Florida scope with $35 cap.\"},{\"source_id\":\"ad-limit_397\",\"detail\":\"Ad_117 in California capped at $75.\"},{\"source_id\":\"ad-limit_396\",\"detail\":\"Ad_118 in California capped at $75.\"},{\"source_id\":\"ad_117\",\"detail\":\"JBL ad copy “Curious what open-ear clips look like on? Take a closer look at the fit of JBL Soundgear C…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"ad_118\",\"detail\":\"JBL ad copy “Heading out for a walk or a workout? See how JBL Soundgear Clips sit on the ear in an ever…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_1801\",\"detail\":\"ad_117 ran in California on 2026-07-01: $587.07 spent, 52,224 impressions, 1,765 clicks.\"},{\"source_id\":\"outcome-report_3783\",\"detail\":\"ad_117 in California: 162 retained_eligible_soundgear_clips_order on $587.07 spend.\"},{\"source_id\":\"secondary-report_1870\",\"detail\":\"ad_117 in California: eligible_soundgear_clips_return_rate 33 of 435 (7.59%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1800\",\"detail\":\"ad_118 ran in California on 2026-07-01: $587.07 spent, 54,430 impressions, 1,127 clicks.\"},{\"source_id\":\"outcome-report_3781\",\"detail\":\"ad_118 in California: 108 retained_eligible_soundgear_clips_order on $587.07 spend.\"},{\"source_id\":\"secondary-report_1869\",\"detail\":\"ad_118 in California: eligible_soundgear_clips_return_rate 17 of 255 (6.67%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1802\",\"detail\":\"ad_118 ran in Florida on 2026-07-01: $623.70 spent, 58,570 impressions, 2,436 clicks.\"},{\"source_id\":\"outcome-report_3785\",\"detail\":\"ad_118 in Florida: 81 retained_eligible_soundgear_clips_order on $623.70 spend.\"},{\"source_id\":\"secondary-report_1871\",\"detail\":\"ad_118 in Florida: eligible_soundgear_clips_return_rate 44 of 604 (7.28%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "The baseline allocation prioritizes the most efficient options: ad_117 in California ($75) and ad_118 in Florida ($35). Ad_117 is the top performer with a cost per outcome of $3.62. Both booked options meet the secondary return rate limit of 10%. No further budget can be allocated as all bookable options are currently at their respective scope or ad limits."
+ },
+ "trace": {
+  "case_id": "case_505",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_505",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_505"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_975",
+      "scope_976"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1800",
+      "delivery_1801",
+      "delivery_1802"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1800",
+      "delivery_1801",
+      "delivery_1802"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_975",
+      "scope_976"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1800",
+      "delivery_1801",
+      "delivery_1802"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1800",
+      "delivery_1801",
+      "delivery_1802"
+     ],
+     "as_of": "2026-07-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-15"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_117"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_118"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation (which creative, where, and how much) based on the performance of retained Soundgear Clips orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 37.87,
+    "skipped_models": [],
+    "prompt_tokens": 1508,
+    "output_tokens": 123,
+    "thinking_tokens": 524
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.94,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4388,
+    "output_tokens": 338,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 37.87,
+   "tools_s": 0.0,
+   "write_s": 1.95,
+   "total_s": 39.87
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1261,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5896,
+    "output_tokens": 461,
+    "thinking_tokens": 524
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 39.87
+ }
+}

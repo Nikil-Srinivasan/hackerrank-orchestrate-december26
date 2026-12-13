@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_243",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"value\":7094.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"net_value\",\"value\":4574.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_243\",\"detail\":\"Which creative earns the next $155 when client optimizes for net contribution from retained Coastal Collection orders with a return rate <= 8%\"},{\"source_id\":\"scope_447\",\"detail\":\"New York / US / instagram_feed / iOS / en-US is eligible with max spend $155.0\"},{\"source_id\":\"outcome-report_2043\",\"detail\":\"Net value outcome report for ad_123 in scope_447\"},{\"source_id\":\"secondary-report_1063\",\"detail\":\"Coastal collection return rate for ad_123 in scope_447 was 8.0% (46 of 575)\"},{\"source_id\":\"outcome-report_2045\",\"detail\":\"Net value outcome report for ad_124 in scope_447\"},{\"source_id\":\"secondary-report_1064\",\"detail\":\"Coastal collection return rate for ad_124 in scope_447 was 6.0% (27 of 450)\"},{\"source_id\":\"ad_123\",\"detail\":\"Bose ad copy “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coa…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_996\",\"detail\":\"ad_123 ran in Massachusetts on 2026-05-20: $1,212.12 spent, 73,265 impressions, 2,489 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_994\",\"detail\":\"ad_123 ran in New York on 2026-06-01: $969.72 spent, 93,455 impressions, 1,948 clicks.\"},{\"source_id\":\"delivery_995\",\"detail\":\"ad_124 ran in New York on 2026-06-01: $969.72 spent, 59,177 impressions, 1,588 clicks.\"}]",
+  "rationale": "Book ad_123 first in New York for $155, limited by scope cap $155. It ranks first because it has the highest net value per dollar ($7.32 versus $4.72 for ad_124) while meeting the secondary return rate limit of 8.0%. Scope_447 is now at cap, and no extra budget can be allocated elsewhere because every bookable option is at a cap."
+ },
+ "trace": {
+  "case_id": "case_243",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_243",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_243"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_447",
+      "scope_448"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_996",
+      "delivery_994",
+      "delivery_995"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_996",
+      "delivery_994",
+      "delivery_995"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_447",
+      "scope_448"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_996",
+      "delivery_994",
+      "delivery_995"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_996",
+      "delivery_994",
+      "delivery_995"
+     ],
+     "as_of": "2026-06-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-21"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should be allocated the next $155 of budget to maximize net contribution while maintaining a return rate of 8% or less."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 52.73,
+    "skipped_models": [],
+    "prompt_tokens": 1436,
+    "output_tokens": 127,
+    "thinking_tokens": 626
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.45,
+    "skipped_models": [],
+    "prompt_tokens": 3937,
+    "output_tokens": 413,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 52.73,
+   "tools_s": 0.0,
+   "write_s": 1.46,
+   "total_s": 54.22
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1245,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5373,
+    "output_tokens": 540,
+    "thinking_tokens": 626
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 54.22
+ }
+}

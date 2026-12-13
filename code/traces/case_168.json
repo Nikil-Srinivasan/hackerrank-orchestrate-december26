@@ -1,0 +1,252 @@
+{
+ "row": {
+  "case_id": "case_168",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_404\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_404\"},\"spend_usd\":470.7,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_404\"},\"spend_usd\":558.95,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"copy and layout\",\"reference\":\"AT&T\\nLearn how to get\\nAT&T unlimited\\nstarting at\\n$25 mo\\nper line\\nfor 4 lines\",\"proposed_change\":\"Revise the creative to emphasize household eligibility requirements more clearly upfront and address transfer completion steps before the ad click.\",\"reason\":\"Ad_28 in Dallas–Fort Worth had 0 confirmed outcomes after $470.70 in spend following a disappointing launch.\",\"source_id\":\"ad_28\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current creative ad_28\",\"revised creative ad_28\"],\"varied\":[\"creative copy and layout for ad_28\"],\"held_fixed\":[\"Dallas–Fort Worth audience\",\"CTA\",\"placement\",\"spend\"],\"decision_rule\":\"Switch to the revised creative if it achieves a confirmed cost per outcome and seven-day number transfer failure rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_168\",\"detail\":\"Client asks whether to revise the next creative after a disappointing launch for households with four active lines and completed ports.\"},{\"source_id\":\"scope_404\",\"detail\":\"Dallas–Fort Worth eligible scope for ad_28 and ad_29.\"},{\"source_id\":\"ad_28\",\"detail\":\"Ad 28 inspection details and copy text.\"},{\"source_id\":\"outcome-report_1895\",\"detail\":\"Outcome report for ad_28 showing 0 confirmed outcomes.\"},{\"source_id\":\"secondary-report_998\",\"detail\":\"Secondary transfer failure rate report for ad_28 showing 7.87%.\"},{\"source_id\":\"ad-limit_87\",\"detail\":\"ad_29 in Dallas–Fort Worth capped at $72.\"},{\"source_id\":\"ad_29\",\"detail\":\"AT&T ad copy “Moving four lines to AT&T? Check which of your household's unlocked phones work with the o…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_931\",\"detail\":\"ad_28 ran in Houston on 2026-02-16: $235.35 spent, 17,652 impressions, 622 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_929\",\"detail\":\"ad_28 ran in Dallas–Fort Worth on 2026-02-25: $470.70 spent, 30,023 impressions, 1,047 clicks.\"},{\"source_id\":\"delivery_930\",\"detail\":\"ad_29 ran in Dallas–Fort Worth on 2026-02-25: $558.95 spent, 38,631 impressions, 1,601 clicks.\"},{\"source_id\":\"outcome-report_1893\",\"detail\":\"ad_29 in Dallas–Fort Worth: 60 four_distinct_lines_active_and_ports_complete on $558.95 spend.\"},{\"source_id\":\"secondary-report_999\",\"detail\":\"ad_29 in Dallas–Fort Worth: number_transfer_failure_rate 24 of 318 (7.55%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book ad_29 in Dallas–Fort Worth for $72.00, limited by ad limit ad-limit_87 ($72). Ad_28 currently has a settled count of zero outcomes in Dallas–Fort Worth, so recommend a follow-up creative test for ad_28 as requested. Every bookable option is at a cap with no extra room available."
+ },
+ "trace": {
+  "case_id": "case_168",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_168",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_168"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_404",
+      "scope_405"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_931",
+      "delivery_929",
+      "delivery_930"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_931",
+      "delivery_929",
+      "delivery_930"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_404",
+      "scope_405"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_931",
+      "delivery_929",
+      "delivery_930"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_931",
+      "delivery_929",
+      "delivery_930"
+     ],
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_06",
+     "as_of": "2026-03-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_28"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1306,
+    "output_tokens": 399,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_28"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-03-15",
+   "question_asks": [
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_28"
+    }
+   ],
+   "reasoning": "The client is evaluating the performance of ad_28 following a disappointing launch and needs a recommendation on whether to revise the creative or initiate a follow-up test based on the current cohort's settled outcome count."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 4.91,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1494,
+    "output_tokens": 188,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.69,
+    "skipped_models": [],
+    "prompt_tokens": 4467,
+    "output_tokens": 518,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 48.37,
+   "tools_s": 1.3,
+   "write_s": 1.69,
+   "total_s": 51.37
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1327,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 7267,
+    "output_tokens": 1105,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 51.37
+ }
+}

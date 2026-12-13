@@ -1,0 +1,239 @@
+{
+ "row": {
+  "case_id": "case_513",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1323\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1323\"},\"spend_usd\":736.08,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":8.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1323\"},\"spend_usd\":736.08,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"image content\",\"reference\":\"tiramisu-teas-1-1714832280077078-01.jpg\",\"proposed_change\":\"Remove the single-serve Da Hong Pao oolong tea polaroid and replace it with a visual of the green-topped matcha drink to match the required dual-presentation format.\",\"reason\":\"The current ad is restricted by ad-limit_659 because it excludes the required matcha presentation. Updating the creative to include both drinks will satisfy the placement guidelines.\",\"source_id\":\"ad-limit_659\"}]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_513\",\"detail\":\"LA market requires a CHAGEE pickup slot with a dual-presentation product card.\"},{\"source_id\":\"ad-limit_659\",\"detail\":\"Ad 102 is capped at $135 and requires both matcha presentations, including the green-topped cup.\"},{\"source_id\":\"scope_1323\",\"detail\":\"Los Angeles scope is eligible with a $135 budget.\"},{\"source_id\":\"ad_102\",\"detail\":\"Ad 102 is currently fundable and meets the secondary cancellation rate limit of 5.88%.\"},{\"source_id\":\"ad-limit_656\",\"detail\":\"ad_101 in Los Angeles capped at $135 from 2026-07-23: The current pickup card must show both matcha presentations together, including the green-topped cup\"},{\"source_id\":\"delivery_2297\",\"detail\":\"ad_106 ran in Orange County on 2026-06-25: $874.14 spent, 62,405 impressions, 3,396 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2296\",\"detail\":\"ad_101 ran in Los Angeles on 2026-07-09: $736.08 spent, 44,007 impressions, 1,308 clicks.\"},{\"source_id\":\"outcome-report_4823\",\"detail\":\"ad_101 in Los Angeles: 138 fulfilled_paid_featured_tiramisu_drink_order on $736.08 spend.\"},{\"source_id\":\"secondary-report_2499\",\"detail\":\"ad_101 in Los Angeles: paid_pickup_cancellation_rate 31 of 348 (8.91%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_2295\",\"detail\":\"ad_102 ran in Los Angeles on 2026-07-09: $736.08 spent, 51,846 impressions, 1,290 clicks.\"},{\"source_id\":\"outcome-report_4821\",\"detail\":\"ad_102 in Los Angeles: 138 fulfilled_paid_featured_tiramisu_drink_order on $736.08 spend.\"},{\"source_id\":\"secondary-report_2314\",\"detail\":\"ad_102 in Los Angeles: paid_pickup_cancellation_rate 18 of 306 (5.88%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "We are reserving the full $135 budget for ad_102 in Los Angeles, as it is the only fundable option that meets the secondary cancellation rate limit of 8.0%. Ad_101 is excluded due to failing the secondary limit (8.91%). The designer must update ad_102 to include the green-topped matcha drink, as the current creative is restricted by ad-limit_659 for failing to show both required presentations."
+ },
+ "trace": {
+  "case_id": "case_513",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_513",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_513"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1323",
+      "scope_1324"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2297",
+      "delivery_2295",
+      "delivery_2296"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2297",
+      "delivery_2295",
+      "delivery_2296"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1323",
+      "scope_1324"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2297",
+      "delivery_2295",
+      "delivery_2296"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2297",
+      "delivery_2295",
+      "delivery_2296"
+     ],
+     "as_of": "2026-07-24"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_22",
+     "as_of": "2026-07-24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_106"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_101"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_102"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_101"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_102"
+    }
+   ],
+   "reasoning": "The user wants to identify the correct ad image for the Los Angeles market, determine the fundable budget, and provide creative guidance for the designer."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 60.57,
+    "skipped_models": [],
+    "prompt_tokens": 1589,
+    "output_tokens": 192,
+    "thinking_tokens": 1146
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.8,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5425,
+    "output_tokens": 505,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 63.69,
+   "tools_s": 0.0,
+   "write_s": 2.82,
+   "total_s": 66.54
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1325,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7014,
+    "output_tokens": 697,
+    "thinking_tokens": 1146
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 66.54
+ }
+}

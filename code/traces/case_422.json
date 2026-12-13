@@ -1,0 +1,333 @@
+{
+ "row": {
+  "case_id": "case_422",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_547\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_547\"},\"spend_usd\":83.53,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_547\"},\"spend_usd\":83.53,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_05\",\"element\":\"copy\",\"reference\":\"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\",\"proposed_change\":\"Anchoring furniture keeps homes safer. Request your free wall-anchoring kit today to secure your IKEA dresser.\",\"reason\":\"Ad_05 is currently underperforming with a cost per outcome of $7.59 compared to $4.18 for ad_01. Updating the copy to include a clear call to action for the kit request may improve conversion rates.\",\"source_id\":\"ad_05\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"updated kit-focused copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"scope_547\",\"ad_05\",\"CTA\"],\"decision_rule\":\"Switch to the updated copy if it lowers the cost per confirmed eligible kit request while maintaining a kit eligibility rejection rate of 12.0% or lower after 9 confirmed outcomes are reached.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_422\",\"detail\":\"Budget of $120 available for allocation.\"},{\"source_id\":\"scope_547\",\"detail\":\"Scope 547 in New York City is eligible for funding.\"},{\"source_id\":\"ad_01\",\"detail\":\"Ad_01 has a confirmed cost per outcome of $4.18 and meets the secondary limit.\"},{\"source_id\":\"ad_05\",\"detail\":\"Ad_05 has a confirmed cost per outcome of $7.59 and is capped at $60.\"},{\"source_id\":\"ad-limit_111\",\"detail\":\"ad_05 in New York City capped at $60 from 2026-01-26: Current approved ceiling for this delivery line.\"},{\"source_id\":\"delivery_1146\",\"detail\":\"ad_01 ran in New York City on 2026-01-16: $83.53 spent, 6,680 impressions, 253 clicks.\"},{\"source_id\":\"outcome-report_2393\",\"detail\":\"ad_01 in New York City: 20 confirmed_eligible_kit_request on $83.53 spend.\"},{\"source_id\":\"secondary-report_1215\",\"detail\":\"ad_01 in New York City: kit_eligibility_rejection_rate 10 of 105 (9.52%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_1147\",\"detail\":\"ad_05 ran in New York City on 2026-01-16: $83.53 spent, 8,179 impressions, 325 clicks.\"},{\"source_id\":\"outcome-report_2391\",\"detail\":\"ad_05 in New York City: 11 confirmed_eligible_kit_request on $83.53 spend.\"},{\"source_id\":\"secondary-report_1216\",\"detail\":\"ad_05 in New York City: kit_eligibility_rejection_rate 8 of 81 (9.88%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "The baseline allocates the full $120 to ad_01 in scope_547 because it has the lowest cost per outcome at $4.18. Ad_05 is currently capped at $60 and has a higher cost per outcome of $7.59, so it is not prioritized. We recommend updating the copy for ad_05 to improve its performance, as it currently has 11 outcomes and is eligible for further testing once the 9-outcome threshold for unproven options is met."
+ },
+ "trace": {
+  "case_id": "case_422",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_422",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_422"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_547"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1146",
+      "delivery_1147"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1146",
+      "delivery_1147"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_547"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1146",
+      "delivery_1147"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1146",
+      "delivery_1147"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01",
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_422",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_422"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_547"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1146",
+      "delivery_1147"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1146",
+      "delivery_1147"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_547"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1146",
+      "delivery_1147"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1146",
+      "delivery_1147"
+     ],
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01",
+     "as_of": "2026-01-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_05"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 9,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation plan for the remaining $120, with a specific requirement that unproven options must have at least 9 confirmed outcomes before being funded."
+  },
+  "overrides": {
+   "min_outcomes": 9
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 35.93,
+    "skipped_models": [],
+    "prompt_tokens": 1374,
+    "output_tokens": 131,
+    "thinking_tokens": 735
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.75,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3696,
+    "output_tokens": 543,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.83,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3766,
+    "output_tokens": 624,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 35.94,
+   "tools_s": 0.0,
+   "write_s": 1.76,
+   "total_s": 40.6
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1198,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.84
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 8836,
+    "output_tokens": 1298,
+    "thinking_tokens": 735
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 40.6
+ }
+}

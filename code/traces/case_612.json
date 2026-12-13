@@ -1,0 +1,249 @@
+{
+ "row": {
+  "case_id": "case_612",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1371\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1371\"},\"spend_usd\":599.76,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":31.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1371\"},\"spend_usd\":599.76,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":23.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_197\",\"element\":\"video segment\",\"reference\":\"00:04.326–00:05.4\",\"proposed_change\":\"Move the hand holding up colourful smartphones earlier in the sequence to increase engagement and lower cost per outcome.\",\"reason\":\"This segment achieved the highest engagement with 0.65 CTA clicks per 100 playbacks and 88.71% retention.\",\"source_id\":\"video-segment_542\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_612\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"presentation and CTA difference\"],\"held_fixed\":[\"same eligible randomized audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\"],\"finding\":\"Arm 01 (ad_197) achieved 26 outcomes at a cost per outcome of $23.07 and a secondary transfer failure rate of 6.45% (24/372). Arm 02 (ad_196) achieved 19 outcomes at a cost per outcome of $31.57 and a secondary transfer failure rate of 7.35% (25/340). Both arms met the secondary limit of <= 10.0%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current creative\",\"earlier smartphone hand shot\"],\"varied\":[\"timing of the smartphone hand shot in the video\"],\"held_fixed\":[\"Dallas–Fort Worth audience\",\"instagram_feed placement\",\"iOS OS\",\"en-US language\",\"age band 35-54\",\"offer\",\"destination\",\"CTA\"],\"decision_rule\":\"Switch if the edit lowers cost per four distinct lines active and ports complete, and the number transfer failure rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_612\",\"detail\":\"AT&T Dallas–Fort Worth four-line placement request with $145 budget and success event four distinct lines active and ports complete\"},{\"source_id\":\"scope_1371\",\"detail\":\"Dallas–Fort Worth scope eligible for booking with max spend $145.0\"},{\"source_id\":\"delivery_2361\",\"detail\":\"Delivery ID for ad_197\"},{\"source_id\":\"delivery_2360\",\"detail\":\"Delivery ID for ad_196\"},{\"source_id\":\"outcome-report_5229\",\"detail\":\"Ad_197 outcome report showing 26 outcomes and cost per outcome $23.07\"},{\"source_id\":\"outcome-report_5228\",\"detail\":\"Ad_196 outcome report showing 19 outcomes and cost per outcome $31.57\"},{\"source_id\":\"secondary-report_2372\",\"detail\":\"Ad_197 secondary report showing 6.45% transfer failure rate\"},{\"source_id\":\"secondary-report_2371\",\"detail\":\"Ad_196 secondary report showing 7.35% transfer failure rate\"},{\"source_id\":\"ad-limit_802\",\"detail\":\"Ad limit capping ad_197 at $145.0 in scope_1371\"},{\"source_id\":\"ab-test_612\",\"detail\":\"Completed A/B test comparing ad_197 and ad_196\"},{\"source_id\":\"video-segment_542\",\"detail\":\"Video segment record for ad_196 showing highest cta_clicks_per_100_playbacks of 0.65\"},{\"source_id\":\"ad-limit_801\",\"detail\":\"ad_196 in Dallas–Fort Worth capped at $145 from 2026-03-12: Signed trafficking handoff for both trial variants in this placement. The current price-led slot is \"},{\"source_id\":\"ad_197\",\"detail\":\"AT&T ad copy “Check which of your household’s unlocked phones qualify before transferring four lines.”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2362\",\"detail\":\"ad_151 ran in Houston on 2025-07-12: $327.60 spent, 24,858 impressions, 1,456 clicks; this scope is not eligible for booking.\"}]",
+  "rationale": "Book ad_197 in Dallas–Fort Worth for $145.00, limited by ad limit ad-limit_802 ($145). It ranks first due to its lower cost per outcome ($23.07 versus $31.57 for ad_196). Both ads met the secondary transfer failure rate limit of <= 10.0%. Scope_1371 is at its cap of $145.00 with no room left, and every bookable option is at a cap."
+ },
+ "trace": {
+  "case_id": "case_612",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_612",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_06"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_612"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1371",
+      "scope_1372"
+     ],
+     "as_of": "2026-03-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2362",
+      "delivery_2360",
+      "delivery_2361"
+     ],
+     "as_of": "2026-03-13"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2362",
+      "delivery_2360",
+      "delivery_2361"
+     ],
+     "as_of": "2026-03-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1371",
+      "scope_1372"
+     ],
+     "as_of": "2026-03-13"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2362",
+      "delivery_2360",
+      "delivery_2361"
+     ],
+     "as_of": "2026-03-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2362",
+      "delivery_2360",
+      "delivery_2361"
+     ],
+     "as_of": "2026-03-13"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_06",
+     "as_of": "2026-03-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_151"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_196"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_197"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_196"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_197"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_196"
+    },
+    "n_results": 3
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "propose_test",
+    "timestamp",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_196"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_197"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_196"
+    }
+   ],
+   "reasoning": "The user wants to analyze the performance of two creative cuts in Dallas-Fort Worth, identify specific visual or temporal elements to justify the result, allocate budget to the winner, and propose a follow-up A/B test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 54.21,
+    "skipped_models": [],
+    "prompt_tokens": 1865,
+    "output_tokens": 270,
+    "thinking_tokens": 1664
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 3.17,
+    "skipped_models": [],
+    "prompt_tokens": 6770,
+    "output_tokens": 1252,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 54.22,
+   "tools_s": 0.0,
+   "write_s": 3.18,
+   "total_s": 57.42
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1689,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 8635,
+    "output_tokens": 1522,
+    "thinking_tokens": 1664
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 57.42
+ }
+}

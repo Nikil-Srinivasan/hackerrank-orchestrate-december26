@@ -1,0 +1,325 @@
+{
+ "row": {
+  "case_id": "case_518",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"allocation_usd\":160.0}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"net_value\",\"value\":70.95,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_594\"},\"spend_usd\":630.14,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"net_value\",\"value\":50.6,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_518\",\"detail\":\"Compare Northeast Creme Bar placements under a $160 budget and 10% substitution limit.\"},{\"source_id\":\"scope_594\",\"detail\":\"\"},{\"source_id\":\"ad-limit_764\",\"detail\":\"Ad limit ad-limit_764 caps ad_127 at $160 with signed contribution $8.15 per order.\"},{\"source_id\":\"ad-limit_766\",\"detail\":\"Ad limit ad-limit_766 caps ad_128 at $160 with signed contribution $6.10 per order.\"},{\"source_id\":\"outcome-report_2551\",\"detail\":\"ad_127 projected net value of $70.95 from 31 projected outcomes.\"},{\"source_id\":\"outcome-report_2550\",\"detail\":\"ad_128 projected net value of $50.60 from 39 projected outcomes.\"},{\"source_id\":\"secondary-report_1287\",\"detail\":\"ad_127 substitution rate 7.69% meets the 10% limit.\"},{\"source_id\":\"secondary-report_1288\",\"detail\":\"ad_128 substitution rate 7.46% meets the 10% limit.\"},{\"source_id\":\"ad_127\",\"detail\":\"Hershey’s ad copy “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at …”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1220\",\"detail\":\"ad_127 ran in Toronto on 2026-04-26: $630.14 spent, 77,438 impressions, 2,392 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1218\",\"detail\":\"ad_127 ran in Northeast on 2026-04-26: $630.14 spent, 46,549 impressions, 1,641 clicks.\"},{\"source_id\":\"delivery_1219\",\"detail\":\"ad_128 ran in Northeast on 2026-04-26: $630.14 spent, 52,150 impressions, 1,945 clicks.\"}]",
+  "rationale": "Book ad_127 in scope_594 (Northeast) for $160, yielding 31 projected outcomes and $70.95 in net value with a 7.69% substitution rate. ad_128 is fundable but ranks lower with a net value of $50.60, as ad_127 offers the larger positive contribution on retained baskets per the signed finance terms."
+ },
+ "trace": {
+  "case_id": "case_518",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_518",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_518"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_594",
+      "scope_595"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1218",
+      "delivery_1219",
+      "delivery_1220"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1218",
+      "delivery_1219",
+      "delivery_1220"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_594",
+      "scope_595"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1218",
+      "delivery_1219",
+      "delivery_1220"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1218",
+      "delivery_1219",
+      "delivery_1220"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_518",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_518"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_594",
+      "scope_595"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1218",
+      "delivery_1219",
+      "delivery_1220"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1218",
+      "delivery_1219",
+      "delivery_1220"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_594",
+      "scope_595"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1218",
+      "delivery_1219",
+      "delivery_1220"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1218",
+      "delivery_1219",
+      "delivery_1220"
+     ],
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {
+    "ad_127": 8.15,
+    "ad_128": 6.1
+   },
+   "incentive_cost": 0.7,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "fixed_blocks",
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to compare two full-budget reservation options for Northeast Creme Bar placements to determine which one yields the highest net value based on signed contributions and incentives."
+  },
+  "overrides": {
+   "unit_values": {
+    "ad_127": 8.15,
+    "ad_128": 6.1
+   },
+   "booking_mode": "fixed_blocks"
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1843,
+    "output_tokens": 172,
+    "thinking_tokens": 903
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.89,
+    "skipped_models": [],
+    "prompt_tokens": 5011,
+    "output_tokens": 487,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.91,
+   "total_s": 1.97
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1676,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 5011,
+    "output_tokens": 487,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1843,
+    "output_tokens": 172,
+    "thinking_tokens": 903
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.97
+ }
+}

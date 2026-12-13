@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_295",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_828\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_828\"},\"spend_usd\":441.21,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_828\"},\"spend_usd\":441.21,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_295\",\"detail\":\"Budget is $120.0 and evidence cutoff is 2026-01-30.\"},{\"source_id\":\"scope_828\",\"detail\":\"New York City scope is eligible with a max spend of $120.0.\"},{\"source_id\":\"scope_829\",\"detail\":\"New York City web scope is not eligible.\"},{\"source_id\":\"scope_830\",\"detail\":\"Chicago scope is not eligible.\"},{\"source_id\":\"delivery_1586\",\"detail\":\"Delivery records for ad_01 in scope_828.\"},{\"source_id\":\"delivery_1587\",\"detail\":\"Delivery records for ad_05 in scope_828.\"},{\"source_id\":\"outcome-report_3337\",\"detail\":\"Ad_01 in scope_828 produced confirmed outcome cost of $3.71 per confirmed eligible kit request.\"},{\"source_id\":\"secondary-report_1655\",\"detail\":\"Ad_01 in scope_828 secondary rejection rate is 9.24%, meeting the <= 12.0% limit.\"},{\"source_id\":\"outcome-report_3339\",\"detail\":\"Ad_05 in scope_828 produced confirmed outcome cost of $7.00 per confirmed eligible kit request.\"},{\"source_id\":\"secondary-report_1656\",\"detail\":\"Ad_05 in scope_828 secondary rejection rate is 9.59%, meeting the <= 12.0% limit.\"},{\"source_id\":\"ad_01\",\"detail\":\"IKEA ad copy “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and requ…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1588\",\"detail\":\"ad_01 ran in New York City on 2025-12-01: $441.21 spent, 46,209 impressions, 3,487 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1589\",\"detail\":\"ad_05 ran in New York City on 2025-12-01: $441.21 spent, 38,904 impressions, 1,460 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1590\",\"detail\":\"ad_01 ran in Chicago on 2025-12-01: $1,176.56 spent, 62,126 impressions, 1,402 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1591\",\"detail\":\"ad_05 ran in Chicago on 2025-12-01: $833.35 spent, 55,729 impressions, 1,808 clicks; this scope is not eligible for booking.\"}]",
+  "rationale": "The next spend is backed by the most efficient qualified delivery for verified eligible kit requests in New York City (scope_828) using ad_01, which achieves a cost per outcome of $3.71 and a secondary rejection rate of 9.24%. The scope breakdown matters because scopes_829 and 830 are not eligible for kit requests. The baseline booking order allocates $120 to ad_01 in scope_828, exhausting the scope cap of $120.0 with no remaining unallocated budget."
+ },
+ "trace": {
+  "case_id": "case_295",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_295",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_295"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_828",
+      "scope_829",
+      "scope_830"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1586",
+      "delivery_1587",
+      "delivery_1588",
+      "delivery_1589",
+      "delivery_1590",
+      "delivery_1591"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1586",
+      "delivery_1587",
+      "delivery_1588",
+      "delivery_1589",
+      "delivery_1590",
+      "delivery_1591"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_828",
+      "scope_829",
+      "scope_830"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1586",
+      "delivery_1587",
+      "delivery_1588",
+      "delivery_1589",
+      "delivery_1590",
+      "delivery_1591"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1586",
+      "delivery_1587",
+      "delivery_1588",
+      "delivery_1589",
+      "delivery_1590",
+      "delivery_1591"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01",
+     "as_of": "2026-01-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_05"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation for the next spend based on the cost per confirmed eligible kit request and wants to understand which breakdown (e.g., ad or scope) is the primary driver of that efficiency."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 52.09,
+    "skipped_models": [],
+    "prompt_tokens": 1557,
+    "output_tokens": 138,
+    "thinking_tokens": 745
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.81,
+    "skipped_models": [],
+    "prompt_tokens": 4665,
+    "output_tokens": 557,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 52.09,
+   "tools_s": 0.0,
+   "write_s": 1.82,
+   "total_s": 53.94
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1283,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6222,
+    "output_tokens": 695,
+    "thinking_tokens": 745
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 53.94
+ }
+}

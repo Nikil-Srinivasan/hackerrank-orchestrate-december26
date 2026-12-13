@@ -1,0 +1,229 @@
+{
+ "row": {
+  "case_id": "case_481",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_572\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_572\"},\"spend_usd\":283.2,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":2.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_572\"},\"spend_usd\":283.2,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_108\",\"element\":\"copy\",\"reference\":\"Start with a Payment Link instead of building a checkout page. Create a link and try a payment in Stripe test mode.\",\"proposed_change\":\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\"reason\":\"Ad 107 is currently outperforming Ad 108 with a lower cost per outcome ($3.73 vs $5.06). Testing the copy from the higher-performing ad on Ad 108 may improve its efficiency.\",\"source_id\":\"ad_107\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"test copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"scope_572\",\"CTA\",\"media\"],\"decision_rule\":\"Switch to the new copy if it lowers the cost per first completed test-mode checkout while maintaining a live-mode misrouting rate of 2% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_481\",\"detail\":\"Budget of $140 to optimize for first completed test-mode checkouts with a 2% misrouting cap.\"},{\"source_id\":\"ad_107\",\"detail\":\"Ad 107 in scope_572 has a cost per outcome of $3.73 and meets the 2% misrouting limit.\"},{\"source_id\":\"ad_108\",\"detail\":\"Ad 108 in scope_572 has a cost per outcome of $5.06 and meets the 2% misrouting limit.\"},{\"source_id\":\"scope_572\",\"detail\":\"Eligible US Eastern placement, no scope cap.\"},{\"source_id\":\"delivery_1186\",\"detail\":\"ad_107 ran in US Pacific on 2026-04-18: $353.96 spent, 24,532 impressions, 603 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1184\",\"detail\":\"ad_107 ran in US Eastern on 2026-04-30: $283.20 spent, 23,345 impressions, 729 clicks.\"},{\"source_id\":\"outcome-report_2475\",\"detail\":\"ad_107 in US Eastern: 76 first_completed_assigned_test_mode_checkout on $283.20 spend.\"},{\"source_id\":\"secondary-report_1253\",\"detail\":\"ad_107 in US Eastern: live_mode_misrouting_rate 7 of 350 (2.0%) over 3 days, meets the <= 2% limit.\"},{\"source_id\":\"delivery_1185\",\"detail\":\"ad_108 ran in US Eastern on 2026-04-30: $283.20 spent, 29,370 impressions, 1,677 clicks.\"},{\"source_id\":\"outcome-report_2477\",\"detail\":\"ad_108 in US Eastern: 56 first_completed_assigned_test_mode_checkout on $283.20 spend.\"},{\"source_id\":\"secondary-report_1254\",\"detail\":\"ad_108 in US Eastern: live_mode_misrouting_rate 0 of 400 (0.0%) over 3 days, meets the <= 2% limit.\"}]",
+  "rationale": "Ad 107 is the most efficient creative for the US Eastern scope, achieving a cost per outcome of $3.73. It is fully allocated the $140 budget as it ranks first under the lowest cost per outcome rule. Ad 108 is currently less efficient, so we propose testing the copy from Ad 107 on Ad 108 to see if it improves performance while staying within the 2% misrouting limit."
+ },
+ "trace": {
+  "case_id": "case_481",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_481",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_481"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_572",
+      "scope_573"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1186",
+      "delivery_1184",
+      "delivery_1185"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1186",
+      "delivery_1184",
+      "delivery_1185"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_572",
+      "scope_573"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1186",
+      "delivery_1184",
+      "delivery_1185"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1186",
+      "delivery_1184",
+      "delivery_1185"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_23",
+     "as_of": "2026-10-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_107"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_108"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the budget allocation of the next $140 based on the primary objective of cost per first completed test-mode checkout, while adhering to a secondary constraint on the live-mode misrouting rate."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 52.74,
+    "skipped_models": [],
+    "prompt_tokens": 1413,
+    "output_tokens": 138,
+    "thinking_tokens": 579
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.47,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3872,
+    "output_tokens": 440,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.91,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3942,
+    "output_tokens": 609,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 85.0,
+   "tools_s": 0.0,
+   "write_s": 8.95,
+   "total_s": 95.92
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1226,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 1.93
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9227,
+    "output_tokens": 1187,
+    "thinking_tokens": 579
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 95.92
+ }
+}

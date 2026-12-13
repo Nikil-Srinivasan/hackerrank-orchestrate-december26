@@ -1,0 +1,325 @@
+{
+ "row": {
+  "case_id": "case_626",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"allocation_usd\":160.0}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"net_value\",\"value\":109.1,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"value\":27.0,\"unit\":\"USD\",\"status\":\"projected\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_626\",\"detail\":\"Atlanta grocery team booking to maximize net value within $160 budget and 10% substitution limit.\"},{\"source_id\":\"ad-limit_758\",\"detail\":\"Signed account finance terms for ad_81 in scope_649 with a $160 block and projected 26 outcomes.\"},{\"source_id\":\"outcome-report_2748\",\"detail\":\"Projected net value of $109.10 for ad_81 in scope_649.\"},{\"source_id\":\"secondary-report_1373\",\"detail\":\"Confirmed substitution rate of 8.0% for ad_81 in scope_649, meeting the limit.\"},{\"source_id\":\"scope_649\",\"detail\":\"Eligible Atlanta placement, spend cap $160.\"},{\"source_id\":\"ad-limit_760\",\"detail\":\"ad_82 in Atlanta capped at $160 from 2026-07-02: Signed account finance terms for this full $160 booking. Contribution is $6.75 per qualifying order,\"},{\"source_id\":\"ad_81\",\"detail\":\"Amazon ad copy “Planning dinners for the week? Build your first Amazon Grocery basket and check delivery f…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1306\",\"detail\":\"ad_81 ran in Monterrey on 2025-11-21: $589.60 spent, 51,911 impressions, 2,313 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1304\",\"detail\":\"ad_81 ran in Atlanta on 2025-11-21: $589.60 spent, 44,667 impressions, 1,287 clicks.\"},{\"source_id\":\"delivery_1305\",\"detail\":\"ad_82 ran in Atlanta on 2025-11-21: $589.60 spent, 44,998 impressions, 1,576 clicks.\"},{\"source_id\":\"outcome-report_2747\",\"detail\":\"ad_82 in Atlanta: 128 fulfilled_eligible_first_grocery_order on $589.60 spend.\"},{\"source_id\":\"secondary-report_1374\",\"detail\":\"ad_82 in Atlanta: substitution_rate 48 of 664 (7.23%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book ad_81 in Atlanta (scope_649) for the full $160.00 block because it yields a higher net value per dollar ($0.68) than ad_82 ($0.17) while keeping the substitution rate at 8.0%, which is below the 10.0% limit. This single block yields 26 projected outcomes and $109.10 in net value. Scope_649 is now at its cap, leaving $0.00 unallocated."
+ },
+ "trace": {
+  "case_id": "case_626",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_626",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_626"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_649",
+      "scope_650"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1304",
+      "delivery_1305",
+      "delivery_1306"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1304",
+      "delivery_1305",
+      "delivery_1306"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_649",
+      "scope_650"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1304",
+      "delivery_1305",
+      "delivery_1306"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1304",
+      "delivery_1305",
+      "delivery_1306"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_18",
+     "as_of": "2026-07-03"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_81"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_82"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_626",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_626"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_649",
+      "scope_650"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1304",
+      "delivery_1305",
+      "delivery_1306"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1304",
+      "delivery_1305",
+      "delivery_1306"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_649",
+      "scope_650"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1304",
+      "delivery_1305",
+      "delivery_1306"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1304",
+      "delivery_1305",
+      "delivery_1306"
+     ],
+     "as_of": "2026-07-03"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_18",
+     "as_of": "2026-07-03"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_81"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_82"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {
+    "ad_81": 11.6,
+    "ad_82": 6.75
+   },
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "fixed_blocks",
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify which full-budget reservation (ad_81 or ad_82) maximizes net value (contribution minus incentives and reservation price) without exceeding the substitution rate limit."
+  },
+  "overrides": {
+   "unit_values": {
+    "ad_81": 11.6,
+    "ad_82": 6.75
+   },
+   "booking_mode": "fixed_blocks"
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1788,
+    "output_tokens": 174,
+    "thinking_tokens": 1099
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.5,
+    "skipped_models": [],
+    "prompt_tokens": 4936,
+    "output_tokens": 372,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.51,
+   "total_s": 1.54
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1644,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 4936,
+    "output_tokens": 372,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1788,
+    "output_tokens": 174,
+    "thinking_tokens": 1099
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.54
+ }
+}

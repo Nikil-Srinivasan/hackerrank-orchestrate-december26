@@ -188,13 +188,31 @@ def option_metrics(ds: Dataset, req: dict, ad_id: str, scope_id: str, plan: dict
     else:
         s_status = "confirmed"
     rate = round(num / den * 100, 2) if s_status in ("confirmed", "partial_window") and den > 0 else None
+    # fixed-block bookings (the plan read "at most one complete block at its signed price" from the
+    # question): project outcomes = floor(price x historical outcomes / historical spend)
+    block_price = projected = None
+    if ((overrides or {}).get("booking_mode") or (plan or {}).get("booking_mode")) == "fixed_blocks":
+        lim = ds.active_limit(scope_id, ad_id, as_of)
+        block_price = (lim or {}).get("max_spend_usd")
+        if block_price and p_status == "confirmed" and spend > 0 and reported:
+            projected = math.floor(block_price * n / spend + 1e-9)
+            pv = None
+            if objective == "net_value" and unit_value is not None:
+                pv = round(projected * (float(unit_value) - float(incentive)) - block_price, 2)
+            elif objective == "max_confirmed_outcomes":
+                pv = projected
+            elif objective == "cost_per_outcome" and projected > 0:
+                pv = round(block_price / projected, 2)
+            if pv is not None:
+                p_value, p_status = pv, "projected"
     op, limit = req.get("secondary_operator"), req.get("secondary_limit_pct")
     meets = None
     if rate is not None and limit is not None:
         meets = rate <= limit if op == "<=" else rate >= limit if op == ">=" else None
     return {"delivery_ids": ids, "spend": spend, "outcomes": n if reported else None, "p_status": p_status,
             "p_value": p_value, "s_status": s_status, "s_value": rate, "meets": meets,
-            "operator": op, "limit": limit, "unit_value": unit_value, "incentive": incentive}
+            "operator": op, "limit": limit, "unit_value": unit_value, "incentive": incentive,
+            "block_price": block_price, "projected": projected}
 
 
 def _close(a, b, tol=0.011) -> bool:
@@ -509,6 +527,39 @@ PRICE_HINT = re.compile(r"\$\s?\d[\d,]*(?:\.\d+)?[^.;]{0,40}\b(arm|test|fee|per[
                         r"\b(arm|test|fee)s?\b[^.;]{0,40}\$\s?\d", re.I)
 
 
+FITS_YES = re.compile(r"\b(supports?|supported|fits?|covers?|covered|affordable|enough|sufficient|"
+                      r"can (?:fund|afford|cover))\b", re.I)
+FITS_NO = re.compile(r"\b(not|n't|insufficient|short(?:fall)?|cannot|can't|unable|too little|falls? short|lacks?)\b",
+                     re.I)
+
+
+def check_test_budget_claims(row: dict, parsed: dict) -> dict:
+    """Sentences in the rationale or comparison findings that say the proposed test does / does not fit the
+    budget must agree with fits_budget, recomputed here as estimated_cost_usd <= available_for_test_usd."""
+    priced = [c for c in parsed.get("comparisons_json") or [] if c.get("status") == "proposed"
+              and isinstance(c.get("estimated_cost_usd"), (int, float))
+              and isinstance(c.get("available_for_test_usd"), (int, float))]
+    if not priced:
+        return _worst([], "test_budget_claims", "REASONING", "no priced test to describe")
+    c = priced[0]
+    fits = c["estimated_cost_usd"] <= c["available_for_test_usd"] + 1e-9
+    texts = [row.get("rationale") or ""] + [x.get("finding") or "" for x in parsed.get("comparisons_json") or []]
+    found = []
+    for text in texts:
+        for sent in re.split(r"(?<=[.;!?])\s+", text):
+            if not re.search(r"\b(test|comparison|slot|experiment|arms?)\b", sent, re.I) or not FITS_YES.search(sent):
+                continue
+            if re.search(r"\bexceed|\bmore than\b|\bless than\b", sent, re.I):  # direction ambiguous
+                continue
+            says_fits = not FITS_NO.search(sent)
+            if says_fits != fits:
+                found.append((FAIL, f"says the test {'fits' if says_fits else 'does not fit'} the budget, but it costs "
+                                    f"{_money(c['estimated_cost_usd'])} and {_money(c['available_for_test_usd'])} "
+                                    f"is available: \"{sent.strip()[:120]}\""))
+    return _worst(found, "test_budget_claims", "REASONING",
+                  "statements about the test budget agree with cost vs available")
+
+
 def check_proposed(req: dict, parsed: dict, plan: dict, unallocated: float) -> list[dict]:
     proposed = [c for c in parsed["comparisons_json"] if c.get("status") == "proposed"]
     shape = []
@@ -626,7 +677,24 @@ def known_amounts(ds: Dataset, req: dict, parsed: dict, unallocated: float, plan
         for k in ("estimated_cost_usd", "available_for_test_usd"):
             if isinstance(c.get(k), (int, float)):
                 core.append(c[k])
+    per_scope_booked = {}
+    for a in parsed["allocations_json"]:
+        if isinstance(a.get("allocation_usd"), (int, float)):
+            sid = (a.get("scope") or {}).get("scope_id")
+            per_scope_booked[sid] = per_scope_booked.get(sid, 0) + a["allocation_usd"]
+    for sid, sc in scopes.items():
+        if sc.get("max_spend_usd") is not None:
+            core.append(sc["max_spend_usd"])
+            vals.append(sc["max_spend_usd"] - per_scope_booked.get(sid, 0))
+    for ad, sc in pairs:
+        m = option_metrics(ds, req, ad, sc, plan, overrides)
+        if m and m["projected"] is not None and m["unit_value"] is not None:
+            net = m["projected"] * (float(m["unit_value"]) - float(m["incentive"] or 0))
+            vals += [m["block_price"], net]
+            if m["block_price"]:  # projected net value per dollar of the block (net value objective)
+                vals += [(net - m["block_price"]) / m["block_price"], net / m["block_price"]]
     core = [float(v) for v in core if isinstance(v, (int, float))]
+    vals += core
     for i, a in enumerate(core):  # simple arithmetic people write in prose: sums, gaps, splits
         vals += [a / 2, a / 3, a * 2, a * 3]
         for b in core[i + 1:]:
@@ -657,6 +725,9 @@ def check_amounts(ds: Dataset, req: dict, parsed: dict, row: dict, unallocated: 
 
 
 # --------------------------------------------------------------------------- DECISION
+
+FIXED_HINT = re.compile(r"at most one complete block|no partial blocks|full-budget alternatives|use at most one", re.I)
+
 
 def check_allocations(ds: Dataset, req: dict, parsed: dict, row: dict, plan: dict, overrides: dict) -> list[dict]:
     cid, as_of = req["case_id"], req["as_of"]
@@ -699,14 +770,32 @@ def check_allocations(ds: Dataset, req: dict, parsed: dict, row: dict, plan: dic
         if m is None:
             fund.append((FAIL, f"{key} has no delivery by the cutoff"))
             continue
-        if m["p_status"] != "confirmed" or m["p_value"] is None:
+        if m["p_status"] not in ("confirmed", "projected") or m["p_value"] is None:
             fund.append((FAIL, f"{key} funded without a confirmed {req['objective']} (status {m['p_status']})"))
+        if m["p_status"] == "projected":
+            if amt != m["block_price"]:
+                fund.append((FAIL, f"{key} books {_money(amt)}, not the complete block price {_money(m['block_price'])}"))
+            if req["objective"] == "net_value" and m["p_value"] <= 0:
+                fund.append((FAIL, f"{key} booked with a projected net value of {_money(m['p_value'])}"))
         if m["meets"] is not True:
             fund.append((FAIL, f"{key} funded but secondary meets_limit is {m['meets']} ({m['s_status']}, {m['s_value']})"))
         if (ad, sc) not in metrics_listed:
             fund.append((WARN, f"{key} funded but missing from decision_metrics"))
         if (m["outcomes"] or 0) < min_out:
             minimum.append((FAIL, f"{key} has {m['outcomes'] or 0} confirmed outcomes, below the minimum {min_out}"))
+    fixed = ((overrides or {}).get("booking_mode") or (plan or {}).get("booking_mode")) == "fixed_blocks" \
+        or bool(FIXED_HINT.search(req.get("question") or ""))
+    if fixed:
+        for a in allocs:
+            ad, sc, amt = a.get("ad_variant_id"), (a.get("scope") or {}).get("scope_id"), a.get("allocation_usd")
+            lim = ds.active_limit(sc, ad, as_of)
+            price = (lim or {}).get("max_spend_usd")
+            if price is None:
+                caps.append((FAIL, f"{ad}@{sc}: no signed block price, but the request books complete blocks only"))
+            elif amt != price:
+                caps.append((FAIL, f"{ad}@{sc} books {_money(amt)}, not its complete block price {_money(price)} ({lim['limit_id']})"))
+    if fixed and len(allocs) > 1:
+        caps.append((FAIL, f"{len(allocs)} blocks booked; the request allows at most one complete block"))
     for sc, total in per_scope.items():
         cap = (scopes.get(sc) or {}).get("max_spend_usd")
         if cap is not None and total > cap + 1e-9:
@@ -757,6 +846,7 @@ def check_case(ds: Dataset, row: dict | None, trace: dict | None) -> list[dict]:
     results.append(check_decision_metrics(ds, req, parsed, plan, overrides))
     results.append(check_analyzed(ds, req, parsed))
     results += check_proposed(req, parsed, plan, unallocated)
+    results.append(check_test_budget_claims(row, parsed))
     results.append(check_amounts(ds, req, parsed, row, unallocated, plan, overrides))
     results += check_allocations(ds, req, parsed, row, plan, overrides)
     results.append(schema)

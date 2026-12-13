@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_299",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":12.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_478\"},\"spend_usd\":688.24,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_299\",\"detail\":\"Budget is $125.0, objective is cost_per_outcome for first_submitted_review_of_passing_agent_change, secondary metric first_exercise_test_failure_rate <= 12.0%\"},{\"source_id\":\"scope_478\",\"detail\":\"Northeast scope is eligible with a max spend of $125.0\"},{\"source_id\":\"outcome-report_2155\",\"detail\":\"ad_135 cost per outcome in scope_478 is $4.47 with a confirmed status\"},{\"source_id\":\"secondary-report_1111\",\"detail\":\"ad_135 secondary test failure rate in scope_478 is 12.0%, meeting the limit\"},{\"source_id\":\"outcome-report_2157\",\"detail\":\"ad_136 cost per outcome in scope_478 is $5.78 with a confirmed status\"},{\"source_id\":\"ad_135\",\"detail\":\"Cursor ad copy “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’…”, CTA “Open the starter exercise”, with linked creative.\"},{\"source_id\":\"delivery_1044\",\"detail\":\"ad_135 ran in West Coast on 2026-09-11: $860.30 spent, 53,469 impressions, 1,654 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1042\",\"detail\":\"ad_135 ran in Northeast on 2026-09-23: $688.24 spent, 37,817 impressions, 1,036 clicks.\"},{\"source_id\":\"delivery_1043\",\"detail\":\"ad_136 ran in Northeast on 2026-09-23: $688.24 spent, 40,246 impressions, 1,179 clicks.\"},{\"source_id\":\"secondary-report_1112\",\"detail\":\"ad_136 in Northeast: first_exercise_test_failure_rate 49 of 490 (10.0%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "Book ad_135 in the Northeast (scope_478) for the full $125 allocation, limited by the scope cap of $125.0. It ranks first because it has the lowest cost per outcome at $4.47 while meeting the secondary test failure rate limit of 12.0%. Every bookable option in the Northeast is now at its cap, leaving no room for extra budget."
+ },
+ "trace": {
+  "case_id": "case_299",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_299",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_299"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_478",
+      "scope_479"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1044",
+      "delivery_1042",
+      "delivery_1043"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1044",
+      "delivery_1042",
+      "delivery_1043"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_478",
+      "scope_479"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1044",
+      "delivery_1042",
+      "delivery_1043"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1044",
+      "delivery_1042",
+      "delivery_1043"
+     ],
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should receive the next $125 of budget based on the primary objective of cost per first submitted review, while ensuring the secondary metric (test failure rate) is capped at 12%."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 37.91,
+    "skipped_models": [],
+    "prompt_tokens": 1439,
+    "output_tokens": 140,
+    "thinking_tokens": 711
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.65,
+    "skipped_models": [],
+    "prompt_tokens": 3902,
+    "output_tokens": 376,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 41.04,
+   "tools_s": 0.0,
+   "write_s": 1.66,
+   "total_s": 42.73
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1251,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5341,
+    "output_tokens": 516,
+    "thinking_tokens": 711
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 42.73
+ }
+}

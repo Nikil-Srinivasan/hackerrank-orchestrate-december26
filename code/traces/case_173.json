@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_173",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_173\",\"detail\":\"Budget is $145.0, objective is cost_per_outcome, success event is fulfilled_featured_multipack_order, secondary metric is stock_related_cancellation_rate <= 8.0% as of 2026-12-19.\"},{\"source_id\":\"scope_736\",\"detail\":\"Greater London / facebook_feed / web / en-GB / 25-44 is eligible with max spend $145.0.\"},{\"source_id\":\"outcome-report_3025\",\"detail\":\"ad_68 in scope_736 produced 210 outcomes with a cost per outcome of $4.43.\"},{\"source_id\":\"secondary-report_1506\",\"detail\":\"ad_68 in scope_736 had a stock-related cancellation rate of 5.38% (40 / 744), meeting the <= 8.0% limit.\"},{\"source_id\":\"ad_68\",\"detail\":\"Red Bull ad copy “Picking up drinks for the weekend? Check whether the featured Red Bull multipack is availa…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_1434\",\"detail\":\"ad_67 ran in Greater London on 2026-12-03: $929.60 spent, 102,489 impressions, 4,091 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1435\",\"detail\":\"ad_68 ran in Greater London on 2026-12-03: $929.60 spent, 66,632 impressions, 2,054 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1438\",\"detail\":\"ad_67 ran in West Midlands on 2026-12-03: $2,479 spent, 221,005 impressions, 3,922 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1439\",\"detail\":\"ad_68 ran in West Midlands on 2026-12-03: $1,756 spent, 166,591 impressions, 4,930 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1436\",\"detail\":\"ad_67 ran in Greater London on 2026-12-03: $929.60 spent, 68,799 impressions, 1,983 clicks.\"},{\"source_id\":\"outcome-report_3023\",\"detail\":\"ad_67 in Greater London: 80 fulfilled_featured_multipack_order on $929.60 spend.\"},{\"source_id\":\"secondary-report_1505\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 34 of 612 (5.56%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1437\",\"detail\":\"ad_68 ran in Greater London on 2026-12-03: $929.60 spent, 54,163 impressions, 2,193 clicks.\"}]",
+  "rationale": "Book ad_68 in scope_736 (Greater London) for $145, as it achieves the most efficient cost per outcome of $4.43 while meeting the stock-related cancellation rate limit of 5.38%. The ad breakdown matters most because ad_68 outperforms ad_67 within the same scope. The scope is at its $145 cap, leaving $0 unallocated and no room for extra budget."
+ },
+ "trace": {
+  "case_id": "case_173",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_173",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_173"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_735",
+      "scope_736",
+      "scope_737"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1434",
+      "delivery_1435",
+      "delivery_1436",
+      "delivery_1437",
+      "delivery_1438",
+      "delivery_1439"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1434",
+      "delivery_1435",
+      "delivery_1436",
+      "delivery_1437",
+      "delivery_1438",
+      "delivery_1439"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_735",
+      "scope_736",
+      "scope_737"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1434",
+      "delivery_1435",
+      "delivery_1436",
+      "delivery_1437",
+      "delivery_1438",
+      "delivery_1439"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1434",
+      "delivery_1435",
+      "delivery_1436",
+      "delivery_1437",
+      "delivery_1438",
+      "delivery_1439"
+     ],
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the remaining budget based on the cost per fulfilled featured multipack order and wants to know which breakdown (ad or scope) drives that efficiency."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 34.54,
+    "skipped_models": [],
+    "prompt_tokens": 1545,
+    "output_tokens": 131,
+    "thinking_tokens": 575
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.4,
+    "skipped_models": [],
+    "prompt_tokens": 4635,
+    "output_tokens": 381,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 34.54,
+   "tools_s": 0.0,
+   "write_s": 1.41,
+   "total_s": 35.97
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1286,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6180,
+    "output_tokens": 512,
+    "thinking_tokens": 575
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 35.97
+ }
+}

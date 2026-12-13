@@ -1,0 +1,248 @@
+{
+ "row": {
+  "case_id": "case_192",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"allocation_usd\":150}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"video segment\",\"reference\":\"00:34.61–00:35.8\",\"proposed_change\":\"Move the high-engagement running segment earlier in the video to increase immediate viewer retention and action.\",\"reason\":\"This segment earned the highest cta_clicks_per_100_playbacks at 0.68 (63 clicks from 9,246 playbacks at start to 8,202 at end), making it the strongest performing section to highlight.\",\"source_id\":\"video-segment_563\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_192\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The planned comparison changed the presentation. Use the ad catalog and the delivery playback window to verify the treatment.\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"Arm_01 (ad_201) achieved a confirmed cost per outcome of $9.94 with a secondary return rate of 6.35% (20 returns out of 315, meeting the <= 10.0% limit). Arm_02 (ad_200) achieved a confirmed cost per outcome of $13.45 with a secondary return rate of 6.67% (20 returns out of 300, meeting the <= 10.0% limit).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current rollout-ready creative\",\"moved high-engagement running segment\"],\"varied\":[\"opening position of the high-engagement running segment (00:34.61–00:35.8)\"],\"held_fixed\":[\"California 45-54 iOS audience\",\"instagram_feed placement\",\"Shop now CTA\",\"offer\",\"destination\"],\"decision_rule\":\"Switch if the edit lowers the cost per retained eligible Soundgear Clips order and the 7-day eligible Soundgear Clips return rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_192\",\"detail\":\"JBL California open-ear placement budget of $150.0 and success event retained_eligible_soundgear_clips_order\"},{\"source_id\":\"scope_1161\",\"detail\":\"California scope eligible with max spend $150.0\"},{\"source_id\":\"ad-limit_826\",\"detail\":\"Ad limit ad-limit_826 caps ad_201 at $150.0 effective 2026-07-15\"},{\"source_id\":\"outcome-report_5237\",\"detail\":\"ad_201 outcome report showing cost per outcome of $9.94\"},{\"source_id\":\"secondary-report_2126\",\"detail\":\"ad_201 secondary return rate of 6.35% (20 of 315)\"},{\"source_id\":\"outcome-report_5236\",\"detail\":\"ad_200 outcome report showing cost per outcome of $13.45\"},{\"source_id\":\"secondary-report_2125\",\"detail\":\"ad_200 secondary return rate of 6.67% (20 of 300)\"},{\"source_id\":\"video-segment_563\",\"detail\":\"Segment 00:34.61–00:35.8 for ad_201 with 0.68 cta clicks per 100 playbacks\"},{\"source_id\":\"ab-test_192\",\"detail\":\"Completed A/B comparison between arm_01 (ad_201) and arm_02 (ad_200)\"},{\"source_id\":\"ad-limit_825\",\"detail\":\"ad_200 in California capped at $150 from 2026-07-15: Signed trafficking handoff for both trial variants in this placement. The fit placement requires a s\"},{\"source_id\":\"ad_201\",\"detail\":\"JBL ad copy “See how JBL Soundgear Clips sit on the ear during an everyday workout.”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_2074\",\"detail\":\"ad_181 ran in Florida on 2026-06-09: $512.52 spent, 38,285 impressions, 2,256 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2072\",\"detail\":\"ad_200 ran in California on 2026-06-23: $685.71 spent, 58,936 impressions, 1,659 clicks.\"},{\"source_id\":\"delivery_2073\",\"detail\":\"ad_201 ran in California on 2026-06-23: $685.71 spent, 64,839 impressions, 1,576 clicks.\"}]",
+  "rationale": "Book ad_201 in California (scope_1161) for $150, limited by ad limit ad-limit_826 ($150), ranking first due to its lower cost per outcome of $9.94 compared to ad_200's $13.45, while keeping the secondary return rate at 6.35% (meeting the <= 10.0% limit). The completed trial established that ad_201 outperforms ad_200 on cost per outcome while both satisfy the return rate threshold. Every bookable option in California is now at its cap, leaving no room for extra budget."
+ },
+ "trace": {
+  "case_id": "case_192",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_192",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_192"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1161",
+      "scope_1162"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2074",
+      "delivery_2072",
+      "delivery_2073"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2074",
+      "delivery_2072",
+      "delivery_2073"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1161",
+      "scope_1162"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2074",
+      "delivery_2072",
+      "delivery_2073"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2074",
+      "delivery_2072",
+      "delivery_2073"
+     ],
+     "as_of": "2026-07-16"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_25",
+     "as_of": "2026-07-16"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_181"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_200"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_201"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_200"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_201"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_201"
+    },
+    "n_results": 3
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "propose_test",
+    "creative_edit",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_200"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_201"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_201"
+    }
+   ],
+   "reasoning": "The user wants to determine which ad to fund based on a completed trial in California, justify the decision using specific creative elements (timestamps/images), and propose a follow-up A/B test for a creative edit."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 84.27,
+    "skipped_models": [],
+    "prompt_tokens": 1633,
+    "output_tokens": 259,
+    "thinking_tokens": 1439
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 3.32,
+    "skipped_models": [],
+    "prompt_tokens": 7611,
+    "output_tokens": 1271,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 84.28,
+   "tools_s": 0.0,
+   "write_s": 3.33,
+   "total_s": 87.63
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1383,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 9244,
+    "output_tokens": 1530,
+    "thinking_tokens": 1439
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 87.63
+ }
+}

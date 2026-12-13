@@ -1,0 +1,206 @@
+{
+ "row": {
+  "case_id": "case_360",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_511\"},\"allocation_usd\":145}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_511\"},\"spend_usd\":786.76,\"qualifying_outcomes\":312,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":9.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_511\"},\"spend_usd\":786.76,\"qualifying_outcomes\":247,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_360\",\"detail\":\"Objective: cost_per_outcome for fulfilled_featured_multipack_order with a secondary limit of 8% on stock-related cancellation rate.\"},{\"source_id\":\"scope_511\",\"detail\":\"Greater London scope is eligible and has no scope cap.\"},{\"source_id\":\"ad_67\",\"detail\":\"Excluded in scope_511 due to 9.0% cancellation rate, exceeding the 8% limit.\"},{\"source_id\":\"ad_68\",\"detail\":\"Fundable in scope_511 with a 6.0% cancellation rate, meeting the limit.\"},{\"source_id\":\"delivery_1094\",\"detail\":\"ad_67 ran in West Midlands on 2026-11-20: $983.45 spent, 60,134 impressions, 1,768 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1092\",\"detail\":\"ad_67 ran in Greater London on 2026-12-02: $786.76 spent, 75,279 impressions, 3,019 clicks.\"},{\"source_id\":\"outcome-report_2270\",\"detail\":\"ad_67 in Greater London: 312 fulfilled_featured_multipack_order on $786.76 spend.\"},{\"source_id\":\"secondary-report_1161\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 72 of 800 (9.0%) over 3 days, misses the <= 8% limit.\"},{\"source_id\":\"delivery_1093\",\"detail\":\"ad_68 ran in Greater London on 2026-12-02: $786.76 spent, 59,545 impressions, 2,346 clicks.\"},{\"source_id\":\"outcome-report_2272\",\"detail\":\"ad_68 in Greater London: 247 fulfilled_featured_multipack_order on $786.76 spend.\"},{\"source_id\":\"secondary-report_1162\",\"detail\":\"ad_68 in Greater London: stock_related_cancellation_rate 39 of 650 (6.0%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Ad_68 is the only creative that meets the secondary limit of 8% in the eligible Greater London scope. Ad_67 is excluded because its 9.0% cancellation rate exceeds the limit. Therefore, the entire $145 budget is allocated to ad_68 in scope_511."
+ },
+ "trace": {
+  "case_id": "case_360",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_360",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_360"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_511",
+      "scope_512"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1094",
+      "delivery_1092",
+      "delivery_1093"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1094",
+      "delivery_1092",
+      "delivery_1093"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_511",
+      "scope_512"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1094",
+      "delivery_1092",
+      "delivery_1093"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1094",
+      "delivery_1092",
+      "delivery_1093"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should be allocated the next $145 of budget based on the primary objective of fulfilled featured multipack orders, subject to a secondary constraint on the stock-related cancellation rate."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 24.98,
+    "skipped_models": [],
+    "prompt_tokens": 1387,
+    "output_tokens": 136,
+    "thinking_tokens": 672
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.47,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3845,
+    "output_tokens": 301,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 24.99,
+   "tools_s": 0.0,
+   "write_s": 1.48,
+   "total_s": 26.5
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1210,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5232,
+    "output_tokens": 437,
+    "thinking_tokens": 672
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 26.5
+ }
+}

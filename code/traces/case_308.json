@@ -1,0 +1,319 @@
+{
+ "row": {
+  "case_id": "case_308",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_482\"},\"allocation_usd\":112.0}]",
+  "unallocated_budget_usd": 8,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_482\"},\"spend_usd\":617.33,\"qualifying_outcomes\":70,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":12,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_482\"},\"spend_usd\":617.33,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":8,\"unit\":\"count\",\"status\":\"projected\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.04,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_308\",\"detail\":\"Texas sandbox enrollment, max confirmed outcomes, $120 budget, failure rate limit <= 10.0%, cutoff 2026-08-27\"},{\"source_id\":\"scope_482\",\"detail\":\"Texas / US / linkedin_feed / Windows / en-US is eligible with max spend $120.0\"},{\"source_id\":\"ad-limit_734\",\"detail\":\"Signed indivisible booking for ad_131 in scope_482: $112 total\"},{\"source_id\":\"ad-limit_736\",\"detail\":\"Signed indivisible booking for ad_132 in scope_482: $55 total\"},{\"source_id\":\"outcome-report_2171\",\"detail\":\"ad_131 projected 12 outcomes in scope_482\"},{\"source_id\":\"secondary-report_1117\",\"detail\":\"ad_131 failure rate 7.92% (16/202), meets limit\"},{\"source_id\":\"ad_131\",\"detail\":\"LinkedIn ad copy “New to LinkedIn Campaign Manager? Use the sandbox exercise to take your first campaign fro…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1050\",\"detail\":\"ad_131 ran in Sydney on 2026-07-23: $617.33 spent, 31,308 impressions, 981 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1048\",\"detail\":\"ad_131 ran in Texas on 2026-07-23: $617.33 spent, 31,385 impressions, 709 clicks.\"},{\"source_id\":\"delivery_1049\",\"detail\":\"ad_132 ran in Texas on 2026-07-23: $617.33 spent, 41,111 impressions, 1,209 clicks.\"},{\"source_id\":\"outcome-report_2170\",\"detail\":\"ad_132 in Texas: 98 verified_first_sandbox_campaign_published on $617.33 spend.\"},{\"source_id\":\"secondary-report_1118\",\"detail\":\"ad_132 in Texas: first_sandbox_publish_failure_rate 30 of 426 (7.04%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book one complete block: ad_131 in Texas at its signed price of $112 (ad-limit_734), yielding 12 projected outcomes with a 7.92% secondary failure rate. This ranks highest by confirmed outcomes among eligible blocks and meets the 10.0% failure ceiling. Ad_132 in scope_482 is fundable but not booked because only one complete block can be chosen and ad_131 was ranked higher. There is $8.0 of unallocated room remaining in scope_482."
+ },
+ "trace": {
+  "case_id": "case_308",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_308",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_308"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_482",
+      "scope_483"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1048",
+      "delivery_1049",
+      "delivery_1050"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1048",
+      "delivery_1049",
+      "delivery_1050"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_482",
+      "scope_483"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1048",
+      "delivery_1049",
+      "delivery_1050"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1048",
+      "delivery_1049",
+      "delivery_1050"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_308",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_308"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_482",
+      "scope_483"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1048",
+      "delivery_1049",
+      "delivery_1050"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1048",
+      "delivery_1049",
+      "delivery_1050"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_482",
+      "scope_483"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1048",
+      "delivery_1049",
+      "delivery_1050"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1048",
+      "delivery_1049",
+      "delivery_1050"
+     ],
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_28",
+     "as_of": "2026-08-27"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_131"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_132"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "fixed_blocks",
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to allocate the budget to the single LinkedIn block that is projected to yield the highest number of verified first publications, while ensuring the failure rate remains below the specified ceiling."
+  },
+  "overrides": {
+   "booking_mode": "fixed_blocks"
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": true,
+    "latency_s": 0.0,
+    "skipped_models": [],
+    "prompt_tokens": 1769,
+    "output_tokens": 146,
+    "thinking_tokens": 786
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.6,
+    "skipped_models": [],
+    "prompt_tokens": 4858,
+    "output_tokens": 481,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 0.0,
+   "tools_s": 0.0,
+   "write_s": 1.61,
+   "total_s": 1.67
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1580,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 1,
+    "prompt_tokens": 4858,
+    "output_tokens": 481,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 1,
+    "prompt_tokens": 1769,
+    "output_tokens": 146,
+    "thinking_tokens": 786
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 1.67
+ }
+}

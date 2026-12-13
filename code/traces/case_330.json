@@ -1,0 +1,236 @@
+{
+ "row": {
+  "case_id": "case_330",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"allocation_usd\":67},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 33,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"spend_usd\":962.1,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_23\",\"element\":\"video opening\",\"reference\":\"00:00–00:09\",\"proposed_change\":\"Replace the shushing Santa opening with a direct visual of the gift-sending process, similar to the clear instructional approach in ad_21.\",\"reason\":\"ad_23 is underperforming with a cost per outcome of $11.32 in Greater London and $19.24 in West Midlands compared to ad_21's $6.47. The current shushing Santa visual may be less effective at driving immediate gift claims.\",\"source_id\":null}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current shushing Santa\",\"direct gift-sending visual\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch to the new opening if it lowers the cost per confirmed eligible gift claim while maintaining a rejected eligible area claim rate of 8.0% or lower.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_330\",\"detail\":\"Objective is cost_per_outcome for confirmed_eligible_gift_claim with a secondary limit of 8.0%.\"},{\"source_id\":\"outcome-report_3392\",\"detail\":\"ad_21 cost per outcome is $6.47 in Greater London.\"},{\"source_id\":\"outcome-report_3394\",\"detail\":\"ad_23 cost per outcome is $11.32 in Greater London.\"},{\"source_id\":\"outcome-report_3396\",\"detail\":\"ad_23 cost per outcome is $19.24 in West Midlands.\"},{\"source_id\":\"scope_848\",\"detail\":\"Eligible Greater London placement, spend cap $67.\"},{\"source_id\":\"ad-limit_278\",\"detail\":\"ad_21 in Greater London capped at $67.\"},{\"source_id\":\"scope_849\",\"detail\":\"Eligible West Midlands placement, spend cap $35.\"},{\"source_id\":\"ad-limit_279\",\"detail\":\"ad_23 in Greater London capped at $67 from 2026-12-09: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_21\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_23\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1613\",\"detail\":\"ad_21 ran in Greater London on 2026-11-25: $905.50 spent, 83,427 impressions, 2,044 clicks.\"},{\"source_id\":\"secondary-report_1682\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 20 of 490 (4.08%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1614\",\"detail\":\"ad_23 ran in Greater London on 2026-11-25: $905.50 spent, 89,282 impressions, 3,168 clicks.\"},{\"source_id\":\"secondary-report_1683\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 40 of 760 (5.26%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1615\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-25: $962.10 spent, 77,257 impressions, 1,885 clicks.\"},{\"source_id\":\"secondary-report_1684\",\"detail\":\"ad_23 in West Midlands: rejected_eligible_area_claim_rate 30 of 490 (6.12%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation prioritizes ad_21 in Greater London ($67) and ad_23 in West Midlands ($35) based on the lowest cost per outcome. ad_21 is the top performer and is currently at its $67 ad limit. ad_23 is underperforming in both markets; therefore, I recommend testing a new opening for ad_23 to improve its conversion efficiency. No additional budget can be allocated as all scopes are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_330",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_330",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_330"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_848",
+      "scope_849"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1613",
+      "delivery_1614",
+      "delivery_1615"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1613",
+      "delivery_1614",
+      "delivery_1615"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_848",
+      "scope_849"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1613",
+      "delivery_1614",
+      "delivery_1615"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1613",
+      "delivery_1614",
+      "delivery_1615"
+     ],
+     "as_of": "2026-12-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-12-12",
+   "question_asks": [
+    "allocation",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_21"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_23"
+    }
+   ],
+   "reasoning": "The user wants to identify which creative version is performing best for free-gift claims to determine budget allocation across available market capacity. I need to inspect the creative content to understand why one version is credited for claims and then allocate funds based on performance and remaining caps."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.4,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1537,
+    "output_tokens": 223,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.78,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5228,
+    "output_tokens": 649,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 26.39,
+   "tools_s": 0.0,
+   "write_s": 2.79,
+   "total_s": 29.22
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1298,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6765,
+    "output_tokens": 872,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 29.22
+ }
+}

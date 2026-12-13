@@ -1,0 +1,228 @@
+{
+ "row": {
+  "case_id": "case_325",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1238\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1238\"},\"spend_usd\":291.36,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1238\"},\"spend_usd\":291.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"copy\",\"reference\":\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"proposed_change\":\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\",\"reason\":\"The copy from ad_47 has demonstrated a clearer value proposition for the target audience, and we want to test if this messaging improves the conversion rate for ad_46.\",\"source_id\":\"ad_47\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"ad_47 copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"scope_1238\",\"CTA\",\"media\"],\"decision_rule\":\"Switch to the ad_47 copy if it lowers the cost per unique confirmed AI factory guide download while maintaining a failed_guide_delivery_rate of 8.0% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_325\",\"detail\":\"Budget of $120.00 for unique confirmed AI factory guide downloads.\"},{\"source_id\":\"scope_1238\",\"detail\":\"Eligible scope in Northeast with a $120.00 cap.\"},{\"source_id\":\"delivery_2180\",\"detail\":\"Reference extract for benchmark review.\"},{\"source_id\":\"outcome-report_4573\",\"detail\":\"ad_46 cost per outcome $4.86.\"},{\"source_id\":\"outcome-report_4575\",\"detail\":\"ad_47 cost per outcome $6.07.\"},{\"source_id\":\"ad_46\",\"detail\":\"NVIDIA ad copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infra…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_2179\",\"detail\":\"ad_47 ran in West Coast on 2026-07-15: $343.17 spent, 16,233 impressions, 381 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2177\",\"detail\":\"ad_46 ran in Northeast on 2026-08-12: $291.36 spent, 19,458 impressions, 333 clicks.\"},{\"source_id\":\"secondary-report_2215\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 4 of 98 (4.08%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2178\",\"detail\":\"ad_47 ran in Northeast on 2026-08-12: $291.36 spent, 24,054 impressions, 521 clicks.\"},{\"source_id\":\"secondary-report_2216\",\"detail\":\"ad_47 in Northeast: failed_guide_delivery_rate 9 of 147 (6.12%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"ad_47\",\"detail\":\"ad_46 copy at Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make. supports the creative recommendation.\"}]",
+  "rationale": "The past campaign data is not a direct benchmark as delivery_2180 did not yield usable primary results for this scope. We have allocated the full $120.00 budget to ad_46 in the Northeast (scope_1238) because it currently delivers the lowest cost per outcome at $4.86, compared to $6.07 for ad_47. The scope is now at its $120.00 cap, leaving no room for additional spend. We recommend testing the copy from ad_47 on ad_46 to see if we can further optimize the cost per download."
+ },
+ "trace": {
+  "case_id": "case_325",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_325",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_325"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1237",
+      "scope_1238",
+      "scope_1239"
+     ],
+     "as_of": "2026-08-23"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2179",
+      "delivery_2180",
+      "delivery_2177",
+      "delivery_2178"
+     ],
+     "as_of": "2026-08-23"
+    },
+    "n_results": 9
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2179",
+      "delivery_2180",
+      "delivery_2177",
+      "delivery_2178"
+     ],
+     "as_of": "2026-08-23"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1237",
+      "scope_1238",
+      "scope_1239"
+     ],
+     "as_of": "2026-08-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2179",
+      "delivery_2180",
+      "delivery_2177",
+      "delivery_2178"
+     ],
+     "as_of": "2026-08-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2179",
+      "delivery_2180",
+      "delivery_2177",
+      "delivery_2178"
+     ],
+     "as_of": "2026-08-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-23"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is requesting a benchmark comparison against a past campaign report (delivery_2180) to determine where to allocate budget for the AI factory guide downloads."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.72,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1493,
+    "output_tokens": 155,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.45,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4217,
+    "output_tokens": 676,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 43.25,
+   "tools_s": 0.0,
+   "write_s": 3.47,
+   "total_s": 46.74
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1289,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5710,
+    "output_tokens": 831,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 46.74
+ }
+}

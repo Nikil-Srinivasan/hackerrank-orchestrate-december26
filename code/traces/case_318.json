@@ -1,0 +1,254 @@
+{
+ "row": {
+  "case_id": "case_318",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_154\",\"scope\":{\"scope_id\":\"scope_156\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_154\",\"scope\":{\"scope_id\":\"scope_156\"},\"spend_usd\":574.98,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_156\"},\"spend_usd\":574.98,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_37\",\"element\":\"opening line\",\"reference\":\"Save on a new iPhone 18 Pro by trading in your Android phone.\",\"proposed_change\":\"Check whether your Android model qualifies before starting an estimate. Save on a new iPhone 18 Pro by trading in your Android phone.\",\"reason\":\"The addition of the qualification check line in ad_154 improved the cost per outcome to $3.83 compared to $8.71 for the control ad_37.\",\"source_id\":\"ab-test_318\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_318\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"The treatment (ad_154) achieved a cost per outcome of $3.83 with a 6.9% invalid estimate rate, outperforming the control (ad_37) which had a cost per outcome of $8.71 and a 7.02% invalid estimate rate. Both arms met the 8.0% secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_318\",\"detail\":\"Objective is cost per outcome with a $155 budget and 8% invalid estimate rate limit.\"},{\"source_id\":\"ab-test_318\",\"detail\":\"Comparison of ad_37 and ad_154 in California.\"},{\"source_id\":\"outcome-report_1192\",\"detail\":\"ad_154 produced 150 outcomes at $3.83 each.\"},{\"source_id\":\"outcome-report_1190\",\"detail\":\"ad_37 produced 66 outcomes at $8.71 each.\"},{\"source_id\":\"secondary-report_658\",\"detail\":\"ab-test_318 arm_01 (ad_37) secondary metric: 32 of 456 (7.02%), confirmed.\"},{\"source_id\":\"secondary-report_659\",\"detail\":\"ab-test_318 arm_02 (ad_154) secondary metric: 48 of 696 (6.9%), confirmed.\"},{\"source_id\":\"scope_156\",\"detail\":\"Eligible California placement, spend cap $155.\"},{\"source_id\":\"ad_154\",\"detail\":\"Apple ad copy “Check whether your Android model qualifies before starting an estimate.\\nSave on a new iPho…”, CTA “Check trade-in value”, with linked creative.\"},{\"source_id\":\"ad_37\",\"detail\":\"Apple ad copy “Save on a new iPhone 18 Pro by trading in your Android phone.”, CTA “Check trade-in value”, with linked creative.\"},{\"source_id\":\"delivery_569\",\"detail\":\"ad_38 ran in New York on 2026-10-23: $488.70 spent, 44,699 impressions, 2,340 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_568\",\"detail\":\"ad_154 ran in California on 2026-10-23: $574.98 spent, 54,756 impressions, 1,685 clicks.\"},{\"source_id\":\"delivery_567\",\"detail\":\"ad_37 ran in California on 2026-10-23: $574.98 spent, 54,756 impressions, 1,232 clicks.\"}]",
+  "rationale": "The creative edit in ad_154 successfully lowered the cost per outcome to $3.83 while maintaining an invalid estimate rate of 6.9%, well within the 8% limit. The baseline allocation books ad_154 in California for the full $155 scope cap, as it is the most efficient option. No further budget is available to repeat this creative elsewhere as all bookable options are at their respective caps."
+ },
+ "trace": {
+  "case_id": "case_318",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_318",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_318"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_156",
+      "scope_157"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_567",
+      "delivery_568",
+      "delivery_569"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_567",
+      "delivery_568",
+      "delivery_569"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_156",
+      "scope_157"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_567",
+      "delivery_568",
+      "delivery_569"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_567",
+      "delivery_568",
+      "delivery_569"
+     ],
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_08",
+     "as_of": "2026-11-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_37"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_38"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_154"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_154"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_154"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_37"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_37"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_154"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_37"
+    }
+   ],
+   "reasoning": "The user wants to quantify the improvement attributed to a creative edit (comparing ads in the same scope) and determine where to repeat this successful creative in the budget allocation."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 63.69,
+    "skipped_models": [],
+    "prompt_tokens": 1464,
+    "output_tokens": 202,
+    "thinking_tokens": 1302
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 6.92,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4846,
+    "output_tokens": 690,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 63.7,
+   "tools_s": 0.01,
+   "write_s": 6.93,
+   "total_s": 70.67
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1264,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6310,
+    "output_tokens": 892,
+    "thinking_tokens": 1302
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 70.67
+ }
+}

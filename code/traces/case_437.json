@@ -1,0 +1,239 @@
+{
+ "row": {
+  "case_id": "case_437",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_127\",\"element\":\"copy\",\"reference\":\"Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\"proposed_change\":\"Look for the Affogato Creme Bar in your retailer’s current stock. Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer.\",\"reason\":\"The treatment ad (ad_183) using this opening line achieved a lower cost per outcome of $3.55 compared to the control's $5.83, suggesting the new copy is more effective.\",\"source_id\":\"ad_183\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_437\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"audience\",\"platform\",\"placement\",\"delivery dates\",\"media asset\",\"offer\",\"CTA\",\"total arm spend\"],\"finding\":\"Arm 01 (control) achieved a cost per outcome of $5.83 with an 8.79% substitution rate, meeting the 10% limit. Arm 02 (treatment) achieved a lower cost per outcome of $3.55, but its substitution rate is pending until 2026-05-13.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_437\",\"detail\":\"Review A/B test for retained orders with featured Creme Bar in Northeast.\"},{\"source_id\":\"outcome-report_1436\",\"detail\":\"Control ad_127 cost per outcome $5.83.\"},{\"source_id\":\"secondary-report_787\",\"detail\":\"Control ad_127 substitution rate 8.79%.\"},{\"source_id\":\"outcome-report_1438\",\"detail\":\"Treatment ad_183 cost per outcome $3.55.\"},{\"source_id\":\"secondary-report_788\",\"detail\":\"Treatment ad_183 substitution rate pending until 2026-05-13.\"},{\"source_id\":\"ab-test_437\",\"detail\":\"Completed comparison reported 2026-05-06: arm_01 = ad_127 in scope_237; arm_02 = ad_183 in scope_237.\"},{\"source_id\":\"scope_237\",\"detail\":\"Eligible Northeast placement, spend cap $160.\"},{\"source_id\":\"ad_127\",\"detail\":\"Hershey’s ad copy “Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at …”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_692\",\"detail\":\"ad_128 ran in Midwest on 2026-04-25: $554.96 spent, 34,134 impressions, 2,566 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_690\",\"detail\":\"ad_127 ran in Northeast on 2026-04-25: $652.88 spent, 48,101 impressions, 2,118 clicks.\"},{\"source_id\":\"delivery_691\",\"detail\":\"ad_183 ran in Northeast on 2026-04-25: $652.88 spent, 48,101 impressions, 2,563 clicks.\"},{\"source_id\":\"ad_183\",\"detail\":\"ad_127 copy at Pick up an Affogato HERSHEY’S Creme Bar on your next grocery order. Check availability at a participating retailer. supports the creative recommendation.\"}]",
+  "rationale": "The team cannot apply the creative edit yet because the secondary metric for the treatment ad (ad_183) is pending until 2026-05-13, which is after the decision deadline. The baseline currently books ad_127 in the Northeast for $160, which is at the scope cap. Once the substitution rate for the treatment ad settles and confirms it meets the 10% limit, the team should proceed with the edit as it significantly improved the cost per outcome."
+ },
+ "trace": {
+  "case_id": "case_437",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_437",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_437"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_237",
+      "scope_238"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_690",
+      "delivery_691",
+      "delivery_692"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_690",
+      "delivery_691",
+      "delivery_692"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_237",
+      "scope_238"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_690",
+      "delivery_691",
+      "delivery_692"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_690",
+      "delivery_691",
+      "delivery_692"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_183"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_183"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_127"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_183"
+    }
+   ],
+   "reasoning": "The user wants to review A/B test results to decide if a proposed creative edit should be applied to the ads running in the Northeast region."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 59.87,
+    "skipped_models": [],
+    "prompt_tokens": 1491,
+    "output_tokens": 194,
+    "thinking_tokens": 887
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.53,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5998,
+    "output_tokens": 767,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 59.87,
+   "tools_s": 0.02,
+   "write_s": 2.54,
+   "total_s": 62.46
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1277,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7489,
+    "output_tokens": 961,
+    "thinking_tokens": 887
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 62.46
+ }
+}

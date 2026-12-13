@@ -1,0 +1,273 @@
+{
+ "row": {
+  "case_id": "case_219",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":528.08,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.0,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_139\"},\"spend_usd\":352.08,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":10.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"opening caption\",\"reference\":\"The incumbent retains the original first sentence.\",\"proposed_change\":\"Add “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence.\",\"reason\":\"Arm 02 lowered cost per outcome from $8.46 to $4.58 while keeping the seven-day uninstall rate at 8.89% (meeting the <= 10.0% limit).\",\"source_id\":\"ab-test_219\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_219\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"The caption adds “Choose a pickup time in the Starbucks app before you leave.” before the original first sentence.\"],\"held_fixed\":[\"Design controls and observed settings: offer and CTA, same media and original body copy, same market, channel and delivery dates.\"],\"finding\":\"Arm 01 achieved $8.46 cost per outcome with an 8.73% seven-day uninstall rate (88/1008), meeting the <= 10.0% limit. Arm 02 achieved $4.58 cost per outcome with an 8.89% seven-day uninstall rate (64/720), meeting the <= 10.0% limit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"incumbent opening\",\"new opening\"],\"varied\":[\"caption opening sentence\"],\"held_fixed\":[\"Seattle audience\",\"media\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the new opening maintains a lower cost per outcome and the seven-day uninstall rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_219\",\"detail\":\"Seattle budget of $130.0 for cost per outcome, success event first_fulfilled_attributed_app_order, secondary metric seven_day_uninstall_rate <= 10.0%\"},{\"source_id\":\"scope_137\",\"detail\":\"Seattle scope eligible with max spend $130.0\"},{\"source_id\":\"ab-test_219\",\"detail\":\"Completed A/B test comparing ad_13 and ad_146\"},{\"source_id\":\"outcome-report_1134\",\"detail\":\"Arm 01 outcome report for ad_13\"},{\"source_id\":\"secondary-report_629\",\"detail\":\"Arm 01 secondary report showing 8.73% uninstall rate\"},{\"source_id\":\"outcome-report_1136\",\"detail\":\"Arm 02 outcome report for delivery_540\"},{\"source_id\":\"outcome-report_1138\",\"detail\":\"Arm 02 outcome report for delivery_541\"},{\"source_id\":\"secondary-report_630\",\"detail\":\"Arm 02 secondary report for delivery_540\"},{\"source_id\":\"secondary-report_631\",\"detail\":\"Arm 02 secondary report for delivery_541\"},{\"source_id\":\"ad_13\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_542\",\"detail\":\"ad_12 ran in Boston on 2025-12-04: $748 spent, 59,268 impressions, 2,934 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_541\",\"detail\":\"ad_146 ran in Seattle on 2025-12-04: $352.08 spent, 26,018 impressions, 1,935 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_539\",\"detail\":\"ad_13 ran in Seattle on 2025-12-04: $880.16 spent, 65,041 impressions, 3,190 clicks.\"},{\"source_id\":\"delivery_540\",\"detail\":\"ad_146 ran in Seattle on 2025-12-04: $528.08 spent, 39,023 impressions, 2,222 clicks.\"}]",
+  "rationale": "Allocate the full $130 to ad_13 in Seattle (scope_137) as specified in the baseline booking order, limited by the $130 scope cap. We can credit and promote the new opening because arm_02 (ad_146) successfully lowered the cost per outcome from $8.46 to $4.58 while maintaining an 8.89% seven-day uninstall rate that meets the <= 10.0% limit. Every bookable option in Seattle is at its cap, leaving $0.0 unallocated."
+ },
+ "trace": {
+  "case_id": "case_219",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_219",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_219"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_137",
+      "scope_138",
+      "scope_139"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_539",
+      "delivery_540",
+      "delivery_541",
+      "delivery_542"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_539",
+      "delivery_540",
+      "delivery_541",
+      "delivery_542"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_137",
+      "scope_138",
+      "scope_139"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_539",
+      "delivery_540",
+      "delivery_541",
+      "delivery_542"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_539",
+      "delivery_540",
+      "delivery_541",
+      "delivery_542"
+     ],
+     "as_of": "2026-06-05"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_146"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_146"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "llm_call",
+    "args": {
+     "phase": "media",
+     "ad_id": "ad_146"
+    },
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "skipped_models": [
+     {
+      "model": "gemini-3.8-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.6-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.7-flash",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 1122,
+    "output_tokens": 483,
+    "thinking_tokens": 0
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_146"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "ab_finding",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_13"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_146"
+    }
+   ],
+   "reasoning": "The user wants to allocate budget for one ad in Seattle and decide whether to promote a specific creative element (the 'new opening') or change the test assignment based on previous performance findings."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 59.2,
+    "skipped_models": [],
+    "prompt_tokens": 1556,
+    "output_tokens": 207,
+    "thinking_tokens": 1256
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.38,
+    "skipped_models": [],
+    "prompt_tokens": 5847,
+    "output_tokens": 872,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 73.7,
+   "tools_s": 1.55,
+   "write_s": 2.39,
+   "total_s": 77.66
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1344,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 8525,
+    "output_tokens": 1562,
+    "thinking_tokens": 1256
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 77.66
+ }
+}

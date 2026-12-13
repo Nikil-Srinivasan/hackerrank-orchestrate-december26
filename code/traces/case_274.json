@@ -1,0 +1,224 @@
+{
+ "row": {
+  "case_id": "case_274",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_1202\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_1202\"},\"spend_usd\":504.15,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_1202\"},\"spend_usd\":504.15,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_274\",\"detail\":\"Campaign review for campaign_01 with $120 budget and delivery_2132 reference extract.\"},{\"source_id\":\"scope_1202\",\"detail\":\"New York City scope is eligible with a max spend of $120.0.\"},{\"source_id\":\"delivery_2132\",\"detail\":\"Past campaign reference delivery extract.\"},{\"source_id\":\"outcome-report_4472\",\"detail\":\"Outcome report for ad_01 in scope_1202 showing cost per outcome of $6.3.\"},{\"source_id\":\"secondary-report_2176\",\"detail\":\"Secondary rejection rate report for ad_01 in scope_1202 showing 9.09%.\"},{\"source_id\":\"ad_01\",\"detail\":\"IKEA ad copy “Own an eligible IKEA dresser and need a replacement wall anchor? Check your model and requ…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_2131\",\"detail\":\"ad_05 ran in Chicago on 2025-12-23: $593.75 spent, 46,358 impressions, 1,060 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2129\",\"detail\":\"ad_01 ran in New York City on 2026-01-20: $504.15 spent, 37,035 impressions, 645 clicks.\"},{\"source_id\":\"delivery_2130\",\"detail\":\"ad_05 ran in New York City on 2026-01-20: $504.15 spent, 29,982 impressions, 753 clicks.\"},{\"source_id\":\"outcome-report_4474\",\"detail\":\"ad_05 in New York City: 60 confirmed_eligible_kit_request on $504.15 spend.\"},{\"source_id\":\"secondary-report_2177\",\"detail\":\"ad_05 in New York City: kit_eligibility_rejection_rate 30 of 325 (9.23%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "Allocate the full $120.0 budget to ad_01 in New York City (scope_1202) because it is the lowest cost-per-outcome option that meets the secondary limit of 12.0%. The past campaign report delivery_2132 is not usable as a direct benchmark since its scope is ineligible and results are unavailable. New York City is at its scope cap of $120, and every other bookable option is at a cap so extra budget cannot be placed elsewhere."
+ },
+ "trace": {
+  "case_id": "case_274",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_274",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_274"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1201",
+      "scope_1202",
+      "scope_1203"
+     ],
+     "as_of": "2026-01-31"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2131",
+      "delivery_2132",
+      "delivery_2129",
+      "delivery_2130"
+     ],
+     "as_of": "2026-01-31"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2131",
+      "delivery_2132",
+      "delivery_2129",
+      "delivery_2130"
+     ],
+     "as_of": "2026-01-31"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1201",
+      "scope_1202",
+      "scope_1203"
+     ],
+     "as_of": "2026-01-31"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2131",
+      "delivery_2132",
+      "delivery_2129",
+      "delivery_2130"
+     ],
+     "as_of": "2026-01-31"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2131",
+      "delivery_2132",
+      "delivery_2129",
+      "delivery_2130"
+     ],
+     "as_of": "2026-01-31"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01",
+     "as_of": "2026-01-31"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking to evaluate if a past campaign (delivery_2132) serves as a valid benchmark for current performance and to determine the optimal allocation for verified kit requests."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.64,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1485,
+    "output_tokens": 160,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.7,
+    "skipped_models": [],
+    "prompt_tokens": 4235,
+    "output_tokens": 322,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 43.83,
+   "tools_s": 0.0,
+   "write_s": 1.72,
+   "total_s": 45.58
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1262,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5720,
+    "output_tokens": 482,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 45.58
+ }
+}

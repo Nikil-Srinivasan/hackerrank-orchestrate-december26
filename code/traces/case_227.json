@@ -1,0 +1,311 @@
+{
+ "row": {
+  "case_id": "case_227",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"allocation_usd\":77}]",
+  "unallocated_budget_usd": 78,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"value\":409.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_227\",\"detail\":\"Commit the last $155 today to maximize net value from retained Coastal Collection orders with return rate <= 8.0%.\"},{\"source_id\":\"scope_435\",\"detail\":\"New York instagram_feed iOS scope with $155.0 max spend.\"},{\"source_id\":\"ad_124\",\"detail\":\"QuietComfort Headphones Coastal Collection ad with 12 outcomes and $409.79 net value.\"},{\"source_id\":\"ad-limit_92\",\"detail\":\"Ad limit capping ad_124 at $77.0.\"},{\"source_id\":\"outcome-report_2000\",\"detail\":\"ad_123 primary result is pending, settling on 2026-06-21 with 0 outcomes (< 10).\"},{\"source_id\":\"secondary-report_1045\",\"detail\":\"ad_124 secondary report showing 5.83% return rate, meeting the limit.\"},{\"source_id\":\"delivery_975\",\"detail\":\"ad_123 ran in New York on 2026-06-06: $94.21 spent, 7,673 impressions, 291 clicks.\"},{\"source_id\":\"secondary-report_1044\",\"detail\":\"ad_123 in New York: coastal_collection_return_rate 6 of 108 (5.56%) over 7 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_976\",\"detail\":\"ad_124 ran in New York on 2026-06-06: $94.21 spent, 7,759 impressions, 234 clicks.\"},{\"source_id\":\"outcome-report_1999\",\"detail\":\"ad_124 in New York: 12 retained_eligible_coastal_collection_order on $94.21 spend.\"}]",
+  "rationale": "We cannot commit the remaining $78.0 today because every bookable option is at a cap. Allocate $77.0 to ad_124 in New York, which is limited by ad limit ad-limit_92 ($77). ad_123 cannot be funded today because its primary result is pending (settles 2026-06-21) and it has too few outcomes (0 < 10)."
+ },
+ "trace": {
+  "case_id": "case_227",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_227",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_227"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_435"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_975",
+      "delivery_976"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_975",
+      "delivery_976"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_435"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_975",
+      "delivery_976"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_975",
+      "delivery_976"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_227",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_227"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_435"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_975",
+      "delivery_976"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_975",
+      "delivery_976"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_435"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_975",
+      "delivery_976"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_975",
+      "delivery_976"
+     ],
+     "as_of": "2026-06-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 10,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-06-20",
+   "question_asks": [
+    "allocation",
+    "explain_pending"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to know if the remaining budget can be committed to the pending ad option, provided it meets the minimum outcome threshold and performance criteria before the booking deadline."
+  },
+  "overrides": {
+   "min_outcomes": 10
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.14,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1402,
+    "output_tokens": 145,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.38,
+    "skipped_models": [],
+    "prompt_tokens": 3824,
+    "output_tokens": 392,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 30.22,
+   "tools_s": 0.0,
+   "write_s": 1.39,
+   "total_s": 31.64
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1232,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5226,
+    "output_tokens": 537,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 31.64
+ }
+}

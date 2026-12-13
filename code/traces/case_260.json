@@ -1,0 +1,221 @@
+{
+ "row": {
+  "case_id": "case_260",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"allocation_usd\":60}]",
+  "unallocated_budget_usd": 60,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":160.35,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_457\"},\"spend_usd\":190.41,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"copy and media focus\",\"reference\":\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"proposed_change\":\"Revise the creative for ad_46 to focus on Sizing your next AI deployment and explore cost and capacity considerations, matching the messaging style of the successful ad_47.\",\"reason\":\"The current cohort for ad_46 has a settled count of zero outcomes, fulfilling the account note condition to recommend a follow-up creative test for ad_46.\",\"source_id\":\"ad_46\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_46 current creative\",\"ad_46 revised cost and capacity creative\"],\"varied\":[\"creative copy and focus\"],\"held_fixed\":[\"Northeast audience\",\"placement\",\"CTA\",\"OS\",\"language\"],\"decision_rule\":\"Switch if the revised creative lowers cost per unique confirmed AI factory guide download and the failed guide delivery rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_260\",\"detail\":\"Client question regarding revising the next creative after a disappointing launch for unique confirmed AI factory guide downloads, with an account note to recommend a follow-up creative test for ad_46 only if the current cohort has a settled count of zero.\"},{\"source_id\":\"scope_457\",\"detail\":\"Northeast US facebook_feed iOS en-US scope with a max spend of $120.00.\"},{\"source_id\":\"ad_46\",\"detail\":\"ad_46 with 0 outcomes and pending primary result settling on 2026-08-23.\"},{\"source_id\":\"ad_47\",\"detail\":\"ad_47 with 36 outcomes at a cost per outcome of $5.29.\"},{\"source_id\":\"ad-limit_98\",\"detail\":\"Active ad limit capping ad_47 at $60.00.\"},{\"source_id\":\"delivery_1012\",\"detail\":\"ad_46 ran in West Coast on 2026-07-28: $80.16 spent, 8,133 impressions, 668 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1010\",\"detail\":\"ad_46 ran in Northeast on 2026-08-06: $160.35 spent, 16,150 impressions, 821 clicks.\"},{\"source_id\":\"outcome-report_2082\",\"detail\":\"ad_46 in Northeast: unique_confirmed_ai_factory_guide_download pending at the cutoff, settles 2026-08-23.\"},{\"source_id\":\"secondary-report_1079\",\"detail\":\"ad_46 in Northeast: failed_guide_delivery_rate 16 of 290 (5.52%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1011\",\"detail\":\"ad_47 ran in Northeast on 2026-08-06: $190.41 spent, 15,498 impressions, 547 clicks.\"},{\"source_id\":\"outcome-report_2081\",\"detail\":\"ad_47 in Northeast: 36 unique_confirmed_ai_factory_guide_download on $190.41 spend.\"},{\"source_id\":\"secondary-report_1080\",\"detail\":\"ad_47 in Northeast: failed_guide_delivery_rate 12 of 226 (5.31%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Commit $60.00 to ad_47 in the Northeast (scope_457) in the baseline booking order, ranked first by lowest cost per outcome ($5.29), limited by ad limit ad-limit_98 ($60). For ad_46, since the current cohort has a settled count of zero outcomes, recommend a follow-up creative test revising its angle toward cost and capacity considerations. The pending primary result for ad_46 settling on 2026-08-23 cannot change today's decision. Remaining room in scope_457 is $60.00, and extra budget could go nowhere because every bookable option is at a cap."
+ },
+ "trace": {
+  "case_id": "case_260",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_260",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_260"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_457",
+      "scope_458"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1012",
+      "delivery_1010",
+      "delivery_1011"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1012",
+      "delivery_1010",
+      "delivery_1011"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_457",
+      "scope_458"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1012",
+      "delivery_1010",
+      "delivery_1011"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1012",
+      "delivery_1010",
+      "delivery_1011"
+     ],
+     "as_of": "2026-08-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-08-22",
+   "question_asks": [
+    "creative_edit",
+    "propose_test",
+    "explain_pending"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_46"
+    }
+   ],
+   "reasoning": "The client is questioning the performance of ad_46 due to zero outcomes and needs a recommendation on whether to revise the creative or initiate a follow-up test based on the current cohort status."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.58,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1472,
+    "output_tokens": 191,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.38,
+    "skipped_models": [],
+    "prompt_tokens": 4345,
+    "output_tokens": 783,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 5.25,
+   "tools_s": 0.0,
+   "write_s": 2.38,
+   "total_s": 7.65
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1284,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5817,
+    "output_tokens": 974,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 7.65
+ }
+}

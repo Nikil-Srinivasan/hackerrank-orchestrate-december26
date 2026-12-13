@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_266",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"allocation_usd\":35}]",
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"spend_usd\":388.0,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":24.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"copy\",\"reference\":\"Need to know which teams own your AI spend? See how Ramp Token Spend Management helps finance trace costs to the people and projects behind them.\",\"proposed_change\":\"Update the copy to emphasize attended qualified demos and clearer ROI attribution across connected AI providers.\",\"reason\":\"ad_54 is the top-performing creative in Northeast for attended qualified demos at a cost per outcome of $7.02.\",\"source_id\":\"ad_54\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_54\",\"ad_55\"],\"varied\":[\"creative copy and CTA\"],\"held_fixed\":[\"audience\",\"placement\",\"budget\",\"objective\"],\"decision_rule\":\"Fund the creative that maintains a cost per attended qualified token spend demo below the current benchmark while keeping the qualified demo no-show rate at or below 20.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_266\",\"detail\":\"Campaign 12 budget of $130.0, objective cost_per_outcome, success event attended_qualified_token_spend_demo, secondary limit qualified_demo_no_show_rate <= 20.0% as of 2026-01-14\"},{\"source_id\":\"scope_810\",\"detail\":\"Northeast scope with max spend $65.0\"},{\"source_id\":\"scope_811\",\"detail\":\"West Coast scope with max spend $35.0\"},{\"source_id\":\"outcome-report_3283\",\"detail\":\"ad_54 in scope_810 produced 52 outcomes at $7.02 cost per outcome\"},{\"source_id\":\"secondary-report_1629\",\"detail\":\"ad_54 in scope_810 secondary no-show rate 17.97%, meets limit\"},{\"source_id\":\"outcome-report_3287\",\"detail\":\"ad_55 in scope_811 produced 16 outcomes at $24.25 cost per outcome\"},{\"source_id\":\"secondary-report_1631\",\"detail\":\"ad_55 in scope_811 secondary no-show rate 17.71%, meets limit\"},{\"source_id\":\"ad-limit_240\",\"detail\":\"ad_54 in scope_810 is capped at $65.0\"},{\"source_id\":\"ad-limit_241\",\"detail\":\"ad_55 in Northeast capped at $65 from 2026-01-13: Placement approval for this variant and segment.\"},{\"source_id\":\"ad_54\",\"detail\":\"Ramp ad copy “Need to know which teams own your AI spend? See how Ramp Token Spend Management helps fina…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"ad_55\",\"detail\":\"Ramp ad copy “Give Finance a clearer view of connected AI spend across supported providers with Ramp Tok…”, CTA “Request a demo”, with linked creative.\"},{\"source_id\":\"delivery_1560\",\"detail\":\"ad_54 ran in Northeast on 2025-12-31: $365.16 spent, 19,791 impressions, 1,147 clicks.\"},{\"source_id\":\"delivery_1561\",\"detail\":\"ad_55 ran in Northeast on 2025-12-31: $365.16 spent, 20,246 impressions, 572 clicks.\"},{\"source_id\":\"outcome-report_3285\",\"detail\":\"ad_55 in Northeast: 28 attended_qualified_token_spend_demo on $365.16 spend.\"},{\"source_id\":\"secondary-report_1630\",\"detail\":\"ad_55 in Northeast: qualified_demo_no_show_rate 21 of 135 (15.56%) over 3 days, meets the <= 20% limit.\"},{\"source_id\":\"delivery_1562\",\"detail\":\"ad_55 ran in West Coast on 2025-12-31: $388 spent, 33,847 impressions, 1,081 clicks.\"}]",
+  "rationale": "The baseline booking order allocates $65 to ad_54 in Northeast, limited by ad limit ad-limit_240 ($65), and $35 to ad_55 in West Coast, limited by scope cap $35, based on the lowest cost per outcome first. Both booked options meet the secondary limit of a qualified demo no-show rate <= 20.0%. Every bookable option is at a cap, leaving $30 unallocated with no additional room available in approved markets."
+ },
+ "trace": {
+  "case_id": "case_266",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_266",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_266"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_810",
+      "scope_811"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1560",
+      "delivery_1561",
+      "delivery_1562"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1560",
+      "delivery_1561",
+      "delivery_1562"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_810",
+      "scope_811"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1560",
+      "delivery_1561",
+      "delivery_1562"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1560",
+      "delivery_1561",
+      "delivery_1562"
+     ],
+     "as_of": "2026-01-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-14"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for a budget allocation recommendation, specifically which creative version to fund, in which markets, and the amount, based on performance results."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 46.7,
+    "skipped_models": [],
+    "prompt_tokens": 1517,
+    "output_tokens": 123,
+    "thinking_tokens": 706
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.43,
+    "skipped_models": [],
+    "prompt_tokens": 4365,
+    "output_tokens": 838,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 46.7,
+   "tools_s": 0.0,
+   "write_s": 2.44,
+   "total_s": 49.16
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1296,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5882,
+    "output_tokens": 961,
+    "thinking_tokens": 706
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 49.16
+ }
+}

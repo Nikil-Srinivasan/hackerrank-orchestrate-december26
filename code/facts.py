@@ -171,6 +171,9 @@ def build_facts(case_id: str, requests_file: str = "marketing_requests.csv", ove
     if incentive is None:
         incentive = overrides.get("incentive_cost") or 0.0
     min_outcomes = overrides.get("min_outcomes", 1)
+    # "fixed_blocks": the question allows at most one complete booking at its signed price and asks
+    # to project outcomes from history (the plan step reads this from the question text)
+    fixed_blocks = overrides.get("booking_mode") == "fixed_blocks"
 
     brief = tools.get_brief(request["campaign_id"])
     scopes = {s["scope_id"]: s for s in tools.get_scopes(case_id)}
@@ -230,6 +233,18 @@ def build_facts(case_id: str, requests_file: str = "marketing_requests.csv", ove
                 reasons.append(f"fails secondary limit: {sec['value']}% vs {sec['operator']} {sec['limit']}%")
             else:
                 reasons.append(f"secondary {sec['name']} is {sec['status']}")
+        block = None
+        if fixed_blocks:
+            block = _project_block(objective, spend, primary, limit, unit_value, incentive)
+            primary = {**primary, **block["primary"]}
+            reasons = [r for r in reasons if not r.startswith(("primary result", "0 confirmed", "no unit value"))] \
+                if block["primary"].get("status") == "projected" else reasons
+            reasons += block["reasons"]
+            if block["price"] is not None and block["price"] > budget:
+                reasons.append(f"block price {_fmt_usd(block['price'])} exceeds the budget {_fmt_usd(budget)}")
+            if block["price"] is not None and scope.get("max_spend_usd") is not None \
+                    and block["price"] > scope["max_spend_usd"]:
+                reasons.append(f"block price {_fmt_usd(block['price'])} exceeds the scope cap")
         n = primary["outcomes"] or 0
         if n < min_outcomes:
             reasons.append(f"too few outcomes ({n} < {min_outcomes})")
@@ -265,6 +280,7 @@ def build_facts(case_id: str, requests_file: str = "marketing_requests.csv", ove
             "scope_cap_usd": scope_cap,
             "fundable": fundable,
             "exclusion_reasons": reasons,
+            "block": None if block is None else {k: v for k, v in block.items() if k != "primary"},
         })
 
     for l in upcoming_limits:
@@ -275,7 +291,10 @@ def build_facts(case_id: str, requests_file: str = "marketing_requests.csv", ove
             state = "eligible" if s.get("eligible") == 1 else "ineligible"
             notes.append(f"Scope {sid} ({s.get('region') or s.get('country')}, {state}) has no deliveries by the cutoff.")
 
-    baseline = _baseline_allocation(options, scopes, budget, objective, notes)
+    if fixed_blocks:
+        baseline = _block_allocation(options, budget, objective, notes)
+    else:
+        baseline = _baseline_allocation(options, scopes, budget, objective, notes)
 
     return {
         "case_id": case_id,
@@ -289,9 +308,66 @@ def build_facts(case_id: str, requests_file: str = "marketing_requests.csv", ove
         "peer_benchmarks": peers,
         "ad_limits": limits,
         "baseline_allocation": baseline,
+        "booking_mode": "fixed_blocks" if fixed_blocks else "flexible",
         "notes": notes,
         "trace": list(tools.TRACE),
     }
+
+
+def _project_block(objective: str, spend: float, primary: dict, limit: dict | None,
+                   unit_value: float | None, incentive: float) -> dict:
+    """Projection for one complete block at its signed price (the active ad limit's max spend):
+    projected outcomes = floor(price x historical outcomes / historical spend), then the objective
+    on the projection. Historical numbers stay in primary["historical"]."""
+    price = (limit or {}).get("max_spend_usd")
+    hist = {"spend_usd": spend, "outcomes": primary["outcomes"], "status": primary["status"], "value": primary["value"]}
+    out = {"price": price, "limit_id": (limit or {}).get("limit_id"), "projected_outcomes": None, "reasons": [],
+           "primary": {"historical": hist}}
+    if not price:
+        out["reasons"].append("no signed block price (no active ad limit with a spend amount)")
+        return out
+    if primary["status"] != "confirmed" or not spend or primary["outcomes"] is None:
+        return out  # the historical reason (pending / unavailable) already explains it
+    projected = math.floor(price * primary["outcomes"] / spend + 1e-9)
+    out["projected_outcomes"] = projected
+    value, extra = None, {}
+    if objective == "net_value":
+        if unit_value is None:
+            out["reasons"].append("no unit value for net_value")
+            return out
+        value = round(projected * (unit_value - incentive) - price, 2)
+        extra["net_value_per_dollar"] = round(value / price, 4)
+        if value <= 0:
+            out["reasons"].append(f"projected net value {_fmt_usd(value)} is not positive")
+    elif objective == "max_confirmed_outcomes":
+        value = projected
+    elif objective == "cost_per_outcome":
+        value = round(price / projected, 2) if projected > 0 else None
+    if value is None:
+        out["reasons"].append("no projected outcomes")
+        return out
+    out["primary"].update({"value": value, "status": "projected", **extra})
+    return out
+
+
+def _block_allocation(options: list[dict], budget: float, objective: str, notes: list[str]) -> dict:
+    """Book at most one complete block: the best fundable option at its full signed price."""
+    cands = [o for o in options if o["fundable"] and o["block"] and o["block"]["price"]]
+    best = None
+    if cands:
+        if objective == "cost_per_outcome":
+            best = min(cands, key=lambda o: (o["primary"]["value"], o["scope_id"], o["ad_id"]))
+        else:
+            best = max(cands, key=lambda o: (o["primary"]["value"], -o["block"]["price"]))
+    if best is None:
+        notes.append("No complete block qualifies, so the budget stays unallocated.")
+        return {"allocations": [], "unallocated_budget_usd": round(budget or 0, 2)}
+    price = best["block"]["price"]
+    notes.append(f"Book one complete block: {best['ad_id']} in {best['scope_id']} at its signed price "
+                 f"{_fmt_usd(price)} ({best['block']['limit_id']}); projected {best['block']['projected_outcomes']} outcomes.")
+    return {"allocations": [{"ad_variant_id": best["ad_id"], "scope": {"scope_id": best["scope_id"]},
+                             "allocation_usd": price}],
+            "unallocated_budget_usd": round((budget or 0) - price, 2)}
 
 
 def _rank_key(o: dict, objective: str) -> tuple:

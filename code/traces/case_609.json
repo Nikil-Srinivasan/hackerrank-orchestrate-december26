@@ -1,0 +1,313 @@
+{
+ "row": {
+  "case_id": "case_609",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_646\"},\"allocation_usd\":65}]",
+  "unallocated_budget_usd": 65,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_646\"},\"spend_usd\":106.09,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_646\"},\"spend_usd\":106.09,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_609\",\"detail\":\"Budget of $130.0 and decision deadline of 2026-11-14.\"},{\"source_id\":\"ad_140\",\"detail\":\"Confirmed cost per outcome of $8.84 and failure rate of 9.82% with 12 outcomes.\"},{\"source_id\":\"ad-limit_126\",\"detail\":\"Capped spend for ad_140 at $65.0.\"},{\"source_id\":\"ad_139\",\"detail\":\"Unfundable due to 0 outcomes (below the required 10) and primary result pending until 2026-11-15.\"},{\"source_id\":\"scope_646\",\"detail\":\"Eligible Northeast placement, spend cap $130.\"},{\"source_id\":\"delivery_1298\",\"detail\":\"ad_139 ran in Northeast on 2026-10-31: $106.09 spent, 7,287 impressions, 220 clicks.\"},{\"source_id\":\"outcome-report_2732\",\"detail\":\"ad_139 in Northeast: first_verified_assigned_workflow_after_install pending at the cutoff, settles 2026-11-15.\"},{\"source_id\":\"secondary-report_1367\",\"detail\":\"ad_139 in Northeast: workflow_verification_failure_rate 10 of 95 (10.53%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_1299\",\"detail\":\"ad_140 ran in Northeast on 2026-10-31: $106.09 spent, 6,135 impressions, 137 clicks.\"},{\"source_id\":\"outcome-report_2731\",\"detail\":\"ad_140 in Northeast: 12 first_verified_assigned_workflow_after_install on $106.09 spend.\"},{\"source_id\":\"secondary-report_1368\",\"detail\":\"ad_140 in Northeast: workflow_verification_failure_rate 11 of 112 (9.82%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "We cannot commit the full $130 today. We book ad_140 in the Northeast for $65, as it is the only fundable option with a confirmed cost per outcome of $8.84 and a failure rate of 9.82%, but it is limited by ad limit ad-limit_126. Ad_139 is excluded because it has 0 outcomes and its primary result is pending until 2026-11-15, which is after the decision deadline. This leaves $65.0 unallocated as every bookable option is at a cap."
+ },
+ "trace": {
+  "case_id": "case_609",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_609",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_30"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_609"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_646"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1298",
+      "delivery_1299"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1298",
+      "delivery_1299"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_646"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1298",
+      "delivery_1299"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1298",
+      "delivery_1299"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_30",
+     "as_of": "2026-11-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_140"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_609",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_30"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_609"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_646"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1298",
+      "delivery_1299"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1298",
+      "delivery_1299"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_646"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1298",
+      "delivery_1299"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1298",
+      "delivery_1299"
+     ],
+     "as_of": "2026-11-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_30",
+     "as_of": "2026-11-11"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_139"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_140"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 10,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking if the remaining $130 budget can be allocated today, given a constraint that unproven options must have at least 10 confirmed outcomes."
+  },
+  "overrides": {
+   "min_outcomes": 10
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 48.96,
+    "skipped_models": [],
+    "prompt_tokens": 1401,
+    "output_tokens": 129,
+    "thinking_tokens": 920
+   },
+   {
+    "phase": "write",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 62.16,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     },
+     {
+      "model": "gemini-3.1-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3782,
+    "output_tokens": 380,
+    "thinking_tokens": 1213
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 48.97,
+   "tools_s": 0.0,
+   "write_s": 62.17,
+   "total_s": 111.19
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1244,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5183,
+    "output_tokens": 509,
+    "thinking_tokens": 2133
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 111.19
+ }
+}

@@ -135,177 +135,20 @@
     "n_results": 1
    },
    {
-    "tool": "get_request",
-    "args": {
-     "case_id": "case_81",
-     "requests_file": "marketing_requests.csv"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_brief",
-    "args": {
-     "campaign_id": "campaign_26"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_scopes",
-    "args": {
-     "case_id": "case_81"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_deliveries",
-    "args": {
-     "scope_ids": [
-      "scope_355"
-     ],
-     "as_of": "2026-06-17"
-    },
-    "n_results": 2
-   },
-   {
-    "tool": "get_outcomes",
-    "args": {
-     "delivery_ids": [
-      "delivery_853",
-      "delivery_854"
-     ],
-     "as_of": "2026-06-17"
-    },
-    "n_results": 4
-   },
-   {
-    "tool": "get_secondary",
-    "args": {
-     "delivery_ids": [
-      "delivery_853",
-      "delivery_854"
-     ],
-     "as_of": "2026-06-17"
-    },
-    "n_results": 2
-   },
-   {
-    "tool": "get_ad_limits",
-    "args": {
-     "scope_ids": [
-      "scope_355"
-     ],
-     "as_of": "2026-06-17"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ab_tests",
-    "args": {
-     "delivery_ids": [
-      "delivery_853",
-      "delivery_854"
-     ],
-     "as_of": "2026-06-17"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_video_segments",
-    "args": {
-     "delivery_ids": [
-      "delivery_853",
-      "delivery_854"
-     ],
-     "as_of": "2026-06-17"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_peer_benchmarks",
-    "args": {
-     "campaign_id": "campaign_26",
-     "as_of": "2026-06-17"
-    },
-    "n_results": 0
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_123"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_124"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_218"
-    },
-    "model": "gemini-3.6-flash",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     }
-    ],
-    "prompt_tokens": 1280,
-    "output_tokens": 227,
-    "thinking_tokens": 730
-   },
-   {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_218"
     },
-    "n_results": 1
-   },
-   {
-    "tool": "get_ad",
-    "args": {
-     "ad_id": "ad_219"
-    },
-    "n_results": 1
-   },
-   {
-    "tool": "llm_call",
-    "args": {
-     "phase": "media",
-     "ad_id": "ad_219"
-    },
-    "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "skipped_models": [
-     {
-      "model": "gemini-3.8-flash",
-      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
-     },
-     {
-      "model": "gemini-3.6-flash",
-      "reason": "daily limit 20 reached"
-     },
-     {
-      "model": "gemini-3.7-flash",
-      "reason": "overloaded (503) 2x in a row"
-     }
-    ],
-    "prompt_tokens": 1280,
-    "output_tokens": 224,
-    "thinking_tokens": 0
+    "n_results": 1,
+    "cached": true
    },
    {
     "tool": "inspect_creative",
     "args": {
      "ad_id": "ad_219"
     },
-    "n_results": 1
+    "n_results": 1,
+    "cached": true
    }
   ],
   "plan": {
@@ -340,8 +183,8 @@
    {
     "phase": "plan",
     "model": "gemma-4-31b-it",
-    "cached": false,
-    "latency_s": 35.75,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 1622,
     "output_tokens": 226,
@@ -349,13 +192,13 @@
    },
    {
     "phase": "write",
-    "error": "gemini-3.5-flash-lite: invalid JSON: Expecting property name enclosed in double quotes: line 37 column 7 (char 1285)"
+    "error": "cache miss for gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemma-4-31b-it (cache-only mode, no request sent)"
    },
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 2.59,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 5346,
     "output_tokens": 836,
@@ -366,34 +209,38 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.03,
-   "plan_s": 35.75,
-   "tools_s": 19.81,
-   "write_s": 5.47,
-   "total_s": 61.07
+   "facts_s": 0.05,
+   "plan_s": 0.0,
+   "tools_s": 0.01,
+   "write_s": 0.03,
+   "total_s": 0.1
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1396,
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 4,
-    "prompt_tokens": 9528,
-    "output_tokens": 1513,
-    "thinking_tokens": 1662
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
     "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 2,
+    "prompt_tokens": 6968,
+    "output_tokens": 1062,
+    "thinking_tokens": 932
    }
   },
   "models_used": [
    "gemini-3.5-flash-lite",
-   "gemini-3.6-flash",
    "gemma-4-31b-it"
   ],
-  "wall_s": 61.07
+  "wall_s": 0.1,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

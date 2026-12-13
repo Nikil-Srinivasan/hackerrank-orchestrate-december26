@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_215",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_781\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_781\"},\"spend_usd\":479.75,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_781\"},\"spend_usd\":479.75,\"qualifying_outcomes\":115,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_215\",\"detail\":\"Budget is $160.0 and success event is fulfilled_eligible_first_grocery_order\"},{\"source_id\":\"scope_781\",\"detail\":\"Atlanta / US / facebook_feed / web / en-US scope is eligible with a max spend of $160.0\"},{\"source_id\":\"outcome-report_3184\",\"detail\":\"Ad 82 in scope 781 produced outcomes at $4.17 cost per outcome\"},{\"source_id\":\"secondary-report_1583\",\"detail\":\"Ad 82 in scope 781 met the substitution rate limit with 7.55%\"},{\"source_id\":\"outcome-report_3182\",\"detail\":\"Ad 81 in scope 781 produced outcomes at $9.60 cost per outcome\"},{\"source_id\":\"ad_82\",\"detail\":\"Amazon ad copy “Restock the pantry with your first Amazon Grocery order. See which grocery staples are ava…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1511\",\"detail\":\"ad_81 ran in Atlanta on 2026-06-18: $479.75 spent, 32,574 impressions, 1,305 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1512\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-18: $479.75 spent, 42,671 impressions, 1,290 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1515\",\"detail\":\"ad_81 ran in Chicago on 2026-06-18: $1,279.40 spent, 87,383 impressions, 2,265 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1516\",\"detail\":\"ad_82 ran in Chicago on 2026-06-18: $906.20 spent, 60,244 impressions, 2,750 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1513\",\"detail\":\"ad_81 ran in Atlanta on 2026-06-18: $479.75 spent, 31,869 impressions, 1,090 clicks.\"},{\"source_id\":\"secondary-report_1582\",\"detail\":\"ad_81 in Atlanta: substitution_rate 15 of 205 (7.32%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1514\",\"detail\":\"ad_82 ran in Atlanta on 2026-06-18: $479.75 spent, 41,321 impressions, 1,170 clicks.\"}]",
+  "rationale": "Allocate the $160.00 budget entirely to ad_82 in scope_781 (Atlanta / US / facebook_feed / web / en-US) for $160, limited by the scope cap of $160. Ad_82 achieves the most efficient qualified delivery with a cost per outcome of $4.17 compared to ad_81's $9.60, while safely meeting the substitution rate limit at 7.55%. The breakdown by ad within the eligible Atlanta web scope drives this efficiency. Every bookable option is now at its cap, leaving $0.00 unallocated."
+ },
+ "trace": {
+  "case_id": "case_215",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_215",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_18"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_215"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_780",
+      "scope_781",
+      "scope_782"
+     ],
+     "as_of": "2026-07-04"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1511",
+      "delivery_1512",
+      "delivery_1513",
+      "delivery_1514",
+      "delivery_1515",
+      "delivery_1516"
+     ],
+     "as_of": "2026-07-04"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1511",
+      "delivery_1512",
+      "delivery_1513",
+      "delivery_1514",
+      "delivery_1515",
+      "delivery_1516"
+     ],
+     "as_of": "2026-07-04"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_780",
+      "scope_781",
+      "scope_782"
+     ],
+     "as_of": "2026-07-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1511",
+      "delivery_1512",
+      "delivery_1513",
+      "delivery_1514",
+      "delivery_1515",
+      "delivery_1516"
+     ],
+     "as_of": "2026-07-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1511",
+      "delivery_1512",
+      "delivery_1513",
+      "delivery_1514",
+      "delivery_1515",
+      "delivery_1516"
+     ],
+     "as_of": "2026-07-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_18",
+     "as_of": "2026-07-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_81"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_82"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend based on the cost per fulfilled first grocery order and wants to know which breakdown (e.g., ad or scope) is driving that efficiency."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 80.27,
+    "skipped_models": [],
+    "prompt_tokens": 1539,
+    "output_tokens": 135,
+    "thinking_tokens": 588
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.6,
+    "skipped_models": [],
+    "prompt_tokens": 4617,
+    "output_tokens": 396,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.01,
+   "plan_s": 116.93,
+   "tools_s": 0.0,
+   "write_s": 1.61,
+   "total_s": 118.56
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1280,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6156,
+    "output_tokens": 531,
+    "thinking_tokens": 588
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 118.56
+ }
+}

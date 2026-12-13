@@ -1,0 +1,237 @@
+{
+ "row": {
+  "case_id": "case_438",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_163\",\"scope\":{\"scope_id\":\"scope_179\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_163\",\"scope\":{\"scope_id\":\"scope_179\"},\"spend_usd\":597.9,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.81,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_179\"},\"spend_usd\":597.9,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":11.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_163\",\"element\":\"copy and CTA\",\"reference\":\"Open the preview and check both publishing destinations.\\nSchedule a test post\\nOpen on the calendar\",\"proposed_change\":\"Retain the opening line “Open the preview and check both publishing destinations.” and the “Learn More” CTA.\",\"reason\":\"This combination outperformed the control by reducing cost per outcome from $8.30 to $3.83 while maintaining a secondary failure rate of 10.81%, which is within the 12% limit.\",\"source_id\":\"ab-test_438\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_438\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy line\",\"CTA\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend\"],\"finding\":\"Arm 02 (ad_163) achieved a cost per outcome of $3.83 with a 10.81% failure rate, outperforming Arm 01 (ad_58) which had a cost per outcome of $8.30 and an 11.24% failure rate. Both arms met the 12% secondary limit.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_438\",\"detail\":\"Objective is cost per outcome with a 12% secondary limit on two-channel publication failure rate.\"},{\"source_id\":\"ab-test_438\",\"detail\":\"Comparison of ad_58 and ad_163 in US Eastern scope_179.\"},{\"source_id\":\"outcome-report_1262\",\"detail\":\"ad_163 primary performance: $3.83 cost per outcome.\"},{\"source_id\":\"secondary-report_695\",\"detail\":\"ad_163 secondary performance: 10.81% failure rate.\"},{\"source_id\":\"outcome-report_1260\",\"detail\":\"ab-test_438 arm_01 (ad_58) outcomes: 72 outcomes on $597.90 spend.\"},{\"source_id\":\"secondary-report_694\",\"detail\":\"ab-test_438 arm_01 (ad_58) secondary metric: 60 of 534 (11.24%), confirmed.\"},{\"source_id\":\"scope_179\",\"detail\":\"Eligible US Eastern placement, spend cap $135.\"},{\"source_id\":\"ad_163\",\"detail\":\"Fanout ad copy “Open the preview and check both publishing destinations.\\nSchedule a test post\\nOpen on the …”, CTA “Learn More”.\"},{\"source_id\":\"delivery_604\",\"detail\":\"ad_61 ran in US Pacific on 2025-09-29: $508.20 spent, 43,352 impressions, 1,889 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_603\",\"detail\":\"ad_163 ran in US Eastern on 2025-09-29: $597.90 spent, 46,173 impressions, 1,552 clicks.\"},{\"source_id\":\"delivery_602\",\"detail\":\"ad_58 ran in US Eastern on 2025-09-29: $597.90 spent, 46,173 impressions, 1,296 clicks.\"}]",
+  "rationale": "The baseline allocates the full $135 budget to ad_163 in US Eastern (scope_179) because it is the most efficient option at $3.83 per outcome. The improvement in cross-posts is credited to the specific combination of the opening line 'Open the preview and check both publishing destinations.' and the 'Learn More' CTA. This creative strategy should be repeated in future campaigns as it successfully met the secondary failure rate limit of 12%."
+ },
+ "trace": {
+  "case_id": "case_438",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_438",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_438"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_179",
+      "scope_180"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_602",
+      "delivery_603",
+      "delivery_604"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_602",
+      "delivery_603",
+      "delivery_604"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_179",
+      "scope_180"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_602",
+      "delivery_603",
+      "delivery_604"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_602",
+      "delivery_603",
+      "delivery_604"
+     ],
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_13",
+     "as_of": "2026-04-10"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_58"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_61"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_163"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_163"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_163"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "ab_finding"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_163"
+    }
+   ],
+   "reasoning": "The user wants to identify which specific creative edit drove the improvement in cross-posts and determine if this successful element can be replicated in future campaigns."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.44,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1452,
+    "output_tokens": 164,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.41,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4497,
+    "output_tokens": 717,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 16.43,
+   "tools_s": 0.0,
+   "write_s": 2.43,
+   "total_s": 18.89
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1254,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5949,
+    "output_tokens": 881,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 18.89
+ }
+}

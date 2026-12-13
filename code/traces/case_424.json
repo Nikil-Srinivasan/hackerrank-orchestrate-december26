@@ -1,0 +1,238 @@
+{
+ "row": {
+  "case_id": "case_424",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"opening copy\",\"reference\":\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"proposed_change\":\"Start here if you are planning AI factory infrastructure. Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\",\"reason\":\"The addition of the 'Start here' hook in ad_157 significantly improved performance compared to the control (ad_46), reducing cost per outcome from $10.47 to $5.04.\",\"source_id\":\"ab-test_424\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_424\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy line\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"The treatment (ad_157) achieved a cost per outcome of $5.04 with a 7.07% failed delivery rate, outperforming the control (ad_46) which had a cost per outcome of $10.47 and a 7.14% failed delivery rate. Both arms met the secondary limit of <= 8.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_424\",\"detail\":\"Objective is unique confirmed AI factory guide downloads with a $120 budget.\"},{\"source_id\":\"ab-test_424\",\"detail\":\"Comparison of ad_46 and ad_157 in scope_165.\"},{\"source_id\":\"outcome-report_1220\",\"detail\":\"ad_157 cost per outcome of $5.04.\"},{\"source_id\":\"outcome-report_1218\",\"detail\":\"ad_46 cost per outcome of $10.47.\"},{\"source_id\":\"secondary-report_672\",\"detail\":\"ab-test_424 arm_01 (ad_46) secondary metric: 24 of 336 (7.14%), confirmed.\"},{\"source_id\":\"secondary-report_673\",\"detail\":\"ab-test_424 arm_02 (ad_157) secondary metric: 28 of 396 (7.07%), confirmed.\"},{\"source_id\":\"scope_165\",\"detail\":\"Eligible Northeast placement, spend cap $120.\"},{\"source_id\":\"ad_157\",\"detail\":\"NVIDIA ad copy “Start here if you are planning AI factory infrastructure.\\nPlanning an AI factory? Read the…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"ad_46\",\"detail\":\"NVIDIA ad copy “Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infra…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_583\",\"detail\":\"ad_47 ran in West Coast on 2026-03-28: $462.60 spent, 31,731 impressions, 1,741 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_582\",\"detail\":\"ad_157 ran in Northeast on 2026-03-28: $544.24 spent, 40,478 impressions, 1,853 clicks.\"},{\"source_id\":\"delivery_581\",\"detail\":\"ad_46 ran in Northeast on 2026-03-28: $544.24 spent, 40,478 impressions, 1,739 clicks.\"}]",
+  "rationale": "The baseline allocation books ad_157 in the Northeast for $120, as it is the most efficient performer at $5.04 per outcome. The scope is at its $120 cap, leaving no room for additional spend. We can claim that the 'Start here' opening line is the driver of the improved performance, and we recommend applying this copy edit to ad_46 to test if it yields similar gains in other eligible scopes."
+ },
+ "trace": {
+  "case_id": "case_424",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_424",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_10"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_424"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_165",
+      "scope_166"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_581",
+      "delivery_582",
+      "delivery_583"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_581",
+      "delivery_582",
+      "delivery_583"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_165",
+      "scope_166"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_581",
+      "delivery_582",
+      "delivery_583"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_581",
+      "delivery_582",
+      "delivery_583"
+     ],
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_10",
+     "as_of": "2026-08-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_46"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_47"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_157"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_157"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_157"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "creative_edit",
+    "explain_pending"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_157"
+    }
+   ],
+   "reasoning": "The user wants to identify the specific creative edit responsible for the performance improvement in ad_157 and determine if this element can be replicated in other ads."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 0.96,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1463,
+    "output_tokens": 167,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.41,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4708,
+    "output_tokens": 720,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 28.64,
+   "tools_s": 0.01,
+   "write_s": 2.42,
+   "total_s": 31.1
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1282,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6171,
+    "output_tokens": 887,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 31.1
+ }
+}

@@ -1,0 +1,247 @@
+{
+ "row": {
+  "case_id": "case_336",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":171,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.49,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_63\",\"element\":\"copy\",\"reference\":\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\",\"proposed_change\":\"New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.\",\"reason\":\"Ad_63 is currently the top performer, but ad_64's copy focuses more directly on the 'first session' experience, which may better align with the 'first app open' objective.\",\"source_id\":\"ad_63\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_63 copy\",\"ad_64 copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"scope_1246\",\"CTA\",\"media\"],\"decision_rule\":\"Switch to the ad variant that achieves the lowest cost per eligible attributed first app open while maintaining an install eligibility rejection rate of 5.0% or less.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_336\",\"detail\":\"Budget of $140 for eligible attributed first app opens.\"},{\"source_id\":\"scope_1246\",\"detail\":\"Scope 1246 is the only eligible scope with a $140 cap.\"},{\"source_id\":\"outcome-report_4597\",\"detail\":\"Ad_63 cost per outcome is $4.34.\"},{\"source_id\":\"outcome-report_4599\",\"detail\":\"Ad_64 cost per outcome is $5.49.\"},{\"source_id\":\"ad_63\",\"detail\":\"DraftKings ad copy “Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app a…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_2191\",\"detail\":\"ad_63 ran in designated area A on 2026-08-18: $700.38 spent, 73,881 impressions, 1,791 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2190\",\"detail\":\"ad_64 ran in designated area B on 2026-08-11: $873.45 spent, 92,768 impressions, 4,466 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2188\",\"detail\":\"ad_63 ran in designated area A on 2026-09-08: $741.60 spent, 63,027 impressions, 1,494 clicks.\"},{\"source_id\":\"secondary-report_2224\",\"detail\":\"ad_63 in designated area A: install_eligibility_rejection_rate 9 of 351 (2.56%) over 3 days, meets the <= 5% limit.\"},{\"source_id\":\"delivery_2189\",\"detail\":\"ad_64 ran in designated area A on 2026-09-08: $741.60 spent, 65,626 impressions, 1,606 clicks.\"},{\"source_id\":\"secondary-report_2225\",\"detail\":\"ad_64 in designated area A: install_eligibility_rejection_rate 9 of 432 (2.08%) over 3 days, meets the <= 5% limit.\"}]",
+  "rationale": "The past campaign report (delivery_2191) does not provide a usable benchmark as it is not currently active or comparable for this specific client scope. We have allocated the full $140 budget to ad_63 in scope_1246, as it is the most efficient performer with a cost per outcome of $4.34 compared to $5.49 for ad_64. Both ads meet the secondary limit of 5.0% rejection rate. No further budget is available as scope_1246 is at its $140 cap."
+ },
+ "trace": {
+  "case_id": "case_336",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_336",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_336"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1245",
+      "scope_1246",
+      "scope_1247"
+     ],
+     "as_of": "2026-09-19"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2190",
+      "delivery_2191",
+      "delivery_2188",
+      "delivery_2189"
+     ],
+     "as_of": "2026-09-19"
+    },
+    "n_results": 9
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2190",
+      "delivery_2191",
+      "delivery_2188",
+      "delivery_2189"
+     ],
+     "as_of": "2026-09-19"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1245",
+      "scope_1246",
+      "scope_1247"
+     ],
+     "as_of": "2026-09-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2190",
+      "delivery_2191",
+      "delivery_2188",
+      "delivery_2189"
+     ],
+     "as_of": "2026-09-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2190",
+      "delivery_2191",
+      "delivery_2188",
+      "delivery_2189"
+     ],
+     "as_of": "2026-09-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14",
+     "as_of": "2026-09-19"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_63"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_64"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_14"
+    },
+    "n_results": 0
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "peer_benchmark",
+    "allocation"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking to use a past campaign report (delivery_2191) as a benchmark to inform the budget allocation for eligible attributed first app opens."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 29.63,
+    "skipped_models": [],
+    "prompt_tokens": 1494,
+    "output_tokens": 155,
+    "thinking_tokens": 871
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.56,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4228,
+    "output_tokens": 448,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.26,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4298,
+    "output_tokens": 628,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 29.63,
+   "tools_s": 0.0,
+   "write_s": 2.57,
+   "total_s": 34.51
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1275,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.27
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10020,
+    "output_tokens": 1231,
+    "thinking_tokens": 871
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 34.51
+ }
+}

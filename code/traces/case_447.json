@@ -1,0 +1,243 @@
+{
+ "row": {
+  "case_id": "case_447",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_930\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_930\"},\"spend_usd\":259.88,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_930\"},\"spend_usd\":259.88,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_05\",\"element\":\"copy\",\"reference\":\"Anchoring furniture keeps homes safer Make your home safer Safer homes start here\",\"proposed_change\":\"Anchoring furniture keeps homes safer. Request your free wall-anchoring kit today to secure your IKEA dresser.\",\"reason\":\"While ad_05 is the most efficient performer, the copy is generic. Adding a direct call to action for the kit may improve conversion rates further.\",\"source_id\":\"ad_05\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"direct kit request copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"scope_930\",\"ad_05\",\"placement\",\"audience\"],\"decision_rule\":\"Switch to the new copy if it lowers the cost per confirmed eligible kit request while maintaining a kit eligibility rejection rate of 12.0% or lower.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_447\",\"detail\":\"Objective is cost per confirmed eligible kit request with a 12.0% secondary limit on rejection rate.\"},{\"source_id\":\"scope_930\",\"detail\":\"Only scope_930 is eligible for funding with a $120.0 cap.\"},{\"source_id\":\"outcome-report_3650\",\"detail\":\"ad_05 in scope_930 achieved a cost per outcome of $3.09.\"},{\"source_id\":\"secondary-report_1805\",\"detail\":\"ad_05 in scope_930 had a 10.47% rejection rate, meeting the 12.0% limit.\"},{\"source_id\":\"ad_05\",\"detail\":\"IKEA ad copy “Anchoring furniture keeps homes safer Make your home safer Safer homes start here”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_1733\",\"detail\":\"ad_01 ran in New York City on 2025-12-02: $259.88 spent, 29,535 impressions, 805 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1734\",\"detail\":\"ad_05 ran in New York City on 2025-12-02: $259.88 spent, 25,276 impressions, 767 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1737\",\"detail\":\"ad_01 ran in Chicago on 2025-12-02: $693 spent, 45,149 impressions, 590 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1738\",\"detail\":\"ad_05 ran in Chicago on 2025-12-02: $490.88 spent, 29,640 impressions, 770 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1735\",\"detail\":\"ad_01 ran in New York City on 2025-12-02: $259.88 spent, 33,481 impressions, 1,456 clicks.\"},{\"source_id\":\"outcome-report_3648\",\"detail\":\"ad_01 in New York City: 32 confirmed_eligible_kit_request on $259.88 spend.\"},{\"source_id\":\"secondary-report_1804\",\"detail\":\"ad_01 in New York City: kit_eligibility_rejection_rate 51 of 516 (9.88%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_1736\",\"detail\":\"ad_05 ran in New York City on 2025-12-02: $259.88 spent, 24,180 impressions, 610 clicks.\"}]",
+  "rationale": "The most efficient delivery is ad_05 in scope_930, which is currently booked for the full $120.0 budget. The primary driver of efficiency is the ad creative itself, which outperforms ad_01 in the same scope ($3.09 vs $8.12 cost per outcome). Because scope_930 is at its $120.0 cap, no additional budget can be allocated, so the focus is on optimizing the existing ad's copy to improve performance."
+ },
+ "trace": {
+  "case_id": "case_447",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_447",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_447"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_929",
+      "scope_930",
+      "scope_931"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1733",
+      "delivery_1734",
+      "delivery_1735",
+      "delivery_1736",
+      "delivery_1737",
+      "delivery_1738"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1733",
+      "delivery_1734",
+      "delivery_1735",
+      "delivery_1736",
+      "delivery_1737",
+      "delivery_1738"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_929",
+      "scope_930",
+      "scope_931"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1733",
+      "delivery_1734",
+      "delivery_1735",
+      "delivery_1736",
+      "delivery_1737",
+      "delivery_1738"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1733",
+      "delivery_1734",
+      "delivery_1735",
+      "delivery_1736",
+      "delivery_1737",
+      "delivery_1738"
+     ],
+     "as_of": "2026-01-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_01",
+     "as_of": "2026-01-30"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_01"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_05"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation for the next spend based on the cost per confirmed eligible kit request and wants to understand which breakdown (e.g., ad or scope) is the primary driver of that efficiency."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 35.18,
+    "skipped_models": [],
+    "prompt_tokens": 1555,
+    "output_tokens": 138,
+    "thinking_tokens": 754
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.99,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4662,
+    "output_tokens": 433,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.31,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4732,
+    "output_tokens": 633,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 38.22,
+   "tools_s": 0.0,
+   "write_s": 2.0,
+   "total_s": 42.57
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1283,
+  "repair_retry": {
+   "before": [
+    "The question asks for a creative recommendation (an edit, a new line of copy or a new creative) but creative_recommendations is empty. Add it for the ad being changed, quoting the current line or scene, and make any proposed test vary that element of that ad."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.31
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 10949,
+    "output_tokens": 1204,
+    "thinking_tokens": 754
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 42.57
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "row": {
+  "case_id": "case_459",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1306\"},\"allocation_usd\":110}]",
+  "unallocated_budget_usd": 30,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1306\"},\"spend_usd\":74.04,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1306\"},\"spend_usd\":74.04,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_24\",\"element\":\"opening copy\",\"reference\":\"Teams building the same API twice? Download Postman's platform engineering guide for ways to improve API ownership and governance.\",\"proposed_change\":\"Building API platforms? Download Postman's guide to improve API ownership and governance.\",\"reason\":\"Test a more direct, benefit-focused opening to improve cost per outcome while maintaining the existing PDF and CTA.\",\"source_id\":\"ad_24\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"direct benefit copy\"],\"varied\":[\"opening copy\"],\"held_fixed\":[\"PDF\",\"CTA\",\"placement\",\"US audience\"],\"decision_rule\":\"Switch to the new copy if it lowers the cost per unique confirmed intended guide download and keeps the failed guide delivery rate at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_459\",\"detail\":\"Budget $140.0, objective cost_per_outcome, secondary limit 8.0%.\"},{\"source_id\":\"scope_1306\",\"detail\":\"US scope eligible for testing with $110.0 cap.\"},{\"source_id\":\"ad-limit_701\",\"detail\":\"Ad limit active for scope_1306, capping ad_24 at $110.0.\"},{\"source_id\":\"ad_24\",\"detail\":\"Postman ad copy “Teams building the same API twice? Download Postman's platform engineering guide for ways …”, CTA “Download”, with linked creative.\"},{\"source_id\":\"delivery_2274\",\"detail\":\"ad_24 ran in United States on 2026-01-21: $69.93 spent, 5,968 impressions, 167 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2273\",\"detail\":\"ad_25 ran in Canada on 2026-01-14: $87.21 spent, 6,545 impressions, 144 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2271\",\"detail\":\"ad_24 ran in United States on 2026-02-11: $74.04 spent, 5,221 impressions, 98 clicks.\"},{\"source_id\":\"outcome-report_4771\",\"detail\":\"ad_24 in United States: 14 unique_confirmed_intended_guide_download on $74.04 spend.\"},{\"source_id\":\"secondary-report_2296\",\"detail\":\"ad_24 in United States: failed_guide_delivery_rate 2 of 43 (4.65%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_2272\",\"detail\":\"ad_25 ran in United States on 2026-02-11: $74.04 spent, 7,779 impressions, 193 clicks.\"},{\"source_id\":\"outcome-report_4773\",\"detail\":\"ad_25 in United States: 10 unique_confirmed_intended_guide_download on $74.04 spend.\"},{\"source_id\":\"secondary-report_2297\",\"detail\":\"ad_25 in United States: failed_guide_delivery_rate 3 of 47 (6.38%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The Postman team cannot run a meaningful test by February 25 because the only eligible scope (scope_1306) is at its $110.0 cap, and the baseline booking order already allocates the full $110.0 to ad_24. No additional budget can be allocated to this scope, and there is no room elsewhere for testing. The proposed test is provided for future implementation once capacity becomes available."
+ },
+ "trace": {
+  "case_id": "case_459",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_459",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_05"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_459"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1305",
+      "scope_1306",
+      "scope_1307"
+     ],
+     "as_of": "2026-02-22"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2273",
+      "delivery_2274",
+      "delivery_2271",
+      "delivery_2272"
+     ],
+     "as_of": "2026-02-22"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2273",
+      "delivery_2274",
+      "delivery_2271",
+      "delivery_2272"
+     ],
+     "as_of": "2026-02-22"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1305",
+      "scope_1306",
+      "scope_1307"
+     ],
+     "as_of": "2026-02-22"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2273",
+      "delivery_2274",
+      "delivery_2271",
+      "delivery_2272"
+     ],
+     "as_of": "2026-02-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2273",
+      "delivery_2274",
+      "delivery_2271",
+      "delivery_2272"
+     ],
+     "as_of": "2026-02-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_05",
+     "as_of": "2026-02-22"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_24"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_24"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_25"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-02-25",
+   "question_asks": [
+    "propose_test",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_24"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_25"
+    }
+   ],
+   "reasoning": "The user wants to determine if an A/B test on opening copy is feasible by the February 25 deadline while maintaining existing creative constraints. I need to inspect the current ad copy to propose a meaningful test structure."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.47,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1545,
+    "output_tokens": 218,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.19,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5461,
+    "output_tokens": 547,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 38.45,
+   "tools_s": 0.0,
+   "write_s": 2.2,
+   "total_s": 40.68
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1338,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7006,
+    "output_tokens": 765,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 40.68
+ }
+}

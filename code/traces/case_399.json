@@ -1,0 +1,246 @@
+{
+ "row": {
+  "case_id": "case_399",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_233\"},\"allocation_usd\":155}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_233\"},\"spend_usd\":373.4,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"net_value\",\"value\":2356.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_233\"},\"spend_usd\":373.4,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"value\":4246.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_123\",\"element\":\"opening line\",\"reference\":\"Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\"proposed_change\":\"Check availability for the Coastal Collection open earbuds first. Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coastal Collection.\",\"reason\":\"The treatment ad (ad_182) shows a higher net value per dollar ($11.37) compared to the control (ad_123) at $6.31, suggesting the new opening line is more effective.\",\"source_id\":\"ab-test_399\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_399\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience\",\"placement\",\"media\",\"CTA\",\"spend\"],\"finding\":\"The control (ad_123) achieved a net value per dollar of $6.31 and a 6.61% return rate, meeting the 8% limit. The treatment (ad_182) shows a higher net value per dollar of $11.37, but its return rate is pending until 2026-06-24.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control\",\"treatment\"],\"varied\":[\"opening line\"],\"held_fixed\":[\"New York audience\",\"placement\",\"media\",\"CTA\"],\"decision_rule\":\"Apply the creative edit to New York if the treatment's return rate is <= 8.0% once the pending report settles on 2026-06-24.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_399\",\"detail\":\"Review A/B test for net contribution from retained Coastal Collection orders in New York.\"},{\"source_id\":\"scope_233\",\"detail\":\"New York scope is eligible with a $155 budget cap.\"},{\"source_id\":\"ab-test_399\",\"detail\":\"Comparison of ad_123 and ad_182 in New York.\"},{\"source_id\":\"outcome-report_1424\",\"detail\":\"Control ad_123 net value per dollar $6.31.\"},{\"source_id\":\"outcome-report_1426\",\"detail\":\"Treatment ad_182 net value per dollar $11.37.\"},{\"source_id\":\"secondary-report_780\",\"detail\":\"ab-test_399 arm_01 (ad_123) secondary metric: 16 of 242 (6.61%), confirmed.\"},{\"source_id\":\"secondary-report_781\",\"detail\":\"ab-test_399 arm_02 (ad_182) secondary metric: 0 of 0 (None%), pending.\"},{\"source_id\":\"ad_123\",\"detail\":\"Bose ad copy “Looking for the open-ear option? Check availability for Bose Sport Open Earbuds in the Coa…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_686\",\"detail\":\"ad_124 ran in Massachusetts on 2026-06-05: $317.45 spent, 29,217 impressions, 1,700 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_684\",\"detail\":\"ad_123 ran in New York on 2026-06-05: $373.40 spent, 29,722 impressions, 1,226 clicks.\"},{\"source_id\":\"delivery_685\",\"detail\":\"ad_182 ran in New York on 2026-06-05: $373.40 spent, 29,722 impressions, 1,272 clicks.\"}]",
+  "rationale": "The team cannot apply the creative edit yet because the treatment's return rate is pending until 2026-06-24, which is after the decision deadline. The baseline allocation books ad_123 in New York for $155, as it is the only fundable option currently meeting the secondary limit. No budget remains for additional testing or allocation changes."
+ },
+ "trace": {
+  "case_id": "case_399",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_399",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_26"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_399"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_233",
+      "scope_234"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_684",
+      "delivery_685",
+      "delivery_686"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_684",
+      "delivery_685",
+      "delivery_686"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_233",
+      "scope_234"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_684",
+      "delivery_685",
+      "delivery_686"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_684",
+      "delivery_685",
+      "delivery_686"
+     ],
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_26",
+     "as_of": "2026-06-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_124"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_182"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_123"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_182"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_182"
+    },
+    "n_results": 0,
+    "error": "all models failed or exhausted: gemini-3.8-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.6-flash: daily quota exhausted until 2026-12-13T08:00:00Z | gemini-3.7-flash: daily quota "
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "ab_finding",
+    "creative_edit"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_123"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_182"
+    }
+   ],
+   "reasoning": "The user wants to review A/B test results for net contribution to decide if a proposed creative edit should be applied to the ads running in New York."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 59.58,
+    "skipped_models": [],
+    "prompt_tokens": 1475,
+    "output_tokens": 196,
+    "thinking_tokens": 1210
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.88,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5070,
+    "output_tokens": 856,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 59.59,
+   "tools_s": 0.02,
+   "write_s": 2.88,
+   "total_s": 62.51
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1286,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6545,
+    "output_tokens": 1052,
+    "thinking_tokens": 1210
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 62.51
+ }
+}

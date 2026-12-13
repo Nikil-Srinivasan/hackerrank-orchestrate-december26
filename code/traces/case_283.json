@@ -1,0 +1,214 @@
+{
+ "row": {
+  "case_id": "case_283",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1210\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1210\"},\"spend_usd\":1349.4,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1210\"},\"spend_usd\":1349.4,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_41\",\"element\":\"copy\",\"reference\":\"Curious what happens to your group chats when you switch? See how conversations carry over to the Galaxy Z Fold8.\",\"proposed_change\":\"Incorporate a lighting/messaging interaction inspired by Google Pixel's HiLight feature (“Your inner circle just got brighter. HiLight now glows with Google Messages and @WhatsApp 🔦”), adapted for Galaxy Z Fold8 group chat transitions.\",\"reason\":\"Peer benchmark delivery_2143 from Google Pixel showed strong engagement (4140 clicks, 80 completed messaging feature demos) using direct lighting and messaging integration.\",\"source_id\":\"delivery_2143\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_41 copy\",\"Google Pixel inspired HiLight messaging copy\"],\"varied\":[\"messaging copy and engagement target angle\"],\"held_fixed\":[\"California audience\",\"placement\",\"budget\",\"CTA\"],\"decision_rule\":\"Switch if the new creative lowers the cost per retained eligible fold8 switcher order and seven-day eligible fold8 return rate stays at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_283\",\"detail\":\"Campaign budget is $160.0 with a cost per outcome objective for retained_eligible_fold8_switcher_order and a secondary limit of eligible_fold8_return_rate <= 10.0%.\"},{\"source_id\":\"scope_1210\",\"detail\":\"California / US / facebook_feed / iOS / en-US is eligible with a max spend of $160.0.\"},{\"source_id\":\"delivery_2143\",\"detail\":\"Google Pixel peer benchmark delivery reference extract with 4140 clicks and 80 completed messaging feature demos.\"},{\"source_id\":\"outcome-report_4494\",\"detail\":\"Ad_41 cost per outcome of $6.92 in scope_1210.\"},{\"source_id\":\"secondary-report_2185\",\"detail\":\"Ad_41 secondary return rate of 7.69% in scope_1210, meeting the 10.0% limit.\"},{\"source_id\":\"ad_41\",\"detail\":\"Samsung ad copy “Curious what happens to your group chats when you switch? See how conversations carry over…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_2142\",\"detail\":\"ad_42 ran in Texas on 2026-02-17: $1,589.25 spent, 82,122 impressions, 2,306 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_44\",\"detail\":\"Peer ad from Google Pixel, used as a benchmark only.\"},{\"source_id\":\"delivery_2064\",\"detail\":\"Peer Google Pixel delivery in California (facebook_feed) on 2026-03-17: $1,531.20 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_729\",\"detail\":\"Peer Google Pixel delivery in Texas (instagram_feed) on 2026-03-18: $1,250.08 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_728\",\"detail\":\"Peer Google Pixel delivery in California (facebook_feed) on 2026-03-19: $1,493.52 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2140\",\"detail\":\"ad_41 ran in California on 2026-03-17: $1,349.40 spent, 111,917 impressions, 2,574 clicks.\"},{\"source_id\":\"delivery_2141\",\"detail\":\"ad_42 ran in California on 2026-03-17: $1,349.40 spent, 94,604 impressions, 2,751 clicks.\"},{\"source_id\":\"outcome-report_4496\",\"detail\":\"ad_42 in California: 143 retained_eligible_fold8_switcher_order on $1,349.40 spend.\"},{\"source_id\":\"secondary-report_2186\",\"detail\":\"ad_42 in California: eligible_fold8_return_rate 45 of 567 (7.94%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book ad_41 in California for $160 using the lowest cost per outcome ranking rule ($6.92 per outcome), reaching the scope cap of $160.0 with a 7.69% secondary return rate. We can use Google Pixel's messaging/lighting engagement concept as a target for the next creative test by adapting its approach to group chat conversations. Retained Fold8 switcher orders make sense for client spend in California where the cost per outcome is confirmed and meets the return rate limit."
+ },
+ "trace": {
+  "case_id": "case_283",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_283",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_283"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1210",
+      "scope_1211"
+     ],
+     "as_of": "2026-03-28"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2142",
+      "delivery_2140",
+      "delivery_2141"
+     ],
+     "as_of": "2026-03-28"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2142",
+      "delivery_2140",
+      "delivery_2141"
+     ],
+     "as_of": "2026-03-28"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1210",
+      "scope_1211"
+     ],
+     "as_of": "2026-03-28"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2142",
+      "delivery_2140",
+      "delivery_2141"
+     ],
+     "as_of": "2026-03-28"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2142",
+      "delivery_2140",
+      "delivery_2141"
+     ],
+     "as_of": "2026-03-28"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09",
+     "as_of": "2026-03-28"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_41"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_42"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_09"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "peer_benchmark"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for budget allocation guidance, proposing a new creative test using a competitor as a target, and requesting a creative idea derived from peer benchmarks."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 45.04,
+    "skipped_models": [],
+    "prompt_tokens": 1462,
+    "output_tokens": 161,
+    "thinking_tokens": 792
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.44,
+    "skipped_models": [],
+    "prompt_tokens": 4741,
+    "output_tokens": 769,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 45.05,
+   "tools_s": 0.0,
+   "write_s": 2.45,
+   "total_s": 47.53
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1282,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6203,
+    "output_tokens": 930,
+    "thinking_tokens": 792
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 47.53
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_229",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1177\"},\"allocation_usd\":135}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1177\"},\"spend_usd\":1011.24,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1177\"},\"spend_usd\":1011.24,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"copy and offer framing\",\"reference\":\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"proposed_change\":\"Adopt Lindt's direct and festive gifting hook: '🎁🍫 Find something they'll love this Christmas. Wrapped, ready and delivered straight to their door.'\",\"reason\":\"Lindt's engagement-driving delivery achieved 1710 engagement interactions under delivery_2096, inspiring a clearer festive gift-delivery promise.\",\"source_id\":\"delivery_2096\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_21 hook\",\"Lindt-inspired festive gifting hook\"],\"varied\":[\"hook copy\"],\"held_fixed\":[\"Greater London audience\",\"CTA\",\"placement\",\"budget\"],\"decision_rule\":\"Switch if the new hook lowers cost per confirmed eligible gift claim and the rejected eligible area claim rate stays at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_229\",\"detail\":\"Campaign budget is $135.0, objective is cost_per_outcome for confirmed_eligible_gift_claim with secondary limit rejected_eligible_area_claim_rate <= 8.0% as of 2026-12-13.\"},{\"source_id\":\"delivery_2096\",\"detail\":\"Lindt peer delivery reference in Greater London with 1710 engagement interactions and 80 fulfilled paid chocolate gift orders.\"},{\"source_id\":\"scope_1177\",\"detail\":\"Greater London scope is eligible with a max spend of $135.0.\"},{\"source_id\":\"outcome-report_4397\",\"detail\":\"ad_21 cost per outcome in Greater London is $8.03 with confirmed status.\"},{\"source_id\":\"secondary-report_2143\",\"detail\":\"ad_21 secondary rejected eligible area claim rate is 4.0% (16 of 400), meeting the limit.\"},{\"source_id\":\"ad_21\",\"detail\":\"Cadbury ad copy “What if you could send a free gift, in secret, to someone special? Look out for a poster n…”, CTA “Learn More”, with linked creative.\"},{\"source_id\":\"delivery_2095\",\"detail\":\"ad_23 ran in West Midlands on 2026-11-04: $1,190.97 spent, 81,750 impressions, 2,459 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_20\",\"detail\":\"Peer ad from Lindt, used as a benchmark only.\"},{\"source_id\":\"delivery_726\",\"detail\":\"Peer Lindt delivery in Greater London (facebook_feed) on 2026-12-01: $358.64 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2050\",\"detail\":\"Peer Lindt delivery in Greater London (facebook_feed) on 2026-12-02: $735.84 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_727\",\"detail\":\"Peer Lindt delivery in West Midlands (instagram_feed) on 2026-12-03: $516.15 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2093\",\"detail\":\"ad_21 ran in Greater London on 2026-12-02: $1,011.24 spent, 52,236 impressions, 810 clicks.\"},{\"source_id\":\"delivery_2094\",\"detail\":\"ad_23 ran in Greater London on 2026-12-02: $1,011.24 spent, 61,961 impressions, 1,379 clicks.\"},{\"source_id\":\"outcome-report_4399\",\"detail\":\"ad_23 in Greater London: 90 confirmed_eligible_gift_claim on $1,011.24 spend.\"},{\"source_id\":\"secondary-report_2144\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 27 of 468 (5.77%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Lindt can be used as an engagement benchmark, registering 1710 engagement interactions under delivery_2096 in Greater London to set a target for creative tests. Confirmed free-gift claims should continue funding ad_21 in Greater London up to the $135.0 scope cap, as it achieves a $8.03 cost per outcome with a 4.0% secondary rate. Every bookable option in Greater London is at its cap, leaving no unallocated budget or alternative room."
+ },
+ "trace": {
+  "case_id": "case_229",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_229",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_229"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1177",
+      "scope_1178"
+     ],
+     "as_of": "2026-12-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2095",
+      "delivery_2093",
+      "delivery_2094"
+     ],
+     "as_of": "2026-12-13"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2095",
+      "delivery_2093",
+      "delivery_2094"
+     ],
+     "as_of": "2026-12-13"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1177",
+      "scope_1178"
+     ],
+     "as_of": "2026-12-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2095",
+      "delivery_2093",
+      "delivery_2094"
+     ],
+     "as_of": "2026-12-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2095",
+      "delivery_2093",
+      "delivery_2094"
+     ],
+     "as_of": "2026-12-13"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "peer_benchmark",
+    "new_creative"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for budget allocation advice, a proposal for a future creative test using a competitor (Lindt) as a benchmark, and a new creative idea derived from peer analysis."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 53.81,
+    "skipped_models": [],
+    "prompt_tokens": 1479,
+    "output_tokens": 174,
+    "thinking_tokens": 1007
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.97,
+    "skipped_models": [],
+    "prompt_tokens": 4778,
+    "output_tokens": 747,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 53.82,
+   "tools_s": 0.0,
+   "write_s": 2.98,
+   "total_s": 56.83
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1279,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6257,
+    "output_tokens": 921,
+    "thinking_tokens": 1007
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 56.83
+ }
+}

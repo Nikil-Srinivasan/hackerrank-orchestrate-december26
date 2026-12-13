@@ -1,0 +1,206 @@
+{
+ "row": {
+  "case_id": "case_389",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":75.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":72.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":false}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_55\",\"element\":\"copy\",\"proposed_change\":\"Focus the copy on the specific requirement of having at least two supported AI providers to better qualify the audience and improve the audited rate.\",\"reference\":\"Give Finance a clearer view of connected AI spend across supported providers with Ramp Token Spend Management. Explore it in a demo.\",\"reason\":\"Ad_55 currently fails the secondary limit (72.0% vs >= 75.0%). Refining the copy to target the specific qualifying criteria may improve the audited rate to meet the 75% threshold.\",\"source_id\":\"ad_55\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_55\",\"refined copy ad_55\"],\"varied\":[\"copy\"],\"held_fixed\":[\"Northeast audience\",\"CTA\",\"placement\"],\"decision_rule\":\"Switch to the refined copy if it achieves an audited rate of at least 75% and maintains a lower cost per attended qualifying demo than ad_54.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_389\",\"detail\":\"Budget of $130.00 and secondary limit of 75.0% for target company share of booked demos.\"},{\"source_id\":\"scope_527\",\"detail\":\"Northeast scope is eligible with a $130.00 cap.\"},{\"source_id\":\"ad_54\",\"detail\":\"Ad_54 meets the secondary limit (75.0%) and is the only fundable option.\"},{\"source_id\":\"ad_55\",\"detail\":\"Ad_55 excluded due to failing secondary limit (72.0%).\"},{\"source_id\":\"delivery_1118\",\"detail\":\"ad_54 ran in Singapore on 2026-01-01: $187.77 spent, 14,583 impressions, 369 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1116\",\"detail\":\"ad_54 ran in Northeast on 2026-01-01: $187.77 spent, 13,352 impressions, 381 clicks.\"},{\"source_id\":\"outcome-report_2327\",\"detail\":\"ad_54 in Northeast: 45 attended_qualified_token_spend_demo on $187.77 spend.\"},{\"source_id\":\"secondary-report_2509\",\"detail\":\"ad_54 in Northeast: target_company_share_of_booked_demos 60 of 80 (75.0%) over 7 days, meets the >= 75% limit.\"},{\"source_id\":\"delivery_1117\",\"detail\":\"ad_55 ran in Northeast on 2026-01-01: $187.77 spent, 15,121 impressions, 402 clicks.\"},{\"source_id\":\"outcome-report_2326\",\"detail\":\"ad_55 in Northeast: 57 attended_qualified_token_spend_demo on $187.77 spend.\"},{\"source_id\":\"secondary-report_2510\",\"detail\":\"ad_55 in Northeast: target_company_share_of_booked_demos 72 of 100 (72.0%) over 7 days, misses the >= 75% limit.\"}]",
+  "rationale": "Ad_54 is the only fundable option in the Northeast scope that meets the 75% secondary limit, so it receives the full $130.00 budget. Ad_55 is currently excluded because its audited rate of 72.0% falls below the required 75%. No further budget is available as the scope is at its $130.00 cap."
+ },
+ "trace": {
+  "case_id": "case_389",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_389",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_389"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_527",
+      "scope_528"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1116",
+      "delivery_1117",
+      "delivery_1118"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1116",
+      "delivery_1117",
+      "delivery_1118"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 5
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_527",
+      "scope_528"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1116",
+      "delivery_1117",
+      "delivery_1118"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1116",
+      "delivery_1117",
+      "delivery_1118"
+     ],
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_12",
+     "as_of": "2026-01-15"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_54"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_55"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to identify which Northeast ad should receive the next budget allocation based on the lowest cost per attended qualifying demo, while ensuring the audited rate is at least 75%."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 34.54,
+    "skipped_models": [],
+    "prompt_tokens": 1466,
+    "output_tokens": 130,
+    "thinking_tokens": 768
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.54,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 3933,
+    "output_tokens": 612,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 34.54,
+   "tools_s": 0.0,
+   "write_s": 2.55,
+   "total_s": 37.12
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1313,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5399,
+    "output_tokens": 742,
+    "thinking_tokens": 768
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 37.12
+ }
+}

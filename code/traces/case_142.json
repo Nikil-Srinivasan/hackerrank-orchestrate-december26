@@ -16,10 +16,100 @@
    {
     "tool": "get_request",
     "args": {
-     "case_id": "case_143",
+     "case_id": "case_142",
      "requests_file": "marketing_requests.csv"
     },
     "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_142"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1135",
+      "scope_1136",
+      "scope_1137"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2038",
+      "delivery_2039",
+      "delivery_2036",
+      "delivery_2037"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 8
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2038",
+      "delivery_2039",
+      "delivery_2036",
+      "delivery_2037"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1135",
+      "scope_1136",
+      "scope_1137"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2038",
+      "delivery_2039",
+      "delivery_2036",
+      "delivery_2037"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2038",
+      "delivery_2039",
+      "delivery_2036",
+      "delivery_2037"
+     ],
+     "as_of": "2026-05-09"
+    },
+    "n_results": 0
    },
    {
     "tool": "get_peer_benchmarks",
@@ -75,8 +165,8 @@
    {
     "phase": "plan",
     "model": "gemma-4-31b-it",
-    "cached": false,
-    "latency_s": 55.53,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 1522,
     "output_tokens": 154,
@@ -85,8 +175,8 @@
    {
     "phase": "write",
     "model": "gemini-3.5-flash-lite",
-    "cached": false,
-    "latency_s": 1.94,
+    "cached": true,
+    "latency_s": 0.0,
     "skipped_models": [],
     "prompt_tokens": 3994,
     "output_tokens": 516,
@@ -97,33 +187,38 @@
   "fallback": false,
   "errors": [],
   "timings": {
-   "facts_s": 0.02,
-   "plan_s": 55.53,
+   "facts_s": 0.07,
+   "plan_s": 0.02,
    "tools_s": 0.0,
-   "write_s": 1.95,
-   "total_s": 57.51
+   "write_s": 0.01,
+   "total_s": 0.11
   },
   "mode": "llm",
   "plan_prompt_est_tokens": 1289,
   "unverified_amounts": [],
   "tokens": {
    "api": {
-    "calls": 2,
-    "prompt_tokens": 5516,
-    "output_tokens": 670,
-    "thinking_tokens": 930
-   },
-   "cached": {
     "calls": 0,
     "prompt_tokens": 0,
     "output_tokens": 0,
     "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 2,
+    "prompt_tokens": 5516,
+    "output_tokens": 670,
+    "thinking_tokens": 930
    }
   },
   "models_used": [
    "gemini-3.5-flash-lite",
    "gemma-4-31b-it"
   ],
-  "wall_s": 57.51
+  "wall_s": 0.11,
+  "trace_regenerated": {
+   "how": "rerun with the original agent version in cache-only mode; every model answer was read back from the cache of the original job, and the rerun reproduced the saved output row exactly",
+   "why": "the original job's tool trace was shared between worker threads",
+   "note": "llm_calls here show cache hits; the original requests and tokens are in code/cache/usage.jsonl and code/evaluation/usage_report.md"
+  }
  }
 }

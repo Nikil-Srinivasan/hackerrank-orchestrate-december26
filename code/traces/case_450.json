@@ -1,0 +1,216 @@
+{
+ "row": {
+  "case_id": "case_450",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_933\"},\"allocation_usd\":160}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_932\"},\"spend_usd\":523.8,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_932\"},\"spend_usd\":523.8,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_933\"},\"spend_usd\":523.8,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_933\"},\"spend_usd\":523.8,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_450\",\"detail\":\"Budget of $160.0, objective cost_per_outcome, success event retained_order_with_featured_creme_bar, secondary metric featured_bar_substitution_rate <= 10.0%\"},{\"source_id\":\"scope_933\",\"detail\":\"Northeast US facebook_feed web en-US 25-34 eligible with max_spend_usd 160.0\"},{\"source_id\":\"outcome-report_3662\",\"detail\":\"ad_128 outcome report for scope_933 showing cost of $4.99 per outcome\"},{\"source_id\":\"secondary-report_1811\",\"detail\":\"ad_128 secondary report for scope_933 showing featured bar substitution rate of 8.33%\"},{\"source_id\":\"delivery_1742\",\"detail\":\"Delivery record for ad_128 in scope_933\"},{\"source_id\":\"scope_932\",\"detail\":\"Eligible placement in Northeast. Spend cap $0, so nothing can be booked there.\"},{\"source_id\":\"ad_128\",\"detail\":\"Hershey’s ad copy “Trying the HERSHEY’S Creme Bars? Start with Salted Caramel, or look for Affogato at a part…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1743\",\"detail\":\"ad_127 ran in Midwest on 2026-04-23: $1,396.80 spent, 121,952 impressions, 2,545 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1744\",\"detail\":\"ad_128 ran in Midwest on 2026-04-23: $989.40 spent, 62,377 impressions, 1,311 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1739\",\"detail\":\"ad_127 ran in Northeast on 2026-04-23: $523.80 spent, 44,667 impressions, 1,922 clicks.\"},{\"source_id\":\"outcome-report_3656\",\"detail\":\"ad_127 in Northeast: 85 retained_order_with_featured_creme_bar on $523.80 spend.\"},{\"source_id\":\"secondary-report_1808\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 44 of 536 (8.21%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1740\",\"detail\":\"ad_128 ran in Northeast on 2026-04-23: $523.80 spent, 46,768 impressions, 1,493 clicks.\"},{\"source_id\":\"outcome-report_3658\",\"detail\":\"ad_128 in Northeast: 45 retained_order_with_featured_creme_bar on $523.80 spend.\"},{\"source_id\":\"secondary-report_1809\",\"detail\":\"ad_128 in Northeast: featured_bar_substitution_rate 30 of 420 (7.14%) over 3 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_1741\",\"detail\":\"ad_127 ran in Northeast on 2026-04-23: $523.80 spent, 45,479 impressions, 1,222 clicks.\"},{\"source_id\":\"outcome-report_3660\",\"detail\":\"ad_127 in Northeast: 40 retained_order_with_featured_creme_bar on $523.80 spend.\"},{\"source_id\":\"secondary-report_1810\",\"detail\":\"ad_127 in Northeast: featured_bar_substitution_rate 25 of 360 (6.94%) over 3 days, meets the <= 10% limit.\"}]",
+  "rationale": "The next spend is backed by ad_128 in the Northeast US facebook_feed web en-US 25-34 scope (scope_933), allocating the full $160.00 budget. This option achieves the lowest cost per outcome at $4.99 and meets the secondary limit with a substitution rate of 8.33%. The placement breakdown (specifically web versus iOS in the Northeast) matters because web delivery on facebook_feed for ad_128 yields a significantly lower cost per outcome ($4.99) compared to iOS in the same region ($11.64 for ad_128 and $6.16 for ad_127)."
+ },
+ "trace": {
+  "case_id": "case_450",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_450",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_27"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_450"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_932",
+      "scope_933",
+      "scope_934"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1739",
+      "delivery_1740",
+      "delivery_1741",
+      "delivery_1742",
+      "delivery_1743",
+      "delivery_1744"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 12
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1739",
+      "delivery_1740",
+      "delivery_1741",
+      "delivery_1742",
+      "delivery_1743",
+      "delivery_1744"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_932",
+      "scope_933",
+      "scope_934"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1739",
+      "delivery_1740",
+      "delivery_1741",
+      "delivery_1742",
+      "delivery_1743",
+      "delivery_1744"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1739",
+      "delivery_1740",
+      "delivery_1741",
+      "delivery_1742",
+      "delivery_1743",
+      "delivery_1744"
+     ],
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_27",
+     "as_of": "2026-05-08"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_127"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_128"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "booking_mode": "flexible",
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the most efficient allocation of the next spend based on the cost per retained order containing a featured Creme Bar and wants to understand which breakdown factor drives this efficiency."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 28.06,
+    "skipped_models": [],
+    "prompt_tokens": 1731,
+    "output_tokens": 139,
+    "thinking_tokens": 747
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.62,
+    "skipped_models": [],
+    "prompt_tokens": 4975,
+    "output_tokens": 407,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 28.07,
+   "tools_s": 0.0,
+   "write_s": 12.34,
+   "total_s": 40.44
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1445,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6706,
+    "output_tokens": 546,
+    "thinking_tokens": 747
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 40.44
+ }
+}

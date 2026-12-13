@@ -1,0 +1,207 @@
+{
+ "row": {
+  "case_id": "case_436",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_920\"},\"allocation_usd\":72}]",
+  "unallocated_budget_usd": 73,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_919\"},\"spend_usd\":1344.72,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_920\"},\"spend_usd\":1344.72,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_436\",\"detail\":\"Budget of $145.00 for fulfilled featured multipack orders.\"},{\"source_id\":\"ad-limit_341\",\"detail\":\"Greater London (scope_919) is at $0 capacity due to local fulfillment constraints.\"},{\"source_id\":\"ad-limit_343\",\"detail\":\"West Midlands (scope_920) is capped at $72.00.\"},{\"source_id\":\"scope_920\",\"detail\":\"Eligible West Midlands placement, no scope cap.\"},{\"source_id\":\"scope_919\",\"detail\":\"Eligible placement in Greater London. Spend cap $15.\"},{\"source_id\":\"ad_68\",\"detail\":\"Red Bull ad copy “Picking up drinks for the weekend? Check whether the featured Red Bull multipack is availa…”, CTA “Learn more”, with linked creative.\"},{\"source_id\":\"delivery_1720\",\"detail\":\"ad_67 ran in Greater London on 2026-11-08: $1,344.72 spent, 137,419 impressions, 2,402 clicks.\"},{\"source_id\":\"outcome-report_3615\",\"detail\":\"ad_67 in Greater London: 234 fulfilled_featured_multipack_order on $1,344.72 spend.\"},{\"source_id\":\"secondary-report_1789\",\"detail\":\"ad_67 in Greater London: stock_related_cancellation_rate 41 of 738 (5.56%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1721\",\"detail\":\"ad_68 ran in West Midlands on 2026-11-08: $1,344.72 spent, 122,242 impressions, 4,086 clicks.\"},{\"source_id\":\"outcome-report_3617\",\"detail\":\"ad_68 in West Midlands: 156 fulfilled_featured_multipack_order on $1,344.72 spend.\"},{\"source_id\":\"secondary-report_1790\",\"detail\":\"ad_68 in West Midlands: stock_related_cancellation_rate 52 of 819 (6.35%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation books $72.00 to ad_68 in the West Midlands, which is the only fundable option currently available. Greater London (scope_919) has no remaining capacity due to an active $0 ad limit. Consequently, there is no additional spend that can be utilized for fulfilled featured multipack orders before the next operating cutoff."
+ },
+ "trace": {
+  "case_id": "case_436",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_436",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_15"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_436"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_919",
+      "scope_920"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1720",
+      "delivery_1721"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1720",
+      "delivery_1721"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_919",
+      "scope_920"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1720",
+      "delivery_1721"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1720",
+      "delivery_1721"
+     ],
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_15",
+     "as_of": "2026-12-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_67"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_68"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-12-20",
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the remaining fundable budget for specific ad scopes before the operating cutoff, based on the current fulfillment status of orders."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.27,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1455,
+    "output_tokens": 136,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 1.64,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4151,
+    "output_tokens": 257,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.04,
+   "plan_s": 97.52,
+   "tools_s": 0.0,
+   "write_s": 1.65,
+   "total_s": 99.21
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1229,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5606,
+    "output_tokens": 393,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite"
+  ],
+  "wall_s": 99.21
+ }
+}

@@ -1,0 +1,225 @@
+{
+ "row": {
+  "case_id": "case_398",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_900\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_900\"},\"spend_usd\":446.95,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.72,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_901\"},\"spend_usd\":446.95,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.34,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_398\",\"detail\":\"Budget of $125.00 for first submitted reviews of passing agent changes.\"},{\"source_id\":\"scope_900\",\"detail\":\"Northeast scope with $125.00 booked for ad_135.\"},{\"source_id\":\"scope_901\",\"detail\":\"West Coast scope with $75.00 total capacity and $62.00 ad limit for ad_136.\"},{\"source_id\":\"ad-limit_321\",\"detail\":\"Ad limit capping ad_135 in scope_900 at $125.00.\"},{\"source_id\":\"ad-limit_323\",\"detail\":\"Ad limit capping ad_136 in scope_901 at $62.00.\"},{\"source_id\":\"ad_135\",\"detail\":\"Cursor ad copy “Run one prompt across multiple models. Pick the best output, then ship. Review your agent’…”, CTA “Open the starter exercise”, with linked creative.\"},{\"source_id\":\"delivery_1696\",\"detail\":\"ad_135 ran in Northeast on 2026-09-24: $446.95 spent, 37,957 impressions, 1,264 clicks.\"},{\"source_id\":\"outcome-report_3565\",\"detail\":\"ad_135 in Northeast: 110 first_submitted_review_of_passing_agent_change on $446.95 spend.\"},{\"source_id\":\"secondary-report_1765\",\"detail\":\"ad_135 in Northeast: first_exercise_test_failure_rate 49 of 504 (9.72%) over 3 days, meets the <= 12% limit.\"},{\"source_id\":\"delivery_1697\",\"detail\":\"ad_136 ran in West Coast on 2026-09-24: $446.95 spent, 34,176 impressions, 854 clicks.\"},{\"source_id\":\"outcome-report_3567\",\"detail\":\"ad_136 in West Coast: 80 first_submitted_review_of_passing_agent_change on $446.95 spend.\"},{\"source_id\":\"secondary-report_1766\",\"detail\":\"ad_136 in West Coast: first_exercise_test_failure_rate 39 of 377 (10.34%) over 3 days, meets the <= 12% limit.\"}]",
+  "rationale": "The baseline allocation books $125.00 to ad_135 in the Northeast, which exhausts the total budget. While there is $62.00 of room available for ad_136 in the West Coast scope (scope_901) under its ad limit, no additional budget remains to be allocated. Consequently, no further spend can be utilized before the next operating cutoff."
+ },
+ "trace": {
+  "case_id": "case_398",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_398",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_29"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_398"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_900",
+      "scope_901"
+     ],
+     "as_of": "2026-10-07"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1696",
+      "delivery_1697"
+     ],
+     "as_of": "2026-10-07"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1696",
+      "delivery_1697"
+     ],
+     "as_of": "2026-10-07"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_900",
+      "scope_901"
+     ],
+     "as_of": "2026-10-07"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1696",
+      "delivery_1697"
+     ],
+     "as_of": "2026-10-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1696",
+      "delivery_1697"
+     ],
+     "as_of": "2026-10-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_29",
+     "as_of": "2026-10-07"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_135"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_136"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user is asking for the amount of additional spend that can be allocated to the campaign to drive first submitted reviews of passing agent changes before the next operating cutoff."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 36.44,
+    "skipped_models": [],
+    "prompt_tokens": 1496,
+    "output_tokens": 125,
+    "thinking_tokens": 686
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.01,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4175,
+    "output_tokens": 275,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.06,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4272,
+    "output_tokens": 373,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 36.44,
+   "tools_s": 0.0,
+   "write_s": 2.02,
+   "total_s": 40.56
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1268,
+  "repair_retry": {
+   "before": [
+    "The rationale says \"While there is $62.00 of room available for ad_136 in the West Coast scope\", but after this booking West Coast (scope_901) has $75 of room (cap $75, booked $0). Every claim about remaining room, caps or where extra budget could go must match `room_after_booking` in the baseline."
+   ],
+   "after": [],
+   "kept": "retry",
+   "latency_s": 2.07
+  },
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 3,
+    "prompt_tokens": 9943,
+    "output_tokens": 773,
+    "thinking_tokens": 686
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 40.56
+ }
+}

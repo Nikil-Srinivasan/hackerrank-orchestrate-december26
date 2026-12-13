@@ -1,0 +1,233 @@
+{
+ "row": {
+  "case_id": "case_432",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"allocation_usd\":67}]",
+  "unallocated_budget_usd": 68,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":342.35,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":406.6,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"copy\",\"reference\":\"What if you could send a free gift, in secret, to someone special? Look out for a poster near you…\",\"proposed_change\":\"What if you could send a free gift, in secret, to someone special? Scan the poster to claim yours.\",\"reason\":\"The current ad has zero outcomes and is pending settlement; updating the copy to include a direct call-to-action may improve conversion once the test launches.\",\"source_id\":\"ad_21\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"original copy\",\"revised copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"media\",\"CTA\",\"audience\",\"placement\"],\"decision_rule\":\"Switch to the revised copy if it achieves a lower cost per confirmed eligible gift claim than the original, provided the rejected eligible area claim rate remains at or below 8.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_432\",\"detail\":\"Client request to evaluate ad_21 creative and budget allocation.\"},{\"source_id\":\"ad_21\",\"detail\":\"ad_21 in scope_552 has zero outcomes and is pending settlement until 2026-12-12.\"},{\"source_id\":\"ad_23\",\"detail\":\"ad_23 in scope_552 is the only fundable option, currently booked at $67.\"},{\"source_id\":\"scope_552\",\"detail\":\"Eligible Greater London placement, no scope cap.\"},{\"source_id\":\"ad-limit_112\",\"detail\":\"ad_23 in Greater London capped at $67.\"},{\"source_id\":\"delivery_1156\",\"detail\":\"ad_21 ran in West Midlands on 2026-11-17: $171.20 spent, 16,687 impressions, 990 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_1154\",\"detail\":\"ad_21 ran in Greater London on 2026-11-26: $342.35 spent, 28,731 impressions, 1,340 clicks.\"},{\"source_id\":\"outcome-report_2411\",\"detail\":\"ad_21 in Greater London: confirmed_eligible_gift_claim pending at the cutoff, settles 2026-12-12.\"},{\"source_id\":\"secondary-report_1223\",\"detail\":\"ad_21 in Greater London: rejected_eligible_area_claim_rate 40 of 670 (5.97%) over 3 days, meets the <= 8% limit.\"},{\"source_id\":\"delivery_1155\",\"detail\":\"ad_23 ran in Greater London on 2026-11-26: $406.60 spent, 29,012 impressions, 995 clicks.\"},{\"source_id\":\"outcome-report_2410\",\"detail\":\"ad_23 in Greater London: 50 confirmed_eligible_gift_claim on $406.60 spend.\"},{\"source_id\":\"secondary-report_1224\",\"detail\":\"ad_23 in Greater London: rejected_eligible_area_claim_rate 30 of 495 (6.06%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "The baseline allocation books ad_23 in Greater London for $67, which is the current limit. No other options are fundable, and there is no remaining room for additional spend. Since ad_21 has zero outcomes and is pending settlement, we recommend a creative test with revised copy to improve performance once the current cohort settles."
+ },
+ "trace": {
+  "case_id": "case_432",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_432",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_432"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_552",
+      "scope_553"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1156",
+      "delivery_1154",
+      "delivery_1155"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1156",
+      "delivery_1154",
+      "delivery_1155"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_552",
+      "scope_553"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1156",
+      "delivery_1154",
+      "delivery_1155"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1156",
+      "delivery_1154",
+      "delivery_1155"
+     ],
+     "as_of": "2026-12-09"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_04",
+     "as_of": "2026-12-09"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_21"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_23"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_21"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_23"
+    }
+   ],
+   "reasoning": "The client wants to know the current budget allocation and whether to initiate a follow-up creative test for ad_21 if its current outcome count is zero."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 40.12,
+    "skipped_models": [],
+    "prompt_tokens": 1495,
+    "output_tokens": 201,
+    "thinking_tokens": 872
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.26,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 4908,
+    "output_tokens": 544,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 43.22,
+   "tools_s": 0.0,
+   "write_s": 2.27,
+   "total_s": 45.53
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1293,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6403,
+    "output_tokens": 745,
+    "thinking_tokens": 872
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 45.53
+ }
+}

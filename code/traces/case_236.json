@@ -1,0 +1,234 @@
+{
+ "row": {
+  "case_id": "case_236",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1179\"},\"allocation_usd\":130}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":666.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1179\"},\"spend_usd\":666.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_13\",\"element\":\"video opening\",\"reference\":\"00:03–00:04\",\"proposed_change\":\"Open the video with the animated Starbucks app interface showing pickup time options.\",\"reason\":\"This segment achieved the highest engagement with 3.6 CTA clicks per 100 playbacks and 87.5% retention, making it the strongest hook to bring into the opening of a later test.\",\"source_id\":\"video-segment_450\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current opening\",\"app interface opening\"],\"varied\":[\"opening scene\"],\"held_fixed\":[\"Seattle audience\",\"copy\",\"CTA\",\"offer\",\"placement\"],\"decision_rule\":\"Switch if the edit lowers cost per first fulfilled attributed app order and seven-day uninstalls stay at or below 10.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_236\",\"detail\":\"Seattle has one pickup slot left with a $130 budget and objective cost per outcome.\"},{\"source_id\":\"scope_1179\",\"detail\":\"Seattle eligible scope with max spend $130.0.\"},{\"source_id\":\"ad-limit_629\",\"detail\":\"ad_12 capped at $130 in Seattle.\"},{\"source_id\":\"ad-limit_626\",\"detail\":\"ad_13 capped at $105 in Seattle.\"},{\"source_id\":\"video-segment_450\",\"detail\":\"Segment 00:03-00:04 of ad_13 with 87.5% retention and 3.6 cta clicks per 100 playbacks.\"},{\"source_id\":\"ad_12\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”.\"},{\"source_id\":\"ad_13\",\"detail\":\"Starbucks ad copy “On a tight break? Order in the Starbucks app and choose a pickup time at a participating s…”, CTA “Install Now”, with linked creative.\"},{\"source_id\":\"delivery_2099\",\"detail\":\"ad_146 ran in Boston on 2026-04-07: $753.52 spent, 50,387 impressions, 1,987 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2098\",\"detail\":\"ad_12 ran in Seattle on 2026-04-21: $666.32 spent, 38,848 impressions, 1,136 clicks.\"},{\"source_id\":\"outcome-report_4408\",\"detail\":\"ad_12 in Seattle: 104 first_fulfilled_attributed_app_order on $666.32 spend.\"},{\"source_id\":\"secondary-report_2147\",\"detail\":\"ad_12 in Seattle: seven_day_uninstall_rate 24 of 368 (6.52%) over 7 days, meets the <= 10% limit.\"},{\"source_id\":\"delivery_2097\",\"detail\":\"ad_13 ran in Seattle on 2026-04-21: $666.32 spent, 54,207 impressions, 1,683 clicks.\"},{\"source_id\":\"outcome-report_4406\",\"detail\":\"ad_13 in Seattle: 104 first_fulfilled_attributed_app_order on $666.32 spend.\"},{\"source_id\":\"secondary-report_2146\",\"detail\":\"ad_13 in Seattle: seven_day_uninstall_rate 32 of 408 (7.84%) over 7 days, meets the <= 10% limit.\"}]",
+  "rationale": "Book ad_12 in Seattle (scope_1179) for $130, limited by ad limit ad-limit_629 ($130) at a cost per outcome of $6.41 and 6.52% secondary metric. Every bookable option in Seattle is at a cap, leaving $0.0 unallocated budget and no room for extra budget elsewhere. Based on the video segment report for ad_13, bring the high-performing app interface segment (00:03–00:04, 3.6 CTA clicks per 100 playbacks) into the opening of a later test."
+ },
+ "trace": {
+  "case_id": "case_236",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_236",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_03"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_236"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1179",
+      "scope_1180"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2099",
+      "delivery_2097",
+      "delivery_2098"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2099",
+      "delivery_2097",
+      "delivery_2098"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1179",
+      "scope_1180"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2099",
+      "delivery_2097",
+      "delivery_2098"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2099",
+      "delivery_2097",
+      "delivery_2098"
+     ],
+     "as_of": "2026-06-04"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_03",
+     "as_of": "2026-06-04"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_12"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_146"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "ad_id": "ad_13"
+    },
+    "n_results": 4
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "propose_test"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_13"
+    },
+    {
+     "name": "get_video_segments",
+     "ad_id": "ad_13"
+    }
+   ],
+   "reasoning": "The user wants to determine which ad to allocate budget to in Seattle and seeks creative recommendations for a future test based on the video content and segment performance of the eligible ad."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 65.47,
+    "skipped_models": [],
+    "prompt_tokens": 1561,
+    "output_tokens": 205,
+    "thinking_tokens": 1181
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.2,
+    "skipped_models": [],
+    "prompt_tokens": 5553,
+    "output_tokens": 704,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 94.35,
+   "tools_s": 0.0,
+   "write_s": 2.21,
+   "total_s": 96.6
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1333,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7114,
+    "output_tokens": 909,
+    "thinking_tokens": 1181
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 96.6
+ }
+}

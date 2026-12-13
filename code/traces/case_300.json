@@ -1,0 +1,215 @@
+{
+ "row": {
+  "case_id": "case_300",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1223\"},\"allocation_usd\":140}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_1223\"},\"spend_usd\":470.28,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_1223\"},\"spend_usd\":470.28,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_107\",\"element\":\"copy and engagement target\",\"reference\":\"Try the Payment Link workflow in test mode. Share your link, open it as a customer, and complete your first test checkout.\",\"proposed_change\":\"Incorporate Square's engagement target concept by adding an explicit interaction milestone, using copy inspired by ad_110: “Engagement interaction: set an interactive engagement goal and complete your first test checkout.”\",\"reason\":\"Peer ad_110 successfully drives engagement interactions and verified merchant payments in US Eastern using delivery_2159, inspiring a more goal-oriented test setup.\",\"source_id\":\"delivery_2159\"}]",
+  "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current ad_107 copy\",\"Square-inspired engagement target copy\"],\"varied\":[\"copy and engagement target\"],\"held_fixed\":[\"US Eastern audience\",\"placement\",\"CTA\",\"budget\"],\"decision_rule\":\"Switch if the new copy lowers cost per first completed assigned test-mode checkout and the live mode misrouting rate stays at or below 2.0% after both arms settle.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_300\",\"detail\":\"Campaign 23 budget is $140.0, objective is cost_per_outcome, success event is first_completed_assigned_test_mode_checkout, secondary limit is live_mode_misrouting_rate <= 2.0%\"},{\"source_id\":\"scope_1223\",\"detail\":\"US Eastern scope is eligible with a max spend of $140.0\"},{\"source_id\":\"delivery_2156\",\"detail\":\"ad_107 delivery in US Eastern with spend $470.28 and 108 outcomes\"},{\"source_id\":\"delivery_2159\",\"detail\":\"Square peer delivery reference showing 2354 engagement interactions and 99 verified first merchant payments in US Eastern\"},{\"source_id\":\"ad_107\",\"detail\":\"ad_107 baseline booking of $140.0 restricted by scope cap $140\"},{\"source_id\":\"delivery_2158\",\"detail\":\"ad_108 ran in US Pacific on 2026-09-16: $553.92 spent, 54,334 impressions, 1,050 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"ad_109\",\"detail\":\"Peer ad from Square, used as a benchmark only.\"},{\"source_id\":\"delivery_743\",\"detail\":\"Peer Square delivery in US Pacific (instagram_feed) on 2026-10-13: $427.56 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_742\",\"detail\":\"Peer Square delivery in US Eastern (facebook_feed) on 2026-10-15: $684.27 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"ad_110\",\"detail\":\"Peer ad from Square, used as a benchmark only.\"},{\"source_id\":\"delivery_745\",\"detail\":\"Peer Square delivery in US Pacific (instagram_feed) on 2026-10-12: $703.68 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_2057\",\"detail\":\"Peer Square delivery in US Eastern (facebook_feed) on 2026-10-14: $675.50 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"delivery_744\",\"detail\":\"Peer Square delivery in US Eastern (facebook_feed) on 2026-10-14: $766.08 spent; benchmark only, not a bookable option.\"},{\"source_id\":\"outcome-report_4529\",\"detail\":\"ad_107 in US Eastern: 108 first_completed_assigned_test_mode_checkout on $470.28 spend.\"},{\"source_id\":\"secondary-report_2197\",\"detail\":\"ad_107 in US Eastern: live_mode_misrouting_rate 0 of 210 (0.0%) over 3 days, meets the <= 2% limit.\"},{\"source_id\":\"delivery_2157\",\"detail\":\"ad_108 ran in US Eastern on 2026-10-14: $470.28 spent, 31,210 impressions, 749 clicks.\"},{\"source_id\":\"outcome-report_4531\",\"detail\":\"ad_108 in US Eastern: 84 first_completed_assigned_test_mode_checkout on $470.28 spend.\"},{\"source_id\":\"secondary-report_2198\",\"detail\":\"ad_108 in US Eastern: live_mode_misrouting_rate 0 of 276 (0.0%) over 3 days, meets the <= 2% limit.\"}]",
+  "rationale": "Allocate the full $140.0 budget to ad_107 in US Eastern (scope_1223), which ranks first due to its lowest cost per outcome of $4.35 and meets the live-mode misrouting rate limit of 0.0%. We can use Square's peer benchmark approach from delivery_2159 to set an engagement target for the next creative test. For first completed assigned test-mode checkouts, ad_107 remains the most efficient client spend option within the US Eastern scope cap of $140.0, with no extra room left as every bookable option is at its cap."
+ },
+ "trace": {
+  "case_id": "case_300",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_300",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_23"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_300"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1223",
+      "scope_1224"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2158",
+      "delivery_2156",
+      "delivery_2157"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 7
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2158",
+      "delivery_2156",
+      "delivery_2157"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1223",
+      "scope_1224"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2158",
+      "delivery_2156",
+      "delivery_2157"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2158",
+      "delivery_2156",
+      "delivery_2157"
+     ],
+     "as_of": "2026-10-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_23",
+     "as_of": "2026-10-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_107"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_108"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_23"
+    },
+    "n_results": 2
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "propose_test",
+    "peer_benchmark",
+    "new_creative"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The user is asking for budget allocation guidance, a proposal for a new creative test involving Square, and a creative idea derived from peer benchmarks."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 83.19,
+    "skipped_models": [],
+    "prompt_tokens": 1453,
+    "output_tokens": 165,
+    "thinking_tokens": 871
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 2.37,
+    "skipped_models": [],
+    "prompt_tokens": 5255,
+    "output_tokens": 781,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 86.28,
+   "tools_s": 0.0,
+   "write_s": 2.38,
+   "total_s": 88.7
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1261,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 6708,
+    "output_tokens": 946,
+    "thinking_tokens": 871
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 88.7
+ }
+}

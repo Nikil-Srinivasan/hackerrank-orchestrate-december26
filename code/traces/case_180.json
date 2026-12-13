@@ -1,0 +1,201 @@
+{
+ "row": {
+  "case_id": "case_180",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_411\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_411\"},\"spend_usd\":1048.08,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"net_value\",\"value\":4385.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":8.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_411\"},\"spend_usd\":1048.08,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"net_value\",\"value\":2955.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_180\",\"detail\":\"Question asks which creative earns the next $125 when optimizing for net contribution from retained eligible playsets and capping late gift delivery rate at 8%.\"},{\"source_id\":\"scope_411\",\"detail\":\"Northeast scope is eligible with a max spend of $125.0.\"},{\"source_id\":\"outcome-report_1919\",\"detail\":\"ad_50 net value report for scope_411 showing net value of $4385.92 and net value per dollar of 4.1847.\"},{\"source_id\":\"secondary-report_1009\",\"detail\":\"ad_50 late gift delivery rate report showing 8.0% (52/650), meeting the limit.\"},{\"source_id\":\"ad_50\",\"detail\":\"Barnes & Noble ad copy “Shopping for a Calico Critters fan? Take a closer look at the Cozy Cottage playset and che…”, CTA “Shop now”, with linked creative.\"},{\"source_id\":\"delivery_942\",\"detail\":\"ad_50 ran in Midwest on 2026-11-10: $1,310.10 spent, 78,472 impressions, 2,036 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_940\",\"detail\":\"ad_50 ran in Northeast on 2026-11-22: $1,048.08 spent, 55,464 impressions, 1,517 clicks.\"},{\"source_id\":\"delivery_941\",\"detail\":\"ad_51 ran in Northeast on 2026-11-22: $1,048.08 spent, 59,680 impressions, 2,652 clicks.\"},{\"source_id\":\"outcome-report_1921\",\"detail\":\"ad_51 in Northeast: 154 retained_eligible_playset_order on $1,048.08 spend.\"},{\"source_id\":\"secondary-report_1010\",\"detail\":\"ad_51 in Northeast: late_gift_delivery_rate 66 of 1100 (6.0%) over 3 days, meets the <= 8% limit.\"}]",
+  "rationale": "Ad_50 earns the next $125 in scope_411 (Northeast) with a net value per dollar of $4.18 while meeting the 8.0% late gift delivery rate. The booking order allocates $125 to ad_50 in scope_411, hitting its scope cap of $125. Every bookable option is now at a cap with no extra room available."
+ },
+ "trace": {
+  "case_id": "case_180",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_180",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_11"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_180"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_411",
+      "scope_412"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_942",
+      "delivery_940",
+      "delivery_941"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_942",
+      "delivery_940",
+      "delivery_941"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_411",
+      "scope_412"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_942",
+      "delivery_940",
+      "delivery_941"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_942",
+      "delivery_940",
+      "delivery_941"
+     ],
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_11",
+     "as_of": "2026-12-20"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_50"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_51"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation"
+   ],
+   "tools": [],
+   "reasoning": "The user wants to determine which creative should receive the next $125 of budget to maximize net contribution while keeping the late gift delivery rate at or below 8%."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 40.8,
+    "skipped_models": [],
+    "prompt_tokens": 1464,
+    "output_tokens": 128,
+    "thinking_tokens": 719
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.27,
+    "skipped_models": [],
+    "prompt_tokens": 3941,
+    "output_tokens": 306,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.03,
+   "plan_s": 40.81,
+   "tools_s": 0.0,
+   "write_s": 1.28,
+   "total_s": 42.11
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1260,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5405,
+    "output_tokens": 434,
+    "thinking_tokens": 719
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.5-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 42.11
+ }
+}

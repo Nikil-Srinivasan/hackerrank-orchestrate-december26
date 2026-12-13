@@ -1,0 +1,316 @@
+{
+ "row": {
+  "case_id": "case_621",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_648\"},\"allocation_usd\":120}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_648\"},\"spend_usd\":98.05,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_648\"},\"spend_usd\":98.05,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[]",
+  "comparisons_json": "[]",
+  "evidence_refs_json": "[{\"source_id\":\"case_621\",\"detail\":\"Client wants first paid delivered eligible app orders with a $120 budget by 2026-11-20, requiring at least 11 confirmed outcomes before funding an unproven option and keeping the first-order delivery failure rate at or below 10.0%.\"},{\"source_id\":\"scope_648\",\"detail\":\"Hyderabad scope has a max spend of $120.0.\"},{\"source_id\":\"outcome-report_2743\",\"detail\":\"ad_85 produced 22 outcomes with a cost per outcome of $4.46.\"},{\"source_id\":\"secondary-report_1371\",\"detail\":\"ad_85 had a delivery failure rate of 7.08% (8 out of 113), meeting the secondary limit.\"},{\"source_id\":\"outcome-report_2741\",\"detail\":\"ad_86 produced 13 outcomes with a cost per outcome of $7.54.\"},{\"source_id\":\"secondary-report_1372\",\"detail\":\"ad_86 had a delivery failure rate of 8.22% (6 out of 73), meeting the secondary limit.\"},{\"source_id\":\"ad-limit_128\",\"detail\":\"ad_86 in scope_648 is capped at $60.\"},{\"source_id\":\"ad_85\",\"detail\":\"Flipkart ad copy “New to Flipkart? Check the first-order offer in the app and shop styles that can be delive…”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_1302\",\"detail\":\"ad_85 ran in Hyderabad on 2026-11-06: $98.05 spent, 22,198 impressions, 685 clicks.\"},{\"source_id\":\"delivery_1303\",\"detail\":\"ad_86 ran in Hyderabad on 2026-11-06: $98.05 spent, 12,269 impressions, 354 clicks.\"}]",
+  "rationale": "Allocate the entire $120 budget to ad_85 in Hyderabad, ranking it first due to its lower cost per outcome ($4.46) and a confirmed delivery failure rate of 7.08%. ad_86 is fundable with 13 confirmed outcomes but cannot be booked because its scope cap of $120.0 is already fully used by ad_85."
+ },
+ "trace": {
+  "case_id": "case_621",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_621",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_621"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_648"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1302",
+      "delivery_1303"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1302",
+      "delivery_1303"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_648"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1302",
+      "delivery_1303"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1302",
+      "delivery_1303"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_621",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_19"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_621"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_648"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_1302",
+      "delivery_1303"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 4
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_1302",
+      "delivery_1303"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_648"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_1302",
+      "delivery_1303"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_1302",
+      "delivery_1303"
+     ],
+     "as_of": "2026-11-17"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_19",
+     "as_of": "2026-11-17"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_85"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_86"
+    },
+    "n_results": 1
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": 11,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": "2026-11-20",
+   "booking_mode": "flexible",
+   "question_asks": [
+    "allocation",
+    "forecast"
+   ],
+   "tools": [
+    {
+     "name": "get_peer_benchmarks"
+    }
+   ],
+   "reasoning": "The client wants to allocate the remaining $120 budget to reach the first-order objective while ensuring a minimum of 11 confirmed outcomes per option before funding."
+  },
+  "overrides": {
+   "min_outcomes": 11
+  },
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 3.59,
+    "skipped_models": [
+     {
+      "model": "gemma-4-31b-it",
+      "reason": "overloaded (503) 2x in a row"
+     }
+    ],
+    "prompt_tokens": 1543,
+    "output_tokens": 176,
+    "thinking_tokens": 0
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.5-flash-lite",
+    "cached": false,
+    "latency_s": 1.64,
+    "skipped_models": [],
+    "prompt_tokens": 3852,
+    "output_tokens": 517,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 31.29,
+   "tools_s": 0.0,
+   "write_s": 1.64,
+   "total_s": 32.98
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1362,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 5395,
+    "output_tokens": 693,
+    "thinking_tokens": 0
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemini-3.5-flash-lite"
+  ],
+  "wall_s": 32.98
+ }
+}

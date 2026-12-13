@@ -1,0 +1,242 @@
+{
+ "row": {
+  "case_id": "case_588",
+  "allocations_json": "[{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1353\"},\"allocation_usd\":125}]",
+  "unallocated_budget_usd": 0,
+  "decision_metrics_json": "[{\"ad_variant_id\":\"ad_218\",\"scope\":{\"scope_id\":\"scope_1353\"},\"spend_usd\":518.14,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}},{\"ad_variant_id\":\"ad_219\",\"scope\":{\"scope_id\":\"scope_1353\"},\"spend_usd\":518.14,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true}}]",
+  "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_219\",\"element\":\"copy\",\"reference\":\"See available sizes for the Nike Air Monarch IV before ordering.\",\"proposed_change\":\"Check available Air Monarch IV sizes before ordering. A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\",\"reason\":\"The current ad (ad_219) is the top performer, but we can test the more descriptive copy from ad_173 to see if it further improves conversion while maintaining the successful visual.\",\"source_id\":\"ad_173\"}]",
+  "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_588\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad creative\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery dates\",\"offer\",\"destination\"],\"finding\":\"ad_219 (arm_02) outperformed ad_218 (arm_01) with a cost per outcome of $5.57 versus $7.51. Both arms met the secondary return rate limit of 10.0%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current copy\",\"descriptive copy\"],\"varied\":[\"copy\"],\"held_fixed\":[\"audience\",\"placement\",\"offer\",\"destination\",\"image\"],\"decision_rule\":\"Switch to the descriptive copy if it lowers the cost per retained eligible Air Monarch IV order while keeping the return rate at or below 10.0%.\"}]",
+  "evidence_refs_json": "[{\"source_id\":\"case_588\",\"detail\":\"Objective: cost_per_outcome for retained_eligible_air_monarch_iv_order with 10% return rate limit.\"},{\"source_id\":\"scope_1353\",\"detail\":\"California scope is eligible with $125 max spend.\"},{\"source_id\":\"outcome-report_5272\",\"detail\":\"ad_219 cost per outcome $5.57.\"},{\"source_id\":\"secondary-report_2350\",\"detail\":\"ad_219 return rate 7.02%.\"},{\"source_id\":\"ad-limit_933\",\"detail\":\"ad_219 is active and capped at $125.\"},{\"source_id\":\"ab-test_588\",\"detail\":\"Completed comparison reported 2026-09-24: arm_01 = ad_218 in scope_1353; arm_02 = ad_219 in scope_1353.\"},{\"source_id\":\"outcome-report_5273\",\"detail\":\"ab-test_588 arm_01 (ad_218) outcomes: 69 outcomes on $518.14 spend.\"},{\"source_id\":\"secondary-report_2351\",\"detail\":\"ab-test_588 arm_01 (ad_218) secondary metric: 23 of 322 (7.14%), confirmed.\"},{\"source_id\":\"ad-limit_934\",\"detail\":\"ad_218 in California capped at $125 from 2026-09-24: Signed trafficking handoff for both trial variants in this placement. The black SKU placement is res\"},{\"source_id\":\"ad_219\",\"detail\":\"Nike ad copy “See available sizes for the Nike Air Monarch IV before ordering.”, CTA “Shop Now”, with linked creative.\"},{\"source_id\":\"delivery_2338\",\"detail\":\"ad_173 ran in New York on 2026-08-03: $469.08 spent, 39,476 impressions, 1,461 clicks; this scope is not eligible for booking.\"},{\"source_id\":\"delivery_2337\",\"detail\":\"ad_218 ran in California on 2026-07-26: $518.14 spent, 35,907 impressions, 705 clicks.\"},{\"source_id\":\"delivery_2336\",\"detail\":\"ad_219 ran in California on 2026-07-26: $518.14 spent, 66,481 impressions, 1,211 clicks.\"},{\"source_id\":\"ad_173\",\"detail\":\"ad_219 copy at See available sizes for the Nike Air Monarch IV before ordering. supports the creative recommendation.\"}]",
+  "rationale": "The baseline allocates the full $125 budget to ad_219 in California, as it is the most efficient option with a cost per outcome of $5.57 and a return rate of 7.02%. No changes to the allocation are possible as the scope is at its $125 cap. The proposed test will evaluate if the descriptive copy from ad_173 can improve the performance of the winning ad_219 creative."
+ },
+ "trace": {
+  "case_id": "case_588",
+  "requests_file": "marketing_requests.csv",
+  "tools": [
+   {
+    "tool": "get_request",
+    "args": {
+     "case_id": "case_588",
+     "requests_file": "marketing_requests.csv"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_brief",
+    "args": {
+     "campaign_id": "campaign_20"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_scopes",
+    "args": {
+     "case_id": "case_588"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_deliveries",
+    "args": {
+     "scope_ids": [
+      "scope_1353",
+      "scope_1354"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_outcomes",
+    "args": {
+     "delivery_ids": [
+      "delivery_2336",
+      "delivery_2337",
+      "delivery_2338"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 6
+   },
+   {
+    "tool": "get_secondary",
+    "args": {
+     "delivery_ids": [
+      "delivery_2336",
+      "delivery_2337",
+      "delivery_2338"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 3
+   },
+   {
+    "tool": "get_ad_limits",
+    "args": {
+     "scope_ids": [
+      "scope_1353",
+      "scope_1354"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 2
+   },
+   {
+    "tool": "get_ab_tests",
+    "args": {
+     "delivery_ids": [
+      "delivery_2336",
+      "delivery_2337",
+      "delivery_2338"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_video_segments",
+    "args": {
+     "delivery_ids": [
+      "delivery_2336",
+      "delivery_2337",
+      "delivery_2338"
+     ],
+     "as_of": "2026-09-25"
+    },
+    "n_results": 0
+   },
+   {
+    "tool": "get_peer_benchmarks",
+    "args": {
+     "campaign_id": "campaign_20",
+     "as_of": "2026-09-25"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_173"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_218"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "get_ad",
+    "args": {
+     "ad_id": "ad_219"
+    },
+    "n_results": 1
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_218"
+    },
+    "n_results": 1,
+    "cached": true
+   },
+   {
+    "tool": "inspect_creative",
+    "args": {
+     "ad_id": "ad_219"
+    },
+    "n_results": 1,
+    "cached": true
+   }
+  ],
+  "plan": {
+   "unit_values": {},
+   "incentive_cost": null,
+   "min_outcomes": null,
+   "test_prices": null,
+   "one_time_fees_usd": null,
+   "result_needed_by": null,
+   "question_asks": [
+    "allocation",
+    "creative_edit",
+    "ab_finding",
+    "propose_test",
+    "timestamp"
+   ],
+   "tools": [
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_218"
+    },
+    {
+     "name": "inspect_creative",
+     "ad_id": "ad_219"
+    }
+   ],
+   "reasoning": "The user wants to analyze the results of a completed A/B test, identify the winning creative by citing specific visual or text details, allocate the budget, and propose a subsequent creative edit and follow-up test."
+  },
+  "overrides": {},
+  "guard": [],
+  "llm_calls": [
+   {
+    "phase": "plan",
+    "model": "gemma-4-31b-it",
+    "cached": false,
+    "latency_s": 58.2,
+    "skipped_models": [],
+    "prompt_tokens": 1624,
+    "output_tokens": 226,
+    "thinking_tokens": 940
+   },
+   {
+    "phase": "write",
+    "model": "gemini-3.1-flash-lite",
+    "cached": false,
+    "latency_s": 2.6,
+    "skipped_models": [
+     {
+      "model": "gemini-3.5-flash-lite",
+      "reason": "daily quota exhausted until 2026-12-13T08:00:00Z"
+     }
+    ],
+    "prompt_tokens": 5610,
+    "output_tokens": 825,
+    "thinking_tokens": 0
+   }
+  ],
+  "evidence_dropped": [],
+  "fallback": false,
+  "errors": [],
+  "timings": {
+   "facts_s": 0.02,
+   "plan_s": 58.21,
+   "tools_s": 0.0,
+   "write_s": 2.6,
+   "total_s": 60.83
+  },
+  "mode": "llm",
+  "plan_prompt_est_tokens": 1396,
+  "unverified_amounts": [],
+  "tokens": {
+   "api": {
+    "calls": 2,
+    "prompt_tokens": 7234,
+    "output_tokens": 1051,
+    "thinking_tokens": 940
+   },
+   "cached": {
+    "calls": 0,
+    "prompt_tokens": 0,
+    "output_tokens": 0,
+    "thinking_tokens": 0
+   }
+  },
+  "models_used": [
+   "gemini-3.1-flash-lite",
+   "gemma-4-31b-it"
+  ],
+  "wall_s": 60.83
+ }
+}
